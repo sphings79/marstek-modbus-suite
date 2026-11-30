@@ -5,6 +5,22 @@ Entries before 3.0.0-beta.12 are in the
 
 ---
 
+## 3.2.0-beta.1
+
+This release prepares the move to 4.0.0, which renames the integration domain to
+`marstek_modbus_suite` ([#15](https://github.com/sphings79/marstek-modbus-suite/issues/15)).
+**Install it before 4.0.0** and read [Moving to 4.0.0](docs/migration-4.0.md).
+
+### Changes
+
+- A snapshot of every battery is saved automatically: connection settings, options, entity ids,
+  names, areas, labels and which entities are enabled or hidden. 4.0.0 restores batteries from it.
+- A notice under Settings > System > Repairs explains the steps. Nothing has to be done until
+  4.0.0 is offered.
+- Includes the fix of 3.1.5-beta.1.
+
+---
+
 ## 3.1.5-beta.1
 
 ### Fixes

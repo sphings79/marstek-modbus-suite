@@ -1548,6 +1548,10 @@
     }
   },
   "issues": {
+    "domain_migration": {
+      "title": "Actie nodig: versie 4.0.0 gaat over op een nieuw domein",
+      "description": "Versie 4.0.0 hernoemt het domein van de integratie naar `marstek_modbus_suite`. Home Assistant kan niet over die wijziging heen bijwerken: het installeren van 4.0.0 mislukt met een melding over het gewijzigde domein, dat is verwacht.\n\n**Verwijder niets voordat 4.0.0 wordt aangeboden.** Daarna:\n\n1. Maak een back-up.\n2. Verwijder elke batterij onder Instellingen > Apparaten en diensten.\n3. Verwijder Marstek Modbus Suite in de Marketplace (of HACS).\n4. Download opnieuw en herstart Home Assistant.\n5. Voeg de integratie toe en herstel elke batterij uit de momentopname.\n\nDeze versie bewaart die momentopname automatisch: batterij-instellingen, entiteit-ID's, namen, ruimtes en welke entiteiten zijn ingeschakeld."
+    },
     "rs485_control_mode_reset": {
       "title": "{device}: bedrijfsmodus teruggevallen — stuurcommando's zonder effect",
       "fix_flow": {

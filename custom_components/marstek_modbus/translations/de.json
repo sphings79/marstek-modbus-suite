@@ -1548,6 +1548,10 @@
     }
   },
   "issues": {
+    "domain_migration": {
+      "title": "Handeln nötig: Version 4.0.0 wechselt auf eine neue Domain",
+      "description": "Version 4.0.0 benennt die Domain der Integration in `marstek_modbus_suite` um. Home Assistant kann über diesen Wechsel hinweg nicht aktualisieren: Die Installation von 4.0.0 scheitert mit einem Hinweis auf die geänderte Domain, das ist zu erwarten.\n\n**Lösche nichts, bevor dir 4.0.0 angeboten wird.** Dann:\n\n1. Ein Backup erstellen.\n2. Unter Einstellungen > Geräte & Dienste jede Batterie löschen.\n3. Marstek Modbus Suite im Marketplace (oder in HACS) deinstallieren.\n4. Neu herunterladen und Home Assistant neu starten.\n5. Die Integration hinzufügen und jede Batterie aus dem Snapshot wiederherstellen.\n\nDiese Version speichert den Snapshot automatisch: Batterie-Einstellungen, Entity-IDs, Namen, Bereiche und welche Entitäten aktiviert sind."
+    },
     "rs485_control_mode_reset": {
       "title": "{device}: Betriebsmodus zurückgefallen — Steuerbefehle wirkungslos",
       "fix_flow": {

@@ -20,12 +20,17 @@ from .const import (
     migrate_dev_registers_options,
 )
 from .coordinator import MarstekCoordinator
+from .migration_snapshot import MigrationSnapshot, async_create_migration_issue
 from .panel import async_register_panel, async_remove_panel_if_unused
 from .services import async_register_services
 from .websocket import async_register_websocket_commands
 from .const import SUPPORTED_VERSIONS
 
 _LOGGER = logging.getLogger(__name__)
+
+# Key in hass.data of the snapshot kept for the domain change in 4.0.0. Not
+# inside hass.data[DOMAIN]: the panel counts the keys there as batteries.
+DATA_SNAPSHOT = f"{DOMAIN}_migration_snapshot"
 
 # The integration is set up from config entries only. Declaring that here is
 # what tells Home Assistant - and hassfest - that a `marstek_modbus:` block in
@@ -48,7 +53,8 @@ async def async_setup(hass: HomeAssistant, config: dict) -> bool:
 
     This is called once when Home Assistant starts.
     It registers the integration's services (see services.py) and the
-    websocket commands the panel writes through (see websocket.py), and always
+    websocket commands the panel writes through (see websocket.py), starts the
+    snapshot for the move to 4.0.0 (see migration_snapshot.py), and always
     returns True.
 
     Args:
@@ -60,6 +66,17 @@ async def async_setup(hass: HomeAssistant, config: dict) -> bool:
     """
     async_register_services(hass)
     async_register_websocket_commands(hass)
+
+    try:
+        snapshot = MigrationSnapshot(hass)
+        await snapshot.async_start()
+    except Exception as err:  # noqa: BLE001 - must not keep a battery from loading
+        # Without a successful load nothing is written, so an existing
+        # snapshot cannot be overwritten by an incomplete one.
+        _LOGGER.warning("Could not start the migration snapshot: %s", err)
+    else:
+        hass.data[DATA_SNAPSHOT] = snapshot
+    async_create_migration_issue(hass)
     return True
 
 
@@ -254,6 +271,11 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     # Started last, so a failed setup never leaves it behind.
     if not coordinator.polling_paused:
         coordinator.async_start_first_refresh()
+
+    # The platforms have registered their entities by now. A reload without any
+    # registry change would otherwise not be captured.
+    if snapshot := hass.data.get(DATA_SNAPSHOT):
+        snapshot.async_schedule_capture()
 
     return True
 
