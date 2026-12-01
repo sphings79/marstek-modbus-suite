@@ -458,6 +458,16 @@ so read [docs/set-wifi.md](docs/set-wifi.md) first.
 
 ---
 
+### Custom FW registers (Venus D)
+
+**Options → Custom FW registers** adds entities for the registers 48000-48007 of the custom control
+firmware "v900": device clock (with a button that sets it), depth of discharge (with a reset
+button), surplus feed-in, LED, Bluetooth advertising, device power class and the BMS forced charge
+flags. It is off by default, independent of the DEV registers, and can only be switched on while
+register 30200 reads 900. On any other firmware nothing is read or written. Bluetooth advertising
+and the power class are created disabled: Bluetooth is the only way to flash over the air, and a
+change to 800 W limits every schedule slot permanently.
+
 ## What stays local
 
 The integration talks to your gateway and to nothing else. No Marstek account, no telemetry, no

@@ -5,6 +5,19 @@ Entries before 3.0.0-beta.12 are in the
 
 ---
 
+## 4.0.0-cfw.1 (local build, 4.0.0 plus the option below)
+
+### New
+
+- Option **Custom FW registers** (Venus D, off by default, independent of the DEV registers) for
+  the control firmware "v900": device clock with a button to set it, depth of discharge with a
+  reset button, surplus feed-in, LED, Bluetooth advertising, device power class and the BMS
+  forced charge flags (registers 48000-48007).
+- The option can only be switched on while register 30200 reads 900, and the registers are neither
+  read nor written otherwise.
+
+---
+
 ## 4.0.0
 
 > [!WARNING]

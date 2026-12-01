@@ -74,7 +74,8 @@
           "polling": "Polling intervals",
           "limits": "Energy window",
           "packs": "Battery packs",
-          "dev": "DEV registers"
+          "dev": "DEV registers",
+          "custom_fw": "Custom FW registers"
         }
       },
       "polling": {
@@ -128,7 +129,17 @@
         "data": {
           "pack_count": "Number of packs (0 = detect automatically)"
         }
+      },
+      "custom_fw": {
+        "title": "Custom FW registers",
+        "description": "Adds entities for the Modbus registers 48000-48007 of the custom Venus D control firmware \"v900\".\n\n**Warning:** enable this only if the battery really runs that firmware. Stock firmware does not serve these registers. The option can only be switched on while the device reports version 900, and nothing is read or written otherwise.\n\n- Switching BLE advertising off is persistent. Bluetooth is the only way to flash the device over the air.\n- Changing the device class to 800 W limits every schedule slot to 800 W permanently.\n- Do not write the depth of discharge cyclically from automations.\n\nThe integration reloads after a change.",
+        "data": {
+          "custom_fw_registers": "Enable custom FW registers"
+        }
       }
+    },
+    "error": {
+      "custom_fw_not_detected": "The device does not report firmware version 900. It has to be reachable, polling must not be paused, and it must run the custom firmware."
     }
   },
   "entity": {
@@ -1246,6 +1257,12 @@
       },
       "pv_lifetime_energy": {
         "name": "PV Lifetime Energy"
+      },
+      "custom_fw_device_clock": {
+        "name": "Device clock"
+      },
+      "custom_fw_bms_force_charge": {
+        "name": "BMS forced charge flags"
       }
     },
     "binary_sensor": {
@@ -1393,6 +1410,14 @@
           "paused_unavailable": "Paused, entities unavailable",
           "paused_frozen": "Paused, entities frozen"
         }
+      },
+      "custom_fw_device_class": {
+        "name": "Device power class",
+        "state": {
+          "w800": "800 W",
+          "w2200": "2200 W",
+          "w2500": "2500 W"
+        }
       }
     },
     "switch": {
@@ -1419,6 +1444,15 @@
       },
       "schedule_6_enabled": {
         "name": "Schedule 6 Enabled"
+      },
+      "custom_fw_surplus_feed_in": {
+        "name": "Surplus feed-in"
+      },
+      "custom_fw_led": {
+        "name": "LED"
+      },
+      "custom_fw_ble_advertising": {
+        "name": "Bluetooth advertising"
       }
     },
     "number": {
@@ -1514,6 +1548,9 @@
       },
       "schedule_6_power": {
         "name": "Schedule 6 Power"
+      },
+      "custom_fw_depth_of_discharge": {
+        "name": "Depth of discharge"
       }
     },
     "button": {
@@ -1561,6 +1598,12 @@
       },
       "dev_45030_bms_clear_master": {
         "name": "DEV 45030 BMS clear master role"
+      },
+      "custom_fw_reset_dod": {
+        "name": "Reset depth of discharge"
+      },
+      "custom_fw_set_clock": {
+        "name": "Set device clock"
       }
     }
   },

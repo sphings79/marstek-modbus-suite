@@ -5,18 +5,23 @@ with per-sensor intervals and optional skipping if not due.
 
 import asyncio
 import logging
-from datetime import timedelta
-from time import perf_counter
+from datetime import datetime, timedelta
+from time import monotonic, perf_counter
 
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity import Entity
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator
+from homeassistant.util import dt as dt_util
 
 from .const import (DEFAULT_SCAN_INTERVALS, SUPPORTED_VERSIONS, DEFAULT_UNIT_ID,
                     LEGACY_DEVICE_VERSIONS,
                     DEFAULT_TIMEOUT, DEFAULT_MESSAGE_WAIT_MS, CONF_MESSAGE_WAIT_MS,
                     dev_registers_enabled, CONF_NO_SINGLE_FALLBACK,
+                    CONF_CUSTOM_FW_REGISTERS, DEFAULT_CUSTOM_FW_REGISTERS,
+                    CUSTOM_FW_VERSION_REGISTER, CUSTOM_FW_VERSION,
+                    CUSTOM_FW_DEVICE_VERSIONS, CUSTOM_FW_RECHECK_SECONDS,
+                    CUSTOM_FW_RECHECK_NEGATIVE_SECONDS,
                     CONF_DISCHARGE_FLOOR, DEFAULT_DISCHARGE_FLOOR,
                     DOMAIN,
                     min_scan_intervals,
@@ -89,6 +94,16 @@ class MarstekCoordinator(DataUpdateCoordinator):
 
         # Also honours the obsolete keys of an entry that has not been migrated yet.
         self.dev_enabled = dev_registers_enabled(_opts)
+
+        # Custom FW registers (48000-48007): off by default, and only ever used
+        # while the device identifies itself as that firmware.
+        self.custom_fw_enabled = bool(
+            _opts.get(CONF_CUSTOM_FW_REGISTERS, DEFAULT_CUSTOM_FW_REGISTERS)
+        )
+        self.custom_fw_verified = False
+        # (connection generation, monotonic time) of the last answered check
+        self._custom_fw_checked: tuple[int, float] | None = None
+        self._custom_fw_keys: set[str] = set()
 
         # Mapping from sensor key to entity type for logging and processing
         self._entity_types: dict[str, str] = {}
@@ -1021,6 +1036,9 @@ class MarstekCoordinator(DataUpdateCoordinator):
             self.NUMBER_DEFINITIONS,
             self.SELECT_DEFINITIONS,
             self.SWITCH_DEFINITIONS,
+            self.BUTTON_DEFINITIONS,
+            # The clock button refreshes the clock sensor.
+            [d for d in self.SENSOR_DEFINITIONS if d.get("custom_fw")],
         ):
             for definition in definitions:
                 if definition.get("key") == key:
@@ -1326,6 +1344,9 @@ class MarstekCoordinator(DataUpdateCoordinator):
                 self.DEV_UNKNOWN_SENSOR_DEFINITIONS = []
                 self.DEV_DUPLICATE_SENSOR_DEFINITIONS = []
                 self.DEV_BUTTON_DEFINITIONS = []
+            self._custom_fw_keys = set()
+            if self.custom_fw_enabled and str(used_version).strip().lower() in CUSTOM_FW_DEVICE_VERSIONS:
+                self._append_custom_fw_definitions(data)
             self._no_block_ranges = self._parse_no_block_ranges(
                 data.get("NO_BLOCK_READ_RANGES")
             )
@@ -1351,6 +1372,110 @@ class MarstekCoordinator(DataUpdateCoordinator):
             _LOGGER.warning("Failed to load register definitions for version '%s': %s", used_version, e)
             # Keep empty definitions as fallback; platforms will see no entities
             self._all_definitions = []
+
+    def _append_custom_fw_definitions(self, data: dict) -> None:
+        """Add the custom firmware definitions to the regular sections.
+
+        Each one is marked, so polling, writing and availability can hold it
+        back while the device does not report the custom firmware.
+        """
+        for section in (
+            "SENSOR_DEFINITIONS",
+            "NUMBER_DEFINITIONS",
+            "SWITCH_DEFINITIONS",
+            "SELECT_DEFINITIONS",
+            "BUTTON_DEFINITIONS",
+        ):
+            extra = [
+                {**definition, "custom_fw": True}
+                for definition in data.get(f"CUSTOM_FW_{section}", [])
+            ]
+            self._custom_fw_keys.update(definition["key"] for definition in extra)
+            setattr(self, section, list(getattr(self, section)) + extra)
+        _LOGGER.info("Custom FW registers on: %d definitions", len(self._custom_fw_keys))
+
+    def definition_available(self, definition: dict) -> bool:
+        """False for a custom firmware definition on an unverified device."""
+        return not definition.get("custom_fw") or self.custom_fw_verified
+
+    async def async_verify_custom_fw(self, force: bool = False) -> bool:
+        """Whether the device reports the custom firmware (register 30200).
+
+        The answer is cached for the current connection. `force` reads the
+        register again, as every write and the options dialog do. No answer
+        counts as not verified and is asked again next time.
+        """
+        if self.polling_paused:
+            return False
+        generation = self.client._connect_generation
+        if not force and self._custom_fw_checked is not None:
+            checked_generation, checked_at = self._custom_fw_checked
+            lifetime = (
+                CUSTOM_FW_RECHECK_SECONDS
+                if self.custom_fw_verified
+                else CUSTOM_FW_RECHECK_NEGATIVE_SECONDS
+            )
+            if checked_generation == generation and monotonic() - checked_at < lifetime:
+                return self.custom_fw_verified
+
+        try:
+            version = await asyncio.wait_for(
+                self.client.async_read_register(
+                    register=CUSTOM_FW_VERSION_REGISTER,
+                    data_type="uint16",
+                    count=1,
+                    sensor_key="custom_fw_check",
+                ),
+                timeout=self._call_guard_timeout(retry_delay=0.2),
+            )
+        except asyncio.TimeoutError:
+            await self._async_recover_half_open("custom firmware check")
+            version = None
+        except Exception as err:  # noqa: BLE001 - an unanswered check is a "no"
+            _LOGGER.debug("Custom firmware check failed: %s", err)
+            version = None
+
+        verified = version == CUSTOM_FW_VERSION
+        if version is None:
+            self._custom_fw_checked = None
+        else:
+            if not verified and (self.custom_fw_verified or self._custom_fw_checked is None):
+                _LOGGER.warning(
+                    "Custom FW registers: %s:%s reports firmware %s instead "
+                    "of %s - registers 48000-48007 are neither read nor written",
+                    self.host,
+                    self.port,
+                    version,
+                    CUSTOM_FW_VERSION,
+                )
+            self._custom_fw_checked = (self.client._connect_generation, monotonic())
+        self.custom_fw_verified = verified
+        return verified
+
+    async def async_set_device_clock(self, key: str) -> bool:
+        """Set the device clock (48000/48001) to the local time of Home Assistant.
+
+        The firmware keeps local time and accepts it only as one block write
+        that starts at 48000.
+        """
+        if not await self.async_verify_custom_fw(force=True):
+            _LOGGER.warning("Device clock not set: custom firmware not confirmed")
+            return False
+        local_now = dt_util.now().replace(tzinfo=None)
+        seconds = int((local_now - datetime(1970, 1, 1)).total_seconds())
+        words = [(seconds >> 16) & 0xFFFF, seconds & 0xFFFF]
+        try:
+            success = await asyncio.wait_for(
+                self.client.async_write_registers(register=48000, values=words),
+                timeout=self._call_guard_timeout(retry_delay=0.2),
+            )
+        except asyncio.TimeoutError:
+            _LOGGER.error("Timeout setting the device clock - connection may be half-open")
+            await self._async_recover_half_open("write of the device clock")
+            return False
+        if success:
+            self._schedule_post_write_refresh(key)
+        return bool(success)
 
     async def async_read_value(
         self, sensor: dict, key: str, track_failure: bool = True, quiet: bool = False
@@ -1616,6 +1741,12 @@ class MarstekCoordinator(DataUpdateCoordinator):
         # Guard: ensure client exists before attempting write
         if not hasattr(self, "client") or self.client is None:
             _LOGGER.error("Modbus client is not available when writing %s '%s'", entity_type, key)
+            return False
+
+        if key in self._custom_fw_keys and not await self.async_verify_custom_fw(force=True):
+            _LOGGER.warning(
+                "Not writing %s '%s': custom firmware not confirmed", entity_type, key
+            )
             return False
 
         _LOGGER.debug(
@@ -1885,8 +2016,15 @@ class MarstekCoordinator(DataUpdateCoordinator):
         single_requests = 0
         failover_single_requests = 0
 
+        custom_fw_ok = bool(self._custom_fw_keys) and await self.async_verify_custom_fw()
+        if not custom_fw_ok and self.data:
+            for key in self._custom_fw_keys:
+                self.data.pop(key, None)
+
         # Iterate over each sensor definition to determine if it should be polled now
         for sensor in self._all_definitions:
+            if sensor.get("custom_fw") and not custom_fw_ok:
+                continue
             key = sensor["key"]
             entity_type = self._entity_types.get(key, get_entity_type(sensor))
             is_disabled = self._is_entity_disabled(entity_registry, key, entity_type)
@@ -2395,6 +2533,7 @@ def get_registers(version: str):
     - DEV_UNKNOWN_SENSOR_DEFINITIONS
     - DEV_DUPLICATE_SENSOR_DEFINITIONS
     - DEV_BUTTON_DEFINITIONS
+    - CUSTOM_FW_{SENSOR,NUMBER,SWITCH,SELECT,BUTTON}_DEFINITIONS
     - NO_BLOCK_READ_RANGES (register ranges, not definitions)
 
     An unknown or missing version raises ValueError; there is no fallback to
@@ -2524,6 +2663,21 @@ def get_registers(version: str):
                     ),
                     "DEV_BUTTON_DEFINITIONS": _normalize_section(
                         data.get("DEV_BUTTON_DEFINITIONS")
+                    ),
+                    "CUSTOM_FW_SENSOR_DEFINITIONS": _normalize_section(
+                        data.get("CUSTOM_FW_SENSOR_DEFINITIONS")
+                    ),
+                    "CUSTOM_FW_NUMBER_DEFINITIONS": _normalize_section(
+                        data.get("CUSTOM_FW_NUMBER_DEFINITIONS")
+                    ),
+                    "CUSTOM_FW_SWITCH_DEFINITIONS": _normalize_section(
+                        data.get("CUSTOM_FW_SWITCH_DEFINITIONS")
+                    ),
+                    "CUSTOM_FW_SELECT_DEFINITIONS": _normalize_section(
+                        data.get("CUSTOM_FW_SELECT_DEFINITIONS")
+                    ),
+                    "CUSTOM_FW_BUTTON_DEFINITIONS": _normalize_section(
+                        data.get("CUSTOM_FW_BUTTON_DEFINITIONS")
                     ),
                     # Not a section of definitions: [first, last] register
                     # pairs that no block read may touch. Parsed by the

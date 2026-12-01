@@ -105,7 +105,11 @@ class MarstekSwitch(CoordinatorEntity, SwitchEntity):
         A paused entry offers no controls: writing would reopen the connection
         and wake the battery the pause was meant to leave alone.
         """
-        return self.coordinator.controls_available and self.coordinator.last_update_success
+        return (
+            self.coordinator.controls_available
+            and self.coordinator.last_update_success
+            and self.coordinator.definition_available(self.definition)
+        )
 
     @property
     def is_on(self) -> bool | None:

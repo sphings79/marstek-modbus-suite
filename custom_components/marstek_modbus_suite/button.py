@@ -113,6 +113,18 @@ class MarstekButton(ButtonEntity):
         if definition.get("enabled_by_default") is False:
             self._attr_entity_registry_enabled_default = False
 
+    async def async_added_to_hass(self) -> None:
+        """Follow the coordinator where the availability can change.
+
+        A custom firmware button becomes available only once the device has
+        identified itself, which happens after the entity was added.
+        """
+        await super().async_added_to_hass()
+        if self.definition.get("custom_fw"):
+            self.async_on_remove(
+                self.coordinator.async_add_listener(self.async_write_ha_state)
+            )
+
     @property
     def entity_type(self) -> str:
         """
@@ -129,7 +141,11 @@ class MarstekButton(ButtonEntity):
         A paused entry offers no controls: writing would reopen the connection
         and wake the battery the pause was meant to leave alone.
         """
-        return self.coordinator.controls_available and self.coordinator.last_update_success
+        return (
+            self.coordinator.controls_available
+            and self.coordinator.last_update_success
+            and self.coordinator.definition_available(self.definition)
+        )
 
     def _confirmed(self) -> bool:
         """Return True on the second press within the window, arm on the first.
@@ -237,14 +253,17 @@ class MarstekButton(ButtonEntity):
     async def _async_write_command(self) -> bool:
         """Write the command value to the register; True on success."""
         # Write the command value to the Modbus register asynchronously
-        success = await self.coordinator.async_write_value(
-            register=self._register,
-            value=self._command,
-            key=self._key,
-            scale=self.definition.get("scale", 1),
-            unit=self.definition.get("unit"),
-            entity_type=self.entity_type,
-        )
+        if self.definition.get("set_device_clock"):
+            success = await self.coordinator.async_set_device_clock(self._key)
+        else:
+            success = await self.coordinator.async_write_value(
+                register=self._register,
+                value=self._command,
+                key=self._key,
+                scale=self.definition.get("scale", 1),
+                unit=self.definition.get("unit"),
+                entity_type=self.entity_type,
+            )
 
         if success:
             _LOGGER.debug(

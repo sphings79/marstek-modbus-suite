@@ -6,6 +6,7 @@ No separate async_update needed; coordinator handles polling.
 """
 
 import logging
+from datetime import datetime, timedelta
 
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.components.sensor import SensorEntity
@@ -213,6 +214,14 @@ class MarstekSensor(CoordinatorEntity, SensorEntity):
                 return None
 
             return enabled
+
+        # A clock kept as local time, counted in seconds since 1970: read the
+        # calendar fields and place them in Home Assistant's time zone.
+        if self.definition.get("local_epoch"):
+            if not isinstance(value, int):
+                return None
+            local = datetime(1970, 1, 1) + timedelta(seconds=value)
+            return local.replace(tzinfo=dt_util.DEFAULT_TIME_ZONE)
 
         value = self._scale(value)
 

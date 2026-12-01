@@ -4501,3 +4501,113 @@ DEV_UNKNOWN_SENSOR_DEFINITIONS:
 # found duplicates a regular entity and was removed.
 # ---------------------------------------------------------------------------
 DEV_DUPLICATE_SENSOR_DEFINITIONS: {}
+
+# ---------------------------------------------------------------------------
+# Custom control firmware "v900" (VNSD-0) only. Stock firmware does not serve
+# these registers. Loaded with the option "Custom FW registers" and polled or
+# written only while register 30200 reads 900.
+# ---------------------------------------------------------------------------
+CUSTOM_FW_SENSOR_DEFINITIONS:
+  # 48000 high word, 48001 low word: seconds since 1970-01-01 as the device
+  # clock reads it (local time, not UTC).
+  custom_fw_device_clock:
+    register: 48000
+    count: 2
+    data_type: uint32
+    device_class: timestamp
+    local_epoch: true
+    category: diagnostic
+    icon: mdi:clock-outline
+    enabled_by_default: true
+    scan_interval: low
+  # Raw byte; bit 0 and bit 1 are independent flags of the BMS.
+  custom_fw_bms_force_charge:
+    register: 48007
+    data_type: uint16
+    category: diagnostic
+    icon: mdi:battery-alert-variant-outline
+    enabled_by_default: true
+    scan_interval: high
+    bit_descriptions:
+      0: "Forced charge bit 0"
+      1: "Forced charge bit 1"
+
+CUSTOM_FW_NUMBER_DEFINITIONS:
+  # Writing 0 resets to the firmware default, see the button below.
+  custom_fw_depth_of_discharge:
+    register: 48002
+    data_type: uint16
+    min: 30
+    max: 91
+    step: 1
+    unit: "%"
+    category: config
+    icon: mdi:battery-arrow-down-outline
+    enabled_by_default: true
+    scan_interval: low
+
+CUSTOM_FW_SWITCH_DEFINITIONS:
+  custom_fw_surplus_feed_in:
+    register: 48003
+    data_type: uint16
+    command_on: 1
+    command_off: 0
+    category: config
+    icon: mdi:transmission-tower-export
+    enabled_by_default: true
+    scan_interval: low
+  # RAM only in the firmware: back to the default after a reboot.
+  custom_fw_led:
+    register: 48005
+    data_type: uint16
+    command_on: 1
+    command_off: 0
+    category: config
+    icon: mdi:led-on
+    enabled_by_default: true
+    scan_interval: low
+  # Off is persistent, and BLE is the only way to flash the device over the air.
+  custom_fw_ble_advertising:
+    register: 48006
+    data_type: uint16
+    command_on: 1
+    command_off: 0
+    category: config
+    icon: mdi:bluetooth
+    enabled_by_default: false
+    scan_interval: low
+
+CUSTOM_FW_SELECT_DEFINITIONS:
+  # A change to 800 W clamps every schedule slot to 800 W for good.
+  custom_fw_device_class:
+    register: 48004
+    data_type: uint16
+    category: config
+    icon: mdi:speedometer
+    enabled_by_default: false
+    scan_interval: low
+    affects:
+      - max_discharge_power
+    options:
+      w800: 800
+      w2200: 2200
+      w2500: 2500
+
+CUSTOM_FW_BUTTON_DEFINITIONS:
+  custom_fw_reset_dod:
+    register: 48002
+    command: 0
+    category: config
+    icon: mdi:battery-sync-outline
+    enabled_by_default: true
+    affects:
+      - custom_fw_depth_of_discharge
+  # Writes the local time of Home Assistant to 48000/48001 in one request.
+  custom_fw_set_clock:
+    register: 48000
+    set_device_clock: true
+    category: config
+    icon: mdi:clock-check-outline
+    enabled_by_default: true
+    affects:
+      - custom_fw_device_clock

@@ -13,6 +13,9 @@ from homeassistant.util import slugify
 
 from .const import (
     BEACON_MODEL_VERSIONS,
+    CONF_CUSTOM_FW_REGISTERS,
+    DEFAULT_CUSTOM_FW_REGISTERS,
+    CUSTOM_FW_DEVICE_VERSIONS,
     CONF_DEV_REGISTERS_UNKNOWN,
     CONF_NO_SINGLE_FALLBACK,
     DEFAULT_NO_SINGLE_FALLBACK,
@@ -501,12 +504,59 @@ class MarstekOptionsFlow(config_entries.OptionsFlow):
         if self._has_pack_family():
             options.append("packs")
         options.append("dev")
+        if self._has_custom_fw_family():
+            options.append("custom_fw")
         return self.async_show_menu(step_id="menu", menu_options=options)
 
     def _has_pack_family(self) -> bool:
         """Return True when this entry's model carries per-pack registers."""
         version = self._config_entry.data.get(CONF_DEVICE_VERSION) or ""
         return str(version).strip().lower() in PACK_COUNT_VERSIONS
+
+    def _has_custom_fw_family(self) -> bool:
+        """Return True when a custom firmware exists for this entry's model."""
+        version = self._config_entry.data.get(CONF_DEVICE_VERSION) or ""
+        return str(version).strip().lower() in CUSTOM_FW_DEVICE_VERSIONS
+
+    async def async_step_custom_fw(self, user_input=None):
+        """Switch the registers of the custom firmware on or off.
+
+        Switching on is refused unless the device reports that firmware right
+        now. The definitions are read at startup, so a change reloads the entry.
+        """
+        config = self._config_entry
+        current = bool(
+            config.options.get(CONF_CUSTOM_FW_REGISTERS, DEFAULT_CUSTOM_FW_REGISTERS)
+        )
+        errors = {}
+        new = current
+
+        if user_input is not None:
+            new = bool(user_input.get(CONF_CUSTOM_FW_REGISTERS, DEFAULT_CUSTOM_FW_REGISTERS))
+            if new and not current:
+                coordinator = self.hass.data.get(DOMAIN, {}).get(config.entry_id)
+                if coordinator is None or not await coordinator.async_verify_custom_fw(
+                    force=True
+                ):
+                    errors["base"] = "custom_fw_not_detected"
+            if not errors:
+                self.hass.config_entries.async_update_entry(
+                    config, options={**config.options, CONF_CUSTOM_FW_REGISTERS: new}
+                )
+                if new != current:
+                    self.hass.async_create_task(
+                        self.hass.config_entries.async_reload(config.entry_id)
+                    )
+                return await self.async_step_menu()
+
+        return self.async_show_form(
+            step_id="custom_fw",
+            data_schema=vol.Schema(
+                {vol.Optional(CONF_CUSTOM_FW_REGISTERS, default=new): bool}
+            ),
+            errors=errors,
+            last_step=True,
+        )
 
     async def async_step_packs(self, user_input=None):
         """Configure how many battery packs are stacked."""

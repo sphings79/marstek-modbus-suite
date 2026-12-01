@@ -949,6 +949,69 @@ class MarstekModbusClient:
             bit_index=bit_index,
         )
 
+    async def async_write_registers(
+        self,
+        register: int,
+        values: list[int],
+        max_retries: int = 3,
+        retry_delay: float = 0.2,
+    ) -> bool:
+        """Write consecutive registers in one request (function code 16).
+
+        For values the device only accepts as a whole, such as the 32-bit clock
+        of the custom firmware. Returns True once the device has confirmed.
+        """
+        if not values or not all(
+            isinstance(value, int) and 0 <= value <= 0xFFFF for value in values
+        ):
+            _LOGGER.error("Invalid values for write at register %d: %s", register, values)
+            return False
+
+        for attempt in range(1, max_retries + 1):
+            if not await self._ensure_connected() or self.client is None:
+                _LOGGER.error(
+                    "Not connected, skipping write to register %d (0x%04X)", register, register
+                )
+                return False
+            try:
+                request_start = asyncio.get_running_loop().time()
+                async with self._request_lock:
+                    await self._async_wait_for_request_slot()
+                    _LOGGER.debug(
+                        "Writing registers %d-%d, values=%s, attempt=%d",
+                        register,
+                        register + len(values) - 1,
+                        values,
+                        attempt,
+                    )
+                    try:
+                        await self.client.write_multiple_registers(register, values)
+                    finally:
+                        self._mark_request_finished(request_start)
+                return True
+            except asyncio.CancelledError:
+                raise
+            except Exception as err:  # noqa: BLE001 - every failure is retried alike
+                _LOGGER.warning(
+                    "Block write at register %d (0x%04X) failed on attempt %d: %s: %s",
+                    register,
+                    register,
+                    attempt,
+                    type(err).__name__,
+                    err,
+                )
+            if attempt < max_retries:
+                await self.async_reconnect()
+                await asyncio.sleep(retry_delay)
+
+        _LOGGER.error(
+            "Failed to write to register %d (0x%04X) after %d attempts",
+            register,
+            register,
+            max_retries,
+        )
+        return False
+
     async def async_write_register(
         self,
         register: int,
