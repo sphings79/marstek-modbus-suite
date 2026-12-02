@@ -5,7 +5,7 @@ Entries before 3.0.0-beta.12 are in the
 
 ---
 
-## 3.2.0-beta.1
+## 3.2.0
 
 This release prepares the move to 4.0.0, which renames the integration domain to
 `marstek_modbus_suite` ([#15](https://github.com/sphings79/marstek-modbus-suite/issues/15)).
