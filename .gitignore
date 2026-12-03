@@ -1,7 +1,7 @@
 **/__pycache__
 **/.DS_Store
 github.code-workspace
-custom_components/marstek_modbus/icon.png
+custom_components/marstek_modbus_suite/icon.png
 icon*
 logo*
 TODO.md
@@ -12,10 +12,10 @@ frontend/node_modules
 # The blanket icon*/logo* rules above also caught the project's own brand
 # assets, which do belong in the repository.
 !assets/icon.svg
-!custom_components/marstek_modbus/brand/icon.png
-!custom_components/marstek_modbus/brand/icon@2x.png
-!custom_components/marstek_modbus/brand/logo.png
-!custom_components/marstek_modbus/brand/logo@2x.png
+!custom_components/marstek_modbus_suite/brand/icon.png
+!custom_components/marstek_modbus_suite/brand/icon@2x.png
+!custom_components/marstek_modbus_suite/brand/logo.png
+!custom_components/marstek_modbus_suite/brand/logo@2x.png
 
 # SSH keys and other credentials kept next to the project
 macmini-haos

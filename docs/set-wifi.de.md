@@ -1,8 +1,8 @@
-# WLAN-Zugangsdaten setzen: `marstek_modbus.set_wifi`
+# WLAN-Zugangsdaten setzen: `marstek_modbus_suite.set_wifi`
 
 **English: [set-wifi.md](set-wifi.md)**
 
-Der Dienst `marstek_modbus.set_wifi` schreibt den WLAN-Namen (SSID) und das Passwort über die
+Der Dienst `marstek_modbus_suite.set_wifi` schreibt den WLAN-Namen (SSID) und das Passwort über die
 Modbus-Register 41500–41631 in das Kommunikationsmodul einer **Venus D**, **Venus A** oder **Venus E
 v3**. Er ist für den Fall gedacht, dass die Batterie in ein anderes Netz wechseln muss und du das
 nicht über Bluetooth erledigen willst. Die Venus E v3 nutzt denselben Control-Code und dasselbe
@@ -28,12 +28,12 @@ ebenfalls abgelehnt: Schreiben würde die Verbindung wieder öffnen.
 Administratoren; es prüft vor dem Senden dieselben Regeln, zielt auf den im Panel gewählten Speicher
 und leert das Passwortfeld nach jedem Versuch), über **Entwicklerwerkzeuge → Aktionen** oder per YAML.
 Das Panel ruft nicht den Dienst auf: Es schickt den eigenen Websocket-Befehl der Integration
-`marstek_modbus/set_wifi`, der genau dieselben Prüfungen und dieselbe Schreibfolge ausführt, aber nicht
+`marstek_modbus_suite/set_wifi`, der genau dieselben Prüfungen und dieselbe Schreibfolge ausführt, aber nicht
 aufgezeichnet wird (siehe [Das Passwort bleibt geheim](#das-passwort-bleibt-geheim)). Dienstaufruf per
 YAML:
 
 ```yaml
-action: marstek_modbus.set_wifi
+action: marstek_modbus_suite.set_wifi
 target:
   device_id: <the battery's device id>
 data:
@@ -81,7 +81,7 @@ wurde kein Register berührt.
   Modbus-Bibliothek ist für diese Anfragen stummgeschaltet. Es landet in keinem Zustand, keinem
   Attribut und keiner Fehlermeldung.
 - **Das Panel hält das Passwort aus dem Recorder heraus.** Es schickt die Zugangsdaten über den
-  Websocket-Befehl `marstek_modbus/set_wifi`, nicht über einen Dienstaufruf, und Home Assistant
+  Websocket-Befehl `marstek_modbus_suite/set_wifi`, nicht über einen Dienstaufruf, und Home Assistant
   zeichnet Websocket-Befehle nicht auf. Das Passwort steht dann in keinem Ereignis, keinem Zustand und
   keiner Protokollzeile (außer du schaltest Debug-Logging für
   `homeassistant.components.websocket_api` ein, das jede eingehende Websocket-Nachricht protokolliert).

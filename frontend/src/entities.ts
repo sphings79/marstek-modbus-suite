@@ -10,7 +10,7 @@
 
 import type { HomeAssistant, HassEntity } from "./types";
 
-export const PLATFORM = "marstek_modbus";
+export const PLATFORM = "marstek_modbus_suite";
 
 export interface MarstekDevice {
   deviceId: string;

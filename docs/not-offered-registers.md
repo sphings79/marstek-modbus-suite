@@ -6,7 +6,7 @@ The Venus D, Venus A and Venus E v3 register maps were checked against the firmw
 the inverter micro and the BMS. This page lists what the integration deliberately does **not** turn into
 an entity or a button, and why. Every row comes from that analysis; the full per-register facts are in
 the firmware analysis of the Venus D, A and E v3, and the register maps themselves are in
-`custom_components/marstek_modbus/registers/`.
+`custom_components/marstek_modbus_suite/registers/`.
 
 The registers that **are** offered as DEV buttons (45002, 45020, 45021, 45027, 45028, 45030; which
 ones depends on the model) are not listed here: they need the option "Show DEV registers", are

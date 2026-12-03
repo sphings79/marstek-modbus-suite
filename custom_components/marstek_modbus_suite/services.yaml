@@ -4,7 +4,7 @@ set_wifi:
       required: false
       selector:
         device:
-          integration: marstek_modbus
+          integration: marstek_modbus_suite
           multiple: true
     ssid:
       required: true

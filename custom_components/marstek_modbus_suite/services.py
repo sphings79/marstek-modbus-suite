@@ -29,7 +29,7 @@ not even at debug level, and never put into an exception or a state.
 Two ways in, one implementation (async_set_wifi): the service (admin
 only, like the websocket command), for automations, scripts and the developer
 tools, and the websocket command
-marstek_modbus/set_wifi (websocket.py), which the panel uses. Only the latter
+marstek_modbus_suite/set_wifi (websocket.py), which the panel uses. Only the latter
 keeps the password out of the recorder: Home Assistant stores every service
 call with its data as a call_service event.
 """

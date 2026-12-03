@@ -2,14 +2,14 @@
 
 Every register the integration knows about, per model. Kept out of the README because it is a
 lookup table, not something anyone reads front to back. The authoritative source is the YAML in
-`custom_components/marstek_modbus/registers/`; this page is generated from the same findings and
+`custom_components/marstek_modbus_suite/registers/`; this page is generated from the same findings and
 may lag behind it.
 
 > Venus **A**, **D** and **E v3** share one firmware base. Venus **E v1/v2** is built on a
 > completely different one — a matching register number there is coincidence until proven on
 > E v1/v2 firmware itself.
 
-Register definitions live in `custom_components/marstek_modbus/registers/`.
+Register definitions live in `custom_components/marstek_modbus_suite/registers/`.
 
 Below is a per-key table showing descriptive fields and the register defined in each YAML file. Columns `Type`, `Bytes`, `Scale` and `Unit` are taken from the YAML definitions when present.
 
@@ -256,7 +256,7 @@ _Notes:_
 - `charge_to_soc` (42011, "Maximaler SoC") is a command, not a passive setting: writing it makes the device drive the battery to that state of charge straight away — verified on hardware, writing 70 started a discharge that stopped at 70 %. It is **not** the backup reserve shown in the Marstek app; that is a separate, persistent parameter with no Modbus register at all.
 - `max_discharge_power` (44003) is a free limit, not a three-step selector: setting 1350 W and then commanding a 2500 W discharge produced 1355 W on hardware. It shares its EEPROM word with the app's 800 / 2200 / 2500 W device power class, so writing it restores the power after the cloud has reset the class to 800 — which shows up in practice as a discharge that refuses to exceed 800 W. The cloud command additionally sets a tier flag and, at 800 W, clamps every schedule slot; writing the register does neither. The register is write-only, so the active value cannot be read back.
 - `max_cell_voltage` / `min_cell_voltage` are **not** device-wide on Venus D: 37007/37008 read the same firmware source as `battery_1_max_cell_voltage` / `battery_1_min_cell_voltage` (34005/34006), i.e. pack 1 only. They were removed from `d.yaml`; use the per-pack sensors instead.
-- Columns `a`, `d`, `e_v12` and `e_v3` correspond to the YAML files under `custom_components/marstek_modbus/registers/`.
+- Columns `a`, `d`, `e_v12` and `e_v3` correspond to the YAML files under `custom_components/marstek_modbus_suite/registers/`.
 - `Bytes` shows the typical byte size for the key (each Modbus register = 2 bytes).
 - Blank cells mean that YAML does not define that key (or the value is calculated and has no direct Modbus register). On the Venus A and D the single-pack keys `battery_voltage`, `battery_current` and `bms_version` are blank: the per-pack keys (`battery_1_voltage`, `battery_1_current`, `battery_1_bms_version`) take their place. `battery_power`, `battery_cycle_count` and the `total_*_charging/discharging_energy` counters are calculated or pass-through sensors there and blank too; their sources are `dc_sample_power`, `battery_N_cycle_count` and `total_ac_input_energy` / `total_ac_output_energy` (33000 …). The table does not list every key of the YAML files.
 - `firmware_version` is assembled from the raw version registers. `E v1/v2` uses `ems + bms`; `A` and `E v3` use `ems + vns + bms`; `D` uses `ems + vns + mppt + bms`.

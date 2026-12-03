@@ -23,7 +23,7 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
-COMPONENT = ROOT / "custom_components" / "marstek_modbus"
+COMPONENT = ROOT / "custom_components" / "marstek_modbus_suite"
 
 # Sections whose entities are named by _attr_name rather than a translation
 # key. MarstekDevSensor clears translation_key on purpose; see sensor.py.
@@ -159,7 +159,7 @@ def main() -> int:
         print(
             f"\nAdd them under entity.<platform>.<key>.name (buttons with confirm: "
             f"true also under exceptions.confirm_<key>.message) in "
-            f"custom_components/marstek_modbus/translations/."
+            f"custom_components/marstek_modbus_suite/translations/."
         )
         return 1
 

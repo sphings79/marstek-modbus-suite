@@ -34,7 +34,7 @@ if [ -z "$BROWSER" ]; then
   exit 1
 fi
 
-if [ ! -f custom_components/marstek_modbus/frontend/marstek-modbus-panel.js ]; then
+if [ ! -f custom_components/marstek_modbus_suite/frontend/marstek-modbus-panel.js ]; then
   echo "Panel bundle missing. Run: npm --prefix frontend run build" >&2
   exit 1
 fi

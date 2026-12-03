@@ -1,6 +1,21 @@
 {
   "config": {
     "step": {
+      "start": {
+        "title": "Wiederherstellen oder neu einrichten",
+        "description": "Version 3.2.0 hat einen Snapshot deiner Batterien gespeichert. Die Wiederherstellung bringt eine Batterie mit ihren Entity-IDs, Namen, Bereichen und Optionen zurück. Wiederhole sie für jede Batterie.",
+        "menu_options": {
+          "restore": "Batterie aus dem Snapshot wiederherstellen",
+          "new_device": "Neue Batterie einrichten"
+        }
+      },
+      "restore": {
+        "title": "Batterie wiederherstellen",
+        "description": "Lösche vorher den alten **marstek_modbus**-Eintrag dieser Batterie.",
+        "data": {
+          "restore_from": "Batterie"
+        }
+      },
       "pick": {
         "title": "Gefundene Geräte",
         "description": "{count} Gerät(e) haben sich im Netzwerk gemeldet. Nach der Auswahl ist jedes Feld noch änderbar — wer seine Batterie über einen Modbus-Proxy erreicht, trägt dort dessen Adresse ein.",
@@ -20,7 +35,7 @@
       },
       "name": {
         "title": "Gerät benennen",
-        "description": "Der Name wird für das Gerät und für alle Entity-IDs verwendet, zum Beispiel `sensor.marstek_venus_e_soc_batterie`. Er greift nur einmal: Ein späteres Umbenennen ändert den Anzeigenamen, nicht die Entity-IDs.\n\nUmstieg von **Marstek Venus Modbus**? Trage genau den Namen ein, den der alte Eintrag hatte (standardmäßig `Marstek Venus Modbus`). Beide Integrationen verwenden dieselben Entitätsnamen, deshalb bleibt jede Entity-ID erhalten und Dashboards und Automationen laufen unverändert weiter.",
+        "description": "Der Name wird für das Gerät und für alle Entity-IDs verwendet, zum Beispiel `sensor.marstek_venus_e_soc_batterie`. Er greift nur einmal: Ein späteres Umbenennen ändert den Anzeigenamen, nicht die Entity-IDs.\n\nUmstieg von **Marstek Venus Modbus**? Lösche zuerst den alten Eintrag und trage dann genau den Namen ein, den er hatte (standardmäßig `Marstek Venus Modbus`). Beide Integrationen verwenden dieselben Entitätsnamen, deshalb bleibt jede Entity-ID erhalten und Dashboards und Automationen laufen unverändert weiter.",
         "data": {
           "name": "Gerätename"
         }
@@ -34,10 +49,12 @@
       "invalid_unit_id": "Ungültige Modbus Unit-ID (muss 1-255 sein)",
       "unit_id_no_response": "Keine Antwort von Unit-ID. Prüfen Sie, ob das Gerät diese Unit-ID verwendet",
       "cannot_connect": "Verbindung zum Gerät nicht möglich",
-      "name_exists": "Ein Gerät mit diesem Namen existiert bereits. Bitte einen anderen wählen."
+      "name_exists": "Ein Gerät mit diesem Namen existiert bereits. Bitte einen anderen wählen.",
+      "old_entry_exists": "Der alte Eintrag dieser Batterie existiert noch. Lösche ihn zuerst unter Einstellungen > Geräte & Dienste."
     },
     "abort": {
-      "already_configured": "Dieses Gerät ist bereits konfiguriert"
+      "already_configured": "Dieses Gerät ist bereits konfiguriert",
+      "nothing_to_restore": "Es gibt nichts mehr wiederherzustellen."
     }
   },
   "options": {
@@ -1548,10 +1565,6 @@
     }
   },
   "issues": {
-    "domain_migration": {
-      "title": "Handeln nötig: Version 4.0.0 wechselt auf eine neue Domain",
-      "description": "Version 4.0.0 benennt die Domain der Integration in `marstek_modbus_suite` um. Home Assistant kann über diesen Wechsel hinweg nicht aktualisieren: Die Installation von 4.0.0 scheitert mit einem Hinweis auf die geänderte Domain, das ist zu erwarten.\n\n**Lösche nichts, bevor dir 4.0.0 angeboten wird.** Dann:\n\n1. Ein Backup erstellen.\n2. Unter Einstellungen > Geräte & Dienste jede Batterie löschen.\n3. Marstek Modbus Suite im Marketplace (oder in HACS) deinstallieren.\n4. Neu herunterladen und Home Assistant neu starten.\n5. Die Integration hinzufügen und jede Batterie aus dem Snapshot wiederherstellen.\n\nDiese Version speichert den Snapshot automatisch: Batterie-Einstellungen, Entity-IDs, Namen, Bereiche und welche Entitäten aktiviert sind."
-    },
     "rs485_control_mode_reset": {
       "title": "{device}: Betriebsmodus zurückgefallen — Steuerbefehle wirkungslos",
       "fix_flow": {

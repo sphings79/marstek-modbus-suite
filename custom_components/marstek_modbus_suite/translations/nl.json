@@ -1,6 +1,21 @@
 {
   "config": {
     "step": {
+      "start": {
+        "title": "Herstellen of nieuw instellen",
+        "description": "Versie 3.2.0 heeft een momentopname van je batterijen bewaard. Herstellen brengt een batterij terug met zijn entiteit-ID's, namen, ruimtes en opties. Herhaal dit voor elke batterij.",
+        "menu_options": {
+          "restore": "Een batterij uit de momentopname herstellen",
+          "new_device": "Een nieuwe batterij instellen"
+        }
+      },
+      "restore": {
+        "title": "Een batterij herstellen",
+        "description": "Verwijder eerst de oude **marstek_modbus**-vermelding van deze batterij.",
+        "data": {
+          "restore_from": "Batterij"
+        }
+      },
       "pick": {
         "title": "Gevonden apparaten",
         "description": "{count} apparaat/apparaten hebben zich op het netwerk gemeld. Elk veld blijft na de keuze aanpasbaar — wie zijn batterij via een Modbus-proxy bereikt, vult daar dat adres in.",
@@ -20,7 +35,7 @@
       },
       "name": {
         "title": "Apparaat een naam geven",
-        "description": "De naam wordt gebruikt voor het apparaat en voor elke entiteit-id, bijvoorbeeld `sensor.marstek_venus_e_batterij_soc`. Hij wordt maar één keer toegepast: later hernoemen verandert de weergavenaam, niet de entiteit-id's.\n\nOverstap van **Marstek Venus Modbus**? Voer exact de naam in die dat item had (standaard `Marstek Venus Modbus`). Beide integraties gebruiken dezelfde entiteitsnamen, dus elke entiteit-id blijft behouden en dashboards en automatiseringen blijven ongewijzigd werken.",
+        "description": "De naam wordt gebruikt voor het apparaat en voor elke entiteit-id, bijvoorbeeld `sensor.marstek_venus_e_batterij_soc`. Hij wordt maar één keer toegepast: later hernoemen verandert de weergavenaam, niet de entiteit-id's.\n\nOverstap van **Marstek Venus Modbus**? Verwijder eerst dat item en voer dan exact de naam in die het had (standaard `Marstek Venus Modbus`). Beide integraties gebruiken dezelfde entiteitsnamen, dus elke entiteit-id blijft behouden en dashboards en automatiseringen blijven ongewijzigd werken.",
         "data": {
           "name": "Apparaatnaam"
         }
@@ -34,10 +49,12 @@
       "invalid_unit_id": "Ongeldige Modbus Unit-ID (moet 1-255 zijn)",
       "unit_id_no_response": "Geen reactie van Unit-ID. Controleer of het apparaat deze Unit-ID gebruikt",
       "cannot_connect": "Kan geen verbinding maken",
-      "name_exists": "Er bestaat al een apparaat met deze naam. Kies een andere."
+      "name_exists": "Er bestaat al een apparaat met deze naam. Kies een andere.",
+      "old_entry_exists": "De oude vermelding van deze batterij bestaat nog. Verwijder die eerst onder Instellingen > Apparaten en diensten."
     },
     "abort": {
-      "already_configured": "Dit apparaat is al geconfigureerd"
+      "already_configured": "Dit apparaat is al geconfigureerd",
+      "nothing_to_restore": "Er valt niets meer te herstellen."
     }
   },
   "options": {
@@ -1548,10 +1565,6 @@
     }
   },
   "issues": {
-    "domain_migration": {
-      "title": "Actie nodig: versie 4.0.0 gaat over op een nieuw domein",
-      "description": "Versie 4.0.0 hernoemt het domein van de integratie naar `marstek_modbus_suite`. Home Assistant kan niet over die wijziging heen bijwerken: het installeren van 4.0.0 mislukt met een melding over het gewijzigde domein, dat is verwacht.\n\n**Verwijder niets voordat 4.0.0 wordt aangeboden.** Daarna:\n\n1. Maak een back-up.\n2. Verwijder elke batterij onder Instellingen > Apparaten en diensten.\n3. Verwijder Marstek Modbus Suite in de Marketplace (of HACS).\n4. Download opnieuw en herstart Home Assistant.\n5. Voeg de integratie toe en herstel elke batterij uit de momentopname.\n\nDeze versie bewaart die momentopname automatisch: batterij-instellingen, entiteit-ID's, namen, ruimtes en welke entiteiten zijn ingeschakeld."
-    },
     "rs485_control_mode_reset": {
       "title": "{device}: bedrijfsmodus teruggevallen — stuurcommando's zonder effect",
       "fix_flow": {

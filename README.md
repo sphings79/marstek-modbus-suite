@@ -121,7 +121,7 @@ every command button of the battery you have enabled (factory reset, pack coding
 service tests and, with the DEV option, the DEV commands). A command with the integration's
 two-step confirmation shows the warning first, with a countdown, and is only sent if you confirm
 within the window. Beside it, the **Wi-Fi** form sends new credentials to the communication module
-with the same checks as the service `marstek_modbus.set_wifi`, but through the integration's own
+with the same checks as the service `marstek_modbus_suite.set_wifi`, but through the integration's own
 websocket command, so the password stays out of the recorder — see [docs/set-wifi.md](docs/set-wifi.md)
 for the warning that goes with it. The password is never stored by the panel.
 
@@ -165,7 +165,7 @@ come from Home Assistant's own translation system, which is also why the panel f
 the **register** behind an entity rather than by its name: rename a device, move it to another area,
 switch language, and the panel keeps working.
 
-Another language is a pull request with one file. `custom_components/marstek_modbus/translations/`
+Another language is a pull request with one file. `custom_components/marstek_modbus_suite/translations/`
 holds the entity names, `frontend/src/locales/` the panel's own text.
 
 ---
@@ -333,20 +333,24 @@ name does more than label the device: it is the first half of every entity id
 displayed name, not the entity ids. Two batteries need two different names; the integration rejects
 one that is already taken.
 
+### Upgrading from 3.x
+
+4.0.0 changed the integration domain to `marstek_modbus_suite`, so Home Assistant cannot update to
+it in place. Install 3.2.0 first and follow [Moving to 4.0.0](docs/migration-4.0.md).
+
 ### Migrating from Marstek Venus Modbus
 
 This integration is a fork of
-[ViperRNMC/marstek_venus_modbus](https://github.com/ViperRNMC/marstek_venus_modbus) and ships in the
-same `custom_components/marstek_modbus` folder. The two cannot be installed side by side, so the old
-repository has to be removed from the Marketplace or HACS first. For the entities there are two paths:
+[ViperRNMC/marstek_venus_modbus](https://github.com/ViperRNMC/marstek_venus_modbus). Since 4.0.0 it
+has a domain of its own, so the config entry cannot be taken over. To keep the entity ids:
 
-- **Keep the config entry** (recommended): swap the repository only and leave the entry under
-  *Devices & Services* alone. Nothing changes — device name, entity ids and history all survive,
-  because the entities hang off the unchanged entry id. This integration knows every register key
-  the old one had; it only adds more.
-- **Entry already deleted**: when setting it up again, enter the name the old entry carried — by
-  default `Marstek Venus Modbus`. Both integrations use the same entity names, so the entity ids
-  come out exactly as before and dashboards and automations keep working.
+1. Create a backup.
+2. Delete the old entry under *Devices & Services* and remove the old repository.
+3. Install this integration and, when setting it up, enter the name the old entry carried - by
+   default `Marstek Venus Modbus`.
+
+Both integrations use the same entity names, so the default entity ids come out as before and their
+history continues. Entity ids, names and areas you changed yourself have to be set again.
 
 > [!NOTE]
 > The images in this README are drawings, not photographs of a running instance. To see the real
@@ -447,7 +451,7 @@ before the integration is asked.
 Some registers of the Venus D, A and E v3 are deliberately not turned into entities or buttons, because
 writing them can stop the output, bypass the protections or disable Modbus for good.
 [docs/not-offered-registers.md](docs/not-offered-registers.md) lists them with the reason for each.
-One of them has a service instead: `marstek_modbus.set_wifi` writes the Wi-Fi credentials of the
+One of them has a service instead: `marstek_modbus_suite.set_wifi` writes the Wi-Fi credentials of the
 communication module on the Venus D, A and E v3. It is off unless **Options → DEV registers → Show
 DEV registers** is on, and a wrong or aborted write can leave the module with wrong credentials,
 so read [docs/set-wifi.md](docs/set-wifi.md) first.

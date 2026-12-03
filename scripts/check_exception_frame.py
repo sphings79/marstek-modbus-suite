@@ -23,14 +23,14 @@ import struct
 import sys
 from pathlib import Path
 
-# Loaded by path rather than as `custom_components.marstek_modbus.helpers...`:
+# Loaded by path rather than as `custom_components.marstek_modbus_suite.helpers...`:
 # importing the package would run the integration's __init__, which pulls in
 # Home Assistant. The module under test needs only tmodbus, and keeping it that
 # way is what lets this script run anywhere.
 _MODULE_PATH = (
     Path(__file__).resolve().parent.parent
     / "custom_components"
-    / "marstek_modbus"
+    / "marstek_modbus_suite"
     / "helpers"
     / "exception_frame.py"
 )

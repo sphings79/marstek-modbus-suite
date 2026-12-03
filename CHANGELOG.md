@@ -5,6 +5,23 @@ Entries before 3.0.0-beta.12 are in the
 
 ---
 
+## 4.0.0
+
+> [!WARNING]
+> **Breaking change: you cannot update to this release in place.** Install 3.2.0 first and follow
+> [Moving to 4.0.0](docs/migration-4.0.md). Nothing may be deleted before that.
+
+### Changes
+
+- The integration domain is now `marstek_modbus_suite`. The old one belongs to the integration this
+  one was forked from, and two cannot share a folder
+  ([#15](https://github.com/sphings79/marstek-modbus-suite/issues/15)).
+- The setup dialog restores each battery from the snapshot of 3.2.0, with its entity ids, names,
+  areas, labels, enabled entities, options, panel settings and what the charge forecast learned.
+- The service is now `marstek_modbus_suite.set_wifi`. Automations that call it have to be changed.
+
+---
+
 ## 3.2.0
 
 This release prepares the move to 4.0.0, which renames the integration domain to

@@ -1,13 +1,13 @@
 """Websocket commands the panel writes through.
 
-marstek_modbus/set_wifi
+marstek_modbus_suite/set_wifi
     The Wi-Fi credentials, through the same validation and write sequence as
     the service set_wifi (services.async_set_wifi). The point of a command of
     its own: Home Assistant stores every service call with its data as a
     call_service event in the recorder database, and with it the password. A
     websocket command is not recorded.
 
-marstek_modbus/press_button
+marstek_modbus_suite/press_button
     A button press with the two-step confirmation done here rather than by the
     entity. A call without a token for a button that needs a confirmation
     writes nothing and answers with the warning and a one-time token; a call

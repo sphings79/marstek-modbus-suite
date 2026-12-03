@@ -132,7 +132,7 @@ def svg() -> str:
 
 def main() -> None:
     root = pathlib.Path(__file__).resolve().parent.parent
-    brand = root / "custom_components" / "marstek_modbus" / "brand"
+    brand = root / "custom_components" / "marstek_modbus_suite" / "brand"
     brand.mkdir(parents=True, exist_ok=True)
 
     (root / "assets" / "icon.svg").write_text(svg())

@@ -18,7 +18,7 @@
   html, body { margin: 0; background: #05090f; }
   body.light { background: #eef2f6; }
 </style>
-<script type="module" src="/custom_components/marstek_modbus/frontend/marstek-modbus-panel.js"></script>
+<script type="module" src="/custom_components/marstek_modbus_suite/frontend/marstek-modbus-panel.js"></script>
 <script type="module">
   import { VALUES, CONTROLS } from "./data.js";
 
@@ -45,7 +45,7 @@
   // Names come from the integration's own catalogue, so a screenshot cannot
   // show a label the integration does not actually ship.
   const catalogue = await fetch(
-    "/custom_components/marstek_modbus/translations/en.json",
+    "/custom_components/marstek_modbus_suite/translations/en.json",
   ).then((r) => r.json());
 
   const named = (domain, key) =>
@@ -67,7 +67,7 @@
     entities[id] = {
       entity_id: id,
       device_id: "dev1",
-      platform: "marstek_modbus",
+      platform: "marstek_modbus_suite",
       translation_key: key,
     };
   };

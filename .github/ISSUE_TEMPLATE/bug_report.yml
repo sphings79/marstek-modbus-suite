@@ -202,7 +202,7 @@ body:
         logger:
           default: warning
           logs:
-            custom_components.marstek_modbus: debug
+            custom_components.marstek_modbus_suite: debug
         ```
 
   - type: textarea

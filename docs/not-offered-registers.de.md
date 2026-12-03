@@ -6,7 +6,7 @@ Die Registerkarten der Venus D, Venus A und Venus E v3 wurden gegen die Firmware
 Wechselrichter-Micros und des BMS geprüft. Diese Seite listet, was die Integration bewusst **nicht**
 zu einer Entität oder einer Taste macht, und warum. Jede Zeile stammt aus dieser Analyse; die
 vollständigen Fakten je Register stehen in der Firmware-Analyse der Venus D, A und E v3, die
-Registerkarten selbst unter `custom_components/marstek_modbus/registers/`.
+Registerkarten selbst unter `custom_components/marstek_modbus_suite/registers/`.
 
 Die Register, die als DEV-Tasten **angeboten** werden (45002, 45020, 45021, 45027, 45028, 45030; welche
 das sind, hängt vom Modell ab), stehen hier nicht: Sie brauchen die Option „DEV-Register

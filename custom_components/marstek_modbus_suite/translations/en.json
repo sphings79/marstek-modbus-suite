@@ -1,6 +1,21 @@
 {
   "config": {
     "step": {
+      "start": {
+        "title": "Restore or set up",
+        "description": "Version 3.2.0 saved a snapshot of your batteries. Restoring brings a battery back with its entity ids, names, areas and options. Repeat it for each battery.",
+        "menu_options": {
+          "restore": "Restore a battery from the snapshot",
+          "new_device": "Set up a new battery"
+        }
+      },
+      "restore": {
+        "title": "Restore a battery",
+        "description": "Delete the old **marstek_modbus** entry of this battery first.",
+        "data": {
+          "restore_from": "Battery"
+        }
+      },
       "pick": {
         "title": "Discovered devices",
         "description": "{count} device(s) announced themselves on the network. Every field stays editable after choosing — if you reach your battery through a Modbus proxy, put its address in instead.",
@@ -20,7 +35,7 @@
       },
       "name": {
         "title": "Name the device",
-        "description": "The name is used for the device and for every entity id, for example `sensor.marstek_venus_e_battery_soc`. It is only applied once: renaming later changes the displayed name, not the entity ids.\n\nMigrating from **Marstek Venus Modbus**? Enter exactly the name that entry carried (by default `Marstek Venus Modbus`). Both integrations use the same entity names, so every entity id stays what it was and dashboards and automations keep working.",
+        "description": "The name is used for the device and for every entity id, for example `sensor.marstek_venus_e_battery_soc`. It is only applied once: renaming later changes the displayed name, not the entity ids.\n\nMigrating from **Marstek Venus Modbus**? Delete that entry first, then enter exactly the name it carried (by default `Marstek Venus Modbus`). Both integrations use the same entity names, so every entity id stays what it was and dashboards and automations keep working.",
         "data": {
           "name": "Device name"
         }
@@ -34,10 +49,12 @@
       "invalid_unit_id": "Invalid Modbus Unit ID (must be 1–255)",
       "unit_id_no_response": "No response from Unit ID. Check if the device uses this Unit ID",
       "cannot_connect": "Cannot connect to the device",
-      "name_exists": "A device with this name already exists. Please pick a different one."
+      "name_exists": "A device with this name already exists. Please pick a different one.",
+      "old_entry_exists": "The old entry of this battery still exists. Delete it under Settings > Devices & services first."
     },
     "abort": {
-      "already_configured": "This device is already configured"
+      "already_configured": "This device is already configured",
+      "nothing_to_restore": "There is nothing left to restore."
     }
   },
   "options": {
@@ -1548,10 +1565,6 @@
     }
   },
   "issues": {
-    "domain_migration": {
-      "title": "Action needed: version 4.0.0 moves to a new domain",
-      "description": "Version 4.0.0 renames the integration domain to `marstek_modbus_suite`. Home Assistant cannot update across that change: installing 4.0.0 fails with a message about the changed domain, which is expected.\n\n**Do not delete anything before 4.0.0 is offered to you.** Then:\n\n1. Create a backup.\n2. Delete every battery under Settings > Devices & services.\n3. Uninstall Marstek Modbus Suite in the Marketplace (or HACS).\n4. Download it again and restart Home Assistant.\n5. Add the integration and restore each battery from the snapshot.\n\nThis version saves that snapshot automatically: battery settings, entity ids, names, areas and which entities are enabled."
-    },
     "rs485_control_mode_reset": {
       "title": "{device}: operating mode fell back — control commands have no effect",
       "fix_flow": {

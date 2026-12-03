@@ -97,8 +97,8 @@ const STORAGE_KEY = "marstek-panel.settings";
 const LOCAL_KEY = "marstek-panel.local";
 
 /** Websocket commands the integration serves for the shared settings. */
-const WS_GET = "marstek_modbus/settings/get";
-const WS_SET = "marstek_modbus/settings/set";
+const WS_GET = "marstek_modbus_suite/settings/get";
+const WS_SET = "marstek_modbus_suite/settings/set";
 
 /**
  * Read the stored settings, field by field.

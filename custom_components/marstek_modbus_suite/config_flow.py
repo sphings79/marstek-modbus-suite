@@ -41,6 +41,7 @@ from .const import (
 )
 from .helpers.discovery import async_listen
 from .helpers.modbus_client import MarstekModbusClient
+from .restore import CONF_RESTORE_FROM, OLD_DOMAIN, async_restorable
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -150,6 +151,8 @@ class MarstekConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         self._discovered: dict | None = None
         self._prefill: dict = {}
         self._beacon_mac: str | None = None
+        # Set once somebody chose a new setup over restoring.
+        self._start_chosen = False
 
     async def async_step_user(self, user_input=None):
         """Offer what announced itself on the network, then ask for the details.
@@ -164,11 +167,88 @@ class MarstekConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         password or an unreachable host should not cost another four seconds.
         """
         if user_input is None and self._discovered is None:
+            if not self._start_chosen and await async_restorable(self.hass):
+                return await self.async_step_start()
             self._discovered = await async_listen(self.hass)
             if self._discovered:
                 return await self.async_step_pick()
 
         return await self._async_connection_form(user_input)
+
+    async def async_step_start(self, user_input=None):
+        """Offer the snapshot of 3.x as long as it holds a missing battery."""
+        return self.async_show_menu(
+            step_id="start", menu_options=["restore", "new_device"]
+        )
+
+    async def async_step_new_device(self, user_input=None):
+        """Set up a battery from scratch although there is a snapshot."""
+        self._start_chosen = True
+        return await self.async_step_user()
+
+    async def async_step_restore(self, user_input=None):
+        """Create a battery from its record in the snapshot."""
+        records = await async_restorable(self.hass)
+        if not records:
+            return self.async_abort(reason="nothing_to_restore")
+
+        errors = {}
+        if user_input is not None:
+            old_entry_id = user_input[CONF_RESTORE_FROM]
+            record = records.get(old_entry_id)
+            if record is None:
+                return self.async_abort(reason="nothing_to_restore")
+            data = dict(record.get("data") or {})
+
+            if any(
+                entry.entry_id == old_entry_id
+                for entry in self.hass.config_entries.async_entries(OLD_DOMAIN)
+            ):
+                # Its entities still hold the entity ids that are to come back.
+                errors["base"] = "old_entry_exists"
+            else:
+                for entry in self._async_current_entries():
+                    if all(
+                        entry.data.get(key) == data.get(key)
+                        for key in (CONF_HOST, CONF_PORT, CONF_UNIT_ID)
+                    ):
+                        return self.async_abort(reason="already_configured")
+                if record.get("unique_id"):
+                    await self.async_set_unique_id(record["unique_id"])
+                    self._abort_if_unique_id_configured()
+                # No connection test: a battery that is off right now has to
+                # come back all the same.
+                return self.async_create_entry(
+                    title=record["title"],
+                    data={**data, CONF_RESTORE_FROM: old_entry_id},
+                    options=dict(record.get("options") or {}),
+                )
+
+        options = [
+            selector.SelectOptionDict(
+                value=old_entry_id,
+                label=f"{record.get('title')} · "
+                      f"{(record.get('data') or {}).get(CONF_HOST)}",
+            )
+            for old_entry_id, record in sorted(
+                records.items(), key=lambda kv: str(kv[1].get("title"))
+            )
+        ]
+        return self.async_show_form(
+            step_id="restore",
+            data_schema=vol.Schema(
+                {
+                    vol.Required(CONF_RESTORE_FROM, default=options[0]["value"]):
+                        selector.SelectSelector(
+                            selector.SelectSelectorConfig(
+                                options=options,
+                                mode=selector.SelectSelectorMode.LIST,
+                            )
+                        )
+                }
+            ),
+            errors=errors,
+        )
 
     async def async_step_pick(self, user_input=None):
         """Let the user choose one of the devices that announced itself."""
@@ -302,9 +382,10 @@ class MarstekConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         them once, when an entity is first registered, and a later rename only
         changes the display name.
 
-        This is also the migration path away from the upstream integration.
-        Both ship the same domain and the same entity names, so entering the
-        name the old entry carried reproduces the previous entity ids exactly.
+        This is also the way over from the upstream integration, and from 3.x
+        without a snapshot. The entity names are the same, so entering the name
+        the old entry carried, once that entry is deleted, reproduces the
+        previous entity ids.
         """
         errors = {}
         connection = self._connection or {}

@@ -4,7 +4,7 @@ import { defineConfig } from "vite";
 // the repository because HACS does not run a build step.
 export default defineConfig({
   build: {
-    outDir: "../custom_components/marstek_modbus/frontend",
+    outDir: "../custom_components/marstek_modbus_suite/frontend",
     // Deliberately false: emptying it would delete and recreate the folder,
     // which breaks a bind mount pointing at it during development. The
     // prebuild script removes the files and leaves the folder alone.

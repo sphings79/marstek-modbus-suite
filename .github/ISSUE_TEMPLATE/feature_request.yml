@@ -59,7 +59,7 @@ body:
         documentation). Register meanings do not carry across firmware families: Venus A, D and
         E v3 share one base, Venus E v1/v2 runs a different one, and a matching register number
         across the two means nothing until it is verified on that family's own firmware. See
-        [registers/README.md](https://github.com/sphings79/marstek-modbus-suite/blob/main/custom_components/marstek_modbus/registers/README.md)
+        [registers/README.md](https://github.com/sphings79/marstek-modbus-suite/blob/main/custom_components/marstek_modbus_suite/registers/README.md)
         for how findings are documented here.
       placeholder: |
         Register: 34010

@@ -1,5 +1,5 @@
 # Integration domain name
-DOMAIN = "marstek_modbus"
+DOMAIN = "marstek_modbus_suite"
 
 # Manufacturer and model information for the Marstek Venus battery
 MANUFACTURER = "Marstek"

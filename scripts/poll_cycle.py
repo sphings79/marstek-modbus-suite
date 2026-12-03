@@ -50,7 +50,7 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
-REGISTERS = ROOT / "custom_components" / "marstek_modbus" / "registers"
+REGISTERS = ROOT / "custom_components" / "marstek_modbus_suite" / "registers"
 
 MODELS = ("a", "d", "e_v3", "e_v12")
 GROUPS = ("high", "low", "ultra")

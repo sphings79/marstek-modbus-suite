@@ -19,7 +19,7 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
-REGISTERS = ROOT / "custom_components" / "marstek_modbus" / "registers"
+REGISTERS = ROOT / "custom_components" / "marstek_modbus_suite" / "registers"
 MAPS = OrderedDict([("a", "Venus A"), ("d", "Venus D"),
                     ("e_v3", "Venus E v3"), ("e_v12", "Venus E v1 & v2")])
 

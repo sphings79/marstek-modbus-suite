@@ -67,7 +67,7 @@ export class DeviceControls {
   ) {
     const entity_id = this.reader.entityId(key);
     if (!entity_id) return Promise.resolve();
-    return this.hass.callWS({ type: "marstek_modbus/schedule/set", entity_id, ...data });
+    return this.hass.callWS({ type: "marstek_modbus_suite/schedule/set", entity_id, ...data });
   }
 
   setSwitch(key: string, on: boolean) {

@@ -31,6 +31,8 @@ _LOGGER = logging.getLogger(__name__)
 
 STORAGE_KEY = f"{DOMAIN}.panel_settings"
 STORAGE_VERSION = 1
+# Where 3.x kept the same settings, under the old domain.
+OLD_STORAGE_KEY = "marstek_modbus.panel_settings"
 
 WS_GET = f"{DOMAIN}/settings/get"
 WS_SET = f"{DOMAIN}/settings/set"
@@ -62,6 +64,34 @@ async def _read_all(hass: HomeAssistant) -> dict[str, Any]:
         return {}
     users = stored.get("users")
     return users if isinstance(users, dict) else {}
+
+
+async def async_remap_devices(hass: HomeAssistant, devices: dict[str, str]) -> None:
+    """Carry the settings over from the old domain and point them at new devices.
+
+    The first call takes over what 3.x stored, every call replaces the old
+    device ids in `startDevice` and `overviewSlots`.
+    """
+    stored = await _store(hass).async_load()
+    if stored is None:
+        stored = await Store(hass, STORAGE_VERSION, OLD_STORAGE_KEY).async_load()
+    if not isinstance(stored, dict) or not isinstance(stored.get("users"), dict):
+        return
+
+    users = {}
+    for user_id, settings in stored["users"].items():
+        settings = dict(settings)
+        start = settings.get("startDevice")
+        if isinstance(start, str):
+            settings["startDevice"] = devices.get(start, start)
+        slots = settings.get("overviewSlots")
+        if isinstance(slots, list):
+            settings["overviewSlots"] = [
+                devices.get(slot, slot) if isinstance(slot, str) else slot
+                for slot in slots
+            ]
+        users[user_id] = settings
+    await _store(hass).async_save({**stored, "users": users})
 
 
 @callback

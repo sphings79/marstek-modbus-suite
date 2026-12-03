@@ -1,8 +1,8 @@
-# Setting the Wi-Fi credentials: `marstek_modbus.set_wifi`
+# Setting the Wi-Fi credentials: `marstek_modbus_suite.set_wifi`
 
 **Deutsch: [set-wifi.de.md](set-wifi.de.md)**
 
-The service `marstek_modbus.set_wifi` writes the Wi-Fi network name (SSID) and the password to the
+The service `marstek_modbus_suite.set_wifi` writes the Wi-Fi network name (SSID) and the password to the
 communication module of a **Venus D**, **Venus A** or **Venus E v3**, through the Modbus registers
 41500–41631. It is for the case where the battery has to join another network and you would rather
 not do that over Bluetooth. The Venus E v3 runs the same control code and the same communication
@@ -26,12 +26,12 @@ reopen the connection.
 From the panel (tab **System → Maintenance → Wi-Fi**, shown for the Venus D, A and E v3, admin users
 only; it checks the same rules before sending, targets the battery selected in the panel and empties
 the password field after every attempt), from **Developer tools → Actions**, or from YAML. The panel
-does not call the service: it sends the integration's own websocket command `marstek_modbus/set_wifi`,
+does not call the service: it sends the integration's own websocket command `marstek_modbus_suite/set_wifi`,
 which runs exactly the same checks and the same write sequence, but is not recorded (see
 [The password stays secret](#the-password-stays-secret)). Service call from YAML:
 
 ```yaml
-action: marstek_modbus.set_wifi
+action: marstek_modbus_suite.set_wifi
 target:
   device_id: <the battery's device id>
 data:
@@ -76,7 +76,7 @@ touched.
 - The password is never logged, not even at debug level, and the raw frame log of the Modbus library is
   muted for those requests. It is not put into a state, an attribute or an error message.
 - **The panel keeps the password out of the recorder.** It sends the credentials through the websocket
-  command `marstek_modbus/set_wifi`, not through a service call, and Home Assistant does not record
+  command `marstek_modbus_suite/set_wifi`, not through a service call, and Home Assistant does not record
   websocket commands. The password is then in no event, no state and no log line (unless you turn on
   debug logging for `homeassistant.components.websocket_api`, which logs every incoming websocket
   message).

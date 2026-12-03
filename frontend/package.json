@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "prebuild": "rm -f ../custom_components/marstek_modbus/frontend/*.js",
+    "prebuild": "rm -f ../custom_components/marstek_modbus_suite/frontend/*.js",
     "build": "vite build",
     "watch": "vite build --watch",
     "typecheck": "tsc --noEmit"

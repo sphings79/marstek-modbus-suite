@@ -11,7 +11,7 @@ has no confirmation step of its own for button entities, and a factory reset
 should not be one stray tap away.
 
 The panel does not go through that two-press state. It uses the websocket
-command marstek_modbus/press_button (websocket.py): its first call arms a
+command marstek_modbus_suite/press_button (websocket.py): its first call arms a
 one-time token on the entity (async_arm) and writes nothing, its second call
 hands the token back (async_consume_token) and writes through
 async_press_confirmed. The tokens are bound to the caller and kept apart from
@@ -42,7 +42,7 @@ _LOGGER = logging.getLogger(__name__)
 # the same task, and a service press of the same entity running concurrently
 # in another task must not see the panel's bypass or its result.
 _CONFIRMED_PRESS: contextvars.ContextVar[dict | None] = contextvars.ContextVar(
-    "marstek_modbus_confirmed_press", default=None
+    "marstek_modbus_suite_confirmed_press", default=None
 )
 
 

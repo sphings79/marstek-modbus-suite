@@ -123,7 +123,7 @@ Er listet jede Befehlstaste des Speichers, die du aktiviert hast (Werksreset, Pa
 LED-Test, die Servicetests und mit der DEV-Option die DEV-Befehle). Ein Befehl mit der zweistufigen
 Bestätigung der Integration zeigt zuerst die Warnung mit einem Countdown und wird nur gesendet, wenn
 du innerhalb des Zeitfensters bestätigst. Daneben sendet das Formular **WLAN** neue Zugangsdaten mit denselben Prüfungen wie
-der Dienst `marstek_modbus.set_wifi` an das Kommunikationsmodul, aber über den eigenen
+der Dienst `marstek_modbus_suite.set_wifi` an das Kommunikationsmodul, aber über den eigenen
 Websocket-Befehl der Integration, sodass das Passwort nicht im Recorder landet — die zugehörige
 Warnung steht in [docs/set-wifi.de.md](docs/set-wifi.de.md). Das Panel speichert das Passwort nie.
 
@@ -170,7 +170,7 @@ Panel seine Werte über das **Register** hinter einer Entität statt über ihren
 umbenennen, in einen anderen Bereich verschieben, Sprache wechseln — das Panel arbeitet weiter.
 
 Eine weitere Sprache ist ein Pull Request mit einer Datei.
-`custom_components/marstek_modbus/translations/` enthält die Entitätsnamen,
+`custom_components/marstek_modbus_suite/translations/` enthält die Entitätsnamen,
 `frontend/src/locales/` den eigenen Text des Panels.
 
 ---
@@ -338,22 +338,27 @@ Der Name benennt nicht nur das Gerät, sondern steckt auch in jeder Entity-ID
 Anzeigenamen, nicht die Entity-IDs. Zwei Speicher brauchen zwei verschiedene Namen — die
 Integration weist einen bereits vergebenen zurück.
 
+### Update von 3.x
+
+4.0.0 hat die Domain der Integration in `marstek_modbus_suite` geändert, deshalb kann Home Assistant
+nicht direkt darauf aktualisieren. Installiere zuerst 3.2.0 und folge dem
+[Umstieg auf 4.0.0](docs/migration-4.0.de.md).
+
 ### Umstieg von Marstek Venus Modbus
 
 Diese Integration ist ein Fork von
-[ViperRNMC/marstek_venus_modbus](https://github.com/ViperRNMC/marstek_venus_modbus) und liegt im
-selben Ordner `custom_components/marstek_modbus`. Beide lassen sich deshalb nicht parallel
-installieren, das alte Repository muss vorher aus dem Marketplace bzw. aus HACS entfernt werden. Für die Entitäten gibt es
-zwei Wege:
+[ViperRNMC/marstek_venus_modbus](https://github.com/ViperRNMC/marstek_venus_modbus). Seit 4.0.0 hat
+sie eine eigene Domain, der Config-Eintrag lässt sich also nicht übernehmen. So bleiben die
+Entity-IDs erhalten:
 
-- **Config-Eintrag stehen lassen** (empfohlen): Nur das Repository tauschen und den Eintrag
-  unter *Geräte & Dienste* nicht löschen. Dann ändert sich nichts — Gerätename, Entity-IDs und
-  Verlauf bleiben, weil die Entitäten an der unveränderten Eintrags-ID hängen. Diese Integration
-  kennt jeden Registerschlüssel der alten, es kommen nur welche dazu.
-- **Eintrag doch gelöscht**: Beim Neuanlegen im zweiten Schritt den Namen eintragen, den der alte
-  Eintrag hatte — standardmäßig `Marstek Venus Modbus`. Beide Integrationen verwenden dieselben
-  Entitätsnamen, deshalb entstehen exakt dieselben Entity-IDs wie vorher und Dashboards sowie
-  Automationen laufen unverändert weiter.
+1. Ein Backup erstellen.
+2. Den alten Eintrag unter *Geräte & Dienste* löschen und das alte Repository entfernen.
+3. Diese Integration installieren und beim Einrichten den Namen eintragen, den der alte Eintrag
+   hatte - standardmäßig `Marstek Venus Modbus`.
+
+Beide Integrationen verwenden dieselben Entitätsnamen, deshalb entstehen dieselben
+Standard-Entity-IDs und ihr Verlauf läuft weiter. Selbst geänderte Entity-IDs, Namen und Bereiche
+müssen neu gesetzt werden.
 
 > Die Bilder in diesem README sind Illustrationen, keine Fotos einer laufenden Instanz.
 
@@ -455,7 +460,7 @@ Assistant, weil es den Zeitplan abklemmt, bevor die Integration überhaupt gefra
 Einige Register der Venus D, A und E v3 werden bewusst nicht zu Entitäten oder Tasten, weil ihr Schreiben
 den Ausgang stoppen, Schutzfunktionen umgehen oder Modbus dauerhaft abschalten kann.
 [docs/not-offered-registers.de.md](docs/not-offered-registers.de.md) listet sie mit dem Grund je
-Register. Eines davon hat stattdessen einen Dienst: `marstek_modbus.set_wifi` schreibt die
+Register. Eines davon hat stattdessen einen Dienst: `marstek_modbus_suite.set_wifi` schreibt die
 WLAN-Zugangsdaten des Kommunikationsmoduls der Venus D, A und E v3. Er ist aus, solange **Optionen →
 DEV-Register → DEV-Register anzeigen** nicht eingeschaltet ist, und ein falscher oder
 abgebrochener Schreibvorgang kann das Modul mit falschen Zugangsdaten zurücklassen; deshalb zuerst

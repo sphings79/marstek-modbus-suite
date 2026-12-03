@@ -1220,7 +1220,7 @@ class MarstekCoordinator(DataUpdateCoordinator):
         self._first_refresh_task = self.config_entry.async_create_background_task(
             self.hass,
             self.async_refresh(),
-            name=f"marstek_modbus first refresh {self.host}:{self.port}",
+            name=f"marstek_modbus_suite first refresh {self.host}:{self.port}",
         )
 
     async def async_cancel_first_refresh(self) -> None:
