@@ -12,6 +12,7 @@ frontend/node_modules
 # The blanket icon*/logo* rules above also caught the project's own brand
 # assets, which do belong in the repository.
 !assets/icon.svg
+!frontend/src/iconset.ts
 !custom_components/marstek_modbus_suite/brand/icon.png
 !custom_components/marstek_modbus_suite/brand/icon@2x.png
 !custom_components/marstek_modbus_suite/brand/logo.png
