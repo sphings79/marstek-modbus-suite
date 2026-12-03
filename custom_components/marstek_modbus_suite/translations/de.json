@@ -132,14 +132,14 @@
       },
       "custom_fw": {
         "title": "Custom-FW-Register",
-        "description": "Legt Entitäten für die Modbus-Register 48000-48007 der eigenen Venus-D-Control-Firmware \"v900\" an.\n\n**Warnung:** Nur aktivieren, wenn die Batterie nachweislich diese Firmware läuft. Die Original-Firmware kennt die Register nicht. Die Option lässt sich nur einschalten, solange das Gerät Version 900 meldet; sonst wird nichts gelesen oder geschrieben.\n\n- Bluetooth-Advertising ausschalten bleibt dauerhaft gespeichert. Bluetooth ist der einzige Weg, das Gerät drahtlos zu flashen.\n- Ein Wechsel der Geräteklasse auf 800 W begrenzt alle Zeitplan-Slots dauerhaft auf 800 W.\n- Die Entladetiefe nicht zyklisch per Automation schreiben.\n\nNach einer Änderung wird die Integration neu geladen.",
+        "description": "Legt Entitäten für die Modbus-Register der eigenen Venus-D-Control-Firmware an (900 und 9001-9004; 48000-48008 und 20000-20009). Register, die erst eine spätere Version kennt, bleiben bis dahin nicht verfügbar.\n\n**Warnung:** Nur aktivieren, wenn die Batterie nachweislich diese Firmware läuft. Die Original-Firmware kennt die Register nicht. Die Option lässt sich nur einschalten, solange das Gerät eine dieser Versionen meldet; sonst wird nichts gelesen oder geschrieben.\n\n- Bluetooth-Advertising ausschalten bleibt dauerhaft gespeichert. Bluetooth ist der einzige Weg, das Gerät drahtlos zu flashen.\n- Ein Wechsel der Geräteklasse auf 800 W begrenzt alle Zeitplan-Slots dauerhaft auf 800 W.\n- Die Entladetiefe nicht zyklisch per Automation schreiben.\n\nNach einer Änderung wird die Integration neu geladen.",
         "data": {
           "custom_fw_registers": "Custom-FW-Register aktivieren"
         }
       }
     },
     "error": {
-      "custom_fw_not_detected": "Das Gerät meldet nicht die Firmware-Version 900. Es muss erreichbar sein, das Polling darf nicht pausiert sein, und die eigene Firmware muss laufen."
+      "custom_fw_not_detected": "Das Gerät meldet keine bekannte Custom-Firmware (900 oder 9001-9004). Es muss erreichbar sein, das Polling darf nicht pausiert sein, und die eigene Firmware muss laufen."
     }
   },
   "entity": {
@@ -1263,6 +1263,21 @@
       },
       "custom_fw_bms_force_charge": {
         "name": "BMS-Zwangsladeflags"
+      },
+      "custom_fw_error_mask": {
+        "name": "Fehlerbitmaske"
+      },
+      "custom_fw_warning_mask": {
+        "name": "Warnbitmaske"
+      },
+      "custom_fw_meter_source_type": {
+        "name": "Zähler-Quelltyp"
+      },
+      "custom_fw_pv_inputs": {
+        "name": "PV-Eingänge"
+      },
+      "custom_fw_mppt_mode": {
+        "name": "MPPT-Betriebsmodus"
       }
     },
     "binary_sensor": {
@@ -1283,6 +1298,15 @@
       },
       "discharge_limit_mode": {
         "name": "Entladebegrenzung"
+      },
+      "custom_fw_meter_data_valid": {
+        "name": "Zählerdaten gültig"
+      },
+      "custom_fw_meter_data_fresh": {
+        "name": "Zählerdaten aktuell"
+      },
+      "custom_fw_surplus_active": {
+        "name": "Überschusseinspeisung aktiv"
       }
     },
     "select": {
@@ -1418,6 +1442,14 @@
           "w2200": "2200 W",
           "w2500": "2500 W"
         }
+      },
+      "custom_fw_surplus_mode": {
+        "name": "Überschusseinspeisung",
+        "state": {
+          "off": "Aus",
+          "standard": "Standard",
+          "house_battery_grid": "Haus → Akku → Netz"
+        }
       }
     },
     "switch": {
@@ -1444,9 +1476,6 @@
       },
       "schedule_6_enabled": {
         "name": "Zeitplan 6 aktivieren"
-      },
-      "custom_fw_surplus_feed_in": {
-        "name": "Überschusseinspeisung"
       },
       "custom_fw_led": {
         "name": "LED"
@@ -1551,6 +1580,9 @@
       },
       "custom_fw_depth_of_discharge": {
         "name": "Entladetiefe"
+      },
+      "custom_fw_pv_power_limit": {
+        "name": "PV-Leistungsgrenze"
       }
     },
     "button": {

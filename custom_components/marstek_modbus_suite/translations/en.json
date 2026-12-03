@@ -132,14 +132,14 @@
       },
       "custom_fw": {
         "title": "Custom FW registers",
-        "description": "Adds entities for the Modbus registers 48000-48007 of the custom Venus D control firmware \"v900\".\n\n**Warning:** enable this only if the battery really runs that firmware. Stock firmware does not serve these registers. The option can only be switched on while the device reports version 900, and nothing is read or written otherwise.\n\n- Switching BLE advertising off is persistent. Bluetooth is the only way to flash the device over the air.\n- Changing the device class to 800 W limits every schedule slot to 800 W permanently.\n- Do not write the depth of discharge cyclically from automations.\n\nThe integration reloads after a change.",
+        "description": "Creates entities for the Modbus registers of the custom Venus D control firmware (900 and 9001-9004; 48000-48008 and 20000-20009). Registers that only a later build knows stay unavailable until then.\n\n**Warning:** enable this only if the battery really runs that firmware. Stock firmware does not serve these registers. The option can only be switched on while the device reports one of these versions, and nothing is read or written otherwise.\n\n- Switching BLE advertising off is persistent. Bluetooth is the only way to flash the device over the air.\n- Changing the device class to 800 W limits every schedule slot to 800 W permanently.\n- Do not write the depth of discharge cyclically from automations.\n\nThe integration reloads after a change.",
         "data": {
           "custom_fw_registers": "Enable custom FW registers"
         }
       }
     },
     "error": {
-      "custom_fw_not_detected": "The device does not report firmware version 900. It has to be reachable, polling must not be paused, and it must run the custom firmware."
+      "custom_fw_not_detected": "The device does not report a known custom firmware (900 or 9001-9004). It must be reachable, polling must not be paused, and the custom firmware must be running."
     }
   },
   "entity": {
@@ -1263,6 +1263,21 @@
       },
       "custom_fw_bms_force_charge": {
         "name": "BMS forced charge flags"
+      },
+      "custom_fw_error_mask": {
+        "name": "Error bit mask"
+      },
+      "custom_fw_warning_mask": {
+        "name": "Warning bit mask"
+      },
+      "custom_fw_meter_source_type": {
+        "name": "Meter source type"
+      },
+      "custom_fw_pv_inputs": {
+        "name": "PV inputs"
+      },
+      "custom_fw_mppt_mode": {
+        "name": "MPPT operation mode"
       }
     },
     "binary_sensor": {
@@ -1283,6 +1298,15 @@
       },
       "discharge_limit_mode": {
         "name": "Discharge Limit"
+      },
+      "custom_fw_meter_data_valid": {
+        "name": "Meter data valid"
+      },
+      "custom_fw_meter_data_fresh": {
+        "name": "Meter data fresh"
+      },
+      "custom_fw_surplus_active": {
+        "name": "Surplus feed-in active"
       }
     },
     "select": {
@@ -1418,6 +1442,14 @@
           "w2200": "2200 W",
           "w2500": "2500 W"
         }
+      },
+      "custom_fw_surplus_mode": {
+        "name": "Surplus feed-in",
+        "state": {
+          "off": "Off",
+          "standard": "Standard",
+          "house_battery_grid": "House → battery → grid"
+        }
       }
     },
     "switch": {
@@ -1444,9 +1476,6 @@
       },
       "schedule_6_enabled": {
         "name": "Schedule 6 Enabled"
-      },
-      "custom_fw_surplus_feed_in": {
-        "name": "Surplus feed-in"
       },
       "custom_fw_led": {
         "name": "LED"
@@ -1551,6 +1580,9 @@
       },
       "custom_fw_depth_of_discharge": {
         "name": "Depth of discharge"
+      },
+      "custom_fw_pv_power_limit": {
+        "name": "PV power limit"
       }
     },
     "button": {

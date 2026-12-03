@@ -5,6 +5,24 @@ Entries before 3.0.0-beta.12 are in the
 
 ---
 
+## 4.0.0-cfw.2 (local build)
+
+### New
+
+- The **Custom FW registers** option now knows the builds 900 and 9001-9004. Each register is
+  available from the build that introduced it:
+  - from 9002: surplus feed-in mode "house, battery, grid" (48003 = 2),
+  - from 9003: read-only status registers 20000-20009 (error and warning bit mask, meter flags and
+    source type, surplus feed-in active, PV inputs, MPPT operation mode),
+  - from 9004: PV power limit, 100-4000 W (48008).
+
+### Changes
+
+- Surplus feed-in is now a select instead of a switch. The old switch entity stays behind as
+  unavailable and can be removed.
+
+---
+
 ## 4.0.0-cfw.1 (local build, 4.0.0 plus the option below)
 
 ### New

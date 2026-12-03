@@ -179,7 +179,14 @@ class MarstekSelect(CoordinatorEntity, SelectEntity):
         """
         if self._bitmask:
             return [OPTION_NONE, *DAY_BITS, OPTION_CUSTOM]
-        return list(self.definition.get("options", {}).keys())
+        # An option of a later custom firmware is offered only once the device
+        # runs it.
+        needs = self.definition.get("option_min_firmware") or {}
+        return [
+            option
+            for option in self.definition.get("options", {})
+            if option not in needs or self.coordinator.custom_fw_has(needs[option])
+        ]
 
     def _mask(self) -> int | None:
         """Return the register value of a bit mask select, or None."""

@@ -238,13 +238,16 @@ DEFAULT_DEV_REGISTERS = False
 CONF_NO_SINGLE_FALLBACK = "no_single_read_fallback"
 DEFAULT_NO_SINGLE_FALLBACK = False
 
-# Option step "Custom FW registers": the Modbus registers 48000-48007 that only
-# the custom Venus D control firmware "v900" serves. Independent of the DEV
-# registers. The firmware is identified by register 30200.
+# Option step "Custom FW registers": the Modbus registers that only the custom
+# Venus D control firmware serves (48000-48008 and 20000-20009). Independent of
+# the DEV registers. The firmware is identified by register 30200.
 CONF_CUSTOM_FW_REGISTERS = "custom_fw_registers"
 DEFAULT_CUSTOM_FW_REGISTERS = False
 CUSTOM_FW_VERSION_REGISTER = 30200
-CUSTOM_FW_VERSION = 900
+# Known custom builds, oldest first. A definition with `min_firmware` exists from
+# that build on. New builds are added here on purpose; tool builds such as 9999
+# lack the registers and stay out.
+CUSTOM_FW_VERSIONS = (900, 9001, 9002, 9003, 9004)
 CUSTOM_FW_DEVICE_VERSIONS = {"d"}
 # How long an answer of the version check is trusted while the connection stays
 # the same. A new connection (a flashed device reboots) is always checked again.

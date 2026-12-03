@@ -132,14 +132,14 @@
       },
       "custom_fw": {
         "title": "Custom FW-registers",
-        "description": "Voegt entiteiten toe voor de Modbus-registers 48000-48007 van de eigen Venus D-besturingsfirmware \"v900\".\n\n**Waarschuwing:** alleen inschakelen als de batterij aantoonbaar deze firmware draait. De originele firmware kent deze registers niet. De optie kan alleen worden ingeschakeld zolang het apparaat versie 900 meldt; anders wordt er niets gelezen of geschreven.\n\n- Bluetooth-advertising uitschakelen blijft opgeslagen. Bluetooth is de enige manier om het apparaat draadloos te flashen.\n- Wijzigen van de apparaatklasse naar 800 W begrenst alle tijdschema's blijvend tot 800 W.\n- Schrijf de ontlaaddiepte niet cyclisch vanuit automatiseringen.\n\nNa een wijziging wordt de integratie herladen.",
+        "description": "Maakt entiteiten voor de Modbus-registers van de eigen Venus D-control-firmware (900 en 9001-9004; 48000-48008 en 20000-20009). Registers die pas een latere versie kent, blijven tot dan niet beschikbaar.\n\n**Waarschuwing:** alleen inschakelen als de batterij aantoonbaar deze firmware draait. De originele firmware kent deze registers niet. De optie kan alleen worden ingeschakeld zolang het apparaat een van deze versies meldt; anders wordt er niets gelezen of geschreven.\n\n- Bluetooth-advertising uitschakelen blijft opgeslagen. Bluetooth is de enige manier om het apparaat draadloos te flashen.\n- Wijzigen van de apparaatklasse naar 800 W begrenst alle tijdschema's blijvend tot 800 W.\n- Schrijf de ontlaaddiepte niet cyclisch vanuit automatiseringen.\n\nNa een wijziging wordt de integratie herladen.",
         "data": {
           "custom_fw_registers": "Custom FW-registers inschakelen"
         }
       }
     },
     "error": {
-      "custom_fw_not_detected": "Het apparaat meldt geen firmwareversie 900. Het moet bereikbaar zijn, polling mag niet gepauzeerd zijn en de eigen firmware moet draaien."
+      "custom_fw_not_detected": "Het apparaat meldt geen bekende eigen firmware (900 of 9001-9004). Het moet bereikbaar zijn, het uitlezen mag niet gepauzeerd zijn en de eigen firmware moet draaien."
     }
   },
   "entity": {
@@ -1263,6 +1263,21 @@
       },
       "custom_fw_bms_force_charge": {
         "name": "BMS-geforceerd-laden-vlaggen"
+      },
+      "custom_fw_error_mask": {
+        "name": "Foutbitmasker"
+      },
+      "custom_fw_warning_mask": {
+        "name": "Waarschuwingsbitmasker"
+      },
+      "custom_fw_meter_source_type": {
+        "name": "Meterbrontype"
+      },
+      "custom_fw_pv_inputs": {
+        "name": "PV-ingangen"
+      },
+      "custom_fw_mppt_mode": {
+        "name": "MPPT-bedrijfsmodus"
       }
     },
     "binary_sensor": {
@@ -1283,6 +1298,15 @@
       },
       "discharge_limit_mode": {
         "name": "Ontlaadlimiet"
+      },
+      "custom_fw_meter_data_valid": {
+        "name": "Metergegevens geldig"
+      },
+      "custom_fw_meter_data_fresh": {
+        "name": "Metergegevens actueel"
+      },
+      "custom_fw_surplus_active": {
+        "name": "Teruglevering overschot actief"
       }
     },
     "select": {
@@ -1418,6 +1442,14 @@
           "w2200": "2200 W",
           "w2500": "2500 W"
         }
+      },
+      "custom_fw_surplus_mode": {
+        "name": "Teruglevering overschot",
+        "state": {
+          "off": "Uit",
+          "standard": "Standaard",
+          "house_battery_grid": "Huis → accu → net"
+        }
       }
     },
     "switch": {
@@ -1444,9 +1476,6 @@
       },
       "schedule_6_enabled": {
         "name": "Schema 6 Ingeschakeld"
-      },
-      "custom_fw_surplus_feed_in": {
-        "name": "Teruglevering van overschot"
       },
       "custom_fw_led": {
         "name": "LED"
@@ -1551,6 +1580,9 @@
       },
       "custom_fw_depth_of_discharge": {
         "name": "Ontlaaddiepte"
+      },
+      "custom_fw_pv_power_limit": {
+        "name": "PV-vermogenslimiet"
       }
     },
     "button": {

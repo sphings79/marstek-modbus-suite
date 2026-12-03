@@ -460,13 +460,22 @@ so read [docs/set-wifi.md](docs/set-wifi.md) first.
 
 ### Custom FW registers (Venus D)
 
-**Options → Custom FW registers** adds entities for the registers 48000-48007 of the custom control
-firmware "v900": device clock (with a button that sets it), depth of discharge (with a reset
-button), surplus feed-in, LED, Bluetooth advertising, device power class and the BMS forced charge
-flags. It is off by default, independent of the DEV registers, and can only be switched on while
-register 30200 reads 900. On any other firmware nothing is read or written. Bluetooth advertising
-and the power class are created disabled: Bluetooth is the only way to flash over the air, and a
-change to 800 W limits every schedule slot permanently.
+**Options → Custom FW registers** adds entities for the registers of the custom Venus D control
+firmware. It knows the builds 900 and 9001-9004, and a register is only available from the build
+that introduced it:
+
+| From build | Registers | Entities |
+|---|---|---|
+| 900 | 48000-48007 | device clock (with a button that sets it), depth of discharge (with a reset button), surplus feed-in, LED, Bluetooth advertising, device power class, BMS forced charge flags |
+| 9002 | 48003 = 2 | surplus feed-in mode "house, battery, grid" |
+| 9003 | 20000-20009 | error and warning bit mask, meter data valid and fresh, meter source type, surplus feed-in active, PV inputs, MPPT operation mode |
+| 9004 | 48008 | PV power limit, 100-4000 W |
+
+The option is off by default, independent of the DEV registers, and can only be switched on while
+register 30200 reads one of these builds. On any other firmware nothing is read or written.
+Bluetooth advertising and the power class are created disabled: Bluetooth is the only way to flash
+over the air, and a change to 800 W limits every schedule slot permanently. Meter source type and
+MPPT operation mode are raw values and created disabled too.
 
 ## What stays local
 

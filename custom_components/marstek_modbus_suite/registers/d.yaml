@@ -4532,6 +4532,83 @@ CUSTOM_FW_SENSOR_DEFINITIONS:
       0: "Forced charge bit 0"
       1: "Forced charge bit 1"
 
+  # 20000-20009: read-only status, from firmware 9003. The bit meanings of the
+  # two masks are not known, so they stay raw numbers.
+  custom_fw_error_mask:
+    register: 20000
+    count: 2
+    data_type: uint32
+    min_firmware: 9003
+    category: diagnostic
+    icon: mdi:alert-circle-outline
+    enabled_by_default: true
+    scan_interval: high
+  custom_fw_warning_mask:
+    register: 20002
+    count: 2
+    data_type: uint32
+    min_firmware: 9003
+    category: diagnostic
+    icon: mdi:alert-outline
+    enabled_by_default: true
+    scan_interval: high
+  custom_fw_meter_source_type:
+    register: 20006
+    data_type: uint16
+    min_firmware: 9003
+    category: diagnostic
+    icon: mdi:meter-electric-outline
+    enabled_by_default: false
+    scan_interval: low
+  custom_fw_pv_inputs:
+    register: 20008
+    data_type: uint16
+    min_firmware: 9003
+    category: diagnostic
+    icon: mdi:solar-panel
+    enabled_by_default: true
+    scan_interval: high
+    bit_descriptions:
+      0: "PV1"
+      1: "PV2"
+      2: "PV3"
+      3: "PV4"
+  # Raw value, meaning unknown.
+  custom_fw_mppt_mode:
+    register: 20009
+    data_type: uint16
+    min_firmware: 9003
+    category: diagnostic
+    icon: mdi:solar-power-variant-outline
+    enabled_by_default: false
+    scan_interval: high
+
+CUSTOM_FW_BINARY_SENSOR_DEFINITIONS:
+  custom_fw_meter_data_valid:
+    register: 20004
+    data_type: uint16
+    min_firmware: 9003
+    category: diagnostic
+    icon: mdi:meter-electric-outline
+    enabled_by_default: true
+    scan_interval: high
+  custom_fw_meter_data_fresh:
+    register: 20005
+    data_type: uint16
+    min_firmware: 9003
+    category: diagnostic
+    icon: mdi:update
+    enabled_by_default: true
+    scan_interval: high
+  custom_fw_surplus_active:
+    register: 20007
+    data_type: uint16
+    min_firmware: 9003
+    category: diagnostic
+    icon: mdi:transmission-tower-export
+    enabled_by_default: true
+    scan_interval: high
+
 CUSTOM_FW_NUMBER_DEFINITIONS:
   # Writing 0 resets to the firmware default, see the button below.
   custom_fw_depth_of_discharge:
@@ -4546,16 +4623,21 @@ CUSTOM_FW_NUMBER_DEFINITIONS:
     enabled_by_default: true
     scan_interval: low
 
-CUSTOM_FW_SWITCH_DEFINITIONS:
-  custom_fw_surplus_feed_in:
-    register: 48003
+  # Limit for all four PV inputs together, kept across restarts. 4000 = no limit.
+  custom_fw_pv_power_limit:
+    register: 48008
     data_type: uint16
-    command_on: 1
-    command_off: 0
+    min_firmware: 9004
+    min: 100
+    max: 4000
+    step: 10
+    unit: "W"
     category: config
-    icon: mdi:transmission-tower-export
+    icon: mdi:solar-power
     enabled_by_default: true
     scan_interval: low
+
+CUSTOM_FW_SWITCH_DEFINITIONS:
   # RAM only in the firmware: back to the default after a reboot.
   custom_fw_led:
     register: 48005
@@ -4578,6 +4660,21 @@ CUSTOM_FW_SWITCH_DEFINITIONS:
     scan_interval: low
 
 CUSTOM_FW_SELECT_DEFINITIONS:
+  # 0 off, 1 as the stock firmware does it. 2 (from firmware 9002): PV covers
+  # the house, then charges the battery, the rest goes to the grid.
+  custom_fw_surplus_mode:
+    register: 48003
+    data_type: uint16
+    category: config
+    icon: mdi:transmission-tower-export
+    enabled_by_default: true
+    scan_interval: low
+    options:
+      "off": 0
+      standard: 1
+      house_battery_grid: 2
+    option_min_firmware:
+      house_battery_grid: 9002
   # A change to 800 W clamps every schedule slot to 800 W for good.
   custom_fw_device_class:
     register: 48004

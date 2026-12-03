@@ -470,14 +470,22 @@ abgebrochener Schreibvorgang kann das Modul mit falschen Zugangsdaten zurücklas
 
 ### Custom-FW-Register (Venus D)
 
-**Optionen → Custom-FW-Register** legt Entitäten für die Register 48000-48007 der eigenen
-Control-Firmware "v900" an: Geräteuhr (mit Taste zum Stellen), Entladetiefe (mit Reset-Taste),
-Überschusseinspeisung, LED, Bluetooth-Advertising, Geräteklasse und die BMS-Zwangsladeflags. Die
-Option ist standardmäßig aus, unabhängig von den DEV-Registern und lässt sich nur einschalten,
-solange Register 30200 den Wert 900 meldet. Bei jeder anderen Firmware wird nichts gelesen oder
-geschrieben. Bluetooth-Advertising und Geräteklasse werden deaktiviert angelegt: Bluetooth ist der
-einzige Weg zum drahtlosen Flashen, und ein Wechsel auf 800 W begrenzt alle Zeitplan-Slots
-dauerhaft.
+**Optionen → Custom-FW-Register** legt Entitäten für die Register der eigenen
+Venus-D-Control-Firmware an. Bekannt sind die Versionen 900 und 9001-9004; ein Register ist erst ab
+der Version verfügbar, die es eingeführt hat:
+
+| Ab Version | Register | Entitäten |
+|---|---|---|
+| 900 | 48000-48007 | Geräteuhr (mit Taste zum Stellen), Entladetiefe (mit Reset-Taste), Überschusseinspeisung, LED, Bluetooth-Advertising, Geräteklasse, BMS-Zwangsladeflags |
+| 9002 | 48003 = 2 | Überschusseinspeisung "Haus → Akku → Netz" |
+| 9003 | 20000-20009 | Fehler- und Warnbitmaske, Zählerdaten gültig und aktuell, Zähler-Quelltyp, Überschusseinspeisung aktiv, PV-Eingänge, MPPT-Betriebsmodus |
+| 9004 | 48008 | PV-Leistungsgrenze, 100-4000 W |
+
+Die Option ist standardmäßig aus, unabhängig von den DEV-Registern und lässt sich nur einschalten,
+solange Register 30200 eine dieser Versionen meldet. Bei jeder anderen Firmware wird nichts gelesen
+oder geschrieben. Bluetooth-Advertising und Geräteklasse werden deaktiviert angelegt: Bluetooth ist
+der einzige Weg zum drahtlosen Flashen, und ein Wechsel auf 800 W begrenzt alle Zeitplan-Slots
+dauerhaft. Zähler-Quelltyp und MPPT-Betriebsmodus sind Rohwerte und ebenfalls deaktiviert.
 
 ## Was lokal bleibt
 

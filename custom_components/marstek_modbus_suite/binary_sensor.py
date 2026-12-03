@@ -105,7 +105,11 @@ class MarstekBinarySensor(CoordinatorEntity, BinarySensorEntity):
         A pause set to drop its readings takes these with it; the connection
         entity below keeps reporting either way.
         """
-        return self.coordinator.readings_available and self.coordinator.last_update_success
+        return (
+            self.coordinator.readings_available
+            and self.coordinator.last_update_success
+            and self.coordinator.definition_available(self.definition)
+        )
 
     @property
     def is_on(self) -> bool | None:
