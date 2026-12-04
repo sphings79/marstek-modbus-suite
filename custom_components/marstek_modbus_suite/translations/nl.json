@@ -132,14 +132,14 @@
       },
       "custom_fw": {
         "title": "Custom FW-registers",
-        "description": "Maakt entiteiten voor de Modbus-registers van de eigen Venus D-control-firmware (900 en 9001-9004; 48000-48008 en 20000-20009). Registers die pas een latere versie kent, blijven tot dan niet beschikbaar.\n\n**Waarschuwing:** alleen inschakelen als de batterij aantoonbaar deze firmware draait. De originele firmware kent deze registers niet. De optie kan alleen worden ingeschakeld zolang het apparaat een van deze versies meldt; anders wordt er niets gelezen of geschreven.\n\n- Bluetooth-advertising uitschakelen blijft opgeslagen. Bluetooth is de enige manier om het apparaat draadloos te flashen.\n- Wijzigen van de apparaatklasse naar 800 W begrenst alle tijdschema's blijvend tot 800 W.\n- Schrijf de ontlaaddiepte niet cyclisch vanuit automatiseringen.\n\nNa een wijziging wordt de integratie herladen.",
+        "description": "Maakt entiteiten voor de extra Modbus-registers van de eigen firmware. Daarvoor moet de eigen firmware van sphings79 (BMS, Control en Micro) geïnstalleerd zijn.\n\n**Waarschuwing:** alleen inschakelen als de batterij aantoonbaar deze firmware draait. De originele firmware kent deze registers niet. De optie kan alleen worden ingeschakeld zolang het apparaat de eigen firmware meldt; anders wordt er niets gelezen of geschreven.\n\n- Bluetooth-advertising uitschakelen blijft opgeslagen. Bluetooth is de enige manier om het apparaat draadloos te flashen.\n- Wijzigen van de apparaatklasse naar 800 W begrenst alle tijdschema's blijvend tot 800 W.\n- Schrijf de ontlaaddiepte niet cyclisch vanuit automatiseringen.\n\nNa een wijziging wordt de integratie herladen.",
         "data": {
           "custom_fw_registers": "Custom FW-registers inschakelen"
         }
       }
     },
     "error": {
-      "custom_fw_not_detected": "Het apparaat meldt geen bekende eigen firmware (900 of 9001-9004). Het moet bereikbaar zijn, het uitlezen mag niet gepauzeerd zijn en de eigen firmware moet draaien."
+      "custom_fw_not_detected": "Het apparaat meldt geen bekende eigen firmware. Het moet bereikbaar zijn, het uitlezen mag niet gepauzeerd zijn en de eigen firmware van sphings79 (BMS, Control en Micro) moet geïnstalleerd zijn."
     }
   },
   "entity": {

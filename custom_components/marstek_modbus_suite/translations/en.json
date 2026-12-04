@@ -132,14 +132,14 @@
       },
       "custom_fw": {
         "title": "Custom FW registers",
-        "description": "Creates entities for the Modbus registers of the custom Venus D control firmware (900 and 9001-9004; 48000-48008 and 20000-20009). Registers that only a later build knows stay unavailable until then.\n\n**Warning:** enable this only if the battery really runs that firmware. Stock firmware does not serve these registers. The option can only be switched on while the device reports one of these versions, and nothing is read or written otherwise.\n\n- Switching BLE advertising off is persistent. Bluetooth is the only way to flash the device over the air.\n- Changing the device class to 800 W limits every schedule slot to 800 W permanently.\n- Do not write the depth of discharge cyclically from automations.\n\nThe integration reloads after a change.",
+        "description": "Creates entities for the additional Modbus registers of the custom firmware. It needs the custom firmware by sphings79 (BMS, Control and Micro) to be installed.\n\n**Warning:** enable this only if the battery really runs that firmware. Stock firmware does not serve these registers. The option can only be switched on while the device reports the custom firmware, and nothing is read or written otherwise.\n\n- Switching BLE advertising off is persistent. Bluetooth is the only way to flash the device over the air.\n- Changing the device class to 800 W limits every schedule slot to 800 W permanently.\n- Do not write the depth of discharge cyclically from automations.\n\nThe integration reloads after a change.",
         "data": {
           "custom_fw_registers": "Enable custom FW registers"
         }
       }
     },
     "error": {
-      "custom_fw_not_detected": "The device does not report a known custom firmware (900 or 9001-9004). It must be reachable, polling must not be paused, and the custom firmware must be running."
+      "custom_fw_not_detected": "The device does not report a known custom firmware. It must be reachable, polling must not be paused, and the custom firmware by sphings79 (BMS, Control and Micro) must be installed."
     }
   },
   "entity": {

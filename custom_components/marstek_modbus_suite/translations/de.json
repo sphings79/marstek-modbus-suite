@@ -132,14 +132,14 @@
       },
       "custom_fw": {
         "title": "Custom-FW-Register",
-        "description": "Legt Entitäten für die Modbus-Register der eigenen Venus-D-Control-Firmware an (900 und 9001-9004; 48000-48008 und 20000-20009). Register, die erst eine spätere Version kennt, bleiben bis dahin nicht verfügbar.\n\n**Warnung:** Nur aktivieren, wenn die Batterie nachweislich diese Firmware läuft. Die Original-Firmware kennt die Register nicht. Die Option lässt sich nur einschalten, solange das Gerät eine dieser Versionen meldet; sonst wird nichts gelesen oder geschrieben.\n\n- Bluetooth-Advertising ausschalten bleibt dauerhaft gespeichert. Bluetooth ist der einzige Weg, das Gerät drahtlos zu flashen.\n- Ein Wechsel der Geräteklasse auf 800 W begrenzt alle Zeitplan-Slots dauerhaft auf 800 W.\n- Die Entladetiefe nicht zyklisch per Automation schreiben.\n\nNach einer Änderung wird die Integration neu geladen.",
+        "description": "Legt Entitäten für die zusätzlichen Modbus-Register der Custom-Firmware an. Dafür muss die Custom-Firmware von sphings79 (BMS, Control und Micro) installiert sein.\n\n**Warnung:** Nur aktivieren, wenn die Batterie nachweislich diese Firmware läuft. Die Original-Firmware kennt die Register nicht. Die Option lässt sich nur einschalten, solange das Gerät die Custom-Firmware meldet; sonst wird nichts gelesen oder geschrieben.\n\n- Bluetooth-Advertising ausschalten bleibt dauerhaft gespeichert. Bluetooth ist der einzige Weg, das Gerät drahtlos zu flashen.\n- Ein Wechsel der Geräteklasse auf 800 W begrenzt alle Zeitplan-Slots dauerhaft auf 800 W.\n- Die Entladetiefe nicht zyklisch per Automation schreiben.\n\nNach einer Änderung wird die Integration neu geladen.",
         "data": {
           "custom_fw_registers": "Custom-FW-Register aktivieren"
         }
       }
     },
     "error": {
-      "custom_fw_not_detected": "Das Gerät meldet keine bekannte Custom-Firmware (900 oder 9001-9004). Es muss erreichbar sein, das Polling darf nicht pausiert sein, und die eigene Firmware muss laufen."
+      "custom_fw_not_detected": "Das Gerät meldet keine bekannte Custom-Firmware. Es muss erreichbar sein, das Polling darf nicht pausiert sein, und die Custom-Firmware von sphings79 (BMS, Control und Micro) muss installiert sein."
     }
   },
   "entity": {
