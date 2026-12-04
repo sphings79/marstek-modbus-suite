@@ -1278,6 +1278,79 @@
       },
       "custom_fw_mppt_mode": {
         "name": "MPPT-bedrijfsmodus"
+      },
+      "custom_fw_ct_power_phase_1": {
+        "name": "CT-vermogen fase 1"
+      },
+      "custom_fw_ct_power_phase_2": {
+        "name": "CT-vermogen fase 2"
+      },
+      "custom_fw_ct_power_phase_3": {
+        "name": "CT-vermogen fase 3"
+      },
+      "custom_fw_grid_buy_day": {
+        "name": "Netafname vandaag (meter)"
+      },
+      "custom_fw_grid_buy_month": {
+        "name": "Netafname deze maand (meter)"
+      },
+      "custom_fw_grid_buy_total": {
+        "name": "Netafname totaal (meter)"
+      },
+      "custom_fw_grid_sell_day": {
+        "name": "Teruglevering vandaag (meter)"
+      },
+      "custom_fw_grid_sell_month": {
+        "name": "Teruglevering deze maand (meter)"
+      },
+      "custom_fw_grid_sell_total": {
+        "name": "Teruglevering totaal (meter)"
+      },
+      "custom_fw_pv_energy_day": {
+        "name": "PV-energie vandaag"
+      },
+      "custom_fw_pv_energy_month": {
+        "name": "PV-energie deze maand"
+      },
+      "custom_fw_mppt_error": {
+        "name": "MPPT-fout"
+      },
+      "custom_fw_mppt_warning": {
+        "name": "MPPT-waarschuwing"
+      },
+      "custom_fw_mppt_channel": {
+        "name": "Actief MPPT-kanaal"
+      },
+      "custom_fw_controller_error_1": {
+        "name": "Controllerfoutcode 1"
+      },
+      "custom_fw_controller_error_2": {
+        "name": "Controllerfoutcode 2"
+      },
+      "custom_fw_pack_1_error_1": {
+        "name": "Batterijpack 1 foutwoord 1"
+      },
+      "custom_fw_pack_1_error_2": {
+        "name": "Batterijpack 1 foutwoord 2"
+      },
+      "custom_fw_work_mode": {
+        "name": "Werkmodus (werkelijk)",
+        "state": {
+          "anti_feed": "Nulinvoeding",
+          "manual": "Handmatig",
+          "passive": "Passief",
+          "ai": "AI",
+          "rs485": "RS485-besturing"
+        }
+      },
+      "custom_fw_remote_mode": {
+        "name": "Afstandsbedieningsmodus",
+        "state": {
+          "standby": "Stand-by",
+          "charge": "Laden",
+          "discharge": "Ontladen",
+          "target_soc": "Doel-SoC"
+        }
       }
     },
     "binary_sensor": {
@@ -1307,6 +1380,12 @@
       },
       "custom_fw_surplus_active": {
         "name": "Teruglevering overschot actief"
+      },
+      "custom_fw_eps_reserve_enabled": {
+        "name": "EPS-reserve ingeschakeld"
+      },
+      "custom_fw_eps_reserve_active": {
+        "name": "EPS-reserve actief"
       }
     },
     "select": {
@@ -1450,6 +1529,22 @@
           "standard": "Standaard",
           "house_battery_grid": "Huis → accu → net"
         }
+      },
+      "custom_fw_ct_profile": {
+        "name": "CT-profiel",
+        "state": {
+          "0": "0",
+          "1": "1",
+          "2": "2"
+        }
+      },
+      "custom_fw_parallel_mode": {
+        "name": "Parallelbedrijf",
+        "state": {
+          "off": "Uit",
+          "ready": "Gereed",
+          "on": "Aan"
+        }
       }
     },
     "switch": {
@@ -1583,6 +1678,15 @@
       },
       "custom_fw_pv_power_limit": {
         "name": "PV-vermogenslimiet"
+      },
+      "custom_fw_led_brightness": {
+        "name": "LED-helderheid (0 = helderst)"
+      },
+      "custom_fw_power_offset": {
+        "name": "Vermogensoffset eigenverbruik"
+      },
+      "custom_fw_control_ratio": {
+        "name": "Regelaandeel (capaciteitsfactor)"
       }
     },
     "button": {

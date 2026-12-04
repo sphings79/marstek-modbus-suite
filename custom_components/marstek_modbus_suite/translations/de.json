@@ -1278,6 +1278,79 @@
       },
       "custom_fw_mppt_mode": {
         "name": "MPPT-Betriebsmodus"
+      },
+      "custom_fw_ct_power_phase_1": {
+        "name": "CT-Leistung Phase 1"
+      },
+      "custom_fw_ct_power_phase_2": {
+        "name": "CT-Leistung Phase 2"
+      },
+      "custom_fw_ct_power_phase_3": {
+        "name": "CT-Leistung Phase 3"
+      },
+      "custom_fw_grid_buy_day": {
+        "name": "Netzbezug heute (Zähler)"
+      },
+      "custom_fw_grid_buy_month": {
+        "name": "Netzbezug diesen Monat (Zähler)"
+      },
+      "custom_fw_grid_buy_total": {
+        "name": "Netzbezug gesamt (Zähler)"
+      },
+      "custom_fw_grid_sell_day": {
+        "name": "Netzeinspeisung heute (Zähler)"
+      },
+      "custom_fw_grid_sell_month": {
+        "name": "Netzeinspeisung diesen Monat (Zähler)"
+      },
+      "custom_fw_grid_sell_total": {
+        "name": "Netzeinspeisung gesamt (Zähler)"
+      },
+      "custom_fw_pv_energy_day": {
+        "name": "PV-Energie heute"
+      },
+      "custom_fw_pv_energy_month": {
+        "name": "PV-Energie diesen Monat"
+      },
+      "custom_fw_mppt_error": {
+        "name": "MPPT-Fehler"
+      },
+      "custom_fw_mppt_warning": {
+        "name": "MPPT-Warnung"
+      },
+      "custom_fw_mppt_channel": {
+        "name": "Aktiver MPPT-Kanal"
+      },
+      "custom_fw_controller_error_1": {
+        "name": "Controller-Fehlercode 1"
+      },
+      "custom_fw_controller_error_2": {
+        "name": "Controller-Fehlercode 2"
+      },
+      "custom_fw_pack_1_error_1": {
+        "name": "Batteriepack 1 Fehlerwort 1"
+      },
+      "custom_fw_pack_1_error_2": {
+        "name": "Batteriepack 1 Fehlerwort 2"
+      },
+      "custom_fw_work_mode": {
+        "name": "Arbeitsmodus (tatsächlich)",
+        "state": {
+          "anti_feed": "Nulleinspeisung",
+          "manual": "Manuell",
+          "passive": "Passiv",
+          "ai": "KI",
+          "rs485": "RS485-Steuerung"
+        }
+      },
+      "custom_fw_remote_mode": {
+        "name": "Fernsteuer-Modus",
+        "state": {
+          "standby": "Standby",
+          "charge": "Laden",
+          "discharge": "Entladen",
+          "target_soc": "Ziel-SoC"
+        }
       }
     },
     "binary_sensor": {
@@ -1307,6 +1380,12 @@
       },
       "custom_fw_surplus_active": {
         "name": "Überschusseinspeisung aktiv"
+      },
+      "custom_fw_eps_reserve_enabled": {
+        "name": "EPS-Reserve eingeschaltet"
+      },
+      "custom_fw_eps_reserve_active": {
+        "name": "EPS-Reserve aktiv"
       }
     },
     "select": {
@@ -1450,6 +1529,22 @@
           "standard": "Standard",
           "house_battery_grid": "Haus → Akku → Netz"
         }
+      },
+      "custom_fw_ct_profile": {
+        "name": "CT-Profil",
+        "state": {
+          "0": "0",
+          "1": "1",
+          "2": "2"
+        }
+      },
+      "custom_fw_parallel_mode": {
+        "name": "Parallelbetrieb",
+        "state": {
+          "off": "Aus",
+          "ready": "Bereit",
+          "on": "Ein"
+        }
       }
     },
     "switch": {
@@ -1583,6 +1678,15 @@
       },
       "custom_fw_pv_power_limit": {
         "name": "PV-Leistungsgrenze"
+      },
+      "custom_fw_led_brightness": {
+        "name": "LED-Helligkeit (0 = hell)"
+      },
+      "custom_fw_power_offset": {
+        "name": "Eigenverbrauch Leistungsoffset"
+      },
+      "custom_fw_control_ratio": {
+        "name": "Regelanteil (Kapazitätsfaktor)"
       }
     },
     "button": {

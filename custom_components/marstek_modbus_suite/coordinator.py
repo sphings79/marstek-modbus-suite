@@ -21,6 +21,7 @@ from .const import (DEFAULT_SCAN_INTERVALS, SUPPORTED_VERSIONS, DEFAULT_UNIT_ID,
                     CONF_CUSTOM_FW_REGISTERS, DEFAULT_CUSTOM_FW_REGISTERS,
                     CUSTOM_FW_VERSION_REGISTER, CUSTOM_FW_VERSIONS,
                     CUSTOM_FW_DEVICE_VERSIONS, CUSTOM_FW_RECHECK_SECONDS,
+                    CUSTOM_FW_SELECT_STATE_SOURCES,
                     CUSTOM_FW_RECHECK_NEGATIVE_SECONDS,
                     CONF_DISCHARGE_FLOOR, DEFAULT_DISCHARGE_FLOOR,
                     DOMAIN,
@@ -1394,6 +1395,17 @@ class MarstekCoordinator(DataUpdateCoordinator):
             ]
             self._custom_fw_keys.update(definition["key"] for definition in extra)
             setattr(self, section, list(getattr(self, section)) + extra)
+        # `affects` makes a write re-read the source sensor right away.
+        self.SELECT_DEFINITIONS = [
+            {
+                **definition,
+                "state_source": CUSTOM_FW_SELECT_STATE_SOURCES[definition["key"]],
+                "affects": [CUSTOM_FW_SELECT_STATE_SOURCES[definition["key"]]["key"]],
+            }
+            if definition["key"] in CUSTOM_FW_SELECT_STATE_SOURCES
+            else definition
+            for definition in self.SELECT_DEFINITIONS
+        ]
         _LOGGER.info("Custom FW registers on: %d definitions", len(self._custom_fw_keys))
 
     def definition_available(self, definition: dict) -> bool:
@@ -1417,6 +1429,23 @@ class MarstekCoordinator(DataUpdateCoordinator):
         return CUSTOM_FW_VERSIONS.index(self.custom_fw_version) >= CUSTOM_FW_VERSIONS.index(
             min_firmware
         )
+
+    def source_option(self, definition: dict) -> tuple[bool, str | None]:
+        """Return (applies, option) for a select with a `state_source`.
+
+        Does not apply while the source sensor is unavailable or not polled, so
+        the select then shows its own register.
+        """
+        source = definition.get("state_source")
+        if not source:
+            return False, None
+        sensor = self._get_definition_for_key(source["key"])
+        if sensor is None or not self.definition_available(sensor):
+            return False, None
+        raw = (self.data or {}).get(source["key"])
+        if raw is None:
+            return False, None
+        return True, source["options"].get(raw)
 
     async def async_verify_custom_fw(self, force: bool = False) -> bool:
         """Whether the device reports the custom firmware (register 30200).

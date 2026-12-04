@@ -461,7 +461,7 @@ so read [docs/set-wifi.md](docs/set-wifi.md) first.
 ### Custom FW registers (Venus D)
 
 **Options → Custom FW registers** adds entities for the registers of the custom Venus D control
-firmware. It knows the builds 900 and 9001-9004, and a register is only available from the build
+firmware. It knows the builds 900 and 9001-9006, and a register is only available from the build
 that introduced it:
 
 | From build | Registers | Entities |
@@ -470,12 +470,20 @@ that introduced it:
 | 9002 | 48003 = 2 | surplus feed-in mode "house, battery, grid" |
 | 9003 | 20000-20009 | error and warning bit mask, meter data valid and fresh, meter source type, surplus feed-in active, PV inputs, MPPT operation mode |
 | 9004 | 48008 | PV power limit, 100-4000 W |
+| 9005 | 20010-20042 | EPS reserve enabled and active, CT power per phase, grid import, grid export and PV energy counters, MPPT error, warning and active channel, controller error codes, pack 1 error words |
+| 9005 | 48009, 48010, 48012, 48013, 48015 | LED brightness (0 = brightest, 7 = dimmest), self-consumption power offset, CT profile, control ratio, parallel operation |
+| 9006 | 20043, 20044 | actual work mode and remote command mode |
+
+From 9006 the user work mode select shows the mode the firmware really runs (register 20043), and is
+unknown in passive mode and under RS485 control. It still writes register 43000.
 
 The option is off by default, independent of the DEV registers, and can only be switched on while
 register 30200 reads one of these builds. On any other firmware nothing is read or written.
 Bluetooth advertising and the power class are created disabled: Bluetooth is the only way to flash
 over the air, and a change to 800 W limits every schedule slot permanently. Meter source type and
-MPPT operation mode are raw values and created disabled too.
+MPPT operation mode are raw values and created disabled too, as are the active MPPT channel and the
+settings that change the control behaviour: power offset, CT profile, control ratio and parallel
+operation. The firmware gives the CT profiles 0-2 no names.
 
 ## What stays local
 

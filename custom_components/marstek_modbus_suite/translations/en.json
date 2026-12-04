@@ -1278,6 +1278,79 @@
       },
       "custom_fw_mppt_mode": {
         "name": "MPPT operation mode"
+      },
+      "custom_fw_ct_power_phase_1": {
+        "name": "CT power phase 1"
+      },
+      "custom_fw_ct_power_phase_2": {
+        "name": "CT power phase 2"
+      },
+      "custom_fw_ct_power_phase_3": {
+        "name": "CT power phase 3"
+      },
+      "custom_fw_grid_buy_day": {
+        "name": "Grid import today (meter)"
+      },
+      "custom_fw_grid_buy_month": {
+        "name": "Grid import this month (meter)"
+      },
+      "custom_fw_grid_buy_total": {
+        "name": "Grid import total (meter)"
+      },
+      "custom_fw_grid_sell_day": {
+        "name": "Grid export today (meter)"
+      },
+      "custom_fw_grid_sell_month": {
+        "name": "Grid export this month (meter)"
+      },
+      "custom_fw_grid_sell_total": {
+        "name": "Grid export total (meter)"
+      },
+      "custom_fw_pv_energy_day": {
+        "name": "PV energy today"
+      },
+      "custom_fw_pv_energy_month": {
+        "name": "PV energy this month"
+      },
+      "custom_fw_mppt_error": {
+        "name": "MPPT error"
+      },
+      "custom_fw_mppt_warning": {
+        "name": "MPPT warning"
+      },
+      "custom_fw_mppt_channel": {
+        "name": "Active MPPT channel"
+      },
+      "custom_fw_controller_error_1": {
+        "name": "Controller error code 1"
+      },
+      "custom_fw_controller_error_2": {
+        "name": "Controller error code 2"
+      },
+      "custom_fw_pack_1_error_1": {
+        "name": "Battery pack 1 error word 1"
+      },
+      "custom_fw_pack_1_error_2": {
+        "name": "Battery pack 1 error word 2"
+      },
+      "custom_fw_work_mode": {
+        "name": "Work mode (actual)",
+        "state": {
+          "anti_feed": "Anti-feed",
+          "manual": "Manual",
+          "passive": "Passive",
+          "ai": "AI",
+          "rs485": "RS485 control"
+        }
+      },
+      "custom_fw_remote_mode": {
+        "name": "Remote command mode",
+        "state": {
+          "standby": "Standby",
+          "charge": "Charge",
+          "discharge": "Discharge",
+          "target_soc": "Target SoC"
+        }
       }
     },
     "binary_sensor": {
@@ -1307,6 +1380,12 @@
       },
       "custom_fw_surplus_active": {
         "name": "Surplus feed-in active"
+      },
+      "custom_fw_eps_reserve_enabled": {
+        "name": "EPS reserve enabled"
+      },
+      "custom_fw_eps_reserve_active": {
+        "name": "EPS reserve active"
       }
     },
     "select": {
@@ -1450,6 +1529,22 @@
           "standard": "Standard",
           "house_battery_grid": "House → battery → grid"
         }
+      },
+      "custom_fw_ct_profile": {
+        "name": "CT profile",
+        "state": {
+          "0": "0",
+          "1": "1",
+          "2": "2"
+        }
+      },
+      "custom_fw_parallel_mode": {
+        "name": "Parallel operation",
+        "state": {
+          "off": "Off",
+          "ready": "Ready",
+          "on": "On"
+        }
       }
     },
     "switch": {
@@ -1583,6 +1678,15 @@
       },
       "custom_fw_pv_power_limit": {
         "name": "PV power limit"
+      },
+      "custom_fw_led_brightness": {
+        "name": "LED brightness (0 = brightest)"
+      },
+      "custom_fw_power_offset": {
+        "name": "Self-consumption power offset"
+      },
+      "custom_fw_control_ratio": {
+        "name": "Control ratio (capacity factor)"
       }
     },
     "button": {

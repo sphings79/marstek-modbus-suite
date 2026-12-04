@@ -219,6 +219,10 @@ class MarstekSelect(CoordinatorEntity, SelectEntity):
         if data is None:
             return None
 
+        applies, option = self.coordinator.source_option(self.definition)
+        if applies:
+            return option
+
         value = data.get(self._key)
         if value is None:
             return None
@@ -267,6 +271,11 @@ class MarstekSelect(CoordinatorEntity, SelectEntity):
 
         # Optimistically update the coordinator data so HA shows the new state immediately
         self.coordinator.data[self._key] = value
+        if self.coordinator.source_option(self.definition)[0]:
+            source = self.definition["state_source"]
+            for raw, name in source["options"].items():
+                if name == option:
+                    self.coordinator.data[source["key"]] = raw
         self.async_write_ha_state()
 
         # Write the new value to the register via the coordinator

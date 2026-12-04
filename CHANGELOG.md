@@ -5,6 +5,24 @@ Entries before 3.0.0-beta.12 are in the
 
 ---
 
+## 4.0.0-cfw.3 (local build)
+
+### New
+
+- The **Custom FW registers** option knows the builds 9005 and 9006:
+  - from 9005: diagnostics 20010-20042 (EPS reserve, CT power per phase, grid and PV energy
+    counters, MPPT and controller errors, pack 1 error words), LED brightness (48009),
+    self-consumption power offset (48010), CT profile (48012), control ratio (48013) and parallel
+    operation (48015),
+  - from 9006: actual work mode and remote command mode (20043, 20044).
+
+### Changes
+
+- From firmware 9006 the user work mode select follows register 20043 instead of reading back
+  "anti feed" for AI, passive mode and RS485 control.
+
+---
+
 ## 4.0.0-cfw.2 (local build)
 
 ### New

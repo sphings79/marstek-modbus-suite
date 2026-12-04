@@ -247,8 +247,17 @@ CUSTOM_FW_VERSION_REGISTER = 30200
 # Known custom builds, oldest first. A definition with `min_firmware` exists from
 # that build on. New builds are added here on purpose; tool builds such as 9999
 # lack the registers and stay out.
-CUSTOM_FW_VERSIONS = (900, 9001, 9002, 9003, 9004)
+CUSTOM_FW_VERSIONS = (900, 9001, 9002, 9003, 9004, 9005, 9006)
 CUSTOM_FW_DEVICE_VERSIONS = {"d"}
+# Standard selects whose state a custom firmware sensor reports more exactly:
+# select key -> sensor key and {raw sensor value: option}. A raw value without
+# an option (passive, RS485 control) leaves the select unknown.
+CUSTOM_FW_SELECT_STATE_SOURCES = {
+    "user_work_mode": {
+        "key": "custom_fw_work_mode",
+        "options": {0: "anti_feed", 1: "manual", 5: "ai"},
+    },
+}
 # How long an answer of the version check is trusted while the connection stays
 # the same. A new connection (a flashed device reboots) is always checked again.
 CUSTOM_FW_RECHECK_SECONDS = 300

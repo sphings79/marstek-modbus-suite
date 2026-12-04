@@ -471,7 +471,7 @@ abgebrochener Schreibvorgang kann das Modul mit falschen Zugangsdaten zurücklas
 ### Custom-FW-Register (Venus D)
 
 **Optionen → Custom-FW-Register** legt Entitäten für die Register der eigenen
-Venus-D-Control-Firmware an. Bekannt sind die Versionen 900 und 9001-9004; ein Register ist erst ab
+Venus-D-Control-Firmware an. Bekannt sind die Versionen 900 und 9001-9006; ein Register ist erst ab
 der Version verfügbar, die es eingeführt hat:
 
 | Ab Version | Register | Entitäten |
@@ -480,12 +480,21 @@ der Version verfügbar, die es eingeführt hat:
 | 9002 | 48003 = 2 | Überschusseinspeisung "Haus → Akku → Netz" |
 | 9003 | 20000-20009 | Fehler- und Warnbitmaske, Zählerdaten gültig und aktuell, Zähler-Quelltyp, Überschusseinspeisung aktiv, PV-Eingänge, MPPT-Betriebsmodus |
 | 9004 | 48008 | PV-Leistungsgrenze, 100-4000 W |
+| 9005 | 20010-20042 | EPS-Reserve eingeschaltet und aktiv, CT-Leistung je Phase, Energiezähler für Netzbezug, Netzeinspeisung und PV, MPPT-Fehler, -Warnung und aktiver Kanal, Controller-Fehlercodes, Fehlerwörter von Pack 1 |
+| 9005 | 48009, 48010, 48012, 48013, 48015 | LED-Helligkeit (0 = hell, 7 = dunkel), Leistungsoffset im Eigenverbrauch, CT-Profil, Regelanteil, Parallelbetrieb |
+| 9006 | 20043, 20044 | tatsächlicher Arbeitsmodus und Fernsteuer-Modus |
+
+Ab 9006 zeigt die Auswahl Benutzer-Arbeitsmodus den Modus, den die Firmware wirklich ausführt
+(Register 20043), und ist im Passivmodus und unter RS485-Steuerung unbekannt. Geschrieben wird
+weiterhin Register 43000.
 
 Die Option ist standardmäßig aus, unabhängig von den DEV-Registern und lässt sich nur einschalten,
 solange Register 30200 eine dieser Versionen meldet. Bei jeder anderen Firmware wird nichts gelesen
 oder geschrieben. Bluetooth-Advertising und Geräteklasse werden deaktiviert angelegt: Bluetooth ist
 der einzige Weg zum drahtlosen Flashen, und ein Wechsel auf 800 W begrenzt alle Zeitplan-Slots
-dauerhaft. Zähler-Quelltyp und MPPT-Betriebsmodus sind Rohwerte und ebenfalls deaktiviert.
+dauerhaft. Zähler-Quelltyp und MPPT-Betriebsmodus sind Rohwerte und ebenfalls deaktiviert, genauso der aktive
+MPPT-Kanal und die Einstellungen, die das Regelverhalten ändern: Leistungsoffset, CT-Profil,
+Regelanteil und Parallelbetrieb. Für die CT-Profile 0-2 nennt die Firmware keine Namen.
 
 ## Was lokal bleibt
 
