@@ -1313,10 +1313,10 @@
         "name": "PV energy this month"
       },
       "custom_fw_mppt_error": {
-        "name": "MPPT error"
+        "name": "MPPT error code (raw)"
       },
       "custom_fw_mppt_warning": {
-        "name": "MPPT warning"
+        "name": "MPPT warning code (raw)"
       },
       "custom_fw_mppt_channel": {
         "name": "Active MPPT channel"

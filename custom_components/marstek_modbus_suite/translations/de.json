@@ -1313,10 +1313,10 @@
         "name": "PV-Energie diesen Monat"
       },
       "custom_fw_mppt_error": {
-        "name": "MPPT-Fehler"
+        "name": "MPPT-Fehlercode (Rohwert)"
       },
       "custom_fw_mppt_warning": {
-        "name": "MPPT-Warnung"
+        "name": "MPPT-Warncode (Rohwert)"
       },
       "custom_fw_mppt_channel": {
         "name": "Aktiver MPPT-Kanal"

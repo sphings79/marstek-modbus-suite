@@ -1313,10 +1313,10 @@
         "name": "PV-energie deze maand"
       },
       "custom_fw_mppt_error": {
-        "name": "MPPT-fout"
+        "name": "MPPT-foutcode (ruwe waarde)"
       },
       "custom_fw_mppt_warning": {
-        "name": "MPPT-waarschuwing"
+        "name": "MPPT-waarschuwingscode (ruwe waarde)"
       },
       "custom_fw_mppt_channel": {
         "name": "Actief MPPT-kanaal"
