@@ -5,6 +5,15 @@ Entries before 3.0.0-beta.12 are in the
 
 ---
 
+## 4.0.0-cfw.5 (local build)
+
+### Changes
+
+- From firmware 9006 the user work mode select shows "passive" and "RS485 control" instead of
+  unknown. Both are only listed while active and cannot be selected.
+
+---
+
 ## 4.0.0-cfw.4 (local build)
 
 ### New

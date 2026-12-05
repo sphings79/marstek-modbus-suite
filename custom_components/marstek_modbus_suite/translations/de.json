@@ -1396,7 +1396,9 @@
           "anti_feed": "Nulleinspeisung",
           "trade_mode": "AI-Optimierung (Dynamischer Stromtarif)",
           "ai": "AI-Optimierung (Dynamischer Stromtarif)",
-          "ups": "UPS"
+          "ups": "UPS",
+          "passive": "Passiv",
+          "rs485": "RS485-Steuerung"
         }
       },
       "force_mode": {

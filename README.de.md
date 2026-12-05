@@ -487,8 +487,9 @@ der Version verfügbar, die es eingeführt hat:
 | 9008 | 48016 | Freigabe der Entladesperre, 2-20 Prozentpunkte über dem Floor |
 
 Ab 9006 zeigt die Auswahl Benutzer-Arbeitsmodus den Modus, den die Firmware wirklich ausführt
-(Register 20043), und ist im Passivmodus und unter RS485-Steuerung unbekannt. Geschrieben wird
-weiterhin Register 43000.
+(Register 20043). Passivmodus
+und RS485-Steuerung werden angezeigt, solange sie aktiv sind, lassen sich aber nicht auswählen.
+Geschrieben wird weiterhin Register 43000.
 
 Die Option ist standardmäßig aus, unabhängig von den DEV-Registern und lässt sich nur einschalten,
 solange Register 30200 eine dieser Versionen meldet. Bei jeder anderen Firmware wird nichts gelesen

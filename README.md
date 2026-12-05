@@ -476,8 +476,9 @@ that introduced it:
 | 9007 | 48002 | depth of discharge up to 95 % instead of 91 % |
 | 9008 | 48016 | discharge lock release, 2-20 percentage points above the floor |
 
-From 9006 the user work mode select shows the mode the firmware really runs (register 20043), and is
-unknown in passive mode and under RS485 control. It still writes register 43000.
+From 9006 the user work mode select shows the mode the firmware really runs (register 20043). Passive
+mode and RS485 control are shown while they are active, but cannot be selected. It still writes
+register 43000.
 
 The option is off by default, independent of the DEV registers, and can only be switched on while
 register 30200 reads one of these builds. On any other firmware nothing is read or written.

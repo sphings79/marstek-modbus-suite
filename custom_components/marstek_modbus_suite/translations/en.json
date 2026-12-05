@@ -1396,7 +1396,9 @@
           "anti_feed": "Self Consumption",
           "trade_mode": "AI Optimization",
           "ai": "AI Optimization",
-          "ups": "UPS"
+          "ups": "UPS",
+          "passive": "Passive",
+          "rs485": "RS485 control"
         }
       },
       "force_mode": {

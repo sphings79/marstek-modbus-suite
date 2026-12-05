@@ -1396,7 +1396,9 @@
           "anti_feed": "Anti-teruglevering",
           "trade_mode": "Handelsmodus",
           "ai": "AI-optimalisatie",
-          "ups": "UPS"
+          "ups": "UPS",
+          "passive": "Passief",
+          "rs485": "RS485-besturing"
         }
       },
       "force_mode": {

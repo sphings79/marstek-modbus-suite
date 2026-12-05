@@ -182,11 +182,17 @@ class MarstekSelect(CoordinatorEntity, SelectEntity):
         # An option of a later custom firmware is offered only once the device
         # runs it.
         needs = self.definition.get("option_min_firmware") or {}
-        return [
+        options = [
             option
             for option in self.definition.get("options", {})
             if option not in needs or self.coordinator.custom_fw_has(needs[option])
         ]
+        # A mode the firmware reports but nobody can write is listed only while
+        # it is active, so that the select can show it.
+        applies, active = self.coordinator.source_option(self.definition)
+        if applies and active is not None and active not in self.definition.get("options", {}):
+            options.append(active)
+        return options
 
     def _mask(self) -> int | None:
         """Return the register value of a bit mask select, or None."""
@@ -263,6 +269,11 @@ class MarstekSelect(CoordinatorEntity, SelectEntity):
             return
 
         options_map = self.definition.get("options", {})
+        source = self.definition.get("state_source")
+        if option not in options_map and source and option in source["options"].values():
+            raise ServiceValidationError(
+                f"'{option}' only shows what the battery is doing and cannot be selected"
+            )
         if option not in options_map:
             _LOGGER.warning("Invalid option '%s' for %s", option, self._key)
             return

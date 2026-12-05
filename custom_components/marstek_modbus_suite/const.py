@@ -250,12 +250,12 @@ CUSTOM_FW_VERSION_REGISTER = 30200
 CUSTOM_FW_VERSIONS = (900, 9001, 9002, 9003, 9004, 9005, 9006, 9007, 9008)
 CUSTOM_FW_DEVICE_VERSIONS = {"d"}
 # Standard selects whose state a custom firmware sensor reports more exactly:
-# select key -> sensor key and {raw sensor value: option}. A raw value without
-# an option (passive, RS485 control) leaves the select unknown.
+# select key -> sensor key and {raw sensor value: option}. An option the select
+# cannot write (passive, RS485 control) is only shown while it is active.
 CUSTOM_FW_SELECT_STATE_SOURCES = {
     "user_work_mode": {
         "key": "custom_fw_work_mode",
-        "options": {0: "anti_feed", 1: "manual", 5: "ai"},
+        "options": {0: "anti_feed", 1: "manual", 3: "passive", 5: "ai", 10: "rs485"},
     },
 }
 # How long an answer of the version check is trusted while the connection stays
