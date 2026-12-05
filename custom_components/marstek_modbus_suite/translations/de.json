@@ -1687,6 +1687,9 @@
       },
       "custom_fw_control_ratio": {
         "name": "Regelanteil (Kapazitätsfaktor)"
+      },
+      "custom_fw_discharge_release_offset": {
+        "name": "Freigabe der Entladesperre über dem Floor"
       }
     },
     "button": {

@@ -461,7 +461,7 @@ so read [docs/set-wifi.md](docs/set-wifi.md) first.
 ### Custom FW registers (Venus D)
 
 **Options → Custom FW registers** adds entities for the registers of the custom Venus D control
-firmware. It knows the builds 900 and 9001-9006, and a register is only available from the build
+firmware. It knows the builds 900 and 9001-9008, and a register is only available from the build
 that introduced it:
 
 | From build | Registers | Entities |
@@ -473,6 +473,8 @@ that introduced it:
 | 9005 | 20010-20042 | EPS reserve enabled and active, CT power per phase, grid import, grid export and PV energy counters, MPPT error, warning and active channel, controller error codes, pack 1 error words |
 | 9005 | 48009, 48010, 48012, 48013, 48015 | LED brightness (0 = brightest, 7 = dimmest), self-consumption power offset, CT profile, control ratio, parallel operation |
 | 9006 | 20043, 20044 | actual work mode and remote command mode |
+| 9007 | 48002 | depth of discharge up to 95 % instead of 91 % |
+| 9008 | 48016 | discharge lock release, 2-20 percentage points above the floor |
 
 From 9006 the user work mode select shows the mode the firmware really runs (register 20043), and is
 unknown in passive mode and under RS485 control. It still writes register 43000.

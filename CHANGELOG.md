@@ -5,6 +5,16 @@ Entries before 3.0.0-beta.12 are in the
 
 ---
 
+## 4.0.0-cfw.4 (local build)
+
+### New
+
+- The **Custom FW registers** option knows the builds 9007 and 9008:
+  - from 9007: the depth of discharge can be set up to 95 %,
+  - from 9008: how far above the discharge floor the discharge lock is released (48016).
+
+---
+
 ## 4.0.0-cfw.3 (local build)
 
 ### New

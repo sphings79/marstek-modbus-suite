@@ -247,7 +247,7 @@ CUSTOM_FW_VERSION_REGISTER = 30200
 # Known custom builds, oldest first. A definition with `min_firmware` exists from
 # that build on. New builds are added here on purpose; tool builds such as 9999
 # lack the registers and stay out.
-CUSTOM_FW_VERSIONS = (900, 9001, 9002, 9003, 9004, 9005, 9006)
+CUSTOM_FW_VERSIONS = (900, 9001, 9002, 9003, 9004, 9005, 9006, 9007, 9008)
 CUSTOM_FW_DEVICE_VERSIONS = {"d"}
 # Standard selects whose state a custom firmware sensor reports more exactly:
 # select key -> sensor key and {raw sensor value: option}. A raw value without

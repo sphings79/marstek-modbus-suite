@@ -471,7 +471,7 @@ abgebrochener Schreibvorgang kann das Modul mit falschen Zugangsdaten zurücklas
 ### Custom-FW-Register (Venus D)
 
 **Optionen → Custom-FW-Register** legt Entitäten für die Register der eigenen
-Venus-D-Control-Firmware an. Bekannt sind die Versionen 900 und 9001-9006; ein Register ist erst ab
+Venus-D-Control-Firmware an. Bekannt sind die Versionen 900 und 9001-9008; ein Register ist erst ab
 der Version verfügbar, die es eingeführt hat:
 
 | Ab Version | Register | Entitäten |
@@ -483,6 +483,8 @@ der Version verfügbar, die es eingeführt hat:
 | 9005 | 20010-20042 | EPS-Reserve eingeschaltet und aktiv, CT-Leistung je Phase, Energiezähler für Netzbezug, Netzeinspeisung und PV, MPPT-Fehler, -Warnung und aktiver Kanal, Controller-Fehlercodes, Fehlerwörter von Pack 1 |
 | 9005 | 48009, 48010, 48012, 48013, 48015 | LED-Helligkeit (0 = hell, 7 = dunkel), Leistungsoffset im Eigenverbrauch, CT-Profil, Regelanteil, Parallelbetrieb |
 | 9006 | 20043, 20044 | tatsächlicher Arbeitsmodus und Fernsteuer-Modus |
+| 9007 | 48002 | Entladetiefe bis 95 % statt 91 % |
+| 9008 | 48016 | Freigabe der Entladesperre, 2-20 Prozentpunkte über dem Floor |
 
 Ab 9006 zeigt die Auswahl Benutzer-Arbeitsmodus den Modus, den die Firmware wirklich ausführt
 (Register 20043), und ist im Passivmodus und unter RS485-Steuerung unbekannt. Geschrieben wird

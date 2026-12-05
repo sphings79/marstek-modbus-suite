@@ -4866,6 +4866,9 @@ CUSTOM_FW_NUMBER_DEFINITIONS:
     data_type: uint16
     min: 30
     max: 91
+    # 9007 lowers the discharge floor to 5 %.
+    firmware_max:
+      9007: 95
     step: 1
     unit: "%"
     category: config
@@ -4926,6 +4929,21 @@ CUSTOM_FW_NUMBER_DEFINITIONS:
     icon: mdi:percent-outline
     min_firmware: 9005
     enabled_by_default: false
+    scan_interval: low
+
+  # Percentage points above the discharge floor at which the discharge lock is
+  # released. Kept across restarts, 5 is the stock behaviour.
+  custom_fw_discharge_release_offset:
+    register: 48016
+    data_type: uint16
+    min: 2
+    max: 20
+    step: 1
+    unit: "%"
+    category: config
+    icon: mdi:battery-lock-open-outline
+    min_firmware: 9008
+    enabled_by_default: true
     scan_interval: low
 
 CUSTOM_FW_SWITCH_DEFINITIONS:

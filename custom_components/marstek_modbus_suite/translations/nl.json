@@ -1687,6 +1687,9 @@
       },
       "custom_fw_control_ratio": {
         "name": "Regelaandeel (capaciteitsfactor)"
+      },
+      "custom_fw_discharge_release_offset": {
+        "name": "Vrijgave ontlaadblokkering boven ondergrens"
       }
     },
     "button": {

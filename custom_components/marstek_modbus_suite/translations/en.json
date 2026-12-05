@@ -1687,6 +1687,9 @@
       },
       "custom_fw_control_ratio": {
         "name": "Control ratio (capacity factor)"
+      },
+      "custom_fw_discharge_release_offset": {
+        "name": "Discharge lock release above floor"
       }
     },
     "button": {

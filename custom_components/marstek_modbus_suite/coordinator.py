@@ -1430,6 +1430,16 @@ class MarstekCoordinator(DataUpdateCoordinator):
             min_firmware
         )
 
+    def firmware_max(self, definition: dict, default: float) -> float:
+        """Upper limit of a number, which a later custom build may raise."""
+        for min_firmware, maximum in sorted(
+            (definition.get("firmware_max") or {}).items(),
+            key=lambda item: CUSTOM_FW_VERSIONS.index(item[0]),
+        ):
+            if self.custom_fw_has(min_firmware):
+                default = maximum
+        return default
+
     def source_option(self, definition: dict) -> tuple[bool, str | None]:
         """Return (applies, option) for a select with a `state_source`.
 
@@ -1509,6 +1519,10 @@ class MarstekCoordinator(DataUpdateCoordinator):
         if definition is None:
             return True
         if not self.definition_available(definition):
+            return False
+        if definition.get("firmware_max") and value > self.firmware_max(
+            definition, definition["max"]
+        ):
             return False
         options = definition.get("options") or {}
         return all(
