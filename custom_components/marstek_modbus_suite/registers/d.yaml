@@ -4541,7 +4541,6 @@ CUSTOM_FW_SENSOR_DEFINITIONS:
     register: 20000
     count: 2
     data_type: uint32
-    min_firmware: 9003
     category: diagnostic
     icon: mdi:alert-circle-outline
     enabled_by_default: true
@@ -4550,7 +4549,6 @@ CUSTOM_FW_SENSOR_DEFINITIONS:
     register: 20002
     count: 2
     data_type: uint32
-    min_firmware: 9003
     category: diagnostic
     icon: mdi:alert-outline
     enabled_by_default: true
@@ -4558,7 +4556,6 @@ CUSTOM_FW_SENSOR_DEFINITIONS:
   custom_fw_meter_source_type:
     register: 20006
     data_type: uint16
-    min_firmware: 9003
     category: diagnostic
     icon: mdi:meter-electric-outline
     enabled_by_default: false
@@ -4566,7 +4563,6 @@ CUSTOM_FW_SENSOR_DEFINITIONS:
   custom_fw_pv_inputs:
     register: 20008
     data_type: uint16
-    min_firmware: 9003
     category: diagnostic
     icon: mdi:solar-panel
     enabled_by_default: true
@@ -4580,7 +4576,6 @@ CUSTOM_FW_SENSOR_DEFINITIONS:
   custom_fw_mppt_mode:
     register: 20009
     data_type: uint16
-    min_firmware: 9003
     category: diagnostic
     icon: mdi:solar-power-variant-outline
     enabled_by_default: false
@@ -4596,7 +4591,6 @@ CUSTOM_FW_SENSOR_DEFINITIONS:
     state_class: measurement
     category: diagnostic
     icon: mdi:current-ac
-    min_firmware: 9005
     enabled_by_default: true
     scan_interval: high
   custom_fw_ct_power_phase_2:
@@ -4608,7 +4602,6 @@ CUSTOM_FW_SENSOR_DEFINITIONS:
     state_class: measurement
     category: diagnostic
     icon: mdi:current-ac
-    min_firmware: 9005
     enabled_by_default: true
     scan_interval: high
   custom_fw_ct_power_phase_3:
@@ -4620,7 +4613,6 @@ CUSTOM_FW_SENSOR_DEFINITIONS:
     state_class: measurement
     category: diagnostic
     icon: mdi:current-ac
-    min_firmware: 9005
     enabled_by_default: true
     scan_interval: high
   custom_fw_grid_buy_day:
@@ -4633,7 +4625,6 @@ CUSTOM_FW_SENSOR_DEFINITIONS:
     device_class: energy
     state_class: total_increasing
     icon: mdi:lightning-bolt-outline
-    min_firmware: 9005
     enabled_by_default: true
     scan_interval: low
   custom_fw_grid_buy_month:
@@ -4646,7 +4637,6 @@ CUSTOM_FW_SENSOR_DEFINITIONS:
     device_class: energy
     state_class: total_increasing
     icon: mdi:lightning-bolt-outline
-    min_firmware: 9005
     enabled_by_default: true
     scan_interval: low
   custom_fw_grid_buy_total:
@@ -4659,7 +4649,6 @@ CUSTOM_FW_SENSOR_DEFINITIONS:
     device_class: energy
     state_class: total_increasing
     icon: mdi:lightning-bolt-outline
-    min_firmware: 9005
     enabled_by_default: true
     scan_interval: low
   custom_fw_grid_sell_day:
@@ -4672,7 +4661,6 @@ CUSTOM_FW_SENSOR_DEFINITIONS:
     device_class: energy
     state_class: total_increasing
     icon: mdi:lightning-bolt-outline
-    min_firmware: 9005
     enabled_by_default: true
     scan_interval: low
   custom_fw_grid_sell_month:
@@ -4685,7 +4673,6 @@ CUSTOM_FW_SENSOR_DEFINITIONS:
     device_class: energy
     state_class: total_increasing
     icon: mdi:lightning-bolt-outline
-    min_firmware: 9005
     enabled_by_default: true
     scan_interval: low
   custom_fw_grid_sell_total:
@@ -4698,7 +4685,6 @@ CUSTOM_FW_SENSOR_DEFINITIONS:
     device_class: energy
     state_class: total_increasing
     icon: mdi:lightning-bolt-outline
-    min_firmware: 9005
     enabled_by_default: true
     scan_interval: low
   custom_fw_pv_energy_day:
@@ -4711,7 +4697,6 @@ CUSTOM_FW_SENSOR_DEFINITIONS:
     device_class: energy
     state_class: total_increasing
     icon: mdi:lightning-bolt-outline
-    min_firmware: 9005
     enabled_by_default: true
     scan_interval: low
   custom_fw_pv_energy_month:
@@ -4724,7 +4709,6 @@ CUSTOM_FW_SENSOR_DEFINITIONS:
     device_class: energy
     state_class: total_increasing
     icon: mdi:lightning-bolt-outline
-    min_firmware: 9005
     enabled_by_default: true
     scan_interval: low
   custom_fw_mppt_error:
@@ -4732,7 +4716,6 @@ CUSTOM_FW_SENSOR_DEFINITIONS:
     data_type: uint16
     category: diagnostic
     icon: mdi:alert-circle-outline
-    min_firmware: 9005
     enabled_by_default: true
     scan_interval: high
   custom_fw_mppt_warning:
@@ -4740,7 +4723,6 @@ CUSTOM_FW_SENSOR_DEFINITIONS:
     data_type: uint16
     category: diagnostic
     icon: mdi:alert-outline
-    min_firmware: 9005
     enabled_by_default: true
     scan_interval: high
   custom_fw_mppt_channel:
@@ -4748,7 +4730,6 @@ CUSTOM_FW_SENSOR_DEFINITIONS:
     data_type: uint16
     category: diagnostic
     icon: mdi:solar-panel
-    min_firmware: 9005
     enabled_by_default: false
     scan_interval: high
   custom_fw_controller_error_1:
@@ -4757,7 +4738,6 @@ CUSTOM_FW_SENSOR_DEFINITIONS:
     data_type: uint32
     category: diagnostic
     icon: mdi:alert-circle-outline
-    min_firmware: 9005
     enabled_by_default: true
     scan_interval: high
   custom_fw_controller_error_2:
@@ -4766,7 +4746,6 @@ CUSTOM_FW_SENSOR_DEFINITIONS:
     data_type: uint32
     category: diagnostic
     icon: mdi:alert-circle-outline
-    min_firmware: 9005
     enabled_by_default: true
     scan_interval: high
   custom_fw_pack_1_error_1:
@@ -4774,7 +4753,6 @@ CUSTOM_FW_SENSOR_DEFINITIONS:
     data_type: uint16
     category: diagnostic
     icon: mdi:battery-alert-variant-outline
-    min_firmware: 9005
     enabled_by_default: true
     scan_interval: high
   custom_fw_pack_1_error_2:
@@ -4782,7 +4760,6 @@ CUSTOM_FW_SENSOR_DEFINITIONS:
     data_type: uint16
     category: diagnostic
     icon: mdi:battery-alert-variant-outline
-    min_firmware: 9005
     enabled_by_default: true
     scan_interval: high
 
@@ -4799,7 +4776,6 @@ CUSTOM_FW_SENSOR_DEFINITIONS:
       3: passive
       5: ai
       10: rs485
-    min_firmware: 9006
     enabled_by_default: true
     scan_interval: high
   # Only meaningful while the work mode is rs485.
@@ -4813,7 +4789,28 @@ CUSTOM_FW_SENSOR_DEFINITIONS:
       1: charge
       2: discharge
       3: target_soc
-    min_firmware: 9006
+    enabled_by_default: true
+    scan_interval: high
+
+  # Calibration charge: every pack to 100 %, one after the other (BMS 7003).
+  # Reading 48017 gives the status; the switch below starts and stops it.
+  custom_fw_calibration_status:
+    register: 48017
+    data_type: uint16
+    category: diagnostic
+    icon: mdi:battery-sync-outline
+    states:
+      0: idle
+      1: running
+      2: finished
+      3: stopped
+      4: pack_timeout
+      5: no_current
+      6: never_full
+      7: packs_changed
+      8: mode_changed
+      9: device_error
+      10: grid_lost
     enabled_by_default: true
     scan_interval: high
 
@@ -4821,7 +4818,6 @@ CUSTOM_FW_BINARY_SENSOR_DEFINITIONS:
   custom_fw_meter_data_valid:
     register: 20004
     data_type: uint16
-    min_firmware: 9003
     category: diagnostic
     icon: mdi:meter-electric-outline
     enabled_by_default: true
@@ -4829,7 +4825,6 @@ CUSTOM_FW_BINARY_SENSOR_DEFINITIONS:
   custom_fw_meter_data_fresh:
     register: 20005
     data_type: uint16
-    min_firmware: 9003
     category: diagnostic
     icon: mdi:update
     enabled_by_default: true
@@ -4837,7 +4832,6 @@ CUSTOM_FW_BINARY_SENSOR_DEFINITIONS:
   custom_fw_surplus_active:
     register: 20007
     data_type: uint16
-    min_firmware: 9003
     category: diagnostic
     icon: mdi:transmission-tower-export
     enabled_by_default: true
@@ -4847,7 +4841,6 @@ CUSTOM_FW_BINARY_SENSOR_DEFINITIONS:
     data_type: uint16
     category: diagnostic
     icon: mdi:power-plug-outline
-    min_firmware: 9005
     enabled_by_default: true
     scan_interval: high
   custom_fw_eps_reserve_active:
@@ -4855,7 +4848,6 @@ CUSTOM_FW_BINARY_SENSOR_DEFINITIONS:
     data_type: uint16
     category: diagnostic
     icon: mdi:power-plug-battery-outline
-    min_firmware: 9005
     enabled_by_default: true
     scan_interval: high
 
@@ -4865,10 +4857,7 @@ CUSTOM_FW_NUMBER_DEFINITIONS:
     register: 48002
     data_type: uint16
     min: 30
-    max: 91
-    # 9007 lowers the discharge floor to 5 %.
-    firmware_max:
-      9007: 95
+    max: 95
     step: 1
     unit: "%"
     category: config
@@ -4880,7 +4869,6 @@ CUSTOM_FW_NUMBER_DEFINITIONS:
   custom_fw_pv_power_limit:
     register: 48008
     data_type: uint16
-    min_firmware: 9004
     min: 100
     max: 4000
     step: 10
@@ -4899,7 +4887,6 @@ CUSTOM_FW_NUMBER_DEFINITIONS:
     step: 1
     category: config
     icon: mdi:brightness-6
-    min_firmware: 9005
     enabled_by_default: true
     scan_interval: low
   # Offset of the self-consumption control. The firmware clamps it to the
@@ -4915,7 +4902,6 @@ CUSTOM_FW_NUMBER_DEFINITIONS:
     icon: mdi:plus-minus-variant
     affects:
       - custom_fw_power_offset
-    min_firmware: 9005
     enabled_by_default: false
     scan_interval: low
   custom_fw_control_ratio:
@@ -4927,7 +4913,6 @@ CUSTOM_FW_NUMBER_DEFINITIONS:
     unit: "%"
     category: config
     icon: mdi:percent-outline
-    min_firmware: 9005
     enabled_by_default: false
     scan_interval: low
 
@@ -4942,11 +4927,34 @@ CUSTOM_FW_NUMBER_DEFINITIONS:
     unit: "%"
     category: config
     icon: mdi:battery-lock-open-outline
-    min_firmware: 9008
+    enabled_by_default: true
+    scan_interval: low
+
+  # Charge power of the calibration charge, kept across restarts.
+  custom_fw_calibration_power:
+    register: 48018
+    data_type: uint16
+    min: 800
+    max: 2500
+    step: 10
+    unit: "W"
+    category: config
+    icon: mdi:battery-charging-high
     enabled_by_default: true
     scan_interval: low
 
 CUSTOM_FW_SWITCH_DEFINITIONS:
+  # On only while the status reads running.
+  custom_fw_calibration:
+    register: 48017
+    data_type: uint16
+    command_on: 1
+    command_off: 0
+    icon: mdi:battery-sync
+    enabled_by_default: true
+    scan_interval: high
+    affects:
+      - custom_fw_calibration_status
   # RAM only in the firmware: back to the default after a reboot.
   custom_fw_led:
     register: 48005
@@ -4982,8 +4990,6 @@ CUSTOM_FW_SELECT_DEFINITIONS:
       "off": 0
       standard: 1
       house_battery_grid: 2
-    option_min_firmware:
-      house_battery_grid: 9002
   # A change to 800 W clamps every schedule slot to 800 W for good.
   custom_fw_device_class:
     register: 48004
@@ -5008,7 +5014,6 @@ CUSTOM_FW_SELECT_DEFINITIONS:
       "0": 0
       "1": 1
       "2": 2
-    min_firmware: 9005
     enabled_by_default: false
     scan_interval: low
   # Names from the firmware log. The app only switches off or on from "ready";
@@ -5022,7 +5027,6 @@ CUSTOM_FW_SELECT_DEFINITIONS:
       "off": 0
       ready: 1
       "on": 2
-    min_firmware: 9005
     enabled_by_default: false
     scan_interval: low
 

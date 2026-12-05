@@ -139,7 +139,7 @@
       }
     },
     "error": {
-      "custom_fw_not_detected": "The device does not report a known custom firmware. It must be reachable, polling must not be paused, and the custom firmware by sphings79 (BMS, Control and Micro) must be installed."
+      "custom_fw_not_detected": "The device does not report a custom firmware (version 9xx). It must be reachable, polling must not be paused, and the custom firmware by sphings79 (BMS, Control and Micro) must be installed."
     }
   },
   "entity": {
@@ -1351,6 +1351,22 @@
           "discharge": "Discharge",
           "target_soc": "Target SoC"
         }
+      },
+      "custom_fw_calibration_status": {
+        "name": "Calibration charge status",
+        "state": {
+          "idle": "Not started",
+          "running": "Running",
+          "finished": "Finished",
+          "stopped": "Stopped",
+          "pack_timeout": "Aborted: pack took more than 8 h",
+          "no_current": "Aborted: no charge current",
+          "never_full": "Aborted: pack does not get full",
+          "packs_changed": "Aborted: packs changed or BMS lost",
+          "mode_changed": "Aborted: mode or charge setting changed",
+          "device_error": "Aborted: device error",
+          "grid_lost": "Aborted: grid lost"
+        }
       }
     },
     "binary_sensor": {
@@ -1579,6 +1595,9 @@
       },
       "custom_fw_ble_advertising": {
         "name": "Bluetooth advertising"
+      },
+      "custom_fw_calibration": {
+        "name": "Calibration charge"
       }
     },
     "number": {
@@ -1692,6 +1711,9 @@
       },
       "custom_fw_discharge_release_offset": {
         "name": "Discharge lock release above floor"
+      },
+      "custom_fw_calibration_power": {
+        "name": "Calibration charge power"
       }
     },
     "button": {

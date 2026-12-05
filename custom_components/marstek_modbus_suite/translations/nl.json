@@ -139,7 +139,7 @@
       }
     },
     "error": {
-      "custom_fw_not_detected": "Het apparaat meldt geen bekende eigen firmware. Het moet bereikbaar zijn, het uitlezen mag niet gepauzeerd zijn en de eigen firmware van sphings79 (BMS, Control en Micro) moet geïnstalleerd zijn."
+      "custom_fw_not_detected": "Het apparaat meldt geen aangepaste firmware (versie 9xx). Het moet bereikbaar zijn, polling mag niet gepauzeerd zijn en de aangepaste firmware van sphings79 (BMS, Control en Micro) moet geïnstalleerd zijn."
     }
   },
   "entity": {
@@ -1351,6 +1351,22 @@
           "discharge": "Ontladen",
           "target_soc": "Doel-SoC"
         }
+      },
+      "custom_fw_calibration_status": {
+        "name": "Status kalibratielading",
+        "state": {
+          "idle": "Niet gestart",
+          "running": "Bezig",
+          "finished": "Klaar",
+          "stopped": "Gestopt",
+          "pack_timeout": "Afgebroken: pack duurde langer dan 8 u",
+          "no_current": "Afgebroken: geen laadstroom",
+          "never_full": "Afgebroken: pack wordt niet vol",
+          "packs_changed": "Afgebroken: packs gewijzigd of BMS weg",
+          "mode_changed": "Afgebroken: modus of laadinstelling gewijzigd",
+          "device_error": "Afgebroken: apparaatfout",
+          "grid_lost": "Afgebroken: net weg"
+        }
       }
     },
     "binary_sensor": {
@@ -1579,6 +1595,9 @@
       },
       "custom_fw_ble_advertising": {
         "name": "Bluetooth-advertising"
+      },
+      "custom_fw_calibration": {
+        "name": "Kalibratielading"
       }
     },
     "number": {
@@ -1692,6 +1711,9 @@
       },
       "custom_fw_discharge_release_offset": {
         "name": "Vrijgave ontlaadblokkering boven ondergrens"
+      },
+      "custom_fw_calibration_power": {
+        "name": "Laadvermogen kalibratielading"
       }
     },
     "button": {

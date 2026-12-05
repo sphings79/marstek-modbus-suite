@@ -471,8 +471,10 @@ abgebrochener Schreibvorgang kann das Modul mit falschen Zugangsdaten zurücklas
 ### Custom-FW-Register (Venus D)
 
 **Optionen → Custom-FW-Register** legt Entitäten für die Register der eigenen
-Venus-D-Control-Firmware an. Bekannt sind die Versionen 900 und 9001-9008; ein Register ist erst ab
-der Version verfügbar, die es eingeführt hat:
+Venus-D-Control-Firmware an. Die Builds werden nicht unterschieden: Jeder Build, der in Register
+30200 9xx oder 9xxx meldet, bekommt alle Entitäten, und die Registerliste beschreibt den neuesten.
+Auf einem älteren Build haben die Entitäten neuerer Register keinen Wert. Die Tabelle zeigt, welcher
+Build was eingeführt hat:
 
 | Ab Version | Register | Entitäten |
 |---|---|---|
@@ -485,6 +487,10 @@ der Version verfügbar, die es eingeführt hat:
 | 9006 | 20043, 20044 | tatsächlicher Arbeitsmodus und Fernsteuer-Modus |
 | 9007 | 48002 | Entladetiefe bis 95 % statt 91 % |
 | 9008 | 48016 | Freigabe der Entladesperre, 2-20 Prozentpunkte über dem Floor |
+| 9009 | 48017, 48018 | Kalibrierungsladung (Schalter und Status) und deren Ladeleistung, 800-2500 W; braucht BMS 7003 auf allen Packs |
+
+Die Kalibrierungsladung lädt jedes Pack nacheinander auf 100 %. Max-SoC muss auf 100 % stehen.
+Andere Werte auf 42000, 42010 oder 42020 während des Laufs brechen sie ab, ein Neustart beendet sie.
 
 Ab 9006 zeigt die Auswahl Benutzer-Arbeitsmodus den Modus, den die Firmware wirklich ausführt
 (Register 20043). Passivmodus
@@ -492,8 +498,9 @@ und RS485-Steuerung werden angezeigt, solange sie aktiv sind, lassen sich aber n
 Geschrieben wird weiterhin Register 43000.
 
 Die Option ist standardmäßig aus, unabhängig von den DEV-Registern und lässt sich nur einschalten,
-solange Register 30200 eine dieser Versionen meldet. Bei jeder anderen Firmware wird nichts gelesen
-oder geschrieben. Bluetooth-Advertising und Geräteklasse werden deaktiviert angelegt: Bluetooth ist
+solange Register 30200 einen Custom-Build meldet (9999, ein Werkzeug-Build, zählt nicht). Bei jeder
+anderen Firmware wird nichts gelesen oder geschrieben.
+Bluetooth-Advertising und Geräteklasse werden deaktiviert angelegt: Bluetooth ist
 der einzige Weg zum drahtlosen Flashen, und ein Wechsel auf 800 W begrenzt alle Zeitplan-Slots
 dauerhaft. Zähler-Quelltyp und MPPT-Betriebsmodus sind Rohwerte und ebenfalls deaktiviert, genauso der aktive
 MPPT-Kanal und die Einstellungen, die das Regelverhalten ändern: Leistungsoffset, CT-Profil,

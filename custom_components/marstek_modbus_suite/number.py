@@ -79,7 +79,7 @@ class MarstekNumber(CoordinatorEntity, NumberEntity):
         
         # Set min, max, and step from definition if provided
         self._attr_native_min_value = self.definition.get('min', 0)
-        self._base_max_value = self.definition.get('max', 100)
+        self._attr_native_max_value = self.definition.get('max', 100)
         self._attr_native_step = self.definition.get('step', 1)
         self._scale = definition.get("scale", 1)
         self._unit = definition.get("unit", None)
@@ -129,11 +129,6 @@ class MarstekNumber(CoordinatorEntity, NumberEntity):
             return None
         raw_value = data.get(self._key)
         return raw_value * self._scale if raw_value is not None else None
-
-    @property
-    def native_max_value(self) -> float:
-        """Upper limit, depending on the custom firmware build where defined."""
-        return self.coordinator.firmware_max(self.definition, self._base_max_value)
 
     async def async_set_native_value(self, value: float) -> None:
         """

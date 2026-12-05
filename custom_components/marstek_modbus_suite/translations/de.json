@@ -139,7 +139,7 @@
       }
     },
     "error": {
-      "custom_fw_not_detected": "Das Gerät meldet keine bekannte Custom-Firmware. Es muss erreichbar sein, das Polling darf nicht pausiert sein, und die Custom-Firmware von sphings79 (BMS, Control und Micro) muss installiert sein."
+      "custom_fw_not_detected": "Das Gerät meldet keine Custom-Firmware (Version 9xx). Es muss erreichbar sein, das Polling darf nicht pausiert sein, und die Custom-Firmware von sphings79 (BMS, Control und Micro) muss installiert sein."
     }
   },
   "entity": {
@@ -1351,6 +1351,22 @@
           "discharge": "Entladen",
           "target_soc": "Ziel-SoC"
         }
+      },
+      "custom_fw_calibration_status": {
+        "name": "Kalibrierungsladung Status",
+        "state": {
+          "idle": "Nicht gestartet",
+          "running": "Läuft",
+          "finished": "Fertig",
+          "stopped": "Gestoppt",
+          "pack_timeout": "Abbruch: Pack länger als 8 h",
+          "no_current": "Abbruch: kein Ladestrom",
+          "never_full": "Abbruch: Pack wird nicht voll",
+          "packs_changed": "Abbruch: Packs geändert oder BMS weg",
+          "mode_changed": "Abbruch: Modus oder Ladevorgabe geändert",
+          "device_error": "Abbruch: Gerätefehler",
+          "grid_lost": "Abbruch: Netz weg"
+        }
       }
     },
     "binary_sensor": {
@@ -1579,6 +1595,9 @@
       },
       "custom_fw_ble_advertising": {
         "name": "Bluetooth-Advertising"
+      },
+      "custom_fw_calibration": {
+        "name": "Kalibrierungsladung"
       }
     },
     "number": {
@@ -1692,6 +1711,9 @@
       },
       "custom_fw_discharge_release_offset": {
         "name": "Freigabe der Entladesperre über dem Floor"
+      },
+      "custom_fw_calibration_power": {
+        "name": "Kalibrierungsladung Ladeleistung"
       }
     },
     "button": {

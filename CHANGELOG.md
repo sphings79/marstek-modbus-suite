@@ -5,6 +5,19 @@ Entries before 3.0.0-beta.12 are in the
 
 ---
 
+## 4.0.0-cfw.6 (local build)
+
+### New
+
+- Firmware 9009: calibration charge switch and status (48017) and its charge power (48018).
+
+### Changes
+
+- Custom firmware builds are no longer told apart. Any build reading 9xx or 9xxx gets all custom
+  entities; the depth of discharge goes up to 95 %. A new build needs no change to be accepted.
+
+---
+
 ## 4.0.0-cfw.5 (local build)
 
 ### Changes

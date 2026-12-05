@@ -179,14 +179,7 @@ class MarstekSelect(CoordinatorEntity, SelectEntity):
         """
         if self._bitmask:
             return [OPTION_NONE, *DAY_BITS, OPTION_CUSTOM]
-        # An option of a later custom firmware is offered only once the device
-        # runs it.
-        needs = self.definition.get("option_min_firmware") or {}
-        options = [
-            option
-            for option in self.definition.get("options", {})
-            if option not in needs or self.coordinator.custom_fw_has(needs[option])
-        ]
+        options = list(self.definition.get("options", {}))
         # A mode the firmware reports but nobody can write is listed only while
         # it is active, so that the select can show it.
         applies, active = self.coordinator.source_option(self.definition)

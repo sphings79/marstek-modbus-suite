@@ -244,11 +244,18 @@ DEFAULT_NO_SINGLE_FALLBACK = False
 CONF_CUSTOM_FW_REGISTERS = "custom_fw_registers"
 DEFAULT_CUSTOM_FW_REGISTERS = False
 CUSTOM_FW_VERSION_REGISTER = 30200
-# Known custom builds, oldest first. A definition with `min_firmware` exists from
-# that build on. New builds are added here on purpose; tool builds such as 9999
-# lack the registers and stay out.
-CUSTOM_FW_VERSIONS = (900, 9001, 9002, 9003, 9004, 9005, 9006, 9007, 9008)
 CUSTOM_FW_DEVICE_VERSIONS = {"d"}
+
+
+def is_custom_fw_version(version) -> bool:
+    """Whether register 30200 reads a custom build (9xx or 9xxx).
+
+    The builds are not told apart: the register map describes the latest one.
+    9999 is a tool build without the registers.
+    """
+    return version is not None and (900 <= version <= 999 or 9000 <= version <= 9998)
+
+
 # Standard selects whose state a custom firmware sensor reports more exactly:
 # select key -> sensor key and {raw sensor value: option}. An option the select
 # cannot write (passive, RS485 control) is only shown while it is active.

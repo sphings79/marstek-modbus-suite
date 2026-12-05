@@ -461,8 +461,9 @@ so read [docs/set-wifi.md](docs/set-wifi.md) first.
 ### Custom FW registers (Venus D)
 
 **Options → Custom FW registers** adds entities for the registers of the custom Venus D control
-firmware. It knows the builds 900 and 9001-9008, and a register is only available from the build
-that introduced it:
+firmware. The builds are not told apart: any build reading 9xx or 9xxx in register 30200 gets all
+entities, and the register map describes the latest one. On an older build, the entities of newer
+registers have no value. The table shows which build introduced what:
 
 | From build | Registers | Entities |
 |---|---|---|
@@ -475,13 +476,18 @@ that introduced it:
 | 9006 | 20043, 20044 | actual work mode and remote command mode |
 | 9007 | 48002 | depth of discharge up to 95 % instead of 91 % |
 | 9008 | 48016 | discharge lock release, 2-20 percentage points above the floor |
+| 9009 | 48017, 48018 | calibration charge (switch and status) and its charge power, 800-2500 W; needs BMS 7003 on all packs |
+
+The calibration charge charges every pack to 100 %, one after the other. Max SoC must be 100 %.
+Writing other values to 42000, 42010 or 42020 while it runs aborts it, and a reboot ends it.
 
 From 9006 the user work mode select shows the mode the firmware really runs (register 20043). Passive
 mode and RS485 control are shown while they are active, but cannot be selected. It still writes
 register 43000.
 
 The option is off by default, independent of the DEV registers, and can only be switched on while
-register 30200 reads one of these builds. On any other firmware nothing is read or written.
+register 30200 reads a custom build (9999, a tool build, does not count). On any other firmware
+nothing is read or written.
 Bluetooth advertising and the power class are created disabled: Bluetooth is the only way to flash
 over the air, and a change to 800 W limits every schedule slot permanently. Meter source type and
 MPPT operation mode are raw values and created disabled too, as are the active MPPT channel and the

@@ -19,7 +19,7 @@ from .const import (DEFAULT_SCAN_INTERVALS, SUPPORTED_VERSIONS, DEFAULT_UNIT_ID,
                     DEFAULT_TIMEOUT, DEFAULT_MESSAGE_WAIT_MS, CONF_MESSAGE_WAIT_MS,
                     dev_registers_enabled, CONF_NO_SINGLE_FALLBACK,
                     CONF_CUSTOM_FW_REGISTERS, DEFAULT_CUSTOM_FW_REGISTERS,
-                    CUSTOM_FW_VERSION_REGISTER, CUSTOM_FW_VERSIONS,
+                    CUSTOM_FW_VERSION_REGISTER, is_custom_fw_version,
                     CUSTOM_FW_DEVICE_VERSIONS, CUSTOM_FW_RECHECK_SECONDS,
                     CUSTOM_FW_SELECT_STATE_SOURCES,
                     CUSTOM_FW_RECHECK_NEGATIVE_SECONDS,
@@ -102,7 +102,6 @@ class MarstekCoordinator(DataUpdateCoordinator):
             _opts.get(CONF_CUSTOM_FW_REGISTERS, DEFAULT_CUSTOM_FW_REGISTERS)
         )
         self.custom_fw_verified = False
-        self.custom_fw_version: int | None = None
         # (connection generation, monotonic time) of the last answered check
         self._custom_fw_checked: tuple[int, float] | None = None
         self._custom_fw_keys: set[str] = set()
@@ -1409,36 +1408,8 @@ class MarstekCoordinator(DataUpdateCoordinator):
         _LOGGER.info("Custom FW registers on: %d definitions", len(self._custom_fw_keys))
 
     def definition_available(self, definition: dict) -> bool:
-        """False for a custom firmware definition the device does not serve.
-
-        That is any of them on an unverified device, and those of a later build
-        than the one it runs.
-        """
-        if not definition.get("custom_fw"):
-            return True
-        if not self.custom_fw_verified:
-            return False
-        return self.custom_fw_has(definition.get("min_firmware"))
-
-    def custom_fw_has(self, min_firmware: int | None) -> bool:
-        """Whether the verified build is `min_firmware` or a later one."""
-        if min_firmware is None:
-            return self.custom_fw_verified
-        if not self.custom_fw_verified:
-            return False
-        return CUSTOM_FW_VERSIONS.index(self.custom_fw_version) >= CUSTOM_FW_VERSIONS.index(
-            min_firmware
-        )
-
-    def firmware_max(self, definition: dict, default: float) -> float:
-        """Upper limit of a number, which a later custom build may raise."""
-        for min_firmware, maximum in sorted(
-            (definition.get("firmware_max") or {}).items(),
-            key=lambda item: CUSTOM_FW_VERSIONS.index(item[0]),
-        ):
-            if self.custom_fw_has(min_firmware):
-                default = maximum
-        return default
+        """False for a custom firmware definition on a device without it."""
+        return not definition.get("custom_fw") or self.custom_fw_verified
 
     def source_option(self, definition: dict) -> tuple[bool, str | None]:
         """Return (applies, option) for a select with a `state_source`.
@@ -1494,42 +1465,21 @@ class MarstekCoordinator(DataUpdateCoordinator):
             _LOGGER.debug("Custom firmware check failed: %s", err)
             version = None
 
-        verified = version in CUSTOM_FW_VERSIONS
+        verified = is_custom_fw_version(version)
         if version is None:
             self._custom_fw_checked = None
         else:
             if not verified and (self.custom_fw_verified or self._custom_fw_checked is None):
                 _LOGGER.warning(
-                    "Custom FW registers: %s:%s reports firmware %s, known "
-                    "custom builds are %s - their registers are neither read "
-                    "nor written",
+                    "Custom FW registers: %s:%s reports firmware %s, not a "
+                    "custom build - their registers are neither read nor written",
                     self.host,
                     self.port,
                     version,
-                    ", ".join(str(known) for known in CUSTOM_FW_VERSIONS),
                 )
             self._custom_fw_checked = (self.client._connect_generation, monotonic())
         self.custom_fw_verified = verified
-        self.custom_fw_version = version if verified else None
         return verified
-
-    def _custom_fw_write_allowed(self, key: str, value: int) -> bool:
-        """Whether the verified build takes this value for this definition."""
-        definition = self._get_definition_for_key(key)
-        if definition is None:
-            return True
-        if not self.definition_available(definition):
-            return False
-        if definition.get("firmware_max") and value > self.firmware_max(
-            definition, definition["max"]
-        ):
-            return False
-        options = definition.get("options") or {}
-        return all(
-            self.custom_fw_has(min_firmware)
-            for option, min_firmware in (definition.get("option_min_firmware") or {}).items()
-            if options.get(option) == value
-        )
 
     async def async_set_device_clock(self, key: str) -> bool:
         """Set the device clock (48000/48001) to the local time of Home Assistant.
@@ -1826,15 +1776,6 @@ class MarstekCoordinator(DataUpdateCoordinator):
             if not await self.async_verify_custom_fw(force=True):
                 _LOGGER.warning(
                     "Not writing %s '%s': custom firmware not confirmed", entity_type, key
-                )
-                return False
-            if not self._custom_fw_write_allowed(key, value):
-                _LOGGER.warning(
-                    "Not writing %s '%s' = %s: firmware %s does not support it",
-                    entity_type,
-                    key,
-                    value,
-                    self.custom_fw_version,
                 )
                 return False
 
