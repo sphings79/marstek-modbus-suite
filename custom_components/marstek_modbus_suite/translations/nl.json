@@ -118,7 +118,7 @@
       },
       "limits": {
         "title": "Energievenster",
-        "description": "Hoeveel van de accu als bruikbaar telt. De bovengrens leest de integratie uit het apparaat, als het die meldt. De ondergrens is bij Venus A, D en E v3 niet uitleesbaar — vul hier de ontlaadgrens in die je in de Marstek-app hebt ingesteld.",
+        "description": "Hoeveel van de accu als bruikbaar telt. De bovengrens leest de integratie uit het apparaat, als het die meldt. De ondergrens is bij Venus A, D en E v3 niet uitleesbaar — vul hier de ontlaadgrens in die je in de Marstek-app hebt ingesteld. Met actieve Custom FW-registers volgt de grens de uitgelezen ontladingsdiepte van het apparaat (100 - DoD); deze waarde wordt dan genegeerd.",
         "data": {
           "discharge_floor_percent": "Ontlaadgrens (%)"
         }

@@ -118,7 +118,7 @@
       },
       "limits": {
         "title": "Energy window",
-        "description": "How much of the pack counts as usable. The upper end is read from the battery when it reports one; the lower end cannot be read on Venus A, D and E v3, so set here whatever discharge limit you configured in the Marstek app.",
+        "description": "How much of the pack counts as usable. The upper end is read from the battery when it reports one; the lower end cannot be read on Venus A, D and E v3, so set here whatever discharge limit you configured in the Marstek app. With the Custom FW registers active, the floor follows the depth of discharge read from the device (100 - DoD) and this value is ignored.",
         "data": {
           "discharge_floor_percent": "Discharge floor (%)"
         }

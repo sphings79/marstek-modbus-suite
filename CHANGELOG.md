@@ -5,92 +5,23 @@ Entries before 3.0.0-beta.12 are in the
 
 ---
 
-## 4.0.0-cfw.6 (local build)
-
-### New
-
-- Firmware 9009: calibration charge switch and status (48017) and its charge power (48018).
-
-### Changes
-
-- Custom firmware builds are no longer told apart. Any build reading 9xx or 9xxx gets all custom
-  entities; the depth of discharge goes up to 95 %. A new build needs no change to be accepted.
-
----
-
-## 4.0.0-cfw.5 (local build)
-
-### Changes
-
-- From firmware 9006 the user work mode select shows "passive" and "RS485 control" instead of
-  unknown. Both are only listed while active and cannot be selected.
-
----
-
-## 4.0.0-cfw.4 (local build)
-
-### New
-
-- The **Custom FW registers** option knows the builds 9007 and 9008:
-  - from 9007: the depth of discharge can be set up to 95 %,
-  - from 9008: how far above the discharge floor the discharge lock is released (48016).
-
----
-
-## 4.0.0-cfw.3 (local build)
-
-### New
-
-- The **Custom FW registers** option knows the builds 9005 and 9006:
-  - from 9005: diagnostics 20010-20042 (EPS reserve, CT power per phase, grid and PV energy
-    counters, MPPT and controller errors, pack 1 error words), LED brightness (48009),
-    self-consumption power offset (48010), CT profile (48012), control ratio (48013) and parallel
-    operation (48015),
-  - from 9006: actual work mode and remote command mode (20043, 20044).
-
-### Changes
-
-- From firmware 9006 the user work mode select follows register 20043 instead of reading back
-  "anti feed" for AI, passive mode and RS485 control.
-
----
-
-## 4.0.0-cfw.2 (local build)
-
-### New
-
-- The **Custom FW registers** option now knows the builds 900 and 9001-9004. Each register is
-  available from the build that introduced it:
-  - from 9002: surplus feed-in mode "house, battery, grid" (48003 = 2),
-  - from 9003: read-only status registers 20000-20009 (error and warning bit mask, meter flags and
-    source type, surplus feed-in active, PV inputs, MPPT operation mode),
-  - from 9004: PV power limit, 100-4000 W (48008).
-
-### Changes
-
-- Surplus feed-in is now a select instead of a switch. The old switch entity stays behind as
-  unavailable and can be removed.
-
----
-
-## 4.0.0-cfw.1 (local build, 4.0.0 plus the option below)
-
-### New
-
-- Option **Custom FW registers** (Venus D, off by default, independent of the DEV registers) for
-  the control firmware "v900": device clock with a button to set it, depth of discharge with a
-  reset button, surplus feed-in, LED, Bluetooth advertising, device power class and the BMS
-  forced charge flags (registers 48000-48007).
-- The option can only be switched on while register 30200 reads 900, and the registers are neither
-  read nor written otherwise.
-
----
-
 ## 4.0.0
 
 > [!WARNING]
 > **Breaking change: you cannot update to this release in place.** Install 3.2.0 first and follow
 > [Moving to 4.0.0](docs/migration-4.0.md). Nothing may be deleted before that.
+
+### New
+
+- Option **Custom FW registers** (Venus D, off by default, independent of the DEV registers) for
+  the custom control firmware, builds 9xx and 9xxx (register 30200). It adds the clock, depth of
+  discharge (up to 95 %), surplus feed-in modes, LED, Bluetooth, power class, BMS forced charge
+  flags, PV power limit, status and diagnostic registers, the discharge lock offset and, from
+  build 9009, the calibration charge. The option can only be switched on while a custom build is
+  detected. Registers a build does not have answer with a Modbus error and stay unavailable.
+- With the Custom FW registers on, the energy window sensors (usable energy and the ones built
+  on it) take the discharge floor from the depth of discharge of the device (100 - DoD) instead
+  of the value in the options.
 
 ### Changes
 
@@ -100,6 +31,9 @@ Entries before 3.0.0-beta.12 are in the
 - The setup dialog restores each battery from the snapshot of 3.2.0, with its entity ids, names,
   areas, labels, enabled entities, options, panel settings and what the charge forecast learned.
 - The service is now `marstek_modbus_suite.set_wifi`. Automations that call it have to be changed.
+- Surplus feed-in is a select instead of a switch (Custom FW registers only).
+- From firmware 9006 the user work mode select shows "passive" and "RS485 control" instead of
+  unknown. Both are only listed while active and cannot be selected.
 
 ---
 

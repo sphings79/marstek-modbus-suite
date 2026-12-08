@@ -78,7 +78,7 @@ class MarstekCoordinator(DataUpdateCoordinator):
         _opts = entry.options or {}
         # Clamped rather than validated: an out-of-range value must not make the
         # usable-energy sensors disappear, and 0-100 is the only meaningful range.
-        self.discharge_floor = min(
+        self._configured_discharge_floor = min(
             max(float(_opts.get(CONF_DISCHARGE_FLOOR, DEFAULT_DISCHARGE_FLOOR)), 0.0),
             100.0,
         )
@@ -1406,6 +1406,20 @@ class MarstekCoordinator(DataUpdateCoordinator):
             for definition in self.SELECT_DEFINITIONS
         ]
         _LOGGER.info("Custom FW registers on: %d definitions", len(self._custom_fw_keys))
+
+    @property
+    def discharge_floor(self) -> float:
+        """Lower end of the usable window, in percent.
+
+        Custom firmware exposes the depth of discharge in 48002, so the floor
+        follows what the device really uses (100 - DoD). Everything else keeps
+        the configured value, as stock firmware cannot be read back.
+        """
+        if self.custom_fw_verified and isinstance(self.data, dict):
+            dod = self.data.get("custom_fw_depth_of_discharge")
+            if isinstance(dod, (int, float)) and 30 <= dod <= 95:
+                return 100.0 - float(dod)
+        return self._configured_discharge_floor
 
     def definition_available(self, definition: dict) -> bool:
         """False for a custom firmware definition on a device without it."""

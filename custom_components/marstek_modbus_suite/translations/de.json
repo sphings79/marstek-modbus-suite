@@ -118,7 +118,7 @@
       },
       "limits": {
         "title": "Energiefenster",
-        "description": "Wie viel des Speichers als nutzbar gilt. Die obere Grenze liest die Integration aus dem Gerät, sofern es sie meldet. Die untere lässt sich bei Venus A, D und E v3 nicht auslesen — trage hier die Entladegrenze ein, die du in der Marstek-App eingestellt hast.",
+        "description": "Wie viel des Speichers als nutzbar gilt. Die obere Grenze liest die Integration aus dem Gerät, sofern es sie meldet. Die untere lässt sich bei Venus A, D und E v3 nicht auslesen — trage hier die Entladegrenze ein, die du in der Marstek-App eingestellt hast. Mit aktiven Custom-FW-Registern folgt die Grenze der aus dem Gerät gelesenen Entladetiefe (100 - DoD), dieser Wert wird dann ignoriert.",
         "data": {
           "discharge_floor_percent": "Entladegrenze (%)"
         }

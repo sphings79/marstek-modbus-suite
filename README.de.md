@@ -500,6 +500,9 @@ Geschrieben wird weiterhin Register 43000.
 Die Option ist standardmäßig aus, unabhängig von den DEV-Registern und lässt sich nur einschalten,
 solange Register 30200 einen Custom-Build meldet (9999, ein Werkzeug-Build, zählt nicht). Bei jeder
 anderen Firmware wird nichts gelesen oder geschrieben.
+
+Solange sie an ist, gilt als Entladegrenze der Energiefenster-Sensoren (Nutzbare Energie und alles darauf Aufbauende)
+100 minus die vom Gerät gelesene Entladetiefe. Die Grenze aus den Optionen wird dann ignoriert.
 Bluetooth-Advertising und Geräteklasse werden deaktiviert angelegt: Bluetooth ist
 der einzige Weg zum drahtlosen Flashen, und ein Wechsel auf 800 W begrenzt alle Zeitplan-Slots
 dauerhaft. Zähler-Quelltyp und MPPT-Betriebsmodus sind Rohwerte und ebenfalls deaktiviert, genauso der aktive

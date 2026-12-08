@@ -488,6 +488,9 @@ register 43000.
 The option is off by default, independent of the DEV registers, and can only be switched on while
 register 30200 reads a custom build (9999, a tool build, does not count). On any other firmware
 nothing is read or written.
+
+While it is on, the discharge floor of the energy window sensors (usable energy and the ones built on it)
+is 100 minus the depth of discharge read from the device. The floor in the options is ignored then.
 Bluetooth advertising and the power class are created disabled: Bluetooth is the only way to flash
 over the air, and a change to 800 W limits every schedule slot permanently. Meter source type and
 MPPT operation mode are raw values and created disabled too, as are the active MPPT channel and the
