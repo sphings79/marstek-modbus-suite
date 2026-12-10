@@ -5,7 +5,7 @@ Entries before 3.0.0-beta.12 are in the
 
 ---
 
-## 4.1.0-beta.1
+## 4.1.0-beta.2
 
 > [!WARNING]
 > **Breaking change.** The DEV registers, the DEV buttons and the Wi-Fi setup are gone: the option
@@ -15,7 +15,7 @@ Entries before 3.0.0-beta.12 are in the
 
 ### New
 
-- With the **Custom FW registers** on and control firmware 901 or newer (beta 9012 or newer), the
+- With the **Custom FW registers** on and control firmware 902 or newer (beta 9012 or newer), the
   polled registers are read from the mirror block of the firmware: one request per polling group
   instead of one per register block, three per cycle with the default entities and four with all
   enabled. Writes still go to the original registers. Older builds, and any failed read, use the

@@ -1,4 +1,4 @@
-"""Mirror block of the custom Venus D control firmware (release 901+, beta 9012+).
+"""Mirror block of the custom Venus D control firmware (release 902+, beta 9012+).
 
 The firmware serves a read-only copy of the polled registers in three
 contiguous blocks at 20100, 20200 and 20600, so a cycle needs one request per
@@ -24,10 +24,10 @@ def is_mirror_version(version) -> bool:
     """Whether register 30200 reads a build that serves the mirror block.
 
     Betas carry four digits (9012 is 901.2), releases three (902), so a
-    release is newer than any beta of a lower base. 901 is accepted too: a
-    build without the block refuses the read and the originals are used.
+    release is newer than any beta of a lower base. Releases from 902 serve
+    the block.
     """
-    return version is not None and (901 <= version <= 999 or 9012 <= version <= 9998)
+    return version is not None and (902 <= version <= 999 or 9012 <= version <= 9998)
 
 
 class MirrorMap:
