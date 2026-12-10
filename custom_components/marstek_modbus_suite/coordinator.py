@@ -35,6 +35,7 @@ from .const import (DEFAULT_SCAN_INTERVALS, SUPPORTED_VERSIONS, DEFAULT_UNIT_ID,
                     DEFAULT_MAX_READ_GAP, CONF_BAD_GAPS, CONF_BAD_GAPS_FIRMWARE,
                     GAP_MEMORY_FIRMWARE_KEY)
 
+from .helpers.mirror import MirrorMap, is_mirror_version
 from .helpers.modbus_client import MarstekModbusClient
 from pathlib import Path
 
@@ -101,6 +102,12 @@ class MarstekCoordinator(DataUpdateCoordinator):
             _opts.get(CONF_CUSTOM_FW_REGISTERS, DEFAULT_CUSTOM_FW_REGISTERS)
         )
         self.custom_fw_verified = False
+        # Register 30200 as last read, and the mirror block of the custom
+        # firmware: its map, and the connection on which the device refused it.
+        self.custom_fw_version: int | None = None
+        self._mirror: MirrorMap | None = None
+        self._mirror_refused_generation: int | None = None
+        self._mirror_failing = False
         # (connection generation, monotonic time) of the last answered check
         self._custom_fw_checked: tuple[int, float] | None = None
         self._custom_fw_keys: set[str] = set()
@@ -1324,8 +1331,13 @@ class MarstekCoordinator(DataUpdateCoordinator):
                 "PACK_AGGREGATE_SENSOR_DEFINITIONS", []
             )
             self._custom_fw_keys = set()
+            self._mirror = None
             if self.custom_fw_enabled and str(used_version).strip().lower() in CUSTOM_FW_DEVICE_VERSIONS:
                 self._append_custom_fw_definitions(data)
+                try:
+                    self._mirror = await self.hass.async_add_executor_job(MirrorMap.load)
+                except Exception as err:  # noqa: BLE001 - the originals still work
+                    _LOGGER.warning("Mirror block map not loaded: %s", err)
             self._no_block_ranges = self._parse_no_block_ranges(
                 data.get("NO_BLOCK_READ_RANGES")
             )
@@ -1448,6 +1460,7 @@ class MarstekCoordinator(DataUpdateCoordinator):
             _LOGGER.debug("Custom firmware check failed: %s", err)
             version = None
 
+        self.custom_fw_version = version
         verified = is_custom_fw_version(version)
         if version is None:
             self._custom_fw_checked = None
@@ -1739,6 +1752,102 @@ class MarstekCoordinator(DataUpdateCoordinator):
                 )
 
         return values, {"requests": 1, "block_requests": 1, "single_requests": 0, "failover_single_requests": 0}
+
+    @property
+    def mirror_active(self) -> bool:
+        """Whether polled registers are read from the mirror block."""
+        return (
+            self._mirror is not None
+            and self.custom_fw_verified
+            and is_mirror_version(self.custom_fw_version)
+            and self._mirror_refused_generation != self.client._connect_generation
+        )
+
+    def _mirror_key(self, definition: dict) -> tuple[int, int] | None:
+        """The mirror map key of a definition, or None if it is not mirrored."""
+        if definition.get("custom_fw"):
+            return None
+        key = (definition.get("register"), self._definition_register_count(definition))
+        return key if key in self._mirror.entries else None
+
+    async def _async_read_mirror_request(
+        self, start: int, count: int, items: list[tuple[dict, int, int]]
+    ) -> tuple[dict[str, object], dict[str, int]]:
+        """Read one request of the mirror block and decode the due values.
+
+        `items` are (definition, offset in the request, words). A failed read
+        falls back to the original registers in the same cycle.
+        """
+        sensors = [sensor for sensor, _, _ in items]
+        registers = None
+        timed_out = False
+        # Once the device has refused the block, the rest of this cycle goes
+        # straight to the originals.
+        attempted = self.mirror_active
+        if attempted:
+            try:
+                registers = await asyncio.wait_for(
+                    self.client.async_read_holding_registers(
+                        register=start,
+                        count=count,
+                        sensor_key=f"mirror[{start}]",
+                        max_retries=1,
+                    ),
+                    timeout=self._block_read_timeout(count),
+                )
+            except asyncio.TimeoutError:
+                timed_out = True
+                self._timeouts_in_cycle = getattr(self, "_timeouts_in_cycle", 0) + 1
+            except Exception as exc:  # noqa: BLE001 - handled by the fallback
+                _LOGGER.debug("Mirror read %d+%d raised: %s", start, count, exc)
+
+        if registers is not None and len(registers) >= count:
+            self._mirror_failing = False
+            values: dict[str, object] = {}
+            for sensor, offset, words in items:
+                try:
+                    value = self.client._decode_registers(
+                        register=sensor["register"],
+                        regs=registers[offset:offset + words],
+                        data_type=sensor.get("data_type", "uint16"),
+                        bit_index=sensor.get("bit_index"),
+                    )
+                except Exception as exc:  # noqa: BLE001
+                    _LOGGER.debug("Failed to decode mirrored %s: %s", sensor["key"], exc)
+                    continue
+                if value is not None:
+                    values[sensor["key"]] = value
+            return values, {"requests": 1, "block_requests": 1, "single_requests": 0, "failover_single_requests": 0}
+
+        stats = {"requests": 0, "block_requests": 0, "single_requests": 0, "failover_single_requests": 0}
+        if attempted:
+            stats["requests"] = stats["block_requests"] = 1
+            refused = not timed_out and getattr(self.client, "last_read_refused", False)
+            if refused:
+                # This build does not serve the block: not asked again until
+                # the connection is new, as after flashing.
+                self._mirror_refused_generation = self.client._connect_generation
+            if not self._mirror_failing:
+                self._mirror_failing = True
+                _LOGGER.warning(
+                    "Mirror block read %d+%d %s, reading the original registers",
+                    start,
+                    count,
+                    "was refused" if refused else "failed",
+                )
+            if not refused:
+                await self._async_recover_half_open(
+                    f"mirror block {start}+{count}",
+                    "a timeout" if timed_out else "a failed read",
+                )
+
+        values = {}
+        for group in self._build_contiguous_read_groups(sensors):
+            group_values, group_stats = await self._async_read_contiguous_group(group, group)
+            values.update(group_values)
+            for name, number in group_stats.items():
+                stats[name] += number
+        return values, stats
 
     async def async_write_value(
         self,
@@ -2069,7 +2178,26 @@ class MarstekCoordinator(DataUpdateCoordinator):
             due_sensors.append(sensor)
 
         due_by_key = self._definitions_by_key(due_sensors)
-        block_groups = self._build_contiguous_read_groups(readable_sensors)
+        # (definitions of the request, request) - request is None for a block
+        # of original registers.
+        mirrored: list[tuple[list[dict], tuple | None]] = []
+        if self.mirror_active:
+            wanted = []
+            for sensor in due_sensors:
+                mirror_key = self._mirror_key(sensor)
+                if mirror_key is not None:
+                    wanted.append((sensor, *mirror_key))
+            mirrored = [
+                ([item[0] for item in request[2]], request)
+                for request in self._mirror.plan(wanted)
+            ]
+            readable_sensors = [
+                sensor for sensor in readable_sensors if self._mirror_key(sensor) is None
+            ]
+        block_groups = mirrored + [
+            (group, None)
+            for group in self._build_contiguous_read_groups(readable_sensors)
+        ]
 
         # The first cycle reads everything at once. Staged, it reads the blocks
         # of the fastest poll group first (high, then low, then ultra; a block
@@ -2078,7 +2206,8 @@ class MarstekCoordinator(DataUpdateCoordinator):
         # so nothing is read twice; only their order changes.
         staged = self._first_cycle_staged
 
-        def block_stage(group: list[dict]) -> float:
+        def block_stage(job: tuple[list[dict], tuple | None]) -> float:
+            group = job[0]
             intervals = [
                 self.scan_intervals.get(sensor.get("scan_interval"))
                 for sensor in group
@@ -2092,7 +2221,8 @@ class MarstekCoordinator(DataUpdateCoordinator):
         cycle_started = perf_counter()
         fast_values_after = None
 
-        for block_group in block_groups:
+        for job in block_groups:
+            block_group, mirror_request = job
             # The mode can change under a running cycle: the select that sets it
             # runs in a task of its own. Carrying on would mean a timeout per
             # remaining register at a device somebody just said to leave alone.
@@ -2105,7 +2235,7 @@ class MarstekCoordinator(DataUpdateCoordinator):
                 continue
 
             if staged:
-                stage = block_stage(block_group)
+                stage = block_stage(job)
                 if current_stage is not None and stage != current_stage and updated_data:
                     _LOGGER.debug(
                         "First cycle: publishing %d value(s) of the %ss group after %.1fs",
@@ -2120,7 +2250,10 @@ class MarstekCoordinator(DataUpdateCoordinator):
                 current_stage = stage
 
             grouped_blocks += 1
-            group_values, group_stats = await self._async_read_contiguous_group(block_group, group_due_sensors)
+            if mirror_request is not None:
+                group_values, group_stats = await self._async_read_mirror_request(*mirror_request)
+            else:
+                group_values, group_stats = await self._async_read_contiguous_group(block_group, group_due_sensors)
             top_level_requests += group_stats["requests"]
             block_requests += group_stats["block_requests"]
             single_requests += group_stats["single_requests"]
