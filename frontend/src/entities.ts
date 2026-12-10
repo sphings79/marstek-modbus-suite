@@ -257,6 +257,13 @@ export class DeviceReader {
     return this.rawState(key)?.attributes.restored === true;
   }
 
+  /** Whether the integration provides custom firmware entities for this battery. */
+  hasCustomFw(): boolean {
+    return Object.keys(this.device.byKey).some(
+      (key) => key.startsWith("custom_fw_") && !this.isOrphan(key),
+    );
+  }
+
   entityId(key: string): string | undefined {
     return this.device.byKey[key];
   }

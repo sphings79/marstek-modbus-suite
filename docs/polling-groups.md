@@ -12,8 +12,8 @@ disabled entity is not read at all.
 | Default | 10 s | 60 s | 300 s |
 | Minimum | 3 s | 10 s | 60 s |
 
-**87 readings on the fast rate**, 73 of them on by default. 69 are on
-the ultra-low rate and the remaining 221 on the slow one.
+**113 readings on the fast rate**, 97 of them on by default. 69 are on
+the ultra-low rate and the remaining 244 on the slow one.
 
 An empty cell means that model does not have the reading.
 
@@ -138,6 +138,32 @@ An empty cell means that model does not have the reading.
 | `bms_charge_current_limit` | 32106 | 32106 | 32106 |  | on |
 | `bms_discharge_current_limit` | 32107 | 32107 | 32107 |  | on |
 | `charging_cutoff_capacity` |  |  |  | 44000 | off |
+| `custom_fw_bms_force_charge` |  | 48007 |  |  | on |
+| `custom_fw_calibration` |  | 48017 |  |  | on |
+| `custom_fw_calibration_status` |  | 48017 |  |  | on |
+| `custom_fw_controller_error_1` |  | 20037 |  |  | on |
+| `custom_fw_controller_error_2` |  | 20039 |  |  | on |
+| `custom_fw_ct_power_phase_1` |  | 20012 |  |  | on |
+| `custom_fw_ct_power_phase_2` |  | 20014 |  |  | on |
+| `custom_fw_ct_power_phase_3` |  | 20016 |  |  | on |
+| `custom_fw_eps_reserve_active` |  | 20011 |  |  | on |
+| `custom_fw_eps_reserve_enabled` |  | 20010 |  |  | on |
+| `custom_fw_error_mask` |  | 20000 |  |  | on |
+| `custom_fw_meter_data_fresh` |  | 20005 |  |  | on |
+| `custom_fw_meter_data_valid` |  | 20004 |  |  | on |
+| `custom_fw_mppt_channel` |  | 20036 |  |  | off |
+| `custom_fw_mppt_error` |  | 20034 |  |  | on |
+| `custom_fw_mppt_mode` |  | 20009 |  |  | off |
+| `custom_fw_mppt_warning` |  | 20035 |  |  | on |
+| `custom_fw_pack_1_error_1` |  | 20041 |  |  | on |
+| `custom_fw_pack_1_error_2` |  | 20042 |  |  | on |
+| `custom_fw_pv_inputs` |  | 20008 |  |  | on |
+| `custom_fw_remote_mode` |  | 20044 |  |  | on |
+| `custom_fw_reset_dod` |  | 48002 |  |  | on |
+| `custom_fw_set_clock` |  | 48000 |  |  | on |
+| `custom_fw_surplus_active` |  | 20007 |  |  | on |
+| `custom_fw_warning_mask` |  | 20002 |  |  | on |
+| `custom_fw_work_mode` |  | 20043 |  |  | on |
 | `discharge_limit_mode` |  |  |  | 41010 | off |
 | `discharging_cutoff_capacity` |  |  |  | 44001 | off |
 | `factory_reset` | 41000 | 41000 | 41000 | 41001 | off |

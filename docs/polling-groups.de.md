@@ -12,8 +12,8 @@ eine andere Frage — eine ausgeschaltete Entität wird gar nicht gelesen.
 | Vorgabe | 10 s | 60 s | 300 s |
 | Minimum | 3 s | 10 s | 60 s |
 
-**87 Messwerte im schnellen Takt**, davon 73 standardmäßig eingeschaltet.
-69 liegen im Ultra-Low-Takt, die übrigen 221 im langsamen.
+**113 Messwerte im schnellen Takt**, davon 97 standardmäßig eingeschaltet.
+69 liegen im Ultra-Low-Takt, die übrigen 244 im langsamen.
 
 Ein leeres Feld heißt: dieses Modell kennt den Wert nicht.
 
@@ -138,6 +138,32 @@ Ein leeres Feld heißt: dieses Modell kennt den Wert nicht.
 | `bms_charge_current_limit` | 32106 | 32106 | 32106 |  | an |
 | `bms_discharge_current_limit` | 32107 | 32107 | 32107 |  | an |
 | `charging_cutoff_capacity` |  |  |  | 44000 | aus |
+| `custom_fw_bms_force_charge` |  | 48007 |  |  | an |
+| `custom_fw_calibration` |  | 48017 |  |  | an |
+| `custom_fw_calibration_status` |  | 48017 |  |  | an |
+| `custom_fw_controller_error_1` |  | 20037 |  |  | an |
+| `custom_fw_controller_error_2` |  | 20039 |  |  | an |
+| `custom_fw_ct_power_phase_1` |  | 20012 |  |  | an |
+| `custom_fw_ct_power_phase_2` |  | 20014 |  |  | an |
+| `custom_fw_ct_power_phase_3` |  | 20016 |  |  | an |
+| `custom_fw_eps_reserve_active` |  | 20011 |  |  | an |
+| `custom_fw_eps_reserve_enabled` |  | 20010 |  |  | an |
+| `custom_fw_error_mask` |  | 20000 |  |  | an |
+| `custom_fw_meter_data_fresh` |  | 20005 |  |  | an |
+| `custom_fw_meter_data_valid` |  | 20004 |  |  | an |
+| `custom_fw_mppt_channel` |  | 20036 |  |  | aus |
+| `custom_fw_mppt_error` |  | 20034 |  |  | an |
+| `custom_fw_mppt_mode` |  | 20009 |  |  | aus |
+| `custom_fw_mppt_warning` |  | 20035 |  |  | an |
+| `custom_fw_pack_1_error_1` |  | 20041 |  |  | an |
+| `custom_fw_pack_1_error_2` |  | 20042 |  |  | an |
+| `custom_fw_pv_inputs` |  | 20008 |  |  | an |
+| `custom_fw_remote_mode` |  | 20044 |  |  | an |
+| `custom_fw_reset_dod` |  | 48002 |  |  | an |
+| `custom_fw_set_clock` |  | 48000 |  |  | an |
+| `custom_fw_surplus_active` |  | 20007 |  |  | an |
+| `custom_fw_warning_mask` |  | 20002 |  |  | an |
+| `custom_fw_work_mode` |  | 20043 |  |  | an |
 | `discharge_limit_mode` |  |  |  | 41010 | aus |
 | `discharging_cutoff_capacity` |  |  |  | 44001 | aus |
 | `factory_reset` | 41000 | 41000 | 41000 | 41001 | aus |

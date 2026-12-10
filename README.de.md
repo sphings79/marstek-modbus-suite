@@ -466,6 +466,11 @@ Venus-D-Control-Firmware an. Die Builds werden nicht unterschieden: Jeder Build,
 Auf einem älteren Build haben die Entitäten neuerer Register keinen Wert. Die Tabelle zeigt, welcher
 Build was eingeführt hat:
 
+Ab Control-Firmware 901 (Beta 9012) liegen die gelesenen Register zusätzlich als Spiegelblock bei
+20100, 20200 und 20600. Die Integration liest dann jede Polling-Gruppe in einer Anfrage; Schreiben
+und die Custom-Register bleiben, wo sie sind. Das Layout steht in `registers/d_mirror.yaml`, erzeugt
+von `scripts/generate_mirror_map.py`.
+
 | Ab Version | Register | Entitäten |
 |---|---|---|
 | 900 | 48000-48007 | Geräteuhr (mit Taste zum Stellen), Entladetiefe (mit Reset-Taste), Überschusseinspeisung, LED, Bluetooth-Advertising, Geräteklasse, BMS-Zwangsladeflags |

@@ -20,6 +20,7 @@ import "./views/solar";
 import "./views/energy";
 import "./views/system";
 import "./views/control";
+import "./views/custom-fw";
 import "./views/overview";
 import "./views/settings";
 import type { TabChoice } from "./views/settings";
@@ -45,9 +46,10 @@ type TabId =
   | "solar"
   | "energy"
   | "control"
+  | "custom_fw"
   | "system";
 
-const TABS: TabId[] = ["core", "overview", "cells", "packs", "solar", "energy", "control", "system"];
+const TABS: TabId[] = ["core", "overview", "cells", "packs", "solar", "energy", "control", "custom_fw", "system"];
 
 /**
  * A tab appears only when the battery has something to put in it. The Venus E
@@ -576,6 +578,8 @@ export class MarstekPanel extends LitElement {
   private supports(reader: DeviceReader, id: TabId): boolean {
     // The overview compares batteries, so it needs more than one.
     if (id === "overview") return this.devices.length > 1;
+    // Any entity of the custom firmware, whichever the user left enabled.
+    if (id === "custom_fw") return reader.hasCustomFw();
     const key = TAB_REQUIRES[id];
     if (!key || reader.entityId(key) !== undefined) return true;
     return SINGLE_PACK_TABS.includes(id) && reader.isSinglePack() && !reader.isLegacyE();
@@ -884,6 +888,13 @@ export class MarstekPanel extends LitElement {
           .t=${shared.t}
           .controls=${new DeviceControls(this.hass, reader)}
         ></mk-view-control>`;
+      case "custom_fw":
+        return html`<mk-view-custom-fw
+          .reader=${shared.reader}
+          .fmt=${shared.fmt}
+          .t=${shared.t}
+          .controls=${new DeviceControls(this.hass, reader)}
+        ></mk-view-custom-fw>`;
       case "system":
         return html`<mk-view-system
           .reader=${shared.reader}

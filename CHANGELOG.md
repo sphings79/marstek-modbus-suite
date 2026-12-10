@@ -5,6 +5,32 @@ Entries before 3.0.0-beta.12 are in the
 
 ---
 
+## 4.1.0-beta.1
+
+> [!WARNING]
+> **Breaking change.** The DEV registers, the DEV buttons and the Wi-Fi setup are gone: the option
+> "Show DEV registers", every `DEV ...` entity, the service `marstek_modbus_suite.set_wifi` and the
+> Wi-Fi form of the panel. Their entities are removed on the update. Automations that use them have
+> to be changed.
+
+### New
+
+- With the **Custom FW registers** on and control firmware 901 or newer (beta 9012 or newer), the
+  polled registers are read from the mirror block of the firmware: one request per polling group
+  instead of one per register block, three per cycle with the default entities and four with all
+  enabled. Writes still go to the original registers. Older builds, and any failed read, use the
+  original registers.
+- The panel has a **Custom FW** tab with the status, settings, grid and PV counters, fault codes
+  and the device clock of the custom firmware.
+
+### Removed
+
+- The DEV registers and DEV buttons on all models, among them the sleep request, the BMS reboot,
+  factory reset and master role commands.
+- The Wi-Fi setup. The Wi-Fi name stays readable as a sensor.
+
+---
+
 ## 4.0.0
 
 > [!WARNING]
