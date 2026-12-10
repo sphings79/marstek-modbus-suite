@@ -60,12 +60,10 @@ async def async_setup_entry(
     """
     # Retrieve the coordinator instance from hass data and add entities
     coordinator = hass.data[DOMAIN][entry.entry_id]
-    # DEV buttons are only loaded with the "Show DEV registers" option;
-    # getattr keeps an older coordinator without the attribute working.
-    definitions = list(coordinator.BUTTON_DEFINITIONS) + list(
-        getattr(coordinator, "DEV_BUTTON_DEFINITIONS", []) or []
-    )
-    entities = [MarstekButton(coordinator, definition) for definition in definitions]
+    entities = [
+        MarstekButton(coordinator, definition)
+        for definition in coordinator.BUTTON_DEFINITIONS
+    ]
     async_add_entities(entities)
 
 

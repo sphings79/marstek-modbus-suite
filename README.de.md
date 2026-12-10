@@ -118,14 +118,11 @@ Ursache eines gesetzten Störungsworts im Klartext, nicht nur das Register; die 
 der BMS-Werksmodus, wenn du diese Entität aktiviert hast) erscheint als Warnung, und das Warten der
 Venus E v3 auf die Netzfreigabe als Hinweis, nicht als Störung.
 
-Ganz unten liegt, standardmäßig zugeklappt, ein Abschnitt **Wartung**, als Gefahrenzone gezeichnet.
+Ganz unten sitzt, standardmäßig eingeklappt, ein als Gefahrenzone gestalteter **Wartungsbereich**.
 Er listet jede Befehlstaste des Speichers, die du aktiviert hast (Werksreset, Pack-Codierung,
-LED-Test, die Servicetests und mit der DEV-Option die DEV-Befehle). Ein Befehl mit der zweistufigen
-Bestätigung der Integration zeigt zuerst die Warnung mit einem Countdown und wird nur gesendet, wenn
-du innerhalb des Zeitfensters bestätigst. Daneben sendet das Formular **WLAN** neue Zugangsdaten mit denselben Prüfungen wie
-der Dienst `marstek_modbus_suite.set_wifi` an das Kommunikationsmodul, aber über den eigenen
-Websocket-Befehl der Integration, sodass das Passwort nicht im Recorder landet — die zugehörige
-Warnung steht in [docs/set-wifi.de.md](docs/set-wifi.de.md). Das Panel speichert das Passwort nie.
+LED-Test und die Servicetests). Ein Befehl mit der zweistufigen Bestätigung der Integration zeigt
+zuerst die Warnung mit einem Countdown und wird nur gesendet, wenn du innerhalb des Zeitfensters
+bestätigst.
 
 ### Einstellungen
 
@@ -231,11 +228,8 @@ Alles in dieser Tabelle lässt sich sowohl im Reiter **Steuerung** als auch in d
 |---|:---:|:---:|:---:|:---:|
 | Werksreset (mit Bestätigungsschritt) | ✅ | ✅ | ✅ | ✅ |
 | LED-Test, EEPROM-Test des Wechselrichters | ✅ | ✅ | ❌ | ✅ |
-| WLAN-Dienst `set_wifi` | ✅ | ✅ | ❌ | ✅ |
-| DEV-Register und DEV-Tasten (Option **DEV-Register anzeigen**) | ✅ | ✅ | ❌ | ✅ |
 
-Der Wartungsbereich im Reiter **System** listet die Befehle, die dein Speicher hat; die DEV-Tasten
-und `set_wifi` brauchen die Option **DEV-Register anzeigen**.
+Der Wartungsbereich im Reiter **System** listet die Befehle, die dein Speicher hat.
 
 ### Panel-Reiter
 
@@ -455,16 +449,12 @@ Home Assistants eigenes **Abfrage von Aktualisierungen aktivieren** in den Syste
 Eintrags funktioniert weiterhin und ist davon unabhängig. Sind beide gesetzt, gewinnt das von Home
 Assistant, weil es den Zeitplan abklemmt, bevor die Integration überhaupt gefragt wird.
 
-### Register, die nicht angeboten werden, und der WLAN-Dienst
+### Register, die nicht angeboten werden,
 
 Einige Register der Venus D, A und E v3 werden bewusst nicht zu Entitäten oder Tasten, weil ihr Schreiben
 den Ausgang stoppen, Schutzfunktionen umgehen oder Modbus dauerhaft abschalten kann.
 [docs/not-offered-registers.de.md](docs/not-offered-registers.de.md) listet sie mit dem Grund je
-Register. Eines davon hat stattdessen einen Dienst: `marstek_modbus_suite.set_wifi` schreibt die
-WLAN-Zugangsdaten des Kommunikationsmoduls der Venus D, A und E v3. Er ist aus, solange **Optionen →
-DEV-Register → DEV-Register anzeigen** nicht eingeschaltet ist, und ein falscher oder
-abgebrochener Schreibvorgang kann das Modul mit falschen Zugangsdaten zurücklassen; deshalb zuerst
-[docs/set-wifi.de.md](docs/set-wifi.de.md) lesen.
+Register.
 
 ---
 
@@ -497,7 +487,7 @@ Ab 9006 zeigt die Auswahl Benutzer-Arbeitsmodus den Modus, den die Firmware wirk
 und RS485-Steuerung werden angezeigt, solange sie aktiv sind, lassen sich aber nicht auswählen.
 Geschrieben wird weiterhin Register 43000.
 
-Die Option ist standardmäßig aus, unabhängig von den DEV-Registern und lässt sich nur einschalten,
+Die Option ist standardmäßig aus, lässt sich nur einschalten,
 solange Register 30200 einen Custom-Build meldet (9999, ein Werkzeug-Build, zählt nicht). Bei jeder
 anderen Firmware wird nichts gelesen oder geschrieben.
 

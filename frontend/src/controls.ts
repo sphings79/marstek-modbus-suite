@@ -105,28 +105,6 @@ export class DeviceControls {
     return this.hass.user?.is_admin !== false;
   }
 
-  /** True when the integration registered this service (set_wifi). */
-  hasService(service: string): boolean {
-    return !!this.hass.services?.[PLATFORM]?.[service];
-  }
-
-  /**
-   * Send Wi-Fi credentials to this battery's communication module.
-   *
-   * Through the integration's websocket command, not the service: Home
-   * Assistant records every service call with its data, password included,
-   * in its database, and a websocket command is not recorded. The password
-   * is not kept by the panel, not logged, and not part of any URL.
-   */
-  setWifi(ssid: string, password: string) {
-    return this.hass.callWS({
-      type: `${PLATFORM}/set_wifi`,
-      device_id: this.reader.deviceId,
-      ssid,
-      password,
-    });
-  }
-
   /**
    * The warning of a press that needs confirming, in the user's language
    * where the integration's translation is reachable, otherwise the text
@@ -181,7 +159,7 @@ export class DeviceControls {
 /**
  * True when Home Assistant refused a command because the user is no
  * administrator (websocket error code `unauthorized`, raised by the
- * admin-only decorator of press_button and set_wifi).
+ * admin-only decorator of press_button).
  */
 export function isUnauthorized(err: unknown): boolean {
   return (err as HassCallError | undefined)?.code === "unauthorized";

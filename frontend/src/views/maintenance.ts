@@ -5,7 +5,6 @@ import { MkView } from "./view-base";
 import { baseStyles } from "../styles";
 import { isConfirmExpired, isUnauthorized, type DeviceControls } from "../controls";
 import type { PressResult } from "../types";
-import { checkWifi } from "../wifi";
 import "../components/mk-confirm";
 
 /**
@@ -13,14 +12,6 @@ import "../components/mk-confirm";
  * They are pressed straight away.
  */
 const SIMPLE_KEYS = new Set(["led_test", "inverter_eeprom_test", "read_inverter_input_pb1"]);
-
-/**
- * Buttons that change the device but write on the first press, because the
- * integration gives them no two-step confirmation: the PV commands of the
- * Venus A's DEV set, and the factory reset of the Venus E v1/v2 (its register
- * map predates the confirmation). The panel asks first itself.
- */
-const ASK_FIRST_KEYS = new Set(["dev_45020_pv_restart", "dev_45021_pv_off", "dev_45021_pv_on"]);
 
 /** Kept in the control tab, with its own dialog, as before. */
 const EXCLUDED_KEYS = new Set(["reset_device"]);
@@ -51,7 +42,7 @@ interface Armed {
 
 /**
  * The maintenance section of the system tab: every enabled button entity of
- * the battery except the restart, and the Wi-Fi credentials form.
+ * the battery except the restart.
  *
  * Collapsed by default and drawn as a danger zone, because most of what is in
  * here cannot be undone. Only one press is ever in flight, and nothing is
@@ -78,10 +69,6 @@ export class MkMaintenance extends MkView {
   /** Clock for the countdowns, advanced while one is running. */
   @state() private now = performance.now();
   @state() private toast: { text: string; tone: string } | null = null;
-
-  @state() private ssid = "";
-  @state() private wifiBusy = false;
-  @state() private wifiResult: { text: string; tone: string } | null = null;
 
   private ticker: number | undefined;
   private toastTimer: number | undefined;
@@ -231,21 +218,13 @@ export class MkMaintenance extends MkView {
     }
   }
 
-  /** The battery's buttons that belong here, service commands before DEV ones. */
-  private get buttons(): { service: string[]; dev: string[] } {
+  /** The battery's buttons that belong here. */
+  private get buttons(): string[] {
     const r = this.reader;
-    const keys = r
+    return r
       .buttonKeys()
       .filter((key) => !EXCLUDED_KEYS.has(key))
       .sort((a, b) => r.label(a).localeCompare(r.label(b)));
-    return {
-      service: keys.filter((key) => !key.startsWith("dev_")),
-      dev: keys.filter((key) => key.startsWith("dev_")),
-    };
-  }
-
-  private get wifiAvailable(): boolean {
-    return this.controls.hasService("set_wifi") && !this.reader.isLegacyE();
   }
 
   /**
@@ -270,7 +249,8 @@ export class MkMaintenance extends MkView {
   }
 
   private askFirst(key: string): boolean {
-    return ASK_FIRST_KEYS.has(key) || (key === "factory_reset" && this.reader.isLegacyE());
+    // The Venus E v1/v2 map predates the two-step confirmation.
+    return key === "factory_reset" && this.reader.isLegacyE();
   }
 
   /** A click on a button row. */
@@ -358,8 +338,7 @@ export class MkMaintenance extends MkView {
 
   render() {
     const t = this.t;
-    const { service, dev } = this.buttons;
-    const wifi = this.wifiAvailable;
+    const buttons = this.buttons;
 
     return html`
       <details>
@@ -372,21 +351,14 @@ export class MkMaintenance extends MkView {
           <div class="grid cards">
             <div class="panel">
               <div class="head"><div class="label">${t("maint.buttons")}</div></div>
-              ${service.length || dev.length
-                ? html`
-                    ${service.map((key) => this.buttonRow(key))}
-                    ${dev.length
-                      ? html`<div class="label sub">${t("maint.dev")}</div>
-                          ${dev.map((key) => this.buttonRow(key))}`
-                      : nothing}
-                  `
+              ${buttons.length
+                ? buttons.map((key) => this.buttonRow(key))
                 : html`<div class="note">${t("maint.none")}</div>`}
               <div class="note">${t("maint.buttons_hint")}</div>
               ${this.toast
                 ? html`<div class="toast ${this.toast.tone}" role="status">${this.toast.text}</div>`
                 : nothing}
             </div>
-            ${wifi ? this.wifiCard() : nothing}
           </div>
         </div>
       </details>
@@ -448,75 +420,6 @@ export class MkMaintenance extends MkView {
         .onCancel=${() => (this.asking = null)}
       ></mk-confirm>
     `;
-  }
-
-  private wifiCard() {
-    const t = this.t;
-    return html`
-      <div class="panel">
-        <div class="head"><div class="label">${t("wifi.title")}</div></div>
-        <p class="warning">${t("wifi.warning")}</p>
-        <form autocomplete="off" @submit=${this.submitWifi}>
-          <label>
-            <span class="label">${t("wifi.ssid")}</span>
-            <input
-              name="ssid"
-              autocomplete="off"
-              spellcheck="false"
-              maxlength="31"
-              .value=${this.ssid}
-              @input=${(e: Event) => (this.ssid = (e.target as HTMLInputElement).value)}
-            />
-          </label>
-          <label>
-            <span class="label">${t("wifi.password")}</span>
-            <!-- Not bound to any property: the value is read once on submit
-                 and the field emptied again, so it never sits in the panel's
-                 state. -->
-            <input id="wifi-password" type="password" name="password" autocomplete="off" maxlength="31" />
-          </label>
-          <div class="note">${t("wifi.hint")}</div>
-          <div class="buttons">
-            <button class="action" type="submit" ?disabled=${this.wifiBusy || !this.controls.isAdmin}>
-              ${this.wifiBusy ? t("maint.pressing") : t("wifi.send")}
-            </button>
-          </div>
-        </form>
-        ${this.wifiResult
-          ? html`<div class="toast ${this.wifiResult.tone}" role="status">${this.wifiResult.text}</div>`
-          : nothing}
-      </div>
-    `;
-  }
-
-  /**
-   * Check the credentials as the server would, send them, and empty the
-   * password field whatever the outcome. The password lives in this function
-   * and in the websocket command only.
-   */
-  private async submitWifi(event: Event): Promise<void> {
-    event.preventDefault();
-    if (this.wifiBusy || !this.controls.isAdmin) return;
-    const field = this.renderRoot.querySelector<HTMLInputElement>("#wifi-password");
-    const password = field?.value ?? "";
-    if (field) field.value = "";
-
-    const problem = checkWifi(this.ssid, password);
-    if (problem) {
-      this.wifiResult = { text: this.t(problem.key, problem.values), tone: "crit" };
-      return;
-    }
-
-    this.wifiBusy = true;
-    this.wifiResult = null;
-    try {
-      await this.controls.setWifi(this.ssid, password);
-      this.wifiResult = { text: this.t("wifi.sent"), tone: "ok" };
-    } catch (err) {
-      this.wifiResult = { text: await this.errorText(err), tone: "crit" };
-    } finally {
-      this.wifiBusy = false;
-    }
   }
 }
 

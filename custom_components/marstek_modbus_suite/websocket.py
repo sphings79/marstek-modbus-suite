@@ -1,11 +1,4 @@
-"""Websocket commands the panel writes through.
-
-marstek_modbus_suite/set_wifi
-    The Wi-Fi credentials, through the same validation and write sequence as
-    the service set_wifi (services.async_set_wifi). The point of a command of
-    its own: Home Assistant stores every service call with its data as a
-    call_service event in the recorder database, and with it the password. A
-    websocket command is not recorded.
+"""Websocket command the panel writes through.
 
 marstek_modbus_suite/press_button
     A button press with the two-step confirmation done here rather than by the
@@ -18,7 +11,7 @@ marstek_modbus_suite/press_button
     here raises for the expected first step, so Home Assistant logs no error
     for it either (its call_service path logs every ServiceValidationError).
 
-Both are admin-only. Errors are sent with the translation key and placeholders
+It is admin-only. Errors are sent with the translation key and placeholders
 of the integration's exceptions, so the panel can show them in the user's
 language.
 """
@@ -38,11 +31,9 @@ from homeassistant.helpers.translation import async_get_translations
 
 from .button import MarstekButton
 from .const import BUTTON_CONFIRM_WINDOW, DOMAIN
-from .services import async_set_wifi
 
 _LOGGER = logging.getLogger(__name__)
 
-WS_SET_WIFI = f"{DOMAIN}/set_wifi"
 WS_PRESS_BUTTON = f"{DOMAIN}/press_button"
 
 ERR_CONFIRM_EXPIRED = "confirm_expired"
@@ -51,7 +42,6 @@ ERR_CONFIRM_EXPIRED = "confirm_expired"
 @callback
 def async_register_websocket_commands(hass: HomeAssistant) -> None:
     """Register the commands; called once per run from async_setup."""
-    websocket_api.async_register_command(hass, websocket_set_wifi)
     websocket_api.async_register_command(hass, websocket_press_button)
 
 
@@ -85,41 +75,6 @@ def _send_key_error(
         translation_domain=DOMAIN,
         translation_key=translation_key,
     )
-
-
-@websocket_api.websocket_command(
-    {
-        vol.Required("type"): WS_SET_WIFI,
-        vol.Required("device_id"): str,
-        vol.Required("ssid"): str,
-        vol.Optional("password", default=""): str,
-    }
-)
-@websocket_api.require_admin
-@websocket_api.async_response
-async def websocket_set_wifi(
-    hass: HomeAssistant,
-    connection: websocket_api.ActiveConnection,
-    msg: dict[str, Any],
-) -> None:
-    """Write the Wi-Fi credentials of one battery.
-
-    The password is passed on and nowhere else: not logged, not echoed, not
-    part of any error.
-    """
-    try:
-        await async_set_wifi(hass, [msg["device_id"]], msg["ssid"], msg["password"])
-    except ServiceValidationError as err:
-        _send_translated_error(
-            connection, msg["id"], websocket_api.ERR_SERVICE_VALIDATION_ERROR, err
-        )
-        return
-    except HomeAssistantError as err:
-        _send_translated_error(
-            connection, msg["id"], websocket_api.ERR_HOME_ASSISTANT_ERROR, err
-        )
-        return
-    connection.send_result(msg["id"])
 
 
 def _find_button(hass: HomeAssistant, entity_id: str) -> MarstekButton | None:

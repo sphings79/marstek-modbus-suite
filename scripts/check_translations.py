@@ -28,8 +28,6 @@ COMPONENT = ROOT / "custom_components" / "marstek_modbus_suite"
 # Sections whose entities are named by _attr_name rather than a translation
 # key. MarstekDevSensor clears translation_key on purpose; see sensor.py.
 UNTRANSLATED_SECTIONS = {
-    "DEV_UNKNOWN_SENSOR_DEFINITIONS",
-    "DEV_DUPLICATE_SENSOR_DEFINITIONS",
 }
 
 # Longest suffix wins, so BINARY_SENSOR is not read as a kind of SENSOR.

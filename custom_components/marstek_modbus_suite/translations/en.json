@@ -74,7 +74,7 @@
           "polling": "Polling intervals",
           "limits": "Energy window",
           "packs": "Battery packs",
-          "dev": "DEV registers",
+          "dev": "Developer options",
           "custom_fw": "Custom FW registers"
         }
       },
@@ -106,10 +106,8 @@
         }
       },
       "dev": {
-        "title": "DEV registers",
-        "description": "Switches on extra diagnostic items that are hidden otherwise. They are named \"DEV [register] ([meaning])\"; a question mark means the name is a guess.\n\nIt covers:\n\n- registers whose meaning is not settled: the unit behind them has no firmware that could be checked, or they only deliver a value after a command\n- mirror/duplicate registers, on the models that have any\n- the DEV buttons for service commands: disabled by default, and the ones that cannot be undone need a second press\n- the service set_wifi (Wi-Fi credentials of the communication module)\n\nAll DEV entities are created disabled; enable the ones you want yourself. For advanced users and analysis only. The integration reloads after switching \"Show DEV registers\"; \"No single-read fallback\" applies immediately, without a reload.",
+        "title": "Developer options",
         "data": {
-          "dev_registers_unknown": "Show DEV registers",
           "no_single_read_fallback": "No single-read fallback"
         },
         "data_description": {
@@ -1735,33 +1733,6 @@
       "pack_coding": {
         "name": "Pack Coding (Battery Pack Recovery)"
       },
-      "dev_45027_bms_master_reboot": {
-        "name": "DEV 45027 BMS master reboot"
-      },
-      "dev_45028_bms_factory_reset": {
-        "name": "DEV 45028 BMS factory reset"
-      },
-      "dev_45002_inverter_disable": {
-        "name": "DEV 45002 Inverter off until reboot"
-      },
-      "dev_45002_inverter_sleep_request": {
-        "name": "DEV 45002 Inverter sleep request (brief stop)"
-      },
-      "dev_45020_pv_restart": {
-        "name": "DEV 45020 PV restart (50 W reference)"
-      },
-      "dev_45021_pv_off": {
-        "name": "DEV 45021 PV off"
-      },
-      "dev_45021_pv_on": {
-        "name": "DEV 45021 PV on"
-      },
-      "dev_45030_bms_set_master": {
-        "name": "DEV 45030 BMS set master role"
-      },
-      "dev_45030_bms_clear_master": {
-        "name": "DEV 45030 BMS clear master role"
-      },
       "custom_fw_reset_dod": {
         "name": "Reset depth of discharge"
       },
@@ -1806,60 +1777,6 @@
     "confirm_pack_coding": {
       "message": "Pack coding (Battery Pack Recovery in the Marstek app) re-assigns the BMS pack addresses. On the Venus D it only succeeds with exactly two packs; with one or more than two it ends in a timeout after about 10 seconds. The status is the DEV sensor 32114. Nothing has been sent yet. Press the button again within {seconds} seconds to start it."
     },
-    "confirm_dev_45027_bms_master_reboot": {
-      "message": "DEV command: reboots the master BMS. On a Venus D, a pack that only became master at runtime also clears its stored role; on a Venus A the pack switches into a persistent factory mode that disables the multi-pack coordination until a BMS factory reset. Nothing has been sent yet. Press the button again within {seconds} seconds to send it."
-    },
-    "confirm_dev_45028_bms_factory_reset": {
-      "message": "DEV command: resets every BMS pack to factory settings. Nothing has been sent yet. Press the button again within {seconds} seconds to send it."
-    },
-    "confirm_dev_45028_bms_factory_reset_e3": {
-      "message": "DEV command: resets the protection parameters of the BMS to their defaults and restarts the BMS; the battery is disconnected for about 1.5 seconds plus the boot time, also under load. The SOC calibration data and the battery profile stay. Nothing has been sent yet. Press the button again within {seconds} seconds to send it."
-    },
-    "confirm_dev_45002_inverter_disable": {
-      "message": "DEV command: switches the inverter off. The AC output stops and stays off until the inverter is rebooted (reset device or a power cycle). Nothing has been sent yet. Press the button again within {seconds} seconds to send it."
-    },
-    "confirm_dev_45002_inverter_sleep_request": {
-      "message": "DEV command: sets the inverter's sleep flag. On the Venus D and Venus E v3 the output stops for about 0 to 5 seconds until the firmware clears the flag again, unless the BMS itself requests sleep; the inverter also writes to its EEPROM. No reboot is needed. Nothing has been sent yet. Press the button again within {seconds} seconds to send it."
-    },
-    "confirm_dev_45030_bms_set_master": {
-      "message": "DEV command: writes the BMS master role marker to every connected pack (broadcast) and factory-resets them. On a stack of several packs all of them become master: the outputs are blocked until a reboot and the conflict returns after every reboot. Nothing has been sent yet. Press the button again within {seconds} seconds to send it."
-    },
-    "confirm_dev_45030_bms_clear_master": {
-      "message": "DEV command: removes the BMS master role from every connected pack (broadcast). All packs then boot unassigned with the outputs off, so the battery neither charges nor discharges until a master is designated again. Nothing has been sent yet. Press the button again within {seconds} seconds to send it."
-    },
-    "set_wifi_disabled": {
-      "message": "The service set_wifi is switched off for this battery. Turn on Options > DEV registers > Show DEV registers first. Nothing has been written."
-    },
-    "set_wifi_unsupported": {
-      "message": "The service set_wifi is available for the Venus D, the Venus A and the Venus E v3 only. Nothing has been written."
-    },
-    "set_wifi_paused": {
-      "message": "Polling of this battery is paused, so nothing is written. Resume polling first."
-    },
-    "set_wifi_unknown_device": {
-      "message": "The selected device does not belong to the Marstek Modbus Suite. Nothing has been written."
-    },
-    "set_wifi_target_needed": {
-      "message": "More than one battery is set up. Choose the battery that gets the Wi-Fi credentials. Nothing has been written."
-    },
-    "set_wifi_ssid_length": {
-      "message": "The SSID has to be 1 to {max} characters long. Nothing has been written."
-    },
-    "set_wifi_ssid_chars": {
-      "message": "The SSID may only contain printable ASCII characters, without a comma and without a double quote. Nothing has been written."
-    },
-    "set_wifi_password_length": {
-      "message": "The password has to be empty (open network) or {min} to {max} characters long. Nothing has been written."
-    },
-    "set_wifi_password_chars": {
-      "message": "The password may only contain printable ASCII characters, without a comma and without a double quote. Nothing has been written."
-    },
-    "set_wifi_write_failed_ssid": {
-      "message": "Writing the SSID failed at register {register}. Nothing was applied: the communication module only takes new credentials over once the password has been written."
-    },
-    "set_wifi_write_failed_password": {
-      "message": "Writing the password failed at register {register}. If it failed before the last register, nothing was applied; if the last register itself failed, it is unknown whether the module took the credentials over. Check the Wi-Fi connection of the battery and repeat the call, and keep another way to reach the battery (the app, a cable) at hand."
-    },
     "press_confirm_expired": {
       "message": "The confirmation has expired or was already used. Nothing has been written. Press the button again to get a new warning."
     },
@@ -1871,26 +1788,6 @@
     },
     "press_write_failed": {
       "message": "Writing the command to the battery failed. Check the connection and try again."
-    }
-  },
-  "services": {
-    "set_wifi": {
-      "name": "Set Wi-Fi credentials",
-      "description": "Writes the Wi-Fi network name and password to the communication module of a Venus D, Venus A or Venus E v3. Advanced: needs Options > DEV registers > Show DEV registers. The firmware stores the credentials in an EEPROM area that overlaps another setting (a firmware bug), so a wrong or aborted write can leave the module with wrong credentials. Use it only when the battery is reachable another way (the app, a cable) to correct it. The password is never read back and never logged.",
-      "fields": {
-        "device_id": {
-          "name": "Battery",
-          "description": "The battery to write to. Can be left out when exactly one Venus D, A or E v3 is set up."
-        },
-        "ssid": {
-          "name": "SSID",
-          "description": "The network name: 1 to 31 printable ASCII characters, without a comma and without a double quote."
-        },
-        "password": {
-          "name": "Password",
-          "description": "Empty for an open network, otherwise 8 to 31 printable ASCII characters, without a comma and without a double quote."
-        }
-      }
     }
   }
 }

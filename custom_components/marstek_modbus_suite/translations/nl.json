@@ -74,7 +74,7 @@
           "polling": "Polling-intervallen",
           "limits": "Energievenster",
           "packs": "Batterijpakketten",
-          "dev": "DEV-registers",
+          "dev": "Ontwikkelaarsopties",
           "custom_fw": "Custom FW-registers"
         }
       },
@@ -106,10 +106,8 @@
         }
       },
       "dev": {
-        "title": "DEV-registers",
-        "description": "Schakelt extra diagnose-items in die anders verborgen zijn. Ze heten \"DEV [register] ([betekenis])\"; een vraagteken betekent dat de naam een vermoeden is.\n\nDaaronder vallen:\n\n- registers waarvan de betekenis niet vaststaat: de eenheid erachter heeft geen controleerbare firmware, of ze geven pas na een opdracht een waarde\n- spiegel- en dubbele registers, op de modellen die er hebben\n- de DEV-knoppen voor serviceopdrachten: standaard uitgeschakeld, en wat niet ongedaan te maken is vraagt een tweede druk\n- de service set_wifi (wifi-gegevens van de communicatiemodule)\n\nAlle DEV-entiteiten worden uitgeschakeld aangemaakt; schakel zelf in wat je wilt. Alleen voor gevorderde gebruikers en analyse. De integratie wordt opnieuw geladen na het omschakelen van \"DEV-registers tonen\"; \"Geen terugval op enkele leesacties\" werkt direct, zonder herladen.",
+        "title": "Ontwikkelaarsopties",
         "data": {
-          "dev_registers_unknown": "DEV-registers tonen",
           "no_single_read_fallback": "Geen terugval op enkele leesacties"
         },
         "data_description": {
@@ -1735,33 +1733,6 @@
       "pack_coding": {
         "name": "Pack-codering (batterijpack-herstel)"
       },
-      "dev_45027_bms_master_reboot": {
-        "name": "DEV 45027 BMS-master herstarten"
-      },
-      "dev_45028_bms_factory_reset": {
-        "name": "DEV 45028 BMS-fabrieksreset"
-      },
-      "dev_45002_inverter_disable": {
-        "name": "DEV 45002 Omvormer uit tot herstart"
-      },
-      "dev_45002_inverter_sleep_request": {
-        "name": "DEV 45002 Slaapaanvraag omvormer (korte stop)"
-      },
-      "dev_45020_pv_restart": {
-        "name": "DEV 45020 PV herstarten (referentie 50 W)"
-      },
-      "dev_45021_pv_off": {
-        "name": "DEV 45021 PV uit"
-      },
-      "dev_45021_pv_on": {
-        "name": "DEV 45021 PV aan"
-      },
-      "dev_45030_bms_set_master": {
-        "name": "DEV 45030 BMS-masterrol instellen"
-      },
-      "dev_45030_bms_clear_master": {
-        "name": "DEV 45030 BMS-masterrol wissen"
-      },
       "custom_fw_reset_dod": {
         "name": "Ontlaaddiepte resetten"
       },
@@ -1806,60 +1777,6 @@
     "confirm_pack_coding": {
       "message": "De pack-codering (batterijpack-herstel in de Marstek-app) wijst de BMS-packadressen opnieuw toe. Op de Venus D lukt dit alleen met precies twee packs; met één of meer dan twee eindigt het na ongeveer 10 seconden met een time-out. De status toont de DEV-sensor 32114. Er is nog niets verzonden. Druk binnen {seconds} seconden nogmaals op de knop om te starten."
     },
-    "confirm_dev_45027_bms_master_reboot": {
-      "message": "DEV-opdracht: herstart de master-BMS. Op een Venus D wist een pack dat pas tijdens bedrijf master werd daarbij ook zijn opgeslagen rol; op een Venus A schakelt het pack over naar een blijvende fabrieksmodus die de coördinatie van meerdere packs uitschakelt tot een BMS-fabrieksreset. Er is nog niets verzonden. Druk binnen {seconds} seconden nogmaals op de knop om het te verzenden."
-    },
-    "confirm_dev_45028_bms_factory_reset": {
-      "message": "DEV-opdracht: zet alle BMS-packs terug naar de fabrieksinstellingen. Er is nog niets verzonden. Druk binnen {seconds} seconden nogmaals op de knop om het te verzenden."
-    },
-    "confirm_dev_45028_bms_factory_reset_e3": {
-      "message": "DEV-opdracht: zet de beschermingsparameters van het BMS terug naar hun standaardwaarden en start het BMS opnieuw op; de batterij is daarbij ongeveer 1,5 seconden plus de opstarttijd losgekoppeld, ook onder belasting. De SOC-kalibratiegegevens en het batterijprofiel blijven behouden. Er is nog niets verzonden. Druk binnen {seconds} seconden nogmaals op de knop om het te verzenden."
-    },
-    "confirm_dev_45002_inverter_disable": {
-      "message": "DEV-opdracht: schakelt de omvormer uit. De AC-uitgang stopt en blijft uit tot de omvormer opnieuw wordt gestart (apparaat resetten of spanning verbreken). Er is nog niets verzonden. Druk binnen {seconds} seconden nogmaals op de knop om het te verzenden."
-    },
-    "confirm_dev_45002_inverter_sleep_request": {
-      "message": "DEV-opdracht: zet de slaapvlag van de omvormer. Op de Venus D en de Venus E v3 stopt de uitgang ongeveer 0 tot 5 seconden, tot de firmware de vlag weer wist, tenzij het BMS zelf slaap aanvraagt; de omvormer schrijft daarbij ook naar zijn EEPROM. Een herstart is niet nodig. Er is nog niets verzonden. Druk binnen {seconds} seconden nogmaals op de knop om het te verzenden."
-    },
-    "confirm_dev_45030_bms_set_master": {
-      "message": "DEV-opdracht: schrijft de BMS-masterrol naar elk aangesloten pack (broadcast) en zet het terug naar de fabrieksinstellingen. Bij meerdere packs worden ze allemaal master: de uitgangen blijven tot een herstart geblokkeerd en het conflict keert na elke herstart terug. Er is nog niets verzonden. Druk binnen {seconds} seconden nogmaals op de knop om het te verzenden."
-    },
-    "confirm_dev_45030_bms_clear_master": {
-      "message": "DEV-opdracht: verwijdert de BMS-masterrol van elk aangesloten pack (broadcast). Alle packs starten daarna zonder toewijzing en met uitgeschakelde uitgangen, de batterij laadt en ontlaadt dan niet totdat er weer een master is aangewezen. Er is nog niets verzonden. Druk binnen {seconds} seconden nogmaals op de knop om het te verzenden."
-    },
-    "set_wifi_disabled": {
-      "message": "De service set_wifi is voor deze batterij uitgeschakeld. Schakel eerst Opties > DEV-registers > DEV-registers tonen in. Er is niets geschreven."
-    },
-    "set_wifi_unsupported": {
-      "message": "De service set_wifi bestaat alleen voor de Venus D, de Venus A en de Venus E v3. Er is niets geschreven."
-    },
-    "set_wifi_paused": {
-      "message": "Het uitlezen van deze batterij is gepauzeerd, daarom wordt er niets geschreven. Hervat eerst het uitlezen."
-    },
-    "set_wifi_unknown_device": {
-      "message": "Het gekozen apparaat hoort niet bij de Marstek Modbus Suite. Er is niets geschreven."
-    },
-    "set_wifi_target_needed": {
-      "message": "Er is meer dan één batterij ingesteld. Kies de batterij die de wifi-gegevens krijgt. Er is niets geschreven."
-    },
-    "set_wifi_ssid_length": {
-      "message": "De SSID moet 1 tot {max} tekens lang zijn. Er is niets geschreven."
-    },
-    "set_wifi_ssid_chars": {
-      "message": "De SSID mag alleen afdrukbare ASCII-tekens bevatten, zonder komma en zonder dubbele aanhalingsteken. Er is niets geschreven."
-    },
-    "set_wifi_password_length": {
-      "message": "Het wachtwoord moet leeg (open netwerk) of {min} tot {max} tekens lang zijn. Er is niets geschreven."
-    },
-    "set_wifi_password_chars": {
-      "message": "Het wachtwoord mag alleen afdrukbare ASCII-tekens bevatten, zonder komma en zonder dubbele aanhalingsteken. Er is niets geschreven."
-    },
-    "set_wifi_write_failed_ssid": {
-      "message": "Het schrijven van de SSID is mislukt bij register {register}. Er is niets overgenomen: de communicatiemodule neemt nieuwe gegevens pas over als het wachtwoord is geschreven."
-    },
-    "set_wifi_write_failed_password": {
-      "message": "Het schrijven van het wachtwoord is mislukt bij register {register}. Gebeurde dat vóór het laatste register, dan is er niets overgenomen; is het laatste register zelf mislukt, dan is onduidelijk of de module de gegevens heeft overgenomen. Controleer de wifi-verbinding van de batterij, herhaal de aanroep en houd een andere toegang tot de batterij (app, kabel) bij de hand."
-    },
     "press_confirm_expired": {
       "message": "De bevestiging is verlopen of al gebruikt. Er is niets geschreven. Druk nogmaals op de knop om een nieuwe waarschuwing te krijgen."
     },
@@ -1871,26 +1788,6 @@
     },
     "press_write_failed": {
       "message": "Het schrijven van de opdracht naar de batterij is mislukt. Controleer de verbinding en probeer het opnieuw."
-    }
-  },
-  "services": {
-    "set_wifi": {
-      "name": "Wifi-gegevens instellen",
-      "description": "Schrijft de wifi-netwerknaam en het wachtwoord naar de communicatiemodule van een Venus D, Venus A of Venus E v3. Geavanceerd: vereist Opties > DEV-registers > DEV-registers tonen. De firmware slaat de gegevens op in een EEPROM-gebied dat overlapt met een andere instelling (een firmwarefout); een verkeerde of afgebroken schrijfactie kan de module met verkeerde gegevens achterlaten. Gebruik het alleen als de batterij op een andere manier (app, kabel) bereikbaar is om dat te corrigeren. Het wachtwoord wordt nooit teruggelezen en nooit gelogd.",
-      "fields": {
-        "device_id": {
-          "name": "Batterij",
-          "description": "De batterij waarnaar wordt geschreven. Mag worden weggelaten als precies één Venus D, A of E v3 is ingesteld."
-        },
-        "ssid": {
-          "name": "SSID",
-          "description": "De netwerknaam: 1 tot 31 afdrukbare ASCII-tekens, zonder komma en zonder dubbele aanhalingsteken."
-        },
-        "password": {
-          "name": "Wachtwoord",
-          "description": "Leeg voor een open netwerk, anders 8 tot 31 afdrukbare ASCII-tekens, zonder komma en zonder dubbele aanhalingsteken."
-        }
-      }
     }
   }
 }

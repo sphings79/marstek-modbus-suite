@@ -268,7 +268,6 @@ export const nl: Record<string, string> = {
   "maint.warning":
     "Deze opdrachten werken direct op het apparaat. Meerdere ervan kunnen niet ongedaan worden gemaakt — een fabrieksreset wist de wifi- en cloudinstellingen. Gebruik ze alleen als je weet wat ze doen.",
   "maint.buttons": "Opdrachten",
-  "maint.dev": "DEV-opdrachten",
   "maint.none":
     "Voor deze batterij is geen opdracht ingeschakeld. De knop-entiteiten zijn standaard uitgeschakeld; schakel de benodigde in op de apparaatpagina, dan verschijnen ze hier.",
   "maint.buttons_hint":
@@ -288,24 +287,6 @@ export const nl: Record<string, string> = {
     "{name}: geannuleerd, er is niets verzonden.",
   "maint.ask_message":
     "Deze opdracht wordt bij de eerste druk verzonden, zonder bevestigingsstap van de integratie. Nu verzenden?",
-
-  // ---- wifi ----
-  "wifi.title": "Wifi",
-  "wifi.warning":
-    "Schrijft nieuwe wifi-gegevens naar de communicatiemodule van de batterij. De firmware slaat het wachtwoord op in een EEPROM-gebied dat een andere instelling overlapt (een bekende firmwarefout), en een verkeerde of afgebroken schrijfactie kan verkeerde gegevens in de module achterlaten. Gebruik dit alleen zolang de batterij op een andere manier bereikbaar blijft — via de Marstek-app of een kabel — om dat te corrigeren. Het vereist de integratieoptie Opties → DEV-registers → DEV-registers tonen.",
-  "wifi.ssid": "SSID",
-  "wifi.password": "Wachtwoord",
-  "wifi.hint":
-    "SSID 1 tot 31 tekens; wachtwoord leeg voor een open netwerk of 8 tot 31 tekens. Alleen afdrukbare ASCII-tekens, zonder komma en dubbel aanhalingsteken. Het wachtwoord wordt niet opgeslagen en het veld wordt na elke poging geleegd.",
-  "wifi.send": "Gegevens verzenden",
-  "wifi.sent": "Gegevens verzonden. De communicatiemodule neemt ze nu over en maakt opnieuw verbinding.",
-  "wifi.err.ssid_length": "De SSID moet 1 tot {max} tekens lang zijn. Er is niets verzonden.",
-  "wifi.err.ssid_chars":
-    "De SSID mag alleen afdrukbare ASCII-tekens bevatten, zonder komma en zonder dubbel aanhalingsteken. Er is niets verzonden.",
-  "wifi.err.password_length":
-    "Het wachtwoord moet leeg (open netwerk) of {min} tot {max} tekens lang zijn. Er is niets verzonden.",
-  "wifi.err.password_chars":
-    "Het wachtwoord mag alleen afdrukbare ASCII-tekens bevatten, zonder komma en zonder dubbel aanhalingsteken. Er is niets verzonden.",
 
   // ---- instellingen ----
   "settings.title": "Instellingen",

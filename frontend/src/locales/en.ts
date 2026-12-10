@@ -271,7 +271,6 @@ export const en: Record<string, string> = {
   "maint.warning":
     "These commands act on the device directly. Several of them cannot be undone - a factory reset deletes the Wi-Fi and cloud settings. Use them only when you know what they do.",
   "maint.buttons": "Commands",
-  "maint.dev": "DEV commands",
   "maint.none":
     "No command is enabled for this battery. The command entities are disabled by default; enable the ones you need on the device page and they appear here.",
   "maint.buttons_hint":
@@ -293,22 +292,6 @@ export const en: Record<string, string> = {
     "This command is sent on the first press, without a confirmation step of the integration. Send it now?",
 
   // ---- Wi-Fi ----
-  "wifi.title": "Wi-Fi",
-  "wifi.warning":
-    "Writes new Wi-Fi credentials to the battery's communication module. The firmware stores the password in an EEPROM area that overlaps another setting (a known firmware bug), and a wrong or aborted write can leave the module with wrong credentials. Use this only while the battery stays reachable another way - the Marstek app or a cable - to correct it. It needs the integration option Options → DEV registers → Show DEV registers.",
-  "wifi.ssid": "SSID",
-  "wifi.password": "Password",
-  "wifi.hint":
-    "SSID 1 to 31 characters; password empty for an open network or 8 to 31 characters. Printable ASCII only, without comma and double quote. The password is not stored and the field is emptied after every attempt.",
-  "wifi.send": "Send credentials",
-  "wifi.sent": "Credentials sent. The communication module applies them now and reconnects.",
-  "wifi.err.ssid_length": "The SSID has to be 1 to {max} characters long. Nothing has been sent.",
-  "wifi.err.ssid_chars":
-    "The SSID may only contain printable ASCII characters, without a comma and without a double quote. Nothing has been sent.",
-  "wifi.err.password_length":
-    "The password has to be empty (open network) or {min} to {max} characters long. Nothing has been sent.",
-  "wifi.err.password_chars":
-    "The password may only contain printable ASCII characters, without a comma and without a double quote. Nothing has been sent.",
 
   // ---- settings ----
   "settings.title": "Settings",

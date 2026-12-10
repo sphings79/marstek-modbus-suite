@@ -263,7 +263,6 @@ export const de: Record<string, string> = {
   "maint.warning":
     "Diese Befehle wirken direkt auf das Gerät. Mehrere lassen sich nicht rückgängig machen – ein Werksreset löscht die WLAN- und Cloud-Einstellungen. Nur verwenden, wenn klar ist, was sie tun.",
   "maint.buttons": "Befehle",
-  "maint.dev": "DEV-Befehle",
   "maint.none":
     "Für diesen Speicher ist kein Befehl aktiviert. Die Befehls-Entitäten sind standardmäßig deaktiviert; die benötigten auf der Geräteseite aktivieren, dann erscheinen sie hier.",
   "maint.buttons_hint":
@@ -285,22 +284,6 @@ export const de: Record<string, string> = {
     "Dieser Befehl wird beim ersten Drücken gesendet, ohne Bestätigungsschritt der Integration. Jetzt senden?",
 
   // ---- WLAN ----
-  "wifi.title": "WLAN",
-  "wifi.warning":
-    "Schreibt neue WLAN-Zugangsdaten in das Kommunikationsmodul des Speichers. Die Firmware legt das Passwort in einem EEPROM-Bereich ab, der eine andere Einstellung überlappt (bekannter Firmware-Fehler). Ein falscher oder abgebrochener Schreibvorgang kann falsche Zugangsdaten im Modul hinterlassen. Nur verwenden, solange der Speicher auf anderem Weg erreichbar bleibt – über die Marstek-App oder ein Kabel –, um das zu korrigieren. Er braucht die Integrationsoption Optionen → DEV-Register → DEV-Register anzeigen.",
-  "wifi.ssid": "SSID",
-  "wifi.password": "Passwort",
-  "wifi.hint":
-    "SSID 1 bis 31 Zeichen; Passwort leer für ein offenes Netz oder 8 bis 31 Zeichen. Nur druckbare ASCII-Zeichen, ohne Komma und Anführungszeichen. Das Passwort wird nicht gespeichert, das Feld wird nach jedem Versuch geleert.",
-  "wifi.send": "Zugangsdaten senden",
-  "wifi.sent": "Zugangsdaten gesendet. Das Kommunikationsmodul übernimmt sie jetzt und verbindet sich neu.",
-  "wifi.err.ssid_length": "Die SSID muss 1 bis {max} Zeichen lang sein. Es wurde nichts gesendet.",
-  "wifi.err.ssid_chars":
-    "Die SSID darf nur druckbare ASCII-Zeichen enthalten, ohne Komma und ohne Anführungszeichen. Es wurde nichts gesendet.",
-  "wifi.err.password_length":
-    "Das Passwort muss leer (offenes Netz) oder {min} bis {max} Zeichen lang sein. Es wurde nichts gesendet.",
-  "wifi.err.password_chars":
-    "Das Passwort darf nur druckbare ASCII-Zeichen enthalten, ohne Komma und ohne Anführungszeichen. Es wurde nichts gesendet.",
 
   // ---- Einstellungen ----
   "settings.title": "Einstellungen",

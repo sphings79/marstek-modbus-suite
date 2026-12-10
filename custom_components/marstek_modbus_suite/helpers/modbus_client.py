@@ -51,22 +51,6 @@ CONNECT_BACKOFF_BASE_SEC = 1.0
 CONNECT_BACKOFF_MAX_SEC = 30.0
 
 
-# tmodbus logs every frame it sends and receives, as hex, to this logger at DEBUG
-# level. A write that carries a secret (the Wi-Fi password) must not show up in
-# that log, so the logger is muted for the duration of that one request.
-RAW_TRAFFIC_LOGGER_NAME = "tmodbus.raw_traffic"
-
-
-class _MuteFilter(logging.Filter):
-    """Drop every record of the logger it is attached to."""
-
-    def filter(self, record: logging.LogRecord) -> bool:
-        return False
-
-
-_MUTE_RAW_TRAFFIC = _MuteFilter()
-
-
 class MarstekModbusClient:
     """
     Wrapper for a tmodbus AsyncModbusClient with helper methods
@@ -1018,7 +1002,6 @@ class MarstekModbusClient:
         value: int,
         max_retries: int = 3,
         retry_delay: float = 0.2,
-        sensitive: bool = False,
     ) -> bool:
         """
         Write a single value to a Modbus holding register asynchronously with retries.
@@ -1028,21 +1011,10 @@ class MarstekModbusClient:
             value (int): Value to write.
             max_retries (int): Maximum number of write attempts.
             retry_delay (float): Delay in seconds between retries.
-            sensitive (bool): The value is a secret (a Wi-Fi password). It is
-                then left out of every log line, errors are reported by type
-                only, and tmodbus's raw frame log is muted for the request.
 
         Returns:
             bool: True if write was successful, False otherwise.
         """
-        # What a log line may say about the value, and about an error that
-        # might quote the request it belongs to.
-        shown = "<hidden>" if sensitive else value
-        raw_traffic_logger = logging.getLogger(RAW_TRAFFIC_LOGGER_NAME)
-
-        def detail(error: Exception):
-            return type(error).__name__ if sensitive else error
-
         # Input validation
         if not (0 <= register <= 0xFFFF):
             _LOGGER.error(
@@ -1060,7 +1032,7 @@ class MarstekModbusClient:
         if not (0 <= value <= 0xFFFF):
             _LOGGER.error(
                 "Invalid value for write: %s. Must be 0-65535.",
-                shown,
+                value,
             )
             return False
         value_to_send = value
@@ -1099,52 +1071,29 @@ class MarstekModbusClient:
                     # Logged from inside the lock, so the timestamp is the moment
                     # the frame goes out rather than the moment the write was
                     # queued behind whatever request is still running.
-                    if sensitive:
-                        _LOGGER.debug(
-                            "Writing to register %d (0x%04X), value hidden, attempt=%d",
-                            register,
-                            register,
-                            attempt + 1,
-                        )
-                    else:
-                        _LOGGER.debug(
-                            "Writing to register %d (0x%04X), value=%d (0x%04X), attempt=%d",
-                            register,
-                            register,
-                            value,
-                            value,
-                            attempt + 1,
-                        )
+                    _LOGGER.debug(
+                        "Writing to register %d (0x%04X), value=%d (0x%04X), attempt=%d",
+                        register,
+                        register,
+                        value,
+                        value,
+                        attempt + 1,
+                    )
 
                     try:
                         # Function code 6. tmodbus checks the echo itself and
                         # raises unless the device sent the address and value
                         # back unchanged, so a return here is a confirmed write.
-                        if sensitive:
-                            # Inside the request lock, so the mute covers this
-                            # frame and its echo and nothing else.
-                            raw_traffic_logger.addFilter(_MUTE_RAW_TRAFFIC)
-                        try:
-                            await self.client.write_single_register(register, value)
-                        finally:
-                            if sensitive:
-                                raw_traffic_logger.removeFilter(_MUTE_RAW_TRAFFIC)
+                        await self.client.write_single_register(register, value)
                     finally:
                         self._mark_request_finished(request_start)
 
-                if sensitive:
-                    _LOGGER.debug(
-                        "Write confirmed for register %d (0x%04X)",
-                        register,
-                        register,
-                    )
-                else:
-                    _LOGGER.debug(
-                        "Write confirmed for register %d (0x%04X), value=%d",
-                        register,
-                        register,
-                        value,
-                    )
+                _LOGGER.debug(
+                    "Write confirmed for register %d (0x%04X), value=%d",
+                    register,
+                    register,
+                    value,
+                )
                 return True
 
             except asyncio.CancelledError:
@@ -1159,7 +1108,7 @@ class MarstekModbusClient:
                     register,
                     register,
                     attempt + 1,
-                    detail(e),
+                    e,
                 )
             except ModbusResponseError as e:
                 _LOGGER.warning(
@@ -1167,7 +1116,7 @@ class MarstekModbusClient:
                     register,
                     register,
                     attempt + 1,
-                    detail(e),
+                    e,
                 )
             except (ModbusConnectionError, TModbusError) as e:
                 _LOGGER.warning(
@@ -1176,26 +1125,16 @@ class MarstekModbusClient:
                     register,
                     attempt + 1,
                     type(e).__name__,
-                    detail(e),
+                    e,
                 )
             except Exception as e:
-                if sensitive:
-                    # No traceback and no message: either could quote the request.
-                    _LOGGER.error(
-                        "Exception during Modbus write at register %d (0x%04X) on attempt %d: %s",
-                        register,
-                        register,
-                        attempt + 1,
-                        type(e).__name__,
-                    )
-                else:
-                    _LOGGER.exception(
-                        "Exception during Modbus write at register %d (0x%04X) on attempt %d: %s",
-                        register,
-                        register,
-                        attempt + 1,
-                        e,
-                    )
+                _LOGGER.exception(
+                    "Exception during Modbus write at register %d (0x%04X) on attempt %d: %s",
+                    register,
+                    register,
+                    attempt + 1,
+                    e,
+                )
 
             attempt += 1
             if attempt < max_retries:

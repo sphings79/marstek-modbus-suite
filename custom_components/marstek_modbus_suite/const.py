@@ -226,21 +226,14 @@ PACK_REGISTER_STRIDE = 100
 # battery and never show the setting.
 PACK_COUNT_VERSIONS = {"d", "a"}
 
-# The one stored flag behind the options step "DEV registers". Its name is a
-# leftover of the time when there were two switches; it stays so that existing
-# installations keep working.
-CONF_DEV_REGISTERS_UNKNOWN = "dev_registers_unknown"
-DEFAULT_DEV_REGISTERS = False
-
-# Developer option in the same options step: when a block read fails, do not
+# Developer option: when a block read fails, do not
 # retry its registers one by one. Meant for analysing the device's behaviour,
 # where the fallback would hide a block that the firmware refuses.
 CONF_NO_SINGLE_FALLBACK = "no_single_read_fallback"
 DEFAULT_NO_SINGLE_FALLBACK = False
 
 # Option step "Custom FW registers": the Modbus registers that only the custom
-# Venus D control firmware serves (48000-48008 and 20000-20009). Independent of
-# the DEV registers. The firmware is identified by register 30200.
+# Venus D control firmware serves (48000-48008 and 20000-20009). The firmware is identified by register 30200.
 CONF_CUSTOM_FW_REGISTERS = "custom_fw_registers"
 DEFAULT_CUSTOM_FW_REGISTERS = False
 CUSTOM_FW_VERSION_REGISTER = 30200
@@ -270,48 +263,21 @@ CUSTOM_FW_SELECT_STATE_SOURCES = {
 CUSTOM_FW_RECHECK_SECONDS = 300
 CUSTOM_FW_RECHECK_NEGATIVE_SECONDS = 60
 
-# Obsolete keys. They are only read to migrate an existing entry and are dropped
-# from the stored options afterwards:
-#   dev_registers            the single switch of 1.1.5-beta.1
-#   dev_registers_duplicate  the second switch of 3.1.0-beta.1/2 ("Show duplicates")
-CONF_DEV_REGISTERS_LEGACY = "dev_registers"
-_OBSOLETE_DEV_REGISTERS_DUPLICATE = "dev_registers_duplicate"
+# Options of the DEV registers and the Wi-Fi setup, removed in 4.1.0.
+_REMOVED_OPTIONS = (
+    "dev_registers",
+    "dev_registers_unknown",
+    "dev_registers_duplicate",
+)
 
 
-def dev_registers_enabled(options) -> bool:
-    """Whether the DEV registers are on for these stored options.
-
-    On if the current flag is on, or - for an entry written before the two
-    switches were merged - if either the old duplicates switch or the oldest
-    single switch is on. A key that is set wins over the older switch it
-    replaced, exactly as it did while there were two.
-    """
-    options = options or {}
-    legacy = bool(options.get(CONF_DEV_REGISTERS_LEGACY, DEFAULT_DEV_REGISTERS))
-    return bool(options.get(CONF_DEV_REGISTERS_UNKNOWN, legacy)) or bool(
-        options.get(_OBSOLETE_DEV_REGISTERS_DUPLICATE, legacy)
-    )
-
-
-def migrate_dev_registers_options(options):
-    """Return the options with the obsolete DEV keys folded in, or None.
-
-    None means nothing to do (already migrated, or never had a DEV key), so the
-    call is idempotent. Otherwise the returned dict carries the single flag and
-    neither obsolete key. The register definitions are loaded by that flag
-    alone, which is why an entry that only had the duplicates switch on must
-    end up with the flag on: its DEV entities keep their unique_ids.
-    """
+def strip_removed_options(options):
+    """Return the options without removed keys, or None if there are none."""
     options = dict(options or {})
-    if (
-        _OBSOLETE_DEV_REGISTERS_DUPLICATE not in options
-        and CONF_DEV_REGISTERS_LEGACY not in options
-    ):
+    if not any(key in options for key in _REMOVED_OPTIONS):
         return None
-    enabled = dev_registers_enabled(options)
-    options.pop(_OBSOLETE_DEV_REGISTERS_DUPLICATE, None)
-    options.pop(CONF_DEV_REGISTERS_LEGACY, None)
-    options[CONF_DEV_REGISTERS_UNKNOWN] = enabled
+    for key in _REMOVED_OPTIONS:
+        options.pop(key, None)
     return options
 
 

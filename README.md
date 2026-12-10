@@ -117,13 +117,9 @@ factory mode, if you enabled that entity) shows as a warning, and the Venus E v3
 grid release shows as a hint, not as a fault.
 
 At the bottom, collapsed by default, sits a **maintenance** section drawn as a danger zone. It lists
-every command button of the battery you have enabled (factory reset, pack coding, LED test, the
-service tests and, with the DEV option, the DEV commands). A command with the integration's
-two-step confirmation shows the warning first, with a countdown, and is only sent if you confirm
-within the window. Beside it, the **Wi-Fi** form sends new credentials to the communication module
-with the same checks as the service `marstek_modbus_suite.set_wifi`, but through the integration's own
-websocket command, so the password stays out of the recorder — see [docs/set-wifi.md](docs/set-wifi.md)
-for the warning that goes with it. The password is never stored by the panel.
+every command button of the battery you have enabled (factory reset, pack coding, LED test and the
+service tests). A command with the integration's two-step confirmation shows the warning first, with
+a countdown, and is only sent if you confirm within the window.
 
 ### Settings
 
@@ -224,11 +220,8 @@ Everything in this table is editable from the **Control** tab as well as from th
 |---|:---:|:---:|:---:|:---:|
 | Factory reset (with a confirmation step) | ✅ | ✅ | ✅ | ✅ |
 | LED test, inverter EEPROM test | ✅ | ✅ | ❌ | ✅ |
-| Wi-Fi setup service `set_wifi` | ✅ | ✅ | ❌ | ✅ |
-| DEV registers and DEV buttons (option **Show DEV registers**) | ✅ | ✅ | ❌ | ✅ |
 
-The maintenance section in the **System** tab lists the commands your battery has; the DEV ones and
-`set_wifi` need the option **Show DEV registers**.
+The maintenance section in the **System** tab lists the commands your battery has.
 
 ### Panel tabs
 
@@ -446,15 +439,11 @@ Home Assistant's own **Enable polling for updates**, under the entry's system op
 and is independent of this. If both are set, Home Assistant's wins, because it stops the scheduler
 before the integration is asked.
 
-### Registers that are not offered, and the Wi-Fi service
+### Registers that are not offered
 
 Some registers of the Venus D, A and E v3 are deliberately not turned into entities or buttons, because
 writing them can stop the output, bypass the protections or disable Modbus for good.
 [docs/not-offered-registers.md](docs/not-offered-registers.md) lists them with the reason for each.
-One of them has a service instead: `marstek_modbus_suite.set_wifi` writes the Wi-Fi credentials of the
-communication module on the Venus D, A and E v3. It is off unless **Options → DEV registers → Show
-DEV registers** is on, and a wrong or aborted write can leave the module with wrong credentials,
-so read [docs/set-wifi.md](docs/set-wifi.md) first.
 
 ---
 
@@ -485,7 +474,7 @@ From 9006 the user work mode select shows the mode the firmware really runs (reg
 mode and RS485 control are shown while they are active, but cannot be selected. It still writes
 register 43000.
 
-The option is off by default, independent of the DEV registers, and can only be switched on while
+The option is off by default, can only be switched on while
 register 30200 reads a custom build (9999, a tool build, does not count). On any other firmware
 nothing is read or written.
 

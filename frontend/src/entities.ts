@@ -237,8 +237,8 @@ export class DeviceReader {
    * Button entities of this device, as register keys. Every button the
    * integration created for the device and the user has enabled; disabled
    * entities are not in the registry list Home Assistant gives the frontend,
-   * so they never appear here. Buttons the integration no longer provides -
-   * the DEV set after the DEV option was turned off - stay in the registry
+   * so they never appear here. Buttons the integration no longer provides
+   * stay in the registry
    * as orphans and are left out too.
    */
   buttonKeys(): string[] {

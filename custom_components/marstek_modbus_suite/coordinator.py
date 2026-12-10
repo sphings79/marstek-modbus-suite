@@ -17,7 +17,7 @@ from homeassistant.util import dt as dt_util
 from .const import (DEFAULT_SCAN_INTERVALS, SUPPORTED_VERSIONS, DEFAULT_UNIT_ID,
                     LEGACY_DEVICE_VERSIONS,
                     DEFAULT_TIMEOUT, DEFAULT_MESSAGE_WAIT_MS, CONF_MESSAGE_WAIT_MS,
-                    dev_registers_enabled, CONF_NO_SINGLE_FALLBACK,
+                    CONF_NO_SINGLE_FALLBACK,
                     CONF_CUSTOM_FW_REGISTERS, DEFAULT_CUSTOM_FW_REGISTERS,
                     CUSTOM_FW_VERSION_REGISTER, is_custom_fw_version,
                     CUSTOM_FW_DEVICE_VERSIONS, CUSTOM_FW_RECHECK_SECONDS,
@@ -94,7 +94,6 @@ class MarstekCoordinator(DataUpdateCoordinator):
             self.pack_count = PACK_COUNT_AUTO
 
         # Also honours the obsolete keys of an entry that has not been migrated yet.
-        self.dev_enabled = dev_registers_enabled(_opts)
 
         # Custom FW registers (48000-48007): off by default, and only ever used
         # while the device identifies itself as that firmware.
@@ -109,9 +108,6 @@ class MarstekCoordinator(DataUpdateCoordinator):
         # Mapping from sensor key to entity type for logging and processing
         self._entity_types: dict[str, str] = {}
 
-        # Serialises the set_wifi service: two interleaved calls would mix the
-        # SSID and password buffers of the communication module.
-        self.wifi_write_lock = asyncio.Lock()
 
         # Store the config entry for potential future use
         self.config_entry = entry
@@ -132,7 +128,6 @@ class MarstekCoordinator(DataUpdateCoordinator):
         self.SWITCH_DEFINITIONS = []
         self.NUMBER_DEFINITIONS = []
         self.BUTTON_DEFINITIONS = []
-        self.DEV_BUTTON_DEFINITIONS = []
         self.EFFICIENCY_SENSOR_DEFINITIONS = []
         self.SOLAR_POWER_SENSOR_DEFINITIONS = []
         self.VERSION_SENSOR_DEFINITIONS = []
@@ -149,8 +144,6 @@ class MarstekCoordinator(DataUpdateCoordinator):
         self.BATTERY_POWER_SENSOR_DEFINITIONS = []
         self.MIRROR_SENSOR_DEFINITIONS = []
         self.PACK_AGGREGATE_SENSOR_DEFINITIONS = []
-        self.DEV_UNKNOWN_SENSOR_DEFINITIONS = []
-        self.DEV_DUPLICATE_SENSOR_DEFINITIONS = []
 
         # Combine all sensor definitions for polling
         self._all_definitions = []
@@ -1330,34 +1323,12 @@ class MarstekCoordinator(DataUpdateCoordinator):
             self.PACK_AGGREGATE_SENSOR_DEFINITIONS = data.get(
                 "PACK_AGGREGATE_SENSOR_DEFINITIONS", []
             )
-            # DEV registers (and DEV buttons): only loaded when the one DEV
-            # switch is on. The duplicates group is empty on every model today
-            # but is still loaded here, so a map that fills it works unchanged.
-            if self.dev_enabled:
-                self.DEV_UNKNOWN_SENSOR_DEFINITIONS = data.get(
-                    "DEV_UNKNOWN_SENSOR_DEFINITIONS", []
-                )
-                self.DEV_DUPLICATE_SENSOR_DEFINITIONS = data.get(
-                    "DEV_DUPLICATE_SENSOR_DEFINITIONS", []
-                )
-                self.DEV_BUTTON_DEFINITIONS = data.get("DEV_BUTTON_DEFINITIONS", [])
-            else:
-                self.DEV_UNKNOWN_SENSOR_DEFINITIONS = []
-                self.DEV_DUPLICATE_SENSOR_DEFINITIONS = []
-                self.DEV_BUTTON_DEFINITIONS = []
             self._custom_fw_keys = set()
             if self.custom_fw_enabled and str(used_version).strip().lower() in CUSTOM_FW_DEVICE_VERSIONS:
                 self._append_custom_fw_definitions(data)
             self._no_block_ranges = self._parse_no_block_ranges(
                 data.get("NO_BLOCK_READ_RANGES")
             )
-            if self.dev_enabled:
-                _LOGGER.info(
-                    "DEV registers on: %d unsettled, %d duplicates",
-                    len(self.DEV_UNKNOWN_SENSOR_DEFINITIONS),
-                    len(self.DEV_DUPLICATE_SENSOR_DEFINITIONS),
-                )
-
             # Combine into a single list for polling
             self._all_definitions = (
                 self.SENSOR_DEFINITIONS
@@ -1365,8 +1336,6 @@ class MarstekCoordinator(DataUpdateCoordinator):
                 + self.SELECT_DEFINITIONS
                 + self.NUMBER_DEFINITIONS
                 + self.SWITCH_DEFINITIONS
-                + self.DEV_UNKNOWN_SENSOR_DEFINITIONS
-                + self.DEV_DUPLICATE_SENSOR_DEFINITIONS
             )
             _LOGGER.debug("Loaded register definitions for version '%s' (%d entries)", used_version, len(self._all_definitions))
         except Exception as e:
@@ -1892,47 +1861,6 @@ class MarstekCoordinator(DataUpdateCoordinator):
                 entity_type,
                 key,
                 e
-            )
-            return False
-
-    async def async_write_secret_register(
-        self, register: int, value: int, max_retries: int = 3
-    ) -> bool:
-        """Write one register whose value is a secret, and never log the value.
-
-        For the Wi-Fi credentials of the communication module (service
-        set_wifi). The value is not logged here, not by the client and not by
-        tmodbus's raw frame log, and it is not kept in _last_write_values.
-        Only the register is named in a message. Returns True once the device
-        has echoed the write.
-        """
-        if not hasattr(self, "client") or self.client is None:
-            _LOGGER.error("Modbus client is not available when writing register %d", register)
-            return False
-
-        try:
-            return bool(
-                await asyncio.wait_for(
-                    self.client.async_write_register(
-                        register=register,
-                        value=value,
-                        max_retries=max_retries,
-                        sensitive=True,
-                    ),
-                    timeout=self._call_guard_timeout(
-                        max_retries=max_retries, retry_delay=0.2
-                    ),
-                )
-            )
-        except asyncio.TimeoutError:
-            _LOGGER.error(
-                "Timeout writing to register 0x%X - connection may be half-open", register
-            )
-            await self._async_recover_half_open(f"secret write at register {register}")
-            return False
-        except Exception as err:  # noqa: BLE001 - the text of err could quote the value
-            _LOGGER.error(
-                "Failed to write to register 0x%X: %s", register, type(err).__name__
             )
             return False
 
@@ -2578,9 +2506,6 @@ def get_registers(version: str):
     - BATTERY_POWER_SENSOR_DEFINITIONS
     - MIRROR_SENSOR_DEFINITIONS
     - PACK_AGGREGATE_SENSOR_DEFINITIONS
-    - DEV_UNKNOWN_SENSOR_DEFINITIONS
-    - DEV_DUPLICATE_SENSOR_DEFINITIONS
-    - DEV_BUTTON_DEFINITIONS
     - CUSTOM_FW_{SENSOR,BINARY_SENSOR,NUMBER,SWITCH,SELECT,BUTTON}_DEFINITIONS
     - NO_BLOCK_READ_RANGES (register ranges, not definitions)
 
@@ -2702,15 +2627,6 @@ def get_registers(version: str):
                     ),
                     "PACK_AGGREGATE_SENSOR_DEFINITIONS": _normalize_section(
                         data.get("PACK_AGGREGATE_SENSOR_DEFINITIONS")
-                    ),
-                    "DEV_UNKNOWN_SENSOR_DEFINITIONS": _normalize_section(
-                        data.get("DEV_UNKNOWN_SENSOR_DEFINITIONS")
-                    ),
-                    "DEV_DUPLICATE_SENSOR_DEFINITIONS": _normalize_section(
-                        data.get("DEV_DUPLICATE_SENSOR_DEFINITIONS")
-                    ),
-                    "DEV_BUTTON_DEFINITIONS": _normalize_section(
-                        data.get("DEV_BUTTON_DEFINITIONS")
                     ),
                     "CUSTOM_FW_SENSOR_DEFINITIONS": _normalize_section(
                         data.get("CUSTOM_FW_SENSOR_DEFINITIONS")

@@ -17,12 +17,11 @@ from .const import (
     DOMAIN,
     LEGACY_DEVICE_VERSIONS,
     RENAMED_KEYS,
-    migrate_dev_registers_options,
+    strip_removed_options,
 )
 from .coordinator import MarstekCoordinator
 from .panel import async_register_panel, async_remove_panel_if_unused
 from .restore import async_restore_entry
-from .services import async_register_services
 from .websocket import async_register_websocket_commands
 from .const import SUPPORTED_VERSIONS
 
@@ -59,7 +58,6 @@ async def async_setup(hass: HomeAssistant, config: dict) -> bool:
     Returns:
         True always.
     """
-    async_register_services(hass)
     async_register_websocket_commands(hass)
     return True
 
@@ -155,10 +153,8 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
                 ", ".join(SUPPORTED_VERSIONS),
             )
 
-    # The two DEV switches were merged into one. Fold the obsolete keys into the
-    # single flag before the coordinator reads the options; idempotent, and it
-    # changes no unique_id because the flag keeps the same entities loaded.
-    migrated = migrate_dev_registers_options(entry.options)
+    # The DEV registers are gone since 4.1.0; drop their stored switches.
+    migrated = strip_removed_options(entry.options)
     if migrated is not None:
         hass.config_entries.async_update_entry(entry, options=migrated)
 
@@ -170,6 +166,15 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         # Going on would create the entities under default ids and cut them off
         # from their history. The mark stays, so a reload tries again.
         raise ConfigEntryError(f"Could not restore from the snapshot: {err}") from err
+
+    # The DEV sensors and buttons were removed in 4.1.0; without this they stay
+    # in the registry as unavailable entities. After the restore, which can
+    # bring them back from a snapshot.
+    registry = er.async_get(hass)
+    prefix = f"{entry.entry_id}_dev_"
+    for registry_entry in er.async_entries_for_config_entry(registry, entry.entry_id):
+        if registry_entry.unique_id.startswith(prefix):
+            registry.async_remove(registry_entry.entity_id)
 
     # Create the coordinator for data management and attempt an initial
     # connection before forwarding platform setup so the client is ready.

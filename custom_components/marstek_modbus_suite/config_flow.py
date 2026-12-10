@@ -16,14 +16,12 @@ from .const import (
     CONF_CUSTOM_FW_REGISTERS,
     DEFAULT_CUSTOM_FW_REGISTERS,
     CUSTOM_FW_DEVICE_VERSIONS,
-    CONF_DEV_REGISTERS_UNKNOWN,
     CONF_NO_SINGLE_FALLBACK,
     DEFAULT_NO_SINGLE_FALLBACK,
     discovery_manual_label,
     CONF_DISCHARGE_FLOOR,
     DEFAULT_DISCHARGE_FLOOR,
     CONF_MESSAGE_WAIT_MS,
-    DEFAULT_DEV_REGISTERS,
     DEFAULT_DEVICE_NAME,
     DEFAULT_MESSAGE_WAIT_MS,
     DEFAULT_PORT,
@@ -32,8 +30,6 @@ from .const import (
     DEVICE_NAME_DEFAULTS,
     DEVICE_VERSION_LABELS,
     DOMAIN,
-    dev_registers_enabled,
-    migrate_dev_registers_options,
     min_scan_intervals,
     polling_doc_url,
     MAX_PACK_COUNT,
@@ -676,48 +672,29 @@ class MarstekOptionsFlow(config_entries.OptionsFlow):
         )
 
     async def async_step_dev(self, user_input=None):
-        """Switch the DEV registers on or off.
-
-        One switch for the extra diagnostic items that are hidden otherwise:
-        registers whose meaning is not settled, mirror/duplicate registers on the
-        models that have any, the DEV buttons for service commands, and the
-        service set_wifi. The sensors are named "DEV <register> (<guess>?)" and
-        sit in the diagnostic category. The register definitions are read at
-        startup, so the config entry is reloaded after a change.
-
-        The stored key keeps its old name (dev_registers_unknown) so that
-        existing installations keep working; the second switch and the
-        1.1.5-beta.1 switch are folded into it (see dev_registers_enabled).
-        """
+        """Developer options."""
         config = self._config_entry
         options = config.options or {}
-        current = dev_registers_enabled(options)
 
         if user_input is not None:
-            new = bool(user_input.get(CONF_DEV_REGISTERS_UNKNOWN, DEFAULT_DEV_REGISTERS))
-            # Rebuilt from migrate_dev_registers_options so that a dialog that is
-            # saved before the setup-time migration ran leaves no obsolete key.
-            merged = migrate_dev_registers_options(options) or dict(options)
-            merged[CONF_DEV_REGISTERS_UNKNOWN] = new
             # Read live by the coordinator on every block failure: no reload.
-            merged[CONF_NO_SINGLE_FALLBACK] = bool(
-                user_input.get(CONF_NO_SINGLE_FALLBACK, DEFAULT_NO_SINGLE_FALLBACK)
+            self.hass.config_entries.async_update_entry(
+                config,
+                options={
+                    **options,
+                    CONF_NO_SINGLE_FALLBACK: bool(
+                        user_input.get(
+                            CONF_NO_SINGLE_FALLBACK, DEFAULT_NO_SINGLE_FALLBACK
+                        )
+                    ),
+                },
             )
-            self.hass.config_entries.async_update_entry(config, options=merged)
-            if new != current:
-                # Definitions are only loaded at setup -> reload needed.
-                self.hass.async_create_task(
-                    self.hass.config_entries.async_reload(config.entry_id)
-                )
             return await self.async_step_menu()
 
         return self.async_show_form(
             step_id="dev",
             data_schema=vol.Schema(
                 {
-                    vol.Optional(
-                        CONF_DEV_REGISTERS_UNKNOWN, default=current
-                    ): bool,
                     vol.Optional(
                         CONF_NO_SINGLE_FALLBACK,
                         default=bool(

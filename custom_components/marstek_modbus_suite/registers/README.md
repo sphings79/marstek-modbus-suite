@@ -8,6 +8,10 @@ Add a section per model following the structure below.
 
 ---
 
+
+> Since 4.1.0 the DEV registers, the DEV buttons and the service `set_wifi` are removed. Notes below
+> that mention them describe earlier releases.
+
 ## Definition fields that change how a register is read or written
 
 Most fields of a definition (`register`, `data_type`, `scale`, `unit`, ...) are
@@ -17,11 +21,10 @@ easy to miss:
 | Field | Where | Effect |
 |-------|-------|--------|
 | `isolated: true` | any polled definition | Read in a request of its own, never as part of a block, and no block is bridged across it. For registers that do something when they are read. |
-| `NO_BLOCK_READ_RANGES` | top level of a map | List of `[first, last]` register ranges. A block read never starts in, ends in or spans one of them; a definition inside one is treated as `isolated`. Applies whether or not the definitions in the range are loaded (DEV groups off), so a gap between two wanted registers is never bridged into such a range. |
+| `NO_BLOCK_READ_RANGES` | top level of a map | List of `[first, last]` register ranges. A block read never starts in, ends in or spans one of them; a definition inside one is treated as `isolated`. Applies whether or not the definitions in the range are loaded, so a gap between two wanted registers is never bridged into such a range. |
 | `bit_descriptions` | sensor definitions | Bit number -> text. The state stays the raw number; the set bits are exposed as the attributes `active_bits` and `active_faults`. (The `BITFIELD_TEXT_SENSOR_DEFINITIONS` section does the same as a separate text sensor.) |
 | `states` | sensor definitions | Register value -> text. The text is the state; the number it was mapped from is exposed as the attribute `raw_value` (left out while there is no number). |
 | `confirm: true` | button definitions | Two-step press: the first press only raises the warning stored in the translations under `exceptions.confirm_<key>`, a second press within 15 s writes the command. `scripts/check_translations.py` checks that the warning exists in every language. |
-| `DEV_BUTTON_DEFINITIONS` | top level of a map | Buttons that are only created with the option "Show DEV registers". Named "DEV ..." like the DEV sensors. |
 
 ---
 
@@ -72,8 +75,8 @@ the subsection is right.
 | 37006 | Alternative for `cell_temperature_1` (34013). scale 0.1 °C, int16. Duplicate. |
 | 37012 | Alternative for `bms_version` (30204). uint16. Inferior. |
 | 37016 | Alternative for `ac_voltage` (36103). scale 0.1 V, uint16. Duplicate. |
-| 45603 | Inverter calibration value A: a CAN round trip to the micro, BCD counter delta (unit probably Wh), 0 to 9999. Kept as DEV sensor `dev_45603`; the read blocks the Modbus task for up to 200 ticks. |
-| 45604 | Inverter calibration value B, like 45603. DEV sensor `dev_45604`. |
+| 45603 | Inverter calibration value A: a CAN round trip to the micro, BCD counter delta (unit probably Wh), 0 to 9999. Not offered; the read blocks the Modbus task for up to 200 ticks. |
+| 45604 | Inverter calibration value B, like 45603. |
 | 45605 | Version of the Ethernet chip (direct SPI read, 74 in the V148 scan). **Integrated** as `ethernet_chip_version`, isolated. |
 | 47400 | Unknown. Value 43707 (0xAABB) in V148 scan. Alternating-nibble sentinel — same class as 0x9999, likely "not configured" / undefined. |
 
@@ -135,7 +138,7 @@ What changed in `e_v3.yaml`:
   the profile persistently), 45020–45024, 45027, 45029, 45030 (no effect), 45031 (unreliable
   reply), 46000 ([docs/not-offered-registers.md](../../../docs/not-offered-registers.md)). The
   service `set_wifi` for 41500–41631 works on the Venus E v3 as well, with the same limits
-  ([docs/set-wifi.md](../../../docs/set-wifi.md)).
+ .
 - **One fixed pack:** the BMS 115 only sends pack 1 (16 cells). There are no entities for packs 2
   to 7, no pack counter and no online mask (32109–32111 are the constants 1 / 1 / 1). There is no
   MPPT or PV stage and no class-2 unit either.
@@ -227,8 +230,8 @@ source, so they are documented rather than added as extra entities.
 
 | Register | Firmware name | Why not integrated |
 |----------|---------------|--------------------|
-| 30028 | `mppt_battery_side_voltage` | Battery-side voltage of the MPPT-type unit (0.1 V), not the PV strings. That unit has no firmware to check, so it is a DEV sensor (`dev_30028`) since 3.1.0-beta.3. |
-| 30029 | `mppt_battery_side_current` | Battery-side converter current of the MPPT-type unit (0.1 A, signed). DEV sensor `dev_30029`. |
+| 30028 | `mppt_battery_side_voltage` | Battery-side voltage of the MPPT-type unit (0.1 V), not the PV strings. That unit has no firmware to check, so it is not offered since 4.1.0. |
+| 30029 | `mppt_battery_side_current` | Battery-side converter current of the MPPT-type unit (0.1 A, signed). Not offered since 4.1.0. |
 | 32100 | `bms_battery_voltage` | BMS/CAN aggregate battery voltage (0.01 V). Alternative to `battery_voltage`. |
 | 32101 | `bms_battery_current` | BMS/CAN aggregate battery current (1 A). Coarser alternative to `battery_current`. |
 | 32102 | `bat_sample_power` | Battery power as float32. Alternative to `battery_power` (30001, int16 W). |
@@ -299,7 +302,7 @@ some are hazardous to expose as live entities):
 |----------|---------------|--------------|
 | 40000 | `burnin_cycle_test_start` | Starts the inverter's own battery charge/discharge cycle test (up to 2.5 kW on the Venus D, up to 1.35 kW on the Venus A; the derate flag stays set). It is not an RS485 unlock, as an earlier version of this table said. See [docs/not-offered-registers.md](../../../docs/not-offered-registers.md). |
 | 41100 | `rs485_slave_address` | Read as the sensor `modbus_address`. Not writable from the integration: changing it silently breaks Modbus communication. |
-| 41500–41631 | Wi-Fi SSID / password buffers | Not schedule arrays. 41500–41515 is the SSID and is read back as `wifi_ssid` (disabled by default) since 3.1.0-beta.3; 41600–41631 is the password, which always reads 0 and is not mapped. Both are written by the service `set_wifi` on the Venus D and A (see [docs/set-wifi.md](../../../docs/set-wifi.md)); the whole range is in `NO_BLOCK_READ_RANGES`. |
+| 41500–41631 | Wi-Fi SSID / password buffers | Not schedule arrays. 41500–41515 is the SSID and is read back as `wifi_ssid` (disabled by default) since 3.1.0-beta.3; 41600–41631 is the password, which always reads 0 and is not mapped. Both are written by the service `set_wifi` on the Venus D and A (until 4.0.0); the whole range is in `NO_BLOCK_READ_RANGES`. |
 
 ### 3.1.0-beta.3: firmware-checked register map
 
@@ -320,7 +323,7 @@ The whole map was checked against the control (147–151), inverter (115/116) an
   brief stop of about 0 to 5 s, no latch on the Venus D), 45027 and 45028. Deliberately not
   offered: 40000, 45000, 45003–45005, 45007–45010, 45020–45024, 45030, 45031, 46000 (all of them:
   [docs/not-offered-registers.md](../../../docs/not-offered-registers.md)). New service `set_wifi`
-  for 41500–41631 ([docs/set-wifi.md](../../../docs/set-wifi.md)).
+  for 41500–41631.
 - **DEV:** what remains has a counterpart without firmware (the MPPT-type unit, A/E2-type
   hardware) or is only valid after a command. Removed as duplicates: 30102–30105, 30109, 30110,
   30210, 37006, 37009, 37010. Removed as proven to carry nothing: 30106, 30213, 41600–41631,
@@ -357,7 +360,7 @@ BMS 1105. What changed in `a.yaml`:
   master role set / clear (confirm). Deliberately not offered: 40000, 45000, 45003–45010 except 45001/45002,
   45023/45024, 45029 (no effect on the A), 45031, 46000
   ([docs/not-offered-registers.md](../../../docs/not-offered-registers.md)). New service
-  `set_wifi` for 41500–41631 ([docs/set-wifi.md](../../../docs/set-wifi.md)).
+  `set_wifi` for 41500–41631.
 - **DEV:** what remains are the MPPT reply words 30030–30036 (valid after 45023 / 45024), the
   EEPROM test result 30213 and the aging results 45603 / 45604. Everything else was removed as a
   duplicate, as proven to carry nothing (MPPT frames 30214 / 38000–38014 have no sender on the A,
