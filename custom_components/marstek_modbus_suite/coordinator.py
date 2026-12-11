@@ -2274,7 +2274,12 @@ class MarstekCoordinator(DataUpdateCoordinator):
                     # but do not fail the whole coordinator cycle.
                     # Daily/monthly counters may legitimately reset and are excluded.
                     if sensor.get("state_class") == "total_increasing" and isinstance(value, (int, float)):
-                        allow_reset = "_daily_" in key or "_monthly_" in key
+                        allow_reset = (
+                            "_daily_" in key
+                            or "_monthly_" in key
+                            # The custom firmware counters end in the period.
+                            or key.endswith(("_day", "_month"))
+                        )
                         if not allow_reset:
                             previous_value = self.data.get(key) if isinstance(self.data, dict) else None
                             if isinstance(previous_value, (int, float)):

@@ -5,6 +5,14 @@ Entries before 3.0.0-beta.12 are in the
 
 ---
 
+## 4.1.0-beta.3
+
+### Fixed
+
+- The day and month counters of the custom firmware (PV energy, grid import and export) take their
+  reset to zero again. It was rejected as a suspicious regression, so they kept the old value and
+  wrote a warning on every poll.
+
 ## 4.1.0-beta.2
 
 > [!WARNING]
