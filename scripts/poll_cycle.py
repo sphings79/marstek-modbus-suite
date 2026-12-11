@@ -56,7 +56,7 @@ MODELS = ("a", "d", "e_v3", "e_v12")
 GROUPS = ("high", "low", "ultra")
 
 # coordinator._build_contiguous_read_groups stops a block here.
-MAX_BLOCK_SPAN = 125
+MAX_BLOCK_SPAN = 122
 # The pacing the integration puts between requests (CONF_MESSAGE_WAIT_MS).
 DEFAULT_WAIT_MS = 80
 

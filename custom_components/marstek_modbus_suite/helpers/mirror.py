@@ -14,10 +14,9 @@ from pathlib import Path
 
 import yaml
 
-MIRROR_MAP_FILE = Path(__file__).resolve().parent.parent / "registers" / "d_mirror.yaml"
+from ..const import MAX_READ_WORDS
 
-# Largest FC03 request.
-MAX_WORDS = 125
+MIRROR_MAP_FILE = Path(__file__).resolve().parent.parent / "registers" / "d_mirror.yaml"
 
 
 def is_mirror_version(version) -> bool:
@@ -58,7 +57,7 @@ class MirrorMap:
 
         Returns (start address, word count, [(item, offset in request, words)]).
         Every item has to be in `entries`. A block is read from its start up to
-        the last wanted value, in requests of at most MAX_WORDS that never cut
+        the last wanted value, in requests of at most MAX_READ_WORDS that never cut
         a value in two; a request nothing is wanted from is left out.
         """
         per_block: dict[str, list[tuple[object, int, int]]] = {}
@@ -77,7 +76,7 @@ class MirrorMap:
             for offset, words in spans:
                 if offset >= last:
                     break
-                if offset + words - begin > MAX_WORDS:
+                if offset + words - begin > MAX_READ_WORDS:
                     chunks.append((begin, end))
                     begin = offset
                 end = offset + words

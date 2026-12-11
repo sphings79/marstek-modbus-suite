@@ -16,7 +16,7 @@ from typing import Optional
 
 import logging
 
-from ..const import DEFAULT_MESSAGE_WAIT_MS, DEFAULT_TIMEOUT, DEFAULT_UNIT_ID
+from ..const import MAX_READ_WORDS, DEFAULT_MESSAGE_WAIT_MS, DEFAULT_TIMEOUT, DEFAULT_UNIT_ID
 from .exception_frame import create_exception_frame_tcp_client
 
 _LOGGER = logging.getLogger(__name__)
@@ -658,10 +658,11 @@ class MarstekModbusClient:
             )
             return None
 
-        if not (1 <= count <= 125):
+        if not (1 <= count <= MAX_READ_WORDS):
             _LOGGER.error(
-                "Invalid register count: %d. Must be between 1 and 125.",
+                "Invalid register count: %d. Must be between 1 and %d.",
                 count,
+                MAX_READ_WORDS,
             )
             return None
 

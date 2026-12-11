@@ -5,6 +5,11 @@ DOMAIN = "marstek_modbus_suite"
 MANUFACTURER = "Marstek"
 MODEL = "Venus"
 
+# Most registers one FC03 request may ask for. The protocol allows 125, but the
+# Venus D control firmware copies its reply with an 8 bit index and hangs from
+# 123 on (fixed only in the custom build 9013).
+MAX_READ_WORDS = 122
+
 # Default network configuration for Modbus connection
 DEFAULT_PORT = 502
 DEFAULT_MESSAGE_WAIT_MS = 80  # Default wait time for Modbus messages in milliseconds

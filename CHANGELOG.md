@@ -5,6 +5,13 @@ Entries before 3.0.0-beta.12 are in the
 
 ---
 
+## 4.1.0-beta.4
+
+### Fixed
+
+- No read asks for more than 122 registers. The control firmware of the Venus D stops answering
+  after a request for 123 or more, and the mirror block was read in requests of up to 125.
+
 ## 4.1.0-beta.3
 
 ### Fixed

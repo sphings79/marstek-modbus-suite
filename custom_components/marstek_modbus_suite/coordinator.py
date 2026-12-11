@@ -14,7 +14,7 @@ from homeassistant.helpers.entity import Entity
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator
 from homeassistant.util import dt as dt_util
 
-from .const import (DEFAULT_SCAN_INTERVALS, SUPPORTED_VERSIONS, DEFAULT_UNIT_ID,
+from .const import (MAX_READ_WORDS, DEFAULT_SCAN_INTERVALS, SUPPORTED_VERSIONS, DEFAULT_UNIT_ID,
                     LEGACY_DEVICE_VERSIONS,
                     DEFAULT_TIMEOUT, DEFAULT_MESSAGE_WAIT_MS, CONF_MESSAGE_WAIT_MS,
                     CONF_NO_SINGLE_FALLBACK,
@@ -880,7 +880,7 @@ class MarstekCoordinator(DataUpdateCoordinator):
             if (
                 current_end is not None
                 and bridgeable
-                and sensor_end - current_group[0]["register"] < 125
+                and sensor_end - current_group[0]["register"] < MAX_READ_WORDS
                 and not self._touches_no_block_range(current_group[0]["register"], sensor_end)
             ):
                 current_group.append(sensor)
