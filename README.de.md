@@ -469,7 +469,7 @@ Build was eingeführt hat:
 Ab Control-Firmware 902 (Beta 9012) liegen die gelesenen Register zusätzlich als Spiegelblock bei
 20100, 20200 und 20600. Die Integration liest dann jede Polling-Gruppe in einer Anfrage; Schreiben
 und die Custom-Register bleiben, wo sie sind. Das Layout steht in `registers/d_mirror.yaml`, erzeugt
-von `scripts/generate_mirror_map.py`.
+von `scripts/generate_mirror_map.py`. Der Diagnose-Sensor „Lesequelle“ zeigt, ob der Spiegel oder die Originalregister gelesen werden.
 
 | Ab Version | Register | Entitäten |
 |---|---|---|

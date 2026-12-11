@@ -5,6 +5,21 @@ Entries before 3.0.0-beta.12 are in the
 
 ---
 
+## 4.1.0-beta.6
+
+### Added
+
+- Venus D with the custom registers on: the diagnostic sensor "Read source" (`custom_fw_read_source`)
+  shows where the polled values come from: `mirror` (mirror blocks), `mirror_fallback` (the firmware
+  offers them but a read failed or was refused, so the original registers are read) or `stock`
+  (original registers). Its attributes carry the firmware version and the number of mirrored
+  registers.
+- Venus D and A, pack count option on automatic: after the first poll cycle of every start or reload,
+  the entities of the packs above the count the BMS reports (register 32109) are disabled, and the
+  ones this integration disabled before are enabled again when more packs show up (Home Assistant
+  reloads the entry a few seconds later). Entities you disabled yourself are never touched. A
+  reading of 0 or above 7 changes nothing. With a fixed pack count the option decides as before.
+
 ## 4.1.0-beta.5
 
 ### Changed

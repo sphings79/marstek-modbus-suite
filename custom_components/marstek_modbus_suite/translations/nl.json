@@ -1365,6 +1365,14 @@
           "device_error": "Afgebroken: apparaatfout",
           "grid_lost": "Afgebroken: net weg"
         }
+      },
+      "custom_fw_read_source": {
+        "name": "Leesbron",
+        "state": {
+          "mirror": "Spiegelblokken",
+          "mirror_fallback": "Spiegel niet beschikbaar, originele registers",
+          "stock": "Originele registers"
+        }
       }
     },
     "binary_sensor": {

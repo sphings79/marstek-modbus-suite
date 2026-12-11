@@ -9,7 +9,7 @@ import logging
 from datetime import datetime, timedelta
 
 from homeassistant.config_entries import ConfigEntry
-from homeassistant.components.sensor import SensorEntity
+from homeassistant.components.sensor import SensorDeviceClass, SensorEntity
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity import Entity, EntityCategory
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
@@ -58,6 +58,11 @@ async def async_setup_entry(
     )
     for entity_cls, definitions in sensor_groups:
         entities.extend(entity_cls(coordinator, definition) for definition in definitions)
+
+    # Only where the mirror map is loaded: the Venus D with the custom registers
+    # switched on. It reads "stock" until the firmware is confirmed.
+    if getattr(coordinator, "_mirror", None) is not None:
+        entities.append(MarstekReadSourceSensor(coordinator))
 
     # Add all entities to Home Assistant
     async_add_entities(entities)
@@ -1431,3 +1436,45 @@ class MarstekVersionSensor(MarstekCalculatedSensor):
             return f"V{ems_str}.{vms}.{mppt}.{bms}"
         _LOGGER.warning("%s unknown version mode '%s'", self._key, mode)
         return None
+
+
+class MarstekReadSourceSensor(CoordinatorEntity, SensorEntity):
+    """Which registers the polled values are read from: mirror blocks or originals."""
+
+    _attr_has_entity_name = True
+    _attr_translation_key = "custom_fw_read_source"
+    _attr_device_class = SensorDeviceClass.ENUM
+    _attr_options = ["mirror", "mirror_fallback", "stock"]
+    _attr_entity_category = EntityCategory.DIAGNOSTIC
+    _attr_icon = "mdi:source-branch"
+
+    def __init__(self, coordinator: MarstekCoordinator) -> None:
+        super().__init__(coordinator)
+        self._key = "custom_fw_read_source"
+        self._attr_unique_id = f"{coordinator.config_entry.entry_id}_{self._key}"
+
+    @property
+    def device_info(self) -> dict:
+        return {
+            "identifiers": {(DOMAIN, self.coordinator.config_entry.entry_id)},
+            "name": self.coordinator.config_entry.title,
+            "manufacturer": MANUFACTURER,
+            "model": MODEL,
+            "entry_type": "service",
+        }
+
+    @property
+    def available(self) -> bool:
+        return bool(self.coordinator.readings_available)
+
+    @property
+    def native_value(self) -> str:
+        return self.coordinator.read_source
+
+    @property
+    def extra_state_attributes(self) -> dict:
+        mirror = getattr(self.coordinator, "_mirror", None)
+        return {
+            "custom_fw_version": self.coordinator.custom_fw_version,
+            "mirrored_registers": len(mirror.entries) if mirror is not None else 0,
+        }

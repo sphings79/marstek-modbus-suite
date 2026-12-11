@@ -12,6 +12,7 @@ from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.exceptions import ConfigEntryError
 from homeassistant.helpers import entity_registry as er
+from homeassistant.helpers.storage import Store
 
 from .const import (
     DOMAIN,
@@ -318,4 +319,5 @@ async def async_remove_entry(hass: HomeAssistant, entry: ConfigEntry) -> None:
     every reload and every options change, and the panel has to survive those.
     """
     hass.data.get(DOMAIN, {}).pop(entry.entry_id, None)
+    await Store(hass, 1, f"{DOMAIN}.pack_hidden.{entry.entry_id}").async_remove()
     async_remove_panel_if_unused(hass)

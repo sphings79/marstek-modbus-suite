@@ -1365,6 +1365,14 @@
           "device_error": "Aborted: device error",
           "grid_lost": "Aborted: grid lost"
         }
+      },
+      "custom_fw_read_source": {
+        "name": "Read source",
+        "state": {
+          "mirror": "Mirror blocks",
+          "mirror_fallback": "Mirror unavailable, original registers",
+          "stock": "Original registers"
+        }
       }
     },
     "binary_sensor": {

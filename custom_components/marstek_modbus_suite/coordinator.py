@@ -10,7 +10,9 @@ from time import monotonic, perf_counter
 
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
+from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.entity import Entity
+from homeassistant.helpers.storage import Store
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator
 from homeassistant.util import dt as dt_util
 
@@ -26,7 +28,7 @@ from .const import (MAX_READ_WORDS, DEFAULT_SCAN_INTERVALS, SUPPORTED_VERSIONS, 
                     CONF_DISCHARGE_FLOOR, DEFAULT_DISCHARGE_FLOOR,
                     DOMAIN,
                     min_scan_intervals,
-                    CONF_PACK_COUNT, PACK_COUNT_AUTO, MAX_PACK_COUNT,
+                    CONF_PACK_COUNT, PACK_COUNT_AUTO, MAX_PACK_COUNT, PACK_COUNT_VERSIONS,
                     PACK_REGISTER_BASE, PACK_REGISTER_STRIDE,
                     RS485_CONTROL_MODE_KEY, ISSUE_RS485_CONTROL_MODE_RESET,
                     USER_WORK_MODE_KEY, CONF_RS485_CONTROL_OWNED,
@@ -36,6 +38,7 @@ from .const import (MAX_READ_WORDS, DEFAULT_SCAN_INTERVALS, SUPPORTED_VERSIONS, 
                     GAP_MEMORY_FIRMWARE_KEY)
 
 from .helpers.mirror import MirrorMap, is_mirror_version
+from .helpers.packs import pack_index_by_key, plan_pack_visibility
 from .helpers.modbus_client import MarstekModbusClient
 from pathlib import Path
 
@@ -1240,9 +1243,74 @@ class MarstekCoordinator(DataUpdateCoordinator):
         """
         self._first_refresh_task = self.config_entry.async_create_background_task(
             self.hass,
-            self.async_refresh(),
+            self._async_first_refresh_and_packs(),
             name=f"marstek_modbus_suite first refresh {self.host}:{self.port}",
         )
+
+    async def _async_first_refresh_and_packs(self) -> None:
+        """First poll cycle, then the pack entities follow the pack count."""
+        await self.async_refresh()
+        try:
+            await self._async_sync_pack_entities()
+        except Exception as err:  # noqa: BLE001 - visibility is a convenience
+            _LOGGER.warning("Could not adjust the pack entities: %s", err)
+
+    async def _async_sync_pack_entities(self) -> None:
+        """Disable the entities of absent packs, enable those of present ones.
+
+        Once per setup, from the pack count the BMS reports (32109). Only with
+        the pack count option on automatic, and only for a plausible reading.
+        """
+        version = str((self.config_entry.data or {}).get("device_version") or "").strip().lower()
+        if self.pack_count != PACK_COUNT_AUTO or version not in PACK_COUNT_VERSIONS:
+            return
+        count = self.data.get("bms_pack_count") if isinstance(self.data, dict) else None
+        if not isinstance(count, (int, float)) or not 1 <= int(count) <= MAX_PACK_COUNT:
+            _LOGGER.debug("Pack entities left as they are: pack count reads %s", count)
+            return
+        count = int(count)
+
+        store = Store(self.hass, 1, f"{DOMAIN}.pack_hidden.{self.config_entry.entry_id}")
+        hidden = set((await store.async_load()) or [])
+        definitions = [
+            definition
+            for name in dir(self)
+            if name.endswith("_DEFINITIONS")
+            for definition in (getattr(self, name, None) or [])
+            if isinstance(definition, dict)
+        ]
+        pack_keys = pack_index_by_key(definitions)
+        registry = er.async_get(self.hass)
+        prefix = f"{self.config_entry.entry_id}_"
+        entries = {
+            entry.unique_id[len(prefix):]: entry
+            for entry in er.async_entries_for_config_entry(registry, self.config_entry.entry_id)
+            if entry.unique_id.startswith(prefix)
+        }
+        to_disable, to_enable = plan_pack_visibility(
+            pack_keys,
+            count,
+            {key: entry.disabled_by for key, entry in entries.items()},
+            hidden,
+        )
+        for key in to_disable:
+            registry.async_update_entity(
+                entries[key].entity_id, disabled_by=er.RegistryEntryDisabler.INTEGRATION
+            )
+        # Home Assistant reloads the entry on its own, some seconds after an
+        # entity got enabled.
+        for key in to_enable:
+            registry.async_update_entity(entries[key].entity_id, disabled_by=None)
+        new_hidden = (hidden | to_disable) - to_enable
+        if new_hidden != hidden:
+            await store.async_save(sorted(new_hidden))
+        if to_disable or to_enable:
+            _LOGGER.info(
+                "Pack count %d: disabled %d, enabled %d pack entities",
+                count,
+                len(to_disable),
+                len(to_enable),
+            )
 
     async def async_cancel_first_refresh(self) -> None:
         """Stop a first cycle that is still running.
@@ -1768,6 +1836,23 @@ class MarstekCoordinator(DataUpdateCoordinator):
             and is_mirror_version(self.custom_fw_version)
             and self._mirror_refused_generation != self.client._connect_generation
         )
+
+    @property
+    def read_source(self) -> str:
+        """Where the polled values come from right now.
+
+        "mirror": the mirror blocks of the custom firmware. "mirror_fallback":
+        the firmware offers them but a read failed or was refused, so the
+        original registers are read. "stock": no mirror in use (stock firmware,
+        a custom build older than 902, or the custom registers switched off).
+        """
+        if self._mirror is None or not self.custom_fw_verified:
+            return "stock"
+        if not is_mirror_version(self.custom_fw_version):
+            return "stock"
+        if self._mirror_failing or not self.mirror_active:
+            return "mirror_fallback"
+        return "mirror"
 
     def _mirror_key(self, definition: dict) -> tuple[int, int] | None:
         """The mirror map key of a definition, or None if it is not mirrored."""

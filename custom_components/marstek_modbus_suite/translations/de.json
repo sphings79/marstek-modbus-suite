@@ -1365,6 +1365,14 @@
           "device_error": "Abbruch: Gerätefehler",
           "grid_lost": "Abbruch: Netz weg"
         }
+      },
+      "custom_fw_read_source": {
+        "name": "Lesequelle",
+        "state": {
+          "mirror": "Spiegelblöcke",
+          "mirror_fallback": "Spiegel nicht erreichbar, Originalregister",
+          "stock": "Originalregister"
+        }
       }
     },
     "binary_sensor": {
