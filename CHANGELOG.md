@@ -5,6 +5,13 @@ Entries before 3.0.0-beta.12 are in the
 
 ---
 
+## 4.1.0-beta.5
+
+### Changed
+
+- With the custom firmware confirmed (register 30200), the high priority interval can be set down to
+  1 s (stock firmware: 3 s).
+
 ## 4.1.0-beta.4
 
 ### Fixed

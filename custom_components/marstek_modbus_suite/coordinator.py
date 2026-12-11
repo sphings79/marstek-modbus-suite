@@ -305,6 +305,8 @@ class MarstekCoordinator(DataUpdateCoordinator):
 
     def _update_scan_intervals(self, options: dict):
         """Update scan intervals from config options and compute update_interval (lowest interval always used)."""
+        # Kept so the floors can be applied again once the firmware is known.
+        self._scan_options = dict(options)
         old_intervals = getattr(self, "scan_intervals", {}).copy() if hasattr(self, "scan_intervals") else {}
         self.scan_intervals = DEFAULT_SCAN_INTERVALS.copy()
 
@@ -326,7 +328,7 @@ class MarstekCoordinator(DataUpdateCoordinator):
                 # value. Lifting it here rather than rewriting the stored option
                 # leaves the user's setting alone if the floor ever changes.
                 version = (self.config_entry.data or {}).get("device_version")
-                floor = min_scan_intervals(version).get(key, 1)
+                floor = min_scan_intervals(version, self.custom_fw_verified).get(key, 1)
                 if wanted < floor:
                     _LOGGER.info(
                         "Scan interval for %s is %ds, below what a poll cycle takes; using %ds",
@@ -1474,7 +1476,11 @@ class MarstekCoordinator(DataUpdateCoordinator):
                     version,
                 )
             self._custom_fw_checked = (self.client._connect_generation, monotonic())
+        changed = verified != self.custom_fw_verified
         self.custom_fw_verified = verified
+        # No answer says nothing about the firmware, so the pace stays.
+        if changed and version is not None:
+            self._update_scan_intervals(self._scan_options)
         return verified
 
     async def async_set_device_clock(self, key: str) -> bool:
@@ -2164,7 +2170,9 @@ class MarstekCoordinator(DataUpdateCoordinator):
             last_attempt = self._last_attempt_times.get(key)
             elapsed = (now - last_attempt).total_seconds() if last_attempt else None
 
-            if elapsed is not None and elapsed < effective_interval:
+            # The tick is scheduled with some jitter; without the margin a
+            # 1 s group would be skipped on every other tick.
+            if elapsed is not None and elapsed < effective_interval - 0.2:
                 _LOGGER.debug(
                     "Skipping %s '%s', last attempt %.1fs ago (effective interval %ds, failures=%d)",
                     entity_type,

@@ -82,7 +82,7 @@ DEVICE_VERSION_SELECTOR = selector.SelectSelector(
 )
 
 
-def _polling_schema(version):
+def _polling_schema(version, custom_fw=False):
     """Seconds pickers for one device version, floored at what its map can keep up with.
 
     Number boxes rather than free fields: the minimum is then visible in the
@@ -90,7 +90,7 @@ def _polling_schema(version):
     something else on save. The floors come from the register count of that
     model - see MIN_SCAN_INTERVALS.
     """
-    floors = min_scan_intervals(version)
+    floors = min_scan_intervals(version, custom_fw)
 
     def box(key):
         return vol.All(
@@ -599,7 +599,9 @@ class MarstekOptionsFlow(config_entries.OptionsFlow):
         # An entry configured before the floors existed can carry a value the
         # number box would now refuse. Raise what the form offers, so the dialog
         # opens on something it will accept instead of on a rejected field.
-        floors = min_scan_intervals(config.data.get(CONF_DEVICE_VERSION))
+        running = self.hass.data.get(DOMAIN, {}).get(config.entry_id)
+        custom_fw = bool(running and running.custom_fw_verified)
+        floors = min_scan_intervals(config.data.get(CONF_DEVICE_VERSION), custom_fw)
         defaults = {
             key: max(int(value), floors.get(key, 1))
             for key, value in defaults.items()
@@ -630,7 +632,8 @@ class MarstekOptionsFlow(config_entries.OptionsFlow):
         return self.async_show_form(
             step_id="polling",
             data_schema=self.add_suggested_values_to_schema(
-                _polling_schema(config.data.get(CONF_DEVICE_VERSION)), defaults
+                _polling_schema(config.data.get(CONF_DEVICE_VERSION), custom_fw),
+                defaults,
             ),
             errors=errors,
             description_placeholders={

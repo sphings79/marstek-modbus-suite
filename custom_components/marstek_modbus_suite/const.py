@@ -145,9 +145,20 @@ def polling_doc_url(language):
 DEFAULT_MIN_SCAN_INTERVALS = {"high": 5, "low": 12, "ultra": 60}
 
 
-def min_scan_intervals(version):
+# Floor of the fast group once the custom control firmware has been confirmed:
+# its mirror block, or a caching proxy in front of it, answers a fast tick in one
+# or two requests.
+CUSTOM_FW_MIN_HIGH_INTERVAL = 1
+
+
+def min_scan_intervals(version, custom_fw=False):
     """The floors for one device version, falling back to the cautious pair."""
-    return MIN_SCAN_INTERVALS.get(str(version or "").strip(), DEFAULT_MIN_SCAN_INTERVALS)
+    floors = MIN_SCAN_INTERVALS.get(
+        str(version or "").strip(), DEFAULT_MIN_SCAN_INTERVALS
+    )
+    if custom_fw:
+        floors = {**floors, "high": CUSTOM_FW_MIN_HIGH_INTERVAL}
+    return floors
 
 # The way out of the discovery list, in the languages the integration ships.
 #
