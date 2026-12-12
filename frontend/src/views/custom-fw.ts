@@ -205,7 +205,7 @@ export class MkViewCustomFw extends MkView {
       <div class="panel">
         <div class="head"><div class="label">${this.t("customfw.clock")}</div></div>
         ${at && !Number.isNaN(at.getTime())
-          ? this.row(r.label("custom_fw_device_clock"), at.toLocaleString())
+          ? this.row(r.label("custom_fw_device_clock"), at.toLocaleString(undefined, { hourCycle: this.fmt.amPm ? "h12" : "h23" }))
           : nothing}
         ${r.entityId(button)
           ? html`<button

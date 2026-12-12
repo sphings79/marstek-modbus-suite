@@ -2530,7 +2530,7 @@
     `}clockCard(){const e=this.reader,t=e.entityId("custom_fw_device_clock")?e.str("custom_fw_device_clock"):null,s=t?new Date(t):null,a="custom_fw_set_clock";return!t&&!e.entityId(a)?c:o`
       <div class="panel">
         <div class="head"><div class="label">${this.t("customfw.clock")}</div></div>
-        ${s&&!Number.isNaN(s.getTime())?this.row(e.label("custom_fw_device_clock"),s.toLocaleString()):c}
+        ${s&&!Number.isNaN(s.getTime())?this.row(e.label("custom_fw_device_clock"),s.toLocaleString(void 0,{hourCycle:this.fmt.amPm?"h12":"h23"})):c}
         ${e.entityId(a)?o`<button
               class="action"
               ?disabled=${!this.controls.isAdmin||!e.writable(a)}

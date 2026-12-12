@@ -20,6 +20,10 @@ Entries before 3.0.0-beta.12 are in the
   reloads the entry a few seconds later). Entities you disabled yourself are never touched. A
   reading of 0 or above 7 changes nothing. With a fixed pack count the option decides as before.
 
+### Fixed
+
+- Custom FW panel tab: the device clock follows the time format of the Home Assistant profile.
+
 ## 4.1.0-beta.5
 
 ### Changed
