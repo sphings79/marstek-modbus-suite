@@ -315,6 +315,7 @@ export class MkViewControl extends MkView {
             ? html`
                 <mk-schedule
                   .rows=${rows}
+                  .amPm=${this.fmt.amPm}
                   .labels=${{
                     window: t("control.window"),
                     power: t("control.sched_power"),

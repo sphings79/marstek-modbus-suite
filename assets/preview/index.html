@@ -11,6 +11,7 @@
 
   Query parameters: tab=core|cells|packs|solar|energy|control|system,
   view=settings to open the gear instead, theme=light for the light ground,
+  time=12|24 for the clock format of the user profile (24 by default),
   scale=<percent> and width=<pixels|full> for the two per-browser settings.
   assets/make_ui_shots.sh drives all of this.
 -->
@@ -91,6 +92,7 @@
     entities,
     devices: { dev1: { id: "dev1", name: DEVICE, name_by_user: null } },
     language: "en",
+    locale: { time_format: params.get("time") ?? "24" },
     themes: { darkMode: !light },
     callWS: async () => ({}),
     callService: async () => {},
