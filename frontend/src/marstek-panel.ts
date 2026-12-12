@@ -13,6 +13,7 @@ import { DeviceControls } from "./controls";
 import { loadCatalogue, translate, type Strings } from "./localize";
 import { Formatter } from "./format";
 import { en } from "./locales/en";
+import { formatClock, usesAmPm } from "./time";
 import "./views/core";
 import "./views/cells";
 import "./views/packs";
@@ -403,8 +404,13 @@ export class MarstekPanel extends LitElement {
 
     const language = this.hass.language || "en";
     const digits = this.settings.extraDigits ? 1 : 0;
-    if (language !== this.catalogueFor || this.formatter.extraDigits !== digits) {
-      this.formatter = new Formatter(language, digits);
+    const amPm = usesAmPm(this.hass);
+    if (
+      language !== this.catalogueFor ||
+      this.formatter.extraDigits !== digits ||
+      this.formatter.amPm !== amPm
+    ) {
+      this.formatter = new Formatter(language, digits, amPm);
     }
     if (language !== this.catalogueFor) {
       this.catalogueFor = language;
@@ -797,10 +803,7 @@ export class MarstekPanel extends LitElement {
     if (typeof iso !== "string") return "";
     const at = new Date(iso);
     if (Number.isNaN(at.getTime())) return "";
-    return at.toLocaleTimeString(this.hass?.language || "en", {
-      hour: "2-digit",
-      minute: "2-digit",
-    });
+    return formatClock(at.getHours() * 100 + at.getMinutes(), this.formatter.amPm);
   }
 
   /**

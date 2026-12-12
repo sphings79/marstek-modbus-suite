@@ -3,6 +3,7 @@ import { property } from "lit/decorators.js";
 import { customElement } from "../define";
 import { baseStyles } from "../styles";
 import "./mk-toggle";
+import { formatClock, parseClock } from "../time";
 
 export interface ScheduleRow {
   index: number;
@@ -55,6 +56,9 @@ export class MkSchedule extends LitElement {
   @property({ attribute: false }) dayLabel: (day: string) => string = (d) => d;
   @property({ attribute: false }) formatNumber: (v: number | null) => string = (v) =>
     v === null ? "—" : String(v);
+
+  /** 12-hour clock with AM/PM instead of 24-hour, from the user profile. */
+  @property({ type: Boolean }) amPm = false;
 
   /** Resolves to false when the device side refused the change. */
   @property({ attribute: false }) onEnable?: (index: number, on: boolean) => unknown;
@@ -113,7 +117,7 @@ export class MkSchedule extends LitElement {
       .dash {
         color: var(--mk-dim);
       }
-      input[type="time"],
+      input[type="text"],
       input[type="number"] {
         font-family: var(--mk-mono);
         font-size: 11px;
@@ -123,10 +127,11 @@ export class MkSchedule extends LitElement {
         padding: 5px 6px;
         min-width: 0;
       }
-      input[type="time"] {
-        /* Wide enough for "05:45" plus the picker indicator Chromium adds
-           inside the field; anything tighter clips the last digit. */
+      input[type="text"] {
+        /* Wide enough for "12:45 PM". */
         width: 92px;
+        box-sizing: border-box;
+        text-align: center;
       }
       input[type="number"] {
         width: 78px;
@@ -180,22 +185,6 @@ export class MkSchedule extends LitElement {
     `,
   ];
 
-  /** 830 -> "08:30"; null and out-of-range values render empty. */
-  private toClock(hhmm: number | null): string {
-    if (hhmm === null || hhmm < 0 || hhmm > 2359) return "";
-    const h = Math.floor(hhmm / 100);
-    const m = hhmm % 100;
-    if (h > 23 || m > 59) return "";
-    return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`;
-  }
-
-  /** "08:30" -> 830. */
-  private fromClock(text: string): number | null {
-    const m = /^(\d{1,2}):(\d{2})$/.exec(text);
-    if (!m) return null;
-    return Number(m[1]) * 100 + Number(m[2]);
-  }
-
   render() {
     if (!this.rows.length) return nothing;
     const l = this.labels;
@@ -226,16 +215,22 @@ export class MkSchedule extends LitElement {
 
             <div class="times">
               <input
-                type="time"
-                .value=${this.toClock(row.start)}
+                type="text"
+                inputmode=${this.amPm ? "text" : "numeric"}
+                autocomplete="off"
+                .value=${formatClock(row.start, this.amPm)}
                 aria-label=${`${l.window} ${row.index}`}
+                @focus=${(e: Event) => (e.target as HTMLInputElement).select()}
                 @change=${(e: Event) => this.time(row, "start", e)}
               />
               <span class="dash">–</span>
               <input
-                type="time"
-                .value=${this.toClock(row.end)}
+                type="text"
+                inputmode=${this.amPm ? "text" : "numeric"}
+                autocomplete="off"
+                .value=${formatClock(row.end, this.amPm)}
                 aria-label=${`${l.window} ${row.index}`}
+                @focus=${(e: Event) => (e.target as HTMLInputElement).select()}
                 @change=${(e: Event) => this.time(row, "end", e)}
               />
             </div>
@@ -289,12 +284,12 @@ export class MkSchedule extends LitElement {
 
   private time(row: ScheduleRow, which: "start" | "end", event: Event) {
     const input = event.target as HTMLInputElement;
-    const hhmm = this.fromClock(input.value);
+    const hhmm = parseClock(input.value, this.amPm, row[which]);
     const other = which === "start" ? row.end : row.start;
-    if (hhmm === null || other === null) return;
     // Show the device's value until it confirms the new one: a refused
     // window must not stay in the field as if it had been taken.
-    input.value = this.toClock(row[which]);
+    input.value = formatClock(row[which], this.amPm);
+    if (hhmm === null || hhmm === row[which] || other === null) return;
     if (which === "start") this.onWindow?.(row.index, hhmm, other);
     else this.onWindow?.(row.index, other, hhmm);
   }

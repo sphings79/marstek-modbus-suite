@@ -85,6 +85,8 @@ export interface HomeAssistant {
   /** Registered services by domain; only the presence of a name is used. */
   services?: Record<string, Record<string, unknown>>;
   language: string;
+  /** Profile settings; `time_format` is "language", "system", "12" or "24". */
+  locale?: { time_format?: string };
   /** The signed-in user; `is_admin` decides whether the maintenance commands may be used. */
   user?: { is_admin?: boolean };
   themes: { darkMode: boolean };

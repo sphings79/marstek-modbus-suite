@@ -5,6 +5,13 @@ Entries before 3.0.0-beta.12 are in the
 
 ---
 
+## 4.0.1
+
+### Fixed
+
+- The panel shows and takes times in the time format of the Home Assistant profile (12 or 24
+  hours). The schedule fields used to follow the browser or operating system instead (#18).
+
 ## 4.0.0
 
 > [!WARNING]

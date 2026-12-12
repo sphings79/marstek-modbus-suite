@@ -18,6 +18,8 @@ export class Formatter {
   constructor(
     private readonly language: string,
     private readonly extra = 0,
+    /** Whether clock times are shown with AM/PM. */
+    readonly amPm = false,
   ) {}
 
   /** How many places this formatter adds, so a caller can spot a stale one. */
