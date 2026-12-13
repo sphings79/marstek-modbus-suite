@@ -39,6 +39,13 @@ from .const import (MAX_READ_WORDS, DEFAULT_SCAN_INTERVALS, SUPPORTED_VERSIONS, 
 
 from .helpers.mirror import MirrorMap, is_mirror_version
 from .helpers.packs import pack_index_by_key, plan_pack_visibility
+from .helpers.settle import (
+    FIRST_READ_DELAY,
+    FOLLOWED_KEYS,
+    READ_INTERVAL,
+    TIMEOUT as SETTLE_TIMEOUT,
+    SettleTracker,
+)
 from .helpers.modbus_client import MarstekModbusClient
 from pathlib import Path
 
@@ -179,6 +186,7 @@ class MarstekCoordinator(DataUpdateCoordinator):
         self._read_start_times: dict = {}
         # Pending post-write refresh task to avoid overlapping refresh loops
         self._post_write_refresh_task = None
+        self._power_follow_task = None
         
         # Connection throttling to prevent endless retry attempts after repeated failures
         self._consecutive_failures = 0
@@ -1074,16 +1082,129 @@ class MarstekCoordinator(DataUpdateCoordinator):
             task.cancel()
         self._post_write_refresh_task = None
 
-    def _schedule_post_write_refresh(self, key: str) -> None:
-        """Schedule a short delayed re-read loop for keys affected by a successful write."""
+    def _cancel_power_follow(self) -> None:
+        """Stop following the power readings."""
+        task = getattr(self, "_power_follow_task", None)
+        if task is not None and not task.done():
+            task.cancel()
+        self._power_follow_task = None
+
+    def _schedule_post_write_refresh(self, key: str, changed: bool = True) -> None:
+        """Re-read what a successful write affects.
+
+        The power readings are followed until they settle, unless the written
+        value is the one the register already got: then nothing will move.
+        Everything else is re-read once. The two do not cancel each other.
+        """
         targets = self._get_post_write_refresh_targets(key)
-        if not targets:
+
+        followed = [target for target in targets if target in FOLLOWED_KEYS]
+        if followed and changed:
+            self._cancel_power_follow()
+            self._power_follow_task = self.hass.async_create_task(
+                self._async_follow_power_after_write(key, followed)
+            )
+
+        others = [target for target in targets if target not in FOLLOWED_KEYS]
+        if others:
+            self._cancel_pending_post_write_refresh()
+            self._post_write_refresh_task = self.hass.async_create_task(
+                self._async_refresh_affected_keys_after_write(key, others)
+            )
+
+    def _power_follow_plan(self, targets: list[str]) -> tuple[list[str], list[dict]]:
+        """Return the values to watch and the registers to read for them.
+
+        Only values the poll has already delivered are followed. A calculated
+        battery power is read through the registers it is made of.
+        """
+        sensors = {d["key"]: d for d in self.SENSOR_DEFINITIONS if d.get("register") is not None}
+        derived = {d["key"]: d for d in self.BATTERY_POWER_SENSOR_DEFINITIONS}
+        watched: list[str] = []
+        reads: dict[str, dict] = {}
+        for target in targets:
+            if target not in self.data:
+                continue
+            if target in derived:
+                sources = derived[target].get("dependency_keys", {}).values()
+                found = [sensors[s] for s in sources if s in sensors and s in self.data]
+            else:
+                found = [sensors[target]] if target in sensors else []
+            if not found:
+                _LOGGER.warning("No register found to re-read '%s' after a write", target)
+                continue
+            watched.append(target)
+            reads.update({sensor["key"]: sensor for sensor in found})
+        return watched, list(reads.values())
+
+    async def _async_read_now(self, sensors: list[dict]) -> dict[str, object] | None:
+        """Read the given registers now, from the mirror block where possible.
+
+        Returns None unless every one of them answered.
+        """
+        values: dict[str, object] = {}
+        mirrored: list[tuple[dict, int, int]] = []
+        direct: list[dict] = []
+        for sensor in sensors:
+            mirror_key = self._mirror_key(sensor) if self.mirror_active else None
+            if mirror_key is None:
+                direct.append(sensor)
+            else:
+                mirrored.append((sensor, *mirror_key))
+
+        if mirrored:
+            for start, count, items in self._mirror.plan(mirrored):
+                found, _ = await self._async_read_mirror_request(start, count, items)
+                values.update(found)
+        for sensor in direct:
+            value = await self.async_read_value(sensor, sensor["key"], track_failure=False)
+            if value is None:
+                return None
+            values[sensor["key"]] = value
+
+        if any(sensor["key"] not in values for sensor in sensors):
+            return None
+        return values
+
+    async def _async_follow_power_after_write(self, key: str, targets: list[str]) -> None:
+        """Publish the power readings while the battery ramps to a new value."""
+        if not isinstance(self.data, dict):
+            return
+        watched, sensors = self._power_follow_plan(targets)
+        if not watched:
             return
 
-        self._cancel_pending_post_write_refresh()
-        self._post_write_refresh_task = self.hass.async_create_task(
-            self._async_refresh_affected_keys_after_write(key, targets)
-        )
+        def current() -> dict[str, float]:
+            # Calculated values are stored scaled already and have no scale.
+            return {k: float(self.data[k]) for k in watched}
+
+        try:
+            tracker = SettleTracker(current())
+        except (TypeError, ValueError):
+            return
+
+        started = monotonic()
+        await asyncio.sleep(FIRST_READ_DELAY)
+        while True:
+            values = await self._async_read_now(sensors)
+            if values is None:
+                _LOGGER.debug("Stopped following after '%s': read failed", key)
+                return
+            self.data.update(values)
+            self._derive_battery_power()
+            # Not async_set_updated_data: that would push the next poll back
+            # with every reading.
+            self.async_update_listeners()
+
+            now = monotonic()
+            tracker.add(now, current())
+            if tracker.settled(now):
+                _LOGGER.debug("Power settled %.1fs after writing '%s'", now - started, key)
+                return
+            if now - started >= SETTLE_TIMEOUT:
+                _LOGGER.debug("Power not settled %.0fs after writing '%s'", SETTLE_TIMEOUT, key)
+                return
+            await asyncio.sleep(READ_INTERVAL)
 
     async def _async_refresh_affected_keys_after_write(self, key: str, targets: list[str]) -> None:
         """Re-read affected keys shortly after a write, retrying until values settle."""
@@ -1450,7 +1571,10 @@ class MarstekCoordinator(DataUpdateCoordinator):
             {
                 **definition,
                 "state_source": CUSTOM_FW_SELECT_STATE_SOURCES[definition["key"]],
-                "affects": [CUSTOM_FW_SELECT_STATE_SOURCES[definition["key"]]["key"]],
+                "affects": [
+                    *definition.get("affects", []),
+                    CUSTOM_FW_SELECT_STATE_SOURCES[definition["key"]]["key"],
+                ],
             }
             if definition["key"] in CUSTOM_FW_SELECT_STATE_SOURCES
             else definition
@@ -2038,9 +2162,10 @@ class MarstekCoordinator(DataUpdateCoordinator):
                 )
                 from homeassistant.util.dt import utcnow as _utcnow
                 self._last_write_times[key] = _utcnow()
+                changed = self._last_write_values.get(key) != value_to_send
                 self._last_write_values[key] = value_to_send
                 self._note_rs485_control_write(key, value_to_send)
-                self._schedule_post_write_refresh(key)
+                self._schedule_post_write_refresh(key, changed)
                 return True
             else:
                 _LOGGER.warning(
@@ -2704,6 +2829,8 @@ class MarstekCoordinator(DataUpdateCoordinator):
 
     async def async_close(self):
         """Close the Modbus client connection cleanly."""
+        self._cancel_power_follow()
+        self._cancel_pending_post_write_refresh()
         try:
             await self.client.async_close()
             _LOGGER.debug("Closed Modbus connection to %s:%d", self.host, self.port)

@@ -5,6 +5,20 @@ Entries before 3.0.0-beta.12 are in the
 
 ---
 
+## 4.1.0-beta.7
+
+### Fixed
+
+- All models: after setting a charge or discharge power, the re-read of `ac_power` never happened -
+  the lookup only searched writable entities, so the new value appeared with the next poll.
+
+### Changed
+
+- After writing a charge or discharge power, a power limit, force mode, work mode or RS485 control,
+  `ac_power` and `battery_power` are followed: first read after 0.75 s, then every 0.5 s, until one
+  has moved and both hold steady for 2 s, at most 12 s. Writing the value a register already got
+  triggers nothing. With the mirror block active the readings come from there.
+
 ## 4.1.0-beta.6
 
 ### Added

@@ -3100,6 +3100,9 @@ SELECT_DEFINITIONS:
     # passive mode and RS485 control all read 1 (anti_feed), so the select
     # can show anti_feed although AI was written.
     user_work_mode:
+        affects:
+            - ac_power
+            - battery_power
         register: 43000
         enabled_by_default: true
         scan_interval: high
@@ -3108,6 +3111,9 @@ SELECT_DEFINITIONS:
             anti_feed: 1
             ai: 2
     force_mode:
+        affects:
+            - ac_power
+            - battery_power
         register: 42010
         enabled_by_default: true
         scan_interval: high
@@ -3221,6 +3227,9 @@ SWITCH_DEFINITIONS:
     # discharge fell from 605 W to 12 W (inverter self-consumption) while the
     # writes were still being acknowledged.
     rs485_control_mode:
+        affects:
+            - ac_power
+            - battery_power
         register: 42000
         command_on: 21930
         command_off: 21947
