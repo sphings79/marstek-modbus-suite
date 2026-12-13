@@ -11,7 +11,6 @@ Entries before 3.0.0-beta.12 are in the
 
 - All models: after setting a charge or discharge power, the re-read of `ac_power` never happened -
   the lookup only searched writable entities, so the new value appeared with the next poll.
-
 - All models: switching or setting a value before the first poll had delivered anything failed
   with a `TypeError`.
 - Schedule sensors no longer write a warning to the log every time their attributes are read.
