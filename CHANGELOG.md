@@ -5,6 +5,17 @@ Entries before 3.0.0-beta.12 are in the
 
 ---
 
+## 4.1.0-beta.8
+
+### Changed
+
+- Venus D with the custom registers: the six grid energy counters are now marked "(CT)" instead of
+  "(meter)", as they only come from the CT / smart meter data on the device and stay at 0 without
+  it. Only the display names change; existing entity IDs stay.
+- Venus D with the custom registers: "EPS reserve active" is now named "Discharge lock active". The
+  binary sensor (register 20011) is on while discharging is blocked after the discharge floor was
+  reached, also with the backup function off. Only the display name changes; existing entity IDs stay.
+
 ## 4.1.0-beta.7
 
 ### Fixed

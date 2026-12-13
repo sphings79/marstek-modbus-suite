@@ -1287,22 +1287,22 @@
         "name": "CT power phase 3"
       },
       "custom_fw_grid_buy_day": {
-        "name": "Grid import today (meter)"
+        "name": "Grid import today (CT)"
       },
       "custom_fw_grid_buy_month": {
-        "name": "Grid import this month (meter)"
+        "name": "Grid import this month (CT)"
       },
       "custom_fw_grid_buy_total": {
-        "name": "Grid import total (meter)"
+        "name": "Grid import total (CT)"
       },
       "custom_fw_grid_sell_day": {
-        "name": "Grid export today (meter)"
+        "name": "Grid export today (CT)"
       },
       "custom_fw_grid_sell_month": {
-        "name": "Grid export this month (meter)"
+        "name": "Grid export this month (CT)"
       },
       "custom_fw_grid_sell_total": {
-        "name": "Grid export total (meter)"
+        "name": "Grid export total (CT)"
       },
       "custom_fw_pv_energy_day": {
         "name": "PV energy today"
@@ -1407,7 +1407,7 @@
         "name": "EPS reserve enabled"
       },
       "custom_fw_eps_reserve_active": {
-        "name": "EPS reserve active"
+        "name": "Discharge lock active"
       }
     },
     "select": {

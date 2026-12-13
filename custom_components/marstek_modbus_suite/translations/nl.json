@@ -1287,22 +1287,22 @@
         "name": "CT-vermogen fase 3"
       },
       "custom_fw_grid_buy_day": {
-        "name": "Netafname vandaag (meter)"
+        "name": "Netafname vandaag (CT)"
       },
       "custom_fw_grid_buy_month": {
-        "name": "Netafname deze maand (meter)"
+        "name": "Netafname deze maand (CT)"
       },
       "custom_fw_grid_buy_total": {
-        "name": "Netafname totaal (meter)"
+        "name": "Netafname totaal (CT)"
       },
       "custom_fw_grid_sell_day": {
-        "name": "Teruglevering vandaag (meter)"
+        "name": "Teruglevering vandaag (CT)"
       },
       "custom_fw_grid_sell_month": {
-        "name": "Teruglevering deze maand (meter)"
+        "name": "Teruglevering deze maand (CT)"
       },
       "custom_fw_grid_sell_total": {
-        "name": "Teruglevering totaal (meter)"
+        "name": "Teruglevering totaal (CT)"
       },
       "custom_fw_pv_energy_day": {
         "name": "PV-energie vandaag"
@@ -1407,7 +1407,7 @@
         "name": "EPS-reserve ingeschakeld"
       },
       "custom_fw_eps_reserve_active": {
-        "name": "EPS-reserve actief"
+        "name": "Ontlaadblokkering actief"
       }
     },
     "select": {

@@ -1287,22 +1287,22 @@
         "name": "CT-Leistung Phase 3"
       },
       "custom_fw_grid_buy_day": {
-        "name": "Netzbezug heute (Zähler)"
+        "name": "Netzbezug heute (CT)"
       },
       "custom_fw_grid_buy_month": {
-        "name": "Netzbezug diesen Monat (Zähler)"
+        "name": "Netzbezug diesen Monat (CT)"
       },
       "custom_fw_grid_buy_total": {
-        "name": "Netzbezug gesamt (Zähler)"
+        "name": "Netzbezug gesamt (CT)"
       },
       "custom_fw_grid_sell_day": {
-        "name": "Netzeinspeisung heute (Zähler)"
+        "name": "Netzeinspeisung heute (CT)"
       },
       "custom_fw_grid_sell_month": {
-        "name": "Netzeinspeisung diesen Monat (Zähler)"
+        "name": "Netzeinspeisung diesen Monat (CT)"
       },
       "custom_fw_grid_sell_total": {
-        "name": "Netzeinspeisung gesamt (Zähler)"
+        "name": "Netzeinspeisung gesamt (CT)"
       },
       "custom_fw_pv_energy_day": {
         "name": "PV-Energie heute"
@@ -1407,7 +1407,7 @@
         "name": "EPS-Reserve eingeschaltet"
       },
       "custom_fw_eps_reserve_active": {
-        "name": "EPS-Reserve aktiv"
+        "name": "Entladesperre aktiv"
       }
     },
     "select": {
