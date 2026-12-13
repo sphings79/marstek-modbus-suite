@@ -8,7 +8,6 @@ from homeassistant import config_entries
 from homeassistant.const import CONF_HOST, CONF_NAME, CONF_PORT
 from homeassistant.helpers import selector
 from homeassistant.helpers.device_registry import format_mac
-from homeassistant.helpers.translation import async_get_translations
 from homeassistant.util import slugify
 
 from .const import (
@@ -421,56 +420,6 @@ class MarstekConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             ),
             errors=errors,
             last_step=True,
-        )
-
-    async def async_step_reauth(self, data=None):
-        """Re-authentication step for missing device_version."""
-        errors = {}
-        language = self.context.get("language", self.hass.config.language)
-        translations = await async_get_translations(
-            self.hass, language, category="config", integrations=[DOMAIN]
-        )
-
-        if data is not None:
-            entry = (
-                self._async_current_entries()[0]
-                if self._async_current_entries()
-                else None
-            )
-            if entry:
-                try:
-                    new_data = dict(entry.data)
-                    new_data[CONF_DEVICE_VERSION] = data.get(CONF_DEVICE_VERSION)
-                    await self.hass.config_entries.async_update_entry(
-                        entry, data=new_data
-                    )
-                    return self.async_create_entry(
-                        title=entry.title or DOMAIN, data={}
-                    )
-                except Exception as exc:
-                    _LOGGER.error(
-                        "Failed to update config entry during reauth: %s", exc
-                    )
-                    errors["base"] = "unknown"
-
-        description_placeholders = {
-            "device_version_choices": ", ".join(
-                f"{v}: {translations.get(f'config.step.user.data.device_version|{v}', v)}"
-                for v in SUPPORTED_VERSIONS
-            )
-        }
-
-        return self.async_show_form(
-            step_id="reauth",
-            data_schema=vol.Schema(
-                {
-                    vol.Required(
-                        CONF_DEVICE_VERSION, default="E v1/v2"
-                    ): DEVICE_VERSION_SELECTOR
-                }
-            ),
-            errors=errors,
-            description_placeholders=description_placeholders,
         )
 
     @staticmethod

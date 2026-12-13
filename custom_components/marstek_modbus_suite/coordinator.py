@@ -174,8 +174,7 @@ class MarstekCoordinator(DataUpdateCoordinator):
             unit_id=self.unit_id,
         )
 
-        # Data storage for sensor values and timestamps of last updates
-        self.data: dict = {}
+        # Timestamps of last updates
         self._last_update_times: dict = {}
         # Timestamps of last successful writes per key (for post-write read suppression)
         self._last_write_times: dict = {}
@@ -311,7 +310,10 @@ class MarstekCoordinator(DataUpdateCoordinator):
             name="MarstekCoordinator",
             update_interval=self.update_interval,
         )
-         
+        # Sensor values. Set after the base class, which resets data to None;
+        # entities write into it, also before the first poll.
+        self.data = {}
+
         _LOGGER.debug("Coordinator initialized with update_interval: %s", self.update_interval)
 
     def _update_scan_intervals(self, options: dict):
