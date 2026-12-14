@@ -1707,7 +1707,7 @@
         "name": "PV-Leistungsgrenze"
       },
       "custom_fw_led_brightness": {
-        "name": "LED-Helligkeit (0 = hell)"
+        "name": "LED-Helligkeit (7 = hell)"
       },
       "custom_fw_power_offset": {
         "name": "Eigenverbrauch Leistungsoffset"

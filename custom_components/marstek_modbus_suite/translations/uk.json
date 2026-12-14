@@ -1,0 +1,1801 @@
+{
+  "config": {
+    "step": {
+      "start": {
+        "title": "Відновити або налаштувати",
+        "description": "Версія 3.2.0 зберегла знімок ваших батарей. Відновлення повертає батарею з її ідентифікаторами сутностей, назвами, приміщеннями та параметрами. Повторіть це для кожної батареї.",
+        "menu_options": {
+          "restore": "Відновити батарею зі знімка",
+          "new_device": "Налаштувати нову батарею"
+        }
+      },
+      "restore": {
+        "title": "Відновити батарею",
+        "description": "Спочатку видаліть старий запис **marstek_modbus** цієї батареї.",
+        "data": {
+          "restore_from": "Батарея"
+        }
+      },
+      "pick": {
+        "title": "Виявлені пристрої",
+        "description": "{count} пристрій(ої) заявили про себе в мережі. Після вибору всі поля можна змінити — якщо ви підключаєтеся до батареї через Modbus-проксі, вкажіть натомість його адресу.",
+        "data": {
+          "device_version": "Пристрій"
+        }
+      },
+      "user": {
+        "title": "Підключення до Marstek Modbus Suite",
+        "description": "Введіть параметри підключення Modbus TCP",
+        "data": {
+          "host": "IP-адреса",
+          "port": "Порт",
+          "unit_id": "Unit ID",
+          "device_version": "Версія пристрою"
+        }
+      },
+      "name": {
+        "title": "Назвіть пристрій",
+        "description": "Назва використовується для пристрою та для кожного ідентифікатора сутності, наприклад `sensor.marstek_venus_e_battery_soc`. Вона застосовується лише один раз: подальше перейменування змінює відображувану назву, але не ідентифікатори сутностей.\n\nПереходите з **Marstek Venus Modbus**? Спочатку видаліть той запис, а потім введіть точно ту назву, яку він мав (типово `Marstek Venus Modbus`). Обидві інтеграції використовують однакові назви сутностей, тому всі ідентифікатори залишаться такими ж, а дашборди та автоматизації продовжать працювати.",
+        "data": {
+          "name": "Назва пристрою"
+        }
+      }
+    },
+    "error": {
+      "permission_denied": "Доступ заборонено",
+      "connection_refused": "Пристрій доступний, але не приймає з'єднання на цьому порту. Venus обслуговує Modbus TCP лише через LAN-роз'єм і ніколи через Wi-Fi — без кабелю виявлена адреса є неправильною. Інакше щось уже зайняло єдине з'єднання, яке дозволяє пристрій: Modbus-проксі або інша інтеграція.",
+      "timed_out": "Час очікування з'єднання вийшов",
+      "invalid_host": "Неправильна адреса хоста або IP",
+      "invalid_unit_id": "Неправильний Modbus Unit ID (має бути 1–255)",
+      "unit_id_no_response": "Unit ID не відповідає. Перевірте, чи пристрій використовує цей Unit ID",
+      "cannot_connect": "Не вдається підключитися до пристрою",
+      "name_exists": "Пристрій із такою назвою вже існує. Виберіть іншу.",
+      "old_entry_exists": "Старий запис цієї батареї ще існує. Спочатку видаліть його в Налаштування > Пристрої та служби."
+    },
+    "abort": {
+      "already_configured": "Цей пристрій уже налаштовано",
+      "nothing_to_restore": "Відновлювати більше нічого."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Налаштування інтервалів опитування сенсорів",
+        "description": "Налаштуйте частоту опитування для кожної категорії",
+        "data": {
+          "unit_id": "Modbus Unit ID"
+        }
+      },
+      "menu": {
+        "title": "Параметри Marstek",
+        "description": "Виберіть, які параметри налаштувати",
+        "menu_options": {
+          "connection": "Параметри з'єднання",
+          "polling": "Інтервали опитування",
+          "limits": "Енергетичне вікно",
+          "packs": "Батарейні блоки",
+          "dev": "Параметри розробника",
+          "custom_fw": "Регістри Custom FW"
+        }
+      },
+      "polling": {
+        "title": "Налаштування інтервалів опитування",
+        "description": "Налаштуйте частоту опитування для кожної групи. Мінімум: високий {min_high} с, низький {min_low} с, наднизький {min_ultra} с.\n\n[Які показники входять до якої групи]({docs_url})",
+        "data": {
+          "high": "Інтервал високого пріоритету (с)",
+          "low": "Інтервал низького пріоритету (с)",
+          "ultra": "Наднизький інтервал (с)"
+        },
+        "data_description": {
+          "high": "Швидкозмінні значення, як-от потужність і SoC. Мінімум для цієї моделі: {min_high} с — інтервал, коротший за цикл опитування, не пришвидшує його, а лише створює чергу.",
+          "low": "Значення, що змінюються самі: лічильники енергії, температури, напруги комірок. Мінімум: {min_low} с. Координатор працює з меншим із високого та низького інтервалів, і коли настає черга обох груп, увесь цикл виконується повністю, перш ніж прийдуть швидкі показники.",
+          "ultra": "Значення, що змінюються лише тоді, коли їх хтось змінює: версії прошивки, розклади, IP та MAC, кількість циклів, ємність. Мінімум: {min_ultra} с."
+        }
+      },
+      "connection": {
+        "title": "Змінити параметри з'єднання",
+        "description": "Змініть хост, порт, Unit ID Modbus TCP та паузу між повідомленнями",
+        "data": {
+          "host": "IP-адреса",
+          "port": "Порт",
+          "unit_id": "Unit ID",
+          "message_wait_milliseconds": "Пауза між повідомленнями (мс)"
+        },
+        "data_description": {
+          "message_wait_milliseconds": "Пауза між двома запитами Modbus. Типове значення — 80 мс. Кожне збільшення подовжує кожен цикл опитування та запуск інтеграції; збільшуйте лише тоді, коли шлюз інакше губить відповіді."
+        }
+      },
+      "dev": {
+        "title": "Параметри розробника",
+        "data": {
+          "no_single_read_fallback": "Без резервного поодинокого читання"
+        },
+        "data_description": {
+          "no_single_read_fallback": "Якщо читання блоку не вдалося, його регістри не читаються потім по одному. Вони залишаються недоступними до наступного циклу. Лише для аналізу; діє одразу."
+        }
+      },
+      "limits": {
+        "title": "Енергетичне вікно",
+        "description": "Яка частина блока вважається доступною. Верхню межу зчитують із батареї, коли вона її повідомляє; нижню на Venus A, D та E v3 зчитати неможливо, тому вкажіть тут той ліміт розряду, який налаштовано в застосунку Marstek. Коли активні регістри Custom FW, нижня межа визначається глибиною розряду, зчитаною з пристрою (100 − DoD), а це значення ігнорується.",
+        "data": {
+          "discharge_floor_percent": "Нижня межа розряду (%)"
+        }
+      },
+      "packs": {
+        "title": "Батарейні блоки",
+        "description": "Скільки блоків встановлено в стеку. Якщо залишити 0, інтеграція визначить це з показників — відсутній блок відповідає нулями у своїх регістрах. Якщо вказати кількість, блоки понад неї взагалі не опитуватимуться, що на батареї з трьома блоками заощаджує 64 із 234 регістрів у кожному циклі. Після додавання блока збільште значення, інакше новий блок залишиться невидимим.",
+        "data": {
+          "pack_count": "Кількість блоків (0 = визначати автоматично)"
+        }
+      },
+      "custom_fw": {
+        "title": "Регістри Custom FW",
+        "description": "Створює сутності для додаткових регістрів Modbus користувацької прошивки. Потрібно, щоб була встановлена користувацька прошивка від sphings79 (BMS, Control і Micro).\n\n**Увага:** вмикайте це лише тоді, коли батарея справді працює на цій прошивці. Заводська прошивка ці регістри не обслуговує. Параметр можна увімкнути лише поки пристрій повідомляє про користувацьку прошивку, інакше нічого не читається й не записується.\n\n- Вимкнення BLE-оголошень зберігається назавжди. Bluetooth — єдиний спосіб прошити пристрій бездротово.\n- Зміна класу пристрою на 800 Вт назавжди обмежує кожен слот розкладу до 800 Вт.\n- Не записуйте глибину розряду циклічно з автоматизацій.\n\nПісля зміни інтеграція перезавантажується.",
+        "data": {
+          "custom_fw_registers": "Увімкнути регістри Custom FW"
+        }
+      }
+    },
+    "error": {
+      "custom_fw_not_detected": "Пристрій не повідомляє про користувацьку прошивку (версія 9xx). Він має бути доступний, опитування не повинно бути призупинене, а користувацька прошивка від sphings79 (BMS, Control і Micro) має бути встановлена."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "battery_1_voltage": {
+        "name": "Блок 1 · напруга"
+      },
+      "battery_2_voltage": {
+        "name": "Блок 2 · напруга"
+      },
+      "battery_1_current": {
+        "name": "Блок 1 · струм"
+      },
+      "battery_2_current": {
+        "name": "Блок 2 · струм"
+      },
+      "battery_3_voltage": {
+        "name": "Блок 3 · напруга"
+      },
+      "battery_3_current": {
+        "name": "Блок 3 · струм"
+      },
+      "battery_4_voltage": {
+        "name": "Блок 4 · напруга"
+      },
+      "battery_4_current": {
+        "name": "Блок 4 · струм"
+      },
+      "battery_5_voltage": {
+        "name": "Блок 5 · напруга"
+      },
+      "battery_5_current": {
+        "name": "Блок 5 · струм"
+      },
+      "battery_6_voltage": {
+        "name": "Блок 6 · напруга"
+      },
+      "battery_7_voltage": {
+        "name": "Блок 7 · напруга"
+      },
+      "battery_6_current": {
+        "name": "Блок 6 · струм"
+      },
+      "battery_7_current": {
+        "name": "Блок 7 · струм"
+      },
+      "work_mode": {
+        "name": "Режим роботи"
+      },
+      "ems_boot_version": {
+        "name": "Версія завантажувача EMS"
+      },
+      "vns_boot_version": {
+        "name": "Версія завантажувача VNS"
+      },
+      "battery_1_mos_status": {
+        "name": "Блок 1 · стан MOS",
+        "state": {
+          "0": "Заряд і розряд вимкнені",
+          "1": "Лише заряд",
+          "2": "Лише розряд",
+          "3": "Заряд і розряд увімкнені"
+        }
+      },
+      "battery_1_bms_version": {
+        "name": "Блок 1 · версія BMS"
+      },
+      "battery_1_bms_warnings": {
+        "name": "Блок 1 · попередження BMS"
+      },
+      "battery_1_cycle_count": {
+        "name": "Блок 1 · кількість циклів"
+      },
+      "battery_2_cycle_count": {
+        "name": "Блок 2 · кількість циклів"
+      },
+      "battery_2_mos_status": {
+        "name": "Блок 2 · стан MOS",
+        "state": {
+          "0": "Заряд і розряд вимкнені",
+          "1": "Лише заряд",
+          "2": "Лише розряд",
+          "3": "Заряд і розряд увімкнені"
+        }
+      },
+      "battery_2_bms_version": {
+        "name": "Блок 2 · версія BMS"
+      },
+      "battery_2_bms_warnings": {
+        "name": "Блок 2 · попередження BMS"
+      },
+      "battery_3_cycle_count": {
+        "name": "Блок 3 · кількість циклів"
+      },
+      "battery_3_mos_status": {
+        "name": "Блок 3 · стан MOS",
+        "state": {
+          "0": "Заряд і розряд вимкнені",
+          "1": "Лише заряд",
+          "2": "Лише розряд",
+          "3": "Заряд і розряд увімкнені"
+        }
+      },
+      "battery_3_bms_version": {
+        "name": "Блок 3 · версія BMS"
+      },
+      "battery_3_bms_warnings": {
+        "name": "Блок 3 · попередження BMS"
+      },
+      "battery_4_cycle_count": {
+        "name": "Блок 4 · кількість циклів"
+      },
+      "battery_4_mos_status": {
+        "name": "Блок 4 · стан MOS",
+        "state": {
+          "0": "Заряд і розряд вимкнені",
+          "1": "Лише заряд",
+          "2": "Лише розряд",
+          "3": "Заряд і розряд увімкнені"
+        }
+      },
+      "battery_4_bms_version": {
+        "name": "Блок 4 · версія BMS"
+      },
+      "battery_4_bms_warnings": {
+        "name": "Блок 4 · попередження BMS"
+      },
+      "battery_5_cycle_count": {
+        "name": "Блок 5 · кількість циклів"
+      },
+      "battery_5_mos_status": {
+        "name": "Блок 5 · стан MOS",
+        "state": {
+          "0": "Заряд і розряд вимкнені",
+          "1": "Лише заряд",
+          "2": "Лише розряд",
+          "3": "Заряд і розряд увімкнені"
+        }
+      },
+      "battery_5_bms_version": {
+        "name": "Блок 5 · версія BMS"
+      },
+      "battery_5_bms_warnings": {
+        "name": "Блок 5 · попередження BMS"
+      },
+      "battery_6_cycle_count": {
+        "name": "Блок 6 · кількість циклів"
+      },
+      "battery_7_cycle_count": {
+        "name": "Блок 7 · кількість циклів"
+      },
+      "battery_6_mos_status": {
+        "name": "Блок 6 · стан MOS",
+        "state": {
+          "0": "Заряд і розряд вимкнені",
+          "1": "Лише заряд",
+          "2": "Лише розряд",
+          "3": "Заряд і розряд увімкнені"
+        }
+      },
+      "battery_7_mos_status": {
+        "name": "Блок 7 · стан MOS",
+        "state": {
+          "0": "Заряд і розряд вимкнені",
+          "1": "Лише заряд",
+          "2": "Лише розряд",
+          "3": "Заряд і розряд увімкнені"
+        }
+      },
+      "battery_6_bms_version": {
+        "name": "Блок 6 · версія BMS"
+      },
+      "battery_6_bms_warnings": {
+        "name": "Блок 6 · попередження BMS"
+      },
+      "battery_7_bms_version": {
+        "name": "Блок 7 · версія BMS"
+      },
+      "battery_7_bms_warnings": {
+        "name": "Блок 7 · попередження BMS"
+      },
+      "battery_1_max_cell_voltage": {
+        "name": "Блок 1 · макс. напруга комірки"
+      },
+      "battery_1_min_cell_voltage": {
+        "name": "Блок 1 · мін. напруга комірки"
+      },
+      "battery_1_cell_temperature_1": {
+        "name": "Блок 1 · NTC комірок 1"
+      },
+      "battery_1_cell_temperature_2": {
+        "name": "Блок 1 · NTC комірок 2"
+      },
+      "battery_1_cell_temperature_3": {
+        "name": "Блок 1 · NTC комірок 3"
+      },
+      "battery_1_cell_temperature_4": {
+        "name": "Блок 1 · NTC комірок 4"
+      },
+      "battery_2_max_cell_voltage": {
+        "name": "Блок 2 · макс. напруга комірки"
+      },
+      "battery_2_min_cell_voltage": {
+        "name": "Блок 2 · мін. напруга комірки"
+      },
+      "battery_2_cell_temperature_1": {
+        "name": "Блок 2 · NTC комірок 1"
+      },
+      "battery_2_cell_temperature_2": {
+        "name": "Блок 2 · NTC комірок 2"
+      },
+      "battery_2_cell_temperature_3": {
+        "name": "Блок 2 · NTC комірок 3"
+      },
+      "battery_2_cell_temperature_4": {
+        "name": "Блок 2 · NTC комірок 4"
+      },
+      "battery_3_max_cell_voltage": {
+        "name": "Блок 3 · макс. напруга комірки"
+      },
+      "battery_3_min_cell_voltage": {
+        "name": "Блок 3 · мін. напруга комірки"
+      },
+      "battery_3_cell_temperature_1": {
+        "name": "Блок 3 · NTC комірок 1"
+      },
+      "battery_3_cell_temperature_2": {
+        "name": "Блок 3 · NTC комірок 2"
+      },
+      "battery_3_cell_temperature_3": {
+        "name": "Блок 3 · NTC комірок 3"
+      },
+      "battery_3_cell_temperature_4": {
+        "name": "Блок 3 · NTC комірок 4"
+      },
+      "battery_4_max_cell_voltage": {
+        "name": "Блок 4 · макс. напруга комірки"
+      },
+      "battery_4_min_cell_voltage": {
+        "name": "Блок 4 · мін. напруга комірки"
+      },
+      "battery_4_cell_temperature_1": {
+        "name": "Блок 4 · NTC комірок 1"
+      },
+      "battery_4_cell_temperature_2": {
+        "name": "Блок 4 · NTC комірок 2"
+      },
+      "battery_4_cell_temperature_3": {
+        "name": "Блок 4 · NTC комірок 3"
+      },
+      "battery_4_cell_temperature_4": {
+        "name": "Блок 4 · NTC комірок 4"
+      },
+      "battery_5_max_cell_voltage": {
+        "name": "Блок 5 · макс. напруга комірки"
+      },
+      "battery_5_min_cell_voltage": {
+        "name": "Блок 5 · мін. напруга комірки"
+      },
+      "battery_5_cell_temperature_1": {
+        "name": "Блок 5 · NTC комірок 1"
+      },
+      "battery_5_cell_temperature_2": {
+        "name": "Блок 5 · NTC комірок 2"
+      },
+      "battery_5_cell_temperature_3": {
+        "name": "Блок 5 · NTC комірок 3"
+      },
+      "battery_5_cell_temperature_4": {
+        "name": "Блок 5 · NTC комірок 4"
+      },
+      "battery_6_max_cell_voltage": {
+        "name": "Блок 6 · макс. напруга комірки"
+      },
+      "battery_7_max_cell_voltage": {
+        "name": "Блок 7 · макс. напруга комірки"
+      },
+      "battery_6_min_cell_voltage": {
+        "name": "Блок 6 · мін. напруга комірки"
+      },
+      "battery_7_min_cell_voltage": {
+        "name": "Блок 7 · мін. напруга комірки"
+      },
+      "battery_6_cell_temperature_1": {
+        "name": "Блок 6 · NTC комірок 1"
+      },
+      "battery_7_cell_temperature_1": {
+        "name": "Блок 7 · NTC комірок 1"
+      },
+      "battery_6_cell_temperature_2": {
+        "name": "Блок 6 · NTC комірок 2"
+      },
+      "battery_7_cell_temperature_2": {
+        "name": "Блок 7 · NTC комірок 2"
+      },
+      "battery_6_cell_temperature_3": {
+        "name": "Блок 6 · NTC комірок 3"
+      },
+      "battery_7_cell_temperature_3": {
+        "name": "Блок 7 · NTC комірок 3"
+      },
+      "battery_6_cell_temperature_4": {
+        "name": "Блок 6 · NTC комірок 4"
+      },
+      "battery_7_cell_temperature_4": {
+        "name": "Блок 7 · NTC комірок 4"
+      },
+      "battery_1_env_temperature": {
+        "name": "Блок 1 · температура довкілля"
+      },
+      "battery_1_mos_temperature": {
+        "name": "Блок 1 · температура MOSFET"
+      },
+      "battery_1_protection_1": {
+        "name": "Блок 1 · захист 1"
+      },
+      "battery_1_protection_2": {
+        "name": "Блок 1 · захист 2"
+      },
+      "battery_2_env_temperature": {
+        "name": "Блок 2 · температура довкілля"
+      },
+      "battery_2_mos_temperature": {
+        "name": "Блок 2 · температура MOSFET"
+      },
+      "battery_2_protection_1": {
+        "name": "Блок 2 · захист 1"
+      },
+      "battery_2_protection_2": {
+        "name": "Блок 2 · захист 2"
+      },
+      "battery_3_env_temperature": {
+        "name": "Блок 3 · температура довкілля"
+      },
+      "battery_3_mos_temperature": {
+        "name": "Блок 3 · температура MOSFET"
+      },
+      "battery_3_protection_1": {
+        "name": "Блок 3 · захист 1"
+      },
+      "battery_3_protection_2": {
+        "name": "Блок 3 · захист 2"
+      },
+      "battery_4_env_temperature": {
+        "name": "Блок 4 · температура довкілля"
+      },
+      "battery_4_mos_temperature": {
+        "name": "Блок 4 · температура MOSFET"
+      },
+      "battery_4_protection_1": {
+        "name": "Блок 4 · захист 1"
+      },
+      "battery_4_protection_2": {
+        "name": "Блок 4 · захист 2"
+      },
+      "battery_5_env_temperature": {
+        "name": "Блок 5 · температура довкілля"
+      },
+      "battery_5_mos_temperature": {
+        "name": "Блок 5 · температура MOSFET"
+      },
+      "battery_5_protection_1": {
+        "name": "Блок 5 · захист 1"
+      },
+      "battery_5_protection_2": {
+        "name": "Блок 5 · захист 2"
+      },
+      "battery_6_env_temperature": {
+        "name": "Блок 6 · температура довкілля"
+      },
+      "battery_7_env_temperature": {
+        "name": "Блок 7 · температура довкілля"
+      },
+      "battery_6_mos_temperature": {
+        "name": "Блок 6 · температура MOSFET"
+      },
+      "battery_7_mos_temperature": {
+        "name": "Блок 7 · температура MOSFET"
+      },
+      "battery_6_protection_1": {
+        "name": "Блок 6 · захист 1"
+      },
+      "battery_7_protection_1": {
+        "name": "Блок 7 · захист 1"
+      },
+      "battery_6_protection_2": {
+        "name": "Блок 6 · захист 2"
+      },
+      "battery_7_protection_2": {
+        "name": "Блок 7 · захист 2"
+      },
+      "device_name": {
+        "name": "Назва пристрою"
+      },
+      "device_model": {
+        "name": "Модель"
+      },
+      "sn_code": {
+        "name": "Серійний номер"
+      },
+      "software_version": {
+        "name": "Версія ПЗ"
+      },
+      "bms_version": {
+        "name": "Версія BMS"
+      },
+      "ems_version": {
+        "name": "Версія EMS"
+      },
+      "firmware_version": {
+        "name": "Версія прошивки"
+      },
+      "vms_version": {
+        "name": "Версія VNS"
+      },
+      "vns_version": {
+        "name": "Версія VNS"
+      },
+      "comm_module_firmware": {
+        "name": "Прошивка модуля зв'язку"
+      },
+      "ble_mac_address": {
+        "name": "MAC Bluetooth"
+      },
+      "battery_soc": {
+        "name": "SoC батареї"
+      },
+      "battery_soc_1": {
+        "name": "Блок 1 · SoC"
+      },
+      "battery_soc_2": {
+        "name": "Блок 2 · SoC"
+      },
+      "battery_soc_3": {
+        "name": "Блок 3 · SoC"
+      },
+      "battery_soc_4": {
+        "name": "Блок 4 · SoC"
+      },
+      "battery_soc_5": {
+        "name": "Блок 5 · SoC"
+      },
+      "battery_soc_6": {
+        "name": "Блок 6 · SoC"
+      },
+      "battery_soc_7": {
+        "name": "Блок 7 · SoC"
+      },
+      "battery_total_energy": {
+        "name": "Загальна енергія батареї"
+      },
+      "battery_rated_capacity": {
+        "name": "Номінальна ємність батареї"
+      },
+      "battery_voltage": {
+        "name": "Напруга батареї"
+      },
+      "battery_current": {
+        "name": "Струм батареї"
+      },
+      "battery_power": {
+        "name": "Потужність батареї"
+      },
+      "dc_sample_power": {
+        "name": "Виміряна потужність DC"
+      },
+      "internal_temperature": {
+        "name": "Внутрішня температура"
+      },
+      "internal_mos1_temperature": {
+        "name": "Внутрішня температура MOS1"
+      },
+      "internal_mos2_temperature": {
+        "name": "Внутрішня температура MOS2"
+      },
+      "ac_voltage": {
+        "name": "Напруга AC"
+      },
+      "ac_current": {
+        "name": "Струм AC"
+      },
+      "ac_power": {
+        "name": "Потужність AC"
+      },
+      "ac_frequency": {
+        "name": "Частота AC"
+      },
+      "total_charging_energy": {
+        "name": "Загальна енергія заряду"
+      },
+      "total_ac_input_energy": {
+        "name": "Загальна спожита енергія AC"
+      },
+      "total_discharging_energy": {
+        "name": "Загальна енергія розряду"
+      },
+      "total_ac_output_energy": {
+        "name": "Загальна віддана енергія AC"
+      },
+      "battery_cycle_count": {
+        "name": "Кількість циклів"
+      },
+      "battery_cycle_count_calc": {
+        "name": "Кількість циклів (розрах.)"
+      },
+      "runtime_to_empty": {
+        "name": "Час до розряду"
+      },
+      "runtime_to_full": {
+        "name": "Час до повного заряду"
+      },
+      "remaining_cycles": {
+        "name": "Залишок циклів"
+      },
+      "battery_health": {
+        "name": "Здоров'я батареї"
+      },
+      "usable_energy": {
+        "name": "Доступна енергія"
+      },
+      "energy_to_full": {
+        "name": "Енергія до повного"
+      },
+      "backup_reserve_energy": {
+        "name": "Резервна енергія backup"
+      },
+      "total_daily_charging_energy": {
+        "name": "Енергія заряду за день"
+      },
+      "total_daily_ac_input_energy": {
+        "name": "Спожита енергія AC за день"
+      },
+      "total_daily_discharging_energy": {
+        "name": "Енергія розряду за день"
+      },
+      "total_daily_ac_output_energy": {
+        "name": "Віддана енергія AC за день"
+      },
+      "total_monthly_charging_energy": {
+        "name": "Енергія заряду за місяць"
+      },
+      "total_monthly_ac_input_energy": {
+        "name": "Спожита енергія AC за місяць"
+      },
+      "total_monthly_discharging_energy": {
+        "name": "Енергія розряду за місяць"
+      },
+      "total_monthly_ac_output_energy": {
+        "name": "Віддана енергія AC за місяць"
+      },
+      "max_cell_temperature": {
+        "name": "Макс. температура комірки"
+      },
+      "min_cell_temperature": {
+        "name": "Мін. температура комірки"
+      },
+      "battery_1_min_cell_temperature": {
+        "name": "Блок 1 · мін. температура комірки"
+      },
+      "max_cell_voltage": {
+        "name": "Макс. напруга комірки"
+      },
+      "min_cell_voltage": {
+        "name": "Мін. напруга комірки"
+      },
+      "battery_1_cell_1_voltage": {
+        "name": "Блок 1 · напруга комірки 1"
+      },
+      "battery_1_cell_2_voltage": {
+        "name": "Блок 1 · напруга комірки 2"
+      },
+      "battery_1_cell_3_voltage": {
+        "name": "Блок 1 · напруга комірки 3"
+      },
+      "battery_1_cell_4_voltage": {
+        "name": "Блок 1 · напруга комірки 4"
+      },
+      "battery_1_cell_5_voltage": {
+        "name": "Блок 1 · напруга комірки 5"
+      },
+      "battery_1_cell_6_voltage": {
+        "name": "Блок 1 · напруга комірки 6"
+      },
+      "battery_1_cell_7_voltage": {
+        "name": "Блок 1 · напруга комірки 7"
+      },
+      "battery_1_cell_8_voltage": {
+        "name": "Блок 1 · напруга комірки 8"
+      },
+      "battery_1_cell_9_voltage": {
+        "name": "Блок 1 · напруга комірки 9"
+      },
+      "battery_1_cell_10_voltage": {
+        "name": "Блок 1 · напруга комірки 10"
+      },
+      "battery_1_cell_11_voltage": {
+        "name": "Блок 1 · напруга комірки 11"
+      },
+      "battery_1_cell_12_voltage": {
+        "name": "Блок 1 · напруга комірки 12"
+      },
+      "battery_1_cell_13_voltage": {
+        "name": "Блок 1 · напруга комірки 13"
+      },
+      "battery_1_cell_14_voltage": {
+        "name": "Блок 1 · напруга комірки 14"
+      },
+      "battery_1_cell_15_voltage": {
+        "name": "Блок 1 · напруга комірки 15"
+      },
+      "battery_1_cell_16_voltage": {
+        "name": "Блок 1 · напруга комірки 16"
+      },
+      "battery_2_cell_1_voltage": {
+        "name": "Блок 2 · напруга комірки 1"
+      },
+      "battery_2_cell_2_voltage": {
+        "name": "Блок 2 · напруга комірки 2"
+      },
+      "battery_2_cell_3_voltage": {
+        "name": "Блок 2 · напруга комірки 3"
+      },
+      "battery_2_cell_4_voltage": {
+        "name": "Блок 2 · напруга комірки 4"
+      },
+      "battery_2_cell_5_voltage": {
+        "name": "Блок 2 · напруга комірки 5"
+      },
+      "battery_2_cell_6_voltage": {
+        "name": "Блок 2 · напруга комірки 6"
+      },
+      "battery_2_cell_7_voltage": {
+        "name": "Блок 2 · напруга комірки 7"
+      },
+      "battery_2_cell_8_voltage": {
+        "name": "Блок 2 · напруга комірки 8"
+      },
+      "battery_2_cell_9_voltage": {
+        "name": "Блок 2 · напруга комірки 9"
+      },
+      "battery_2_cell_10_voltage": {
+        "name": "Блок 2 · напруга комірки 10"
+      },
+      "battery_2_cell_11_voltage": {
+        "name": "Блок 2 · напруга комірки 11"
+      },
+      "battery_2_cell_12_voltage": {
+        "name": "Блок 2 · напруга комірки 12"
+      },
+      "battery_2_cell_13_voltage": {
+        "name": "Блок 2 · напруга комірки 13"
+      },
+      "battery_2_cell_14_voltage": {
+        "name": "Блок 2 · напруга комірки 14"
+      },
+      "battery_2_cell_15_voltage": {
+        "name": "Блок 2 · напруга комірки 15"
+      },
+      "battery_2_cell_16_voltage": {
+        "name": "Блок 2 · напруга комірки 16"
+      },
+      "battery_3_cell_1_voltage": {
+        "name": "Блок 3 · напруга комірки 1"
+      },
+      "battery_3_cell_2_voltage": {
+        "name": "Блок 3 · напруга комірки 2"
+      },
+      "battery_3_cell_3_voltage": {
+        "name": "Блок 3 · напруга комірки 3"
+      },
+      "battery_3_cell_4_voltage": {
+        "name": "Блок 3 · напруга комірки 4"
+      },
+      "battery_3_cell_5_voltage": {
+        "name": "Блок 3 · напруга комірки 5"
+      },
+      "battery_3_cell_6_voltage": {
+        "name": "Блок 3 · напруга комірки 6"
+      },
+      "battery_3_cell_7_voltage": {
+        "name": "Блок 3 · напруга комірки 7"
+      },
+      "battery_3_cell_8_voltage": {
+        "name": "Блок 3 · напруга комірки 8"
+      },
+      "battery_3_cell_9_voltage": {
+        "name": "Блок 3 · напруга комірки 9"
+      },
+      "battery_3_cell_10_voltage": {
+        "name": "Блок 3 · напруга комірки 10"
+      },
+      "battery_3_cell_11_voltage": {
+        "name": "Блок 3 · напруга комірки 11"
+      },
+      "battery_3_cell_12_voltage": {
+        "name": "Блок 3 · напруга комірки 12"
+      },
+      "battery_3_cell_13_voltage": {
+        "name": "Блок 3 · напруга комірки 13"
+      },
+      "battery_3_cell_14_voltage": {
+        "name": "Блок 3 · напруга комірки 14"
+      },
+      "battery_3_cell_15_voltage": {
+        "name": "Блок 3 · напруга комірки 15"
+      },
+      "battery_3_cell_16_voltage": {
+        "name": "Блок 3 · напруга комірки 16"
+      },
+      "battery_4_cell_1_voltage": {
+        "name": "Блок 4 · напруга комірки 1"
+      },
+      "battery_4_cell_2_voltage": {
+        "name": "Блок 4 · напруга комірки 2"
+      },
+      "battery_4_cell_3_voltage": {
+        "name": "Блок 4 · напруга комірки 3"
+      },
+      "battery_4_cell_4_voltage": {
+        "name": "Блок 4 · напруга комірки 4"
+      },
+      "battery_4_cell_5_voltage": {
+        "name": "Блок 4 · напруга комірки 5"
+      },
+      "battery_4_cell_6_voltage": {
+        "name": "Блок 4 · напруга комірки 6"
+      },
+      "battery_4_cell_7_voltage": {
+        "name": "Блок 4 · напруга комірки 7"
+      },
+      "battery_4_cell_8_voltage": {
+        "name": "Блок 4 · напруга комірки 8"
+      },
+      "battery_4_cell_9_voltage": {
+        "name": "Блок 4 · напруга комірки 9"
+      },
+      "battery_4_cell_10_voltage": {
+        "name": "Блок 4 · напруга комірки 10"
+      },
+      "battery_4_cell_11_voltage": {
+        "name": "Блок 4 · напруга комірки 11"
+      },
+      "battery_4_cell_12_voltage": {
+        "name": "Блок 4 · напруга комірки 12"
+      },
+      "battery_4_cell_13_voltage": {
+        "name": "Блок 4 · напруга комірки 13"
+      },
+      "battery_4_cell_14_voltage": {
+        "name": "Блок 4 · напруга комірки 14"
+      },
+      "battery_4_cell_15_voltage": {
+        "name": "Блок 4 · напруга комірки 15"
+      },
+      "battery_4_cell_16_voltage": {
+        "name": "Блок 4 · напруга комірки 16"
+      },
+      "battery_5_cell_1_voltage": {
+        "name": "Блок 5 · напруга комірки 1"
+      },
+      "battery_5_cell_2_voltage": {
+        "name": "Блок 5 · напруга комірки 2"
+      },
+      "battery_5_cell_3_voltage": {
+        "name": "Блок 5 · напруга комірки 3"
+      },
+      "battery_5_cell_4_voltage": {
+        "name": "Блок 5 · напруга комірки 4"
+      },
+      "battery_5_cell_5_voltage": {
+        "name": "Блок 5 · напруга комірки 5"
+      },
+      "battery_5_cell_6_voltage": {
+        "name": "Блок 5 · напруга комірки 6"
+      },
+      "battery_5_cell_7_voltage": {
+        "name": "Блок 5 · напруга комірки 7"
+      },
+      "battery_5_cell_8_voltage": {
+        "name": "Блок 5 · напруга комірки 8"
+      },
+      "battery_5_cell_9_voltage": {
+        "name": "Блок 5 · напруга комірки 9"
+      },
+      "battery_5_cell_10_voltage": {
+        "name": "Блок 5 · напруга комірки 10"
+      },
+      "battery_5_cell_11_voltage": {
+        "name": "Блок 5 · напруга комірки 11"
+      },
+      "battery_5_cell_12_voltage": {
+        "name": "Блок 5 · напруга комірки 12"
+      },
+      "battery_5_cell_13_voltage": {
+        "name": "Блок 5 · напруга комірки 13"
+      },
+      "battery_5_cell_14_voltage": {
+        "name": "Блок 5 · напруга комірки 14"
+      },
+      "battery_5_cell_15_voltage": {
+        "name": "Блок 5 · напруга комірки 15"
+      },
+      "battery_5_cell_16_voltage": {
+        "name": "Блок 5 · напруга комірки 16"
+      },
+      "battery_6_cell_1_voltage": {
+        "name": "Блок 6 · напруга комірки 1"
+      },
+      "battery_7_cell_1_voltage": {
+        "name": "Блок 7 · напруга комірки 1"
+      },
+      "battery_6_cell_2_voltage": {
+        "name": "Блок 6 · напруга комірки 2"
+      },
+      "battery_7_cell_2_voltage": {
+        "name": "Блок 7 · напруга комірки 2"
+      },
+      "battery_6_cell_3_voltage": {
+        "name": "Блок 6 · напруга комірки 3"
+      },
+      "battery_7_cell_3_voltage": {
+        "name": "Блок 7 · напруга комірки 3"
+      },
+      "battery_6_cell_4_voltage": {
+        "name": "Блок 6 · напруга комірки 4"
+      },
+      "battery_7_cell_4_voltage": {
+        "name": "Блок 7 · напруга комірки 4"
+      },
+      "battery_6_cell_5_voltage": {
+        "name": "Блок 6 · напруга комірки 5"
+      },
+      "battery_7_cell_5_voltage": {
+        "name": "Блок 7 · напруга комірки 5"
+      },
+      "battery_6_cell_6_voltage": {
+        "name": "Блок 6 · напруга комірки 6"
+      },
+      "battery_7_cell_6_voltage": {
+        "name": "Блок 7 · напруга комірки 6"
+      },
+      "battery_6_cell_7_voltage": {
+        "name": "Блок 6 · напруга комірки 7"
+      },
+      "battery_7_cell_7_voltage": {
+        "name": "Блок 7 · напруга комірки 7"
+      },
+      "battery_6_cell_8_voltage": {
+        "name": "Блок 6 · напруга комірки 8"
+      },
+      "battery_7_cell_8_voltage": {
+        "name": "Блок 7 · напруга комірки 8"
+      },
+      "battery_6_cell_9_voltage": {
+        "name": "Блок 6 · напруга комірки 9"
+      },
+      "battery_7_cell_9_voltage": {
+        "name": "Блок 7 · напруга комірки 9"
+      },
+      "battery_6_cell_10_voltage": {
+        "name": "Блок 6 · напруга комірки 10"
+      },
+      "battery_7_cell_10_voltage": {
+        "name": "Блок 7 · напруга комірки 10"
+      },
+      "battery_6_cell_11_voltage": {
+        "name": "Блок 6 · напруга комірки 11"
+      },
+      "battery_7_cell_11_voltage": {
+        "name": "Блок 7 · напруга комірки 11"
+      },
+      "battery_6_cell_12_voltage": {
+        "name": "Блок 6 · напруга комірки 12"
+      },
+      "battery_7_cell_12_voltage": {
+        "name": "Блок 7 · напруга комірки 12"
+      },
+      "battery_6_cell_13_voltage": {
+        "name": "Блок 6 · напруга комірки 13"
+      },
+      "battery_7_cell_13_voltage": {
+        "name": "Блок 7 · напруга комірки 13"
+      },
+      "battery_6_cell_14_voltage": {
+        "name": "Блок 6 · напруга комірки 14"
+      },
+      "battery_7_cell_14_voltage": {
+        "name": "Блок 7 · напруга комірки 14"
+      },
+      "battery_6_cell_15_voltage": {
+        "name": "Блок 6 · напруга комірки 15"
+      },
+      "battery_7_cell_15_voltage": {
+        "name": "Блок 7 · напруга комірки 15"
+      },
+      "battery_6_cell_16_voltage": {
+        "name": "Блок 6 · напруга комірки 16"
+      },
+      "battery_7_cell_16_voltage": {
+        "name": "Блок 7 · напруга комірки 16"
+      },
+      "inverter_state": {
+        "name": "Стан інвертора",
+        "state": {
+          "0": "Сон",
+          "1": "Очікування",
+          "2": "Заряджання",
+          "3": "Розряджання",
+          "4": "Режим backup",
+          "5": "Оновлення OTA",
+          "6": "Транзит backup"
+        }
+      },
+      "fault_status": {
+        "name": "Стан помилок"
+      },
+      "alarm_status": {
+        "name": "Стан тривог"
+      },
+      "modbus_address": {
+        "name": "Адреса Modbus"
+      },
+      "ac_offgrid_voltage": {
+        "name": "Напруга AC (офгрід)"
+      },
+      "ac_offgrid_current": {
+        "name": "Струм AC (офгрід)"
+      },
+      "ac_offgrid_power": {
+        "name": "Потужність AC (офгрід)"
+      },
+      "device_ip": {
+        "name": "IP-адреса пристрою"
+      },
+      "gateway_ip": {
+        "name": "IP-адреса шлюзу"
+      },
+      "wifi_signal_strength": {
+        "name": "Рівень сигналу Wi-Fi"
+      },
+      "wifi_ssid": {
+        "name": "SSID Wi-Fi"
+      },
+      "round_trip_efficiency_total": {
+        "name": "ККД повного циклу (загальний)"
+      },
+      "round_trip_efficiency_monthly": {
+        "name": "ККД повного циклу (за місяць)"
+      },
+      "conversion_efficiency": {
+        "name": "ККД перетворення"
+      },
+      "stored_energy": {
+        "name": "Накопичена енергія"
+      },
+      "solar_power_total": {
+        "name": "Потужність сонячних панелей"
+      },
+      "mppt1_voltage": {
+        "name": "MPPT1 · напруга"
+      },
+      "mppt1_current": {
+        "name": "MPPT1 · струм"
+      },
+      "mppt1_power": {
+        "name": "MPPT1 · потужність"
+      },
+      "mppt2_voltage": {
+        "name": "MPPT2 · напруга"
+      },
+      "mppt2_current": {
+        "name": "MPPT2 · струм"
+      },
+      "mppt2_power": {
+        "name": "MPPT2 · потужність"
+      },
+      "mppt3_voltage": {
+        "name": "MPPT3 · напруга"
+      },
+      "mppt3_current": {
+        "name": "MPPT3 · струм"
+      },
+      "mppt3_power": {
+        "name": "MPPT3 · потужність"
+      },
+      "mppt4_voltage": {
+        "name": "MPPT4 · напруга"
+      },
+      "mppt4_current": {
+        "name": "MPPT4 · струм"
+      },
+      "mppt4_power": {
+        "name": "MPPT4 · потужність"
+      },
+      "bluetooth_status": {
+        "name": "Стан Bluetooth",
+        "state": {
+          "0": "Від'єднано",
+          "1": "Під'єднано після перезавантаження",
+          "2": "Під'єднано",
+          "3": "Активно",
+          "4": "Заблоковано"
+        }
+      },
+      "bms_pack_count": {
+        "name": "Кількість блоків BMS"
+      },
+      "bms_online_mask": {
+        "name": "Маска блоків BMS онлайн"
+      },
+      "bms_active_pack_index": {
+        "name": "Індекс активного блока BMS"
+      },
+      "selftest_status": {
+        "name": "Стан самодіагностики"
+      },
+      "bms_charge_voltage_limit": {
+        "name": "Ліміт напруги заряду BMS"
+      },
+      "mppt_error": {
+        "name": "Помилка MPPT"
+      },
+      "mppt_warning": {
+        "name": "Попередження MPPT"
+      },
+      "mppt_version": {
+        "name": "Версія MPPT"
+      },
+      "ethernet_chip_version": {
+        "name": "Версія чипа Ethernet"
+      },
+      "device_ip_address": {
+        "name": "IP-адреса"
+      },
+      "gateway_ip_address": {
+        "name": "IP шлюзу"
+      },
+      "pv_year_capacity": {
+        "name": "Річний виробіток PV"
+      },
+      "battery_1_cell_voltage_delta": {
+        "name": "Блок 1 · розбаланс комірок"
+      },
+      "battery_2_cell_voltage_delta": {
+        "name": "Блок 2 · розбаланс комірок"
+      },
+      "battery_3_cell_voltage_delta": {
+        "name": "Блок 3 · розбаланс комірок"
+      },
+      "battery_4_cell_voltage_delta": {
+        "name": "Блок 4 · розбаланс комірок"
+      },
+      "battery_5_cell_voltage_delta": {
+        "name": "Блок 5 · розбаланс комірок"
+      },
+      "battery_6_cell_voltage_delta": {
+        "name": "Блок 6 · розбаланс комірок"
+      },
+      "battery_7_cell_voltage_delta": {
+        "name": "Блок 7 · розбаланс комірок"
+      },
+      "fault_status_low": {
+        "name": "Стан помилок, молодше слово"
+      },
+      "fault_status_2_low": {
+        "name": "Стан помилок 2, молодше слово"
+      },
+      "fault_status_description": {
+        "name": "Опис стану помилок"
+      },
+      "fault_status_low_description": {
+        "name": "Опис стану помилок, молодше слово"
+      },
+      "fault_status_2_low_description": {
+        "name": "Опис стану помилок 2, молодше слово"
+      },
+      "alarm_status_low_description": {
+        "name": "Опис стану тривог, молодше слово"
+      },
+      "grid_power": {
+        "name": "Потужність мережі"
+      },
+      "bms_battery_voltage": {
+        "name": "Напруга батареї (BMS)"
+      },
+      "battery_power_bms": {
+        "name": "Потужність батареї (BMS)"
+      },
+      "bms_charge_current_limit": {
+        "name": "Ліміт струму заряду BMS"
+      },
+      "bms_discharge_current_limit": {
+        "name": "Ліміт струму розряду BMS"
+      },
+      "bms_charge_power_limit": {
+        "name": "Ліміт потужності заряду BMS"
+      },
+      "inverter_radiator_1_temperature": {
+        "name": "Температура радіатора інвертора 1"
+      },
+      "inverter_radiator_2_temperature": {
+        "name": "Температура радіатора інвертора 2"
+      },
+      "inverter_temperature_ntc_ch12": {
+        "name": "Температура інвертора NTC CH12"
+      },
+      "inverter_temperature_ntc_ch5": {
+        "name": "Температура інвертора NTC CH5"
+      },
+      "inverter_dc_voltage": {
+        "name": "Напруга DC інвертора"
+      },
+      "battery_1_profile": {
+        "name": "Профіль батареї BMS"
+      },
+      "pv_lifetime_energy": {
+        "name": "Виробіток PV за весь час"
+      },
+      "custom_fw_device_clock": {
+        "name": "Годинник пристрою"
+      },
+      "custom_fw_bms_force_charge": {
+        "name": "Прапорці примусового заряду BMS"
+      },
+      "custom_fw_error_mask": {
+        "name": "Бітова маска помилок"
+      },
+      "custom_fw_warning_mask": {
+        "name": "Бітова маска попереджень"
+      },
+      "custom_fw_meter_source_type": {
+        "name": "Тип джерела лічильника"
+      },
+      "custom_fw_pv_inputs": {
+        "name": "Входи PV"
+      },
+      "custom_fw_mppt_mode": {
+        "name": "Режим роботи MPPT"
+      },
+      "custom_fw_ct_power_phase_1": {
+        "name": "Потужність CT, фаза 1"
+      },
+      "custom_fw_ct_power_phase_2": {
+        "name": "Потужність CT, фаза 2"
+      },
+      "custom_fw_ct_power_phase_3": {
+        "name": "Потужність CT, фаза 3"
+      },
+      "custom_fw_grid_buy_day": {
+        "name": "Споживання з мережі сьогодні (CT)"
+      },
+      "custom_fw_grid_buy_month": {
+        "name": "Споживання з мережі за місяць (CT)"
+      },
+      "custom_fw_grid_buy_total": {
+        "name": "Споживання з мережі загалом (CT)"
+      },
+      "custom_fw_grid_sell_day": {
+        "name": "Віддача в мережу сьогодні (CT)"
+      },
+      "custom_fw_grid_sell_month": {
+        "name": "Віддача в мережу за місяць (CT)"
+      },
+      "custom_fw_grid_sell_total": {
+        "name": "Віддача в мережу загалом (CT)"
+      },
+      "custom_fw_pv_energy_day": {
+        "name": "Енергія PV сьогодні"
+      },
+      "custom_fw_pv_energy_month": {
+        "name": "Енергія PV за місяць"
+      },
+      "custom_fw_mppt_error": {
+        "name": "Код помилки MPPT (сирий)"
+      },
+      "custom_fw_mppt_warning": {
+        "name": "Код попередження MPPT (сирий)"
+      },
+      "custom_fw_mppt_channel": {
+        "name": "Активний канал MPPT"
+      },
+      "custom_fw_controller_error_1": {
+        "name": "Код помилки контролера 1"
+      },
+      "custom_fw_controller_error_2": {
+        "name": "Код помилки контролера 2"
+      },
+      "custom_fw_pack_1_error_1": {
+        "name": "Блок 1 · слово помилок 1"
+      },
+      "custom_fw_pack_1_error_2": {
+        "name": "Блок 1 · слово помилок 2"
+      },
+      "custom_fw_work_mode": {
+        "name": "Режим роботи (фактичний)",
+        "state": {
+          "anti_feed": "Нульовий експорт",
+          "manual": "Ручний",
+          "passive": "Пасивний",
+          "ai": "ШІ",
+          "rs485": "Керування RS485"
+        }
+      },
+      "custom_fw_remote_mode": {
+        "name": "Режим віддалених команд",
+        "state": {
+          "standby": "Очікування",
+          "charge": "Заряджання",
+          "discharge": "Розряджання",
+          "target_soc": "Цільовий SoC"
+        }
+      },
+      "custom_fw_calibration_status": {
+        "name": "Стан калібрувального заряду",
+        "state": {
+          "idle": "Не запущено",
+          "running": "Виконується",
+          "finished": "Завершено",
+          "stopped": "Зупинено",
+          "pack_timeout": "Перервано: блок заряджався понад 8 год",
+          "no_current": "Перервано: немає струму заряду",
+          "never_full": "Перервано: блок не заряджається повністю",
+          "packs_changed": "Перервано: блоки змінилися або втрачено BMS",
+          "mode_changed": "Перервано: змінено режим або параметр заряду",
+          "device_error": "Перервано: помилка пристрою",
+          "grid_lost": "Перервано: зникла мережа"
+        }
+      },
+      "custom_fw_read_source": {
+        "name": "Джерело читання",
+        "state": {
+          "mirror": "Дзеркальні блоки",
+          "mirror_fallback": "Дзеркало недоступне, оригінальні регістри",
+          "stock": "Оригінальні регістри"
+        }
+      }
+    },
+    "binary_sensor": {
+      "modbus_connection": {
+        "name": "З'єднання Modbus"
+      },
+      "wifi_status": {
+        "name": "Стан Wi-Fi"
+      },
+      "cloud_status": {
+        "name": "Стан хмари"
+      },
+      "bms_lock_active": {
+        "name": "Блокування BMS"
+      },
+      "bms_factory_mode": {
+        "name": "Заводський режим BMS"
+      },
+      "discharge_limit_mode": {
+        "name": "Ліміт розряду"
+      },
+      "custom_fw_meter_data_valid": {
+        "name": "Дані лічильника дійсні"
+      },
+      "custom_fw_meter_data_fresh": {
+        "name": "Дані лічильника актуальні"
+      },
+      "custom_fw_surplus_active": {
+        "name": "Віддача надлишку активна"
+      },
+      "custom_fw_eps_reserve_enabled": {
+        "name": "Резерв EPS увімкнено"
+      },
+      "custom_fw_eps_reserve_active": {
+        "name": "Блокування розряду активне"
+      }
+    },
+    "select": {
+      "user_work_mode": {
+        "name": "Користувацький режим роботи",
+        "state": {
+          "manual": "Ручний",
+          "anti_feed": "Власне споживання",
+          "trade_mode": "Оптимізація ШІ",
+          "ai": "Оптимізація ШІ",
+          "ups": "UPS",
+          "passive": "Пасивний",
+          "rs485": "Керування RS485"
+        }
+      },
+      "force_mode": {
+        "name": "Примусовий режим",
+        "state": {
+          "standby": "Очікування",
+          "charge": "Заряджання",
+          "discharge": "Розряджання"
+        }
+      },
+      "grid_standard": {
+        "name": "Стандарт мережі",
+        "state": {
+          "auto": "Авто",
+          "en50549": "EN50549",
+          "netherlands": "Нідерланди",
+          "germany": "Німеччина",
+          "austria": "Австрія",
+          "united_kingdom": "Велика Британія",
+          "spain": "Іспанія",
+          "poland": "Польща",
+          "italy": "Італія",
+          "china": "Китай"
+        }
+      },
+      "schedule_1_days": {
+        "name": "Розклад 1 · дні",
+        "state": {
+          "none": "Жодного дня",
+          "sunday": "Неділя",
+          "monday": "Понеділок",
+          "tuesday": "Вівторок",
+          "wednesday": "Середа",
+          "thursday": "Четвер",
+          "friday": "П'ятниця",
+          "saturday": "Субота",
+          "custom": "Кілька днів"
+        }
+      },
+      "schedule_2_days": {
+        "name": "Розклад 2 · дні",
+        "state": {
+          "none": "Жодного дня",
+          "sunday": "Неділя",
+          "monday": "Понеділок",
+          "tuesday": "Вівторок",
+          "wednesday": "Середа",
+          "thursday": "Четвер",
+          "friday": "П'ятниця",
+          "saturday": "Субота",
+          "custom": "Кілька днів"
+        }
+      },
+      "schedule_3_days": {
+        "name": "Розклад 3 · дні",
+        "state": {
+          "none": "Жодного дня",
+          "sunday": "Неділя",
+          "monday": "Понеділок",
+          "tuesday": "Вівторок",
+          "wednesday": "Середа",
+          "thursday": "Четвер",
+          "friday": "П'ятниця",
+          "saturday": "Субота",
+          "custom": "Кілька днів"
+        }
+      },
+      "schedule_4_days": {
+        "name": "Розклад 4 · дні",
+        "state": {
+          "none": "Жодного дня",
+          "sunday": "Неділя",
+          "monday": "Понеділок",
+          "tuesday": "Вівторок",
+          "wednesday": "Середа",
+          "thursday": "Четвер",
+          "friday": "П'ятниця",
+          "saturday": "Субота",
+          "custom": "Кілька днів"
+        }
+      },
+      "schedule_5_days": {
+        "name": "Розклад 5 · дні",
+        "state": {
+          "none": "Жодного дня",
+          "sunday": "Неділя",
+          "monday": "Понеділок",
+          "tuesday": "Вівторок",
+          "wednesday": "Середа",
+          "thursday": "Четвер",
+          "friday": "П'ятниця",
+          "saturday": "Субота",
+          "custom": "Кілька днів"
+        }
+      },
+      "schedule_6_days": {
+        "name": "Розклад 6 · дні",
+        "state": {
+          "none": "Жодного дня",
+          "sunday": "Неділя",
+          "monday": "Понеділок",
+          "tuesday": "Вівторок",
+          "wednesday": "Середа",
+          "thursday": "Четвер",
+          "friday": "П'ятниця",
+          "saturday": "Субота",
+          "custom": "Кілька днів"
+        }
+      },
+      "modbus_device_polling": {
+        "name": "Опитування пристрою по Modbus",
+        "state": {
+          "active": "Активно",
+          "paused_unavailable": "Призупинено, сутності недоступні",
+          "paused_frozen": "Призупинено, сутності заморожені"
+        }
+      },
+      "custom_fw_device_class": {
+        "name": "Клас потужності пристрою",
+        "state": {
+          "w800": "800 Вт",
+          "w2200": "2200 Вт",
+          "w2500": "2500 Вт"
+        }
+      },
+      "custom_fw_surplus_mode": {
+        "name": "Віддача надлишку",
+        "state": {
+          "off": "Вимк.",
+          "standard": "Стандартний",
+          "house_battery_grid": "Будинок → батарея → мережа"
+        }
+      },
+      "custom_fw_ct_profile": {
+        "name": "Профіль CT",
+        "state": {
+          "0": "0",
+          "1": "1",
+          "2": "2"
+        }
+      },
+      "custom_fw_parallel_mode": {
+        "name": "Паралельна робота",
+        "state": {
+          "off": "Вимк.",
+          "ready": "Готово",
+          "on": "Увімк."
+        }
+      }
+    },
+    "switch": {
+      "backup_function": {
+        "name": "Функція backup"
+      },
+      "rs485_control_mode": {
+        "name": "Режим керування RS485"
+      },
+      "schedule_1_enabled": {
+        "name": "Розклад 1 · увімкнено"
+      },
+      "schedule_2_enabled": {
+        "name": "Розклад 2 · увімкнено"
+      },
+      "schedule_3_enabled": {
+        "name": "Розклад 3 · увімкнено"
+      },
+      "schedule_4_enabled": {
+        "name": "Розклад 4 · увімкнено"
+      },
+      "schedule_5_enabled": {
+        "name": "Розклад 5 · увімкнено"
+      },
+      "schedule_6_enabled": {
+        "name": "Розклад 6 · увімкнено"
+      },
+      "custom_fw_led": {
+        "name": "LED"
+      },
+      "custom_fw_ble_advertising": {
+        "name": "Bluetooth-оголошення"
+      },
+      "custom_fw_calibration": {
+        "name": "Калібрувальний заряд"
+      }
+    },
+    "number": {
+      "set_charge_power": {
+        "name": "Задана потужність заряду"
+      },
+      "set_discharge_power": {
+        "name": "Задана потужність розряду"
+      },
+      "max_charge_power": {
+        "name": "Макс. потужність заряду"
+      },
+      "max_discharge_power": {
+        "name": "Макс. потужність розряду"
+      },
+      "charging_cutoff_capacity": {
+        "name": "Межа ємності при заряді"
+      },
+      "discharging_cutoff_capacity": {
+        "name": "Межа ємності при розряді"
+      },
+      "charge_to_soc": {
+        "name": "Заряджати до SoC"
+      },
+      "schedule_1_start": {
+        "name": "Розклад 1 · початок"
+      },
+      "schedule_2_start": {
+        "name": "Розклад 2 · початок"
+      },
+      "schedule_3_start": {
+        "name": "Розклад 3 · початок"
+      },
+      "schedule_4_start": {
+        "name": "Розклад 4 · початок"
+      },
+      "schedule_5_start": {
+        "name": "Розклад 5 · початок"
+      },
+      "schedule_6_start": {
+        "name": "Розклад 6 · початок"
+      },
+      "schedule_1_end": {
+        "name": "Розклад 1 · кінець"
+      },
+      "schedule_2_end": {
+        "name": "Розклад 2 · кінець"
+      },
+      "schedule_3_end": {
+        "name": "Розклад 3 · кінець"
+      },
+      "schedule_4_end": {
+        "name": "Розклад 4 · кінець"
+      },
+      "schedule_5_end": {
+        "name": "Розклад 5 · кінець"
+      },
+      "schedule_6_end": {
+        "name": "Розклад 6 · кінець"
+      },
+      "schedule_1_mode": {
+        "name": "Розклад 1 · режим"
+      },
+      "schedule_1_power": {
+        "name": "Розклад 1 · потужність"
+      },
+      "schedule_2_mode": {
+        "name": "Розклад 2 · режим"
+      },
+      "schedule_2_power": {
+        "name": "Розклад 2 · потужність"
+      },
+      "schedule_3_mode": {
+        "name": "Розклад 3 · режим"
+      },
+      "schedule_3_power": {
+        "name": "Розклад 3 · потужність"
+      },
+      "schedule_4_mode": {
+        "name": "Розклад 4 · режим"
+      },
+      "schedule_4_power": {
+        "name": "Розклад 4 · потужність"
+      },
+      "schedule_5_mode": {
+        "name": "Розклад 5 · режим"
+      },
+      "schedule_5_power": {
+        "name": "Розклад 5 · потужність"
+      },
+      "schedule_6_mode": {
+        "name": "Розклад 6 · режим"
+      },
+      "schedule_6_power": {
+        "name": "Розклад 6 · потужність"
+      },
+      "custom_fw_depth_of_discharge": {
+        "name": "Глибина розряду"
+      },
+      "custom_fw_pv_power_limit": {
+        "name": "Ліміт потужності PV"
+      },
+      "custom_fw_led_brightness": {
+        "name": "Яскравість LED (7 = найяскравіше)"
+      },
+      "custom_fw_power_offset": {
+        "name": "Зсув потужності власного споживання"
+      },
+      "custom_fw_control_ratio": {
+        "name": "Коефіцієнт керування (фактор ємності)"
+      },
+      "custom_fw_discharge_release_offset": {
+        "name": "Зняття блокування розряду вище нижньої межі"
+      },
+      "custom_fw_calibration_power": {
+        "name": "Потужність калібрувального заряду"
+      }
+    },
+    "button": {
+      "reset_device": {
+        "name": "Перезавантажити пристрій"
+      },
+      "factory_reset": {
+        "name": "Скидання до заводських налаштувань"
+      },
+      "led_test": {
+        "name": "Тест LED"
+      },
+      "read_inverter_input_pb1": {
+        "name": "Зчитати вхід інвертора PB1"
+      },
+      "inverter_eeprom_test": {
+        "name": "Тест EEPROM інвертора"
+      },
+      "pack_coding": {
+        "name": "Кодування блоків (відновлення батарейних блоків)"
+      },
+      "custom_fw_reset_dod": {
+        "name": "Скинути глибину розряду"
+      },
+      "custom_fw_set_clock": {
+        "name": "Встановити годинник пристрою"
+      }
+    }
+  },
+  "issues": {
+    "rs485_control_mode_reset": {
+      "title": "{device}: режим роботи відкотився — команди керування не діють",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Відновити режим керування",
+            "description": "Інтеграція увімкнула режим керування, а батарея вийшла з нього без участі інтеграції — зазвичай це скидання до збереженого режиму роботи самим пристроєм.\n\n**Команди примусового заряду та розряду більше не діють.** Незручність у тому, що записи все ще підтверджуються, а показники надходять — пристрій просто перестає виконувати команди. Виміряно на Venus D: поточний розряд впав із 605 Вт до 12 Вт — власного споживання інвертора.\n\n**Підтвердження виводить батарею з налаштованого режиму роботи, наприклад «Власне споживання», і зупиняє її власне регулювання.** Якщо батареєю керує інша система, як-от evcc, і вона завершила режим навмисно, проігноруйте цей запис.\n\nПідтвердження відновлює режим керування. Якщо пристрій скине його знову, цей запис з'явиться знову.\n\n*Примітка: регістри 42000 та 43000 — це один і той самий байт у прошивці. Режим керування та користувацький режим роботи — один стан із двома обличчями: зміна режиму роботи також припиняє керування.*"
+          }
+        },
+        "abort": {
+          "entry_not_loaded": "Інтеграція зараз не завантажена. Спробуйте пізніше.",
+          "write_failed": "Батарея не прийняла команду. Перевірте з'єднання та повторіть спробу."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "schedule_window": {
+      "message": "Розклад {slot}: початок має бути раніше за кінець. Пристрій ніколи не виконує вікно через північ — розділіть його на два розклади."
+    },
+    "schedule_overlap": {
+      "message": "Розклад {slot} перетнувся б із розкладом {other} у спільний день. Пристрій виконує лише перший збіг, тому вікна, що перетинаються, відхиляються."
+    },
+    "schedule_time": {
+      "message": "Розклад {slot}: початок і кінець — це час у форматі ГГХХ, наприклад 1830 для 18:30, а дві останні цифри мають бути меншими за 60. Інші значення пристрій відхиляє та вимикає розклад."
+    },
+    "confirm_factory_reset": {
+      "message": "Скидання до заводських налаштувань: скидає блок керування, інвертор і всі батарейні блоки та видаляє параметри Wi-Fi і хмари; після цього пристрій перезавантажується. Поки що нічого не надіслано. Натисніть кнопку ще раз протягом {seconds} секунд, щоб виконати."
+    },
+    "confirm_factory_reset_e3": {
+      "message": "Скидання Venus E v3 до заводських налаштувань: блок керування скидається (усі користувацькі параметри, включно з лімітами та розкладами, статистика енергії та хмарний ідентифікатор), а TLS-сертифікати модуля Wi-Fi видаляються; мікроконтролер інвертора скидається до заводських значень, тобто ліміти 3000 Вт / 3000 Вт і стандарт мережі 0 — стандарт мережі можна відновити лише через власний інтерфейс RS485 мікроконтролера або його shell; BMS скидає лише параметри захисту, профіль батареї залишається. Після цього пристрій перезавантажується. Поки що нічого не надіслано. Натисніть кнопку ще раз протягом {seconds} секунд, щоб виконати."
+    },
+    "confirm_pack_coding": {
+      "message": "Кодування блоків (Battery Pack Recovery у застосунку Marstek) заново призначає адреси блоків BMS. На Venus D воно вдається лише з рівно двома блоками; з одним або більше ніж двома завершується тайм-аутом приблизно через 10 секунд. Стан показує DEV-сенсор 32114. Поки що нічого не надіслано. Натисніть кнопку ще раз протягом {seconds} секунд, щоб почати."
+    },
+    "press_confirm_expired": {
+      "message": "Термін підтвердження минув або його вже використано. Нічого не записано. Натисніть кнопку знову, щоб отримати нове попередження."
+    },
+    "press_disabled": {
+      "message": "Ця сутність-кнопка вимкнена. Нічого не записано."
+    },
+    "press_unavailable": {
+      "message": "Батарея недоступна або її опитування призупинене, тому нічого не записується."
+    },
+    "press_write_failed": {
+      "message": "Не вдалося записати команду в батарею. Перевірте з'єднання та повторіть спробу."
+    }
+  }
+}

@@ -15,7 +15,7 @@
 
 **No Marstek account · No cloud · No MQTT broker · No YAML**
 
-🇬🇧 English · 🇩🇪 Deutsch · 🇳🇱 Nederlands — [Deutsche Fassung dieser Seite](README.de.md)
+🇬🇧 English · 🇩🇪 Deutsch · 🇳🇱 Nederlands · 🇺🇦 Українська — [Deutsche Fassung dieser Seite](README.de.md)
 
 </div>
 
@@ -155,8 +155,9 @@ under the other. A tile opens the full view of its battery.
 | 🇬🇧 **English** | ✅ | ✅ | ✅ |
 | 🇩🇪 **Deutsch** | ✅ | ✅ | ✅ |
 | 🇳🇱 **Nederlands** | ✅ | ✅ | ✅ |
+| 🇺🇦 **Українська** | ✅ | ✅ | ✅ |
 
-All three follow whatever language Home Assistant is set to — nothing to configure. Entity names
+All of them follow whatever language Home Assistant is set to — nothing to configure. Entity names
 come from Home Assistant's own translation system, which is also why the panel finds its values by
 the **register** behind an entity rather than by its name: rename a device, move it to another area,
 switch language, and the panel keeps working.
@@ -467,8 +468,8 @@ original registers are being read.
 | 9002 | 48003 = 2 | surplus feed-in mode "house, battery, grid" |
 | 9003 | 20000-20009 | error and warning bit mask, meter data valid and fresh, meter source type, surplus feed-in active, PV inputs, MPPT operation mode |
 | 9004 | 48008 | PV power limit, 100-4000 W |
-| 9005 | 20010-20042 | EPS reserve enabled and active, CT power per phase, grid import, grid export and PV energy counters, MPPT error, warning and active channel, controller error codes, pack 1 error words |
-| 9005 | 48009, 48010, 48012, 48013, 48015 | LED brightness (0 = brightest, 7 = dimmest), self-consumption power offset, CT profile, control ratio, parallel operation |
+| 9005 | 20010-20042 | EPS reserve enabled, discharge lock active, CT power per phase, grid import, grid export and PV energy counters, MPPT error, warning and active channel, controller error codes, pack 1 error words |
+| 9005 | 48009, 48010, 48012, 48013, 48015 | LED brightness (0 = dimmest, 7 = brightest), self-consumption power offset, CT profile, control ratio, parallel operation |
 | 9006 | 20043, 20044 | actual work mode and remote command mode |
 | 9007 | 48002 | depth of discharge up to 95 % instead of 91 % |
 | 9008 | 48016 | discharge lock release, 2-20 percentage points above the floor |

@@ -1707,7 +1707,7 @@
         "name": "PV-vermogenslimiet"
       },
       "custom_fw_led_brightness": {
-        "name": "LED-helderheid (0 = helderst)"
+        "name": "LED-helderheid (7 = helderst)"
       },
       "custom_fw_power_offset": {
         "name": "Vermogensoffset eigenverbruik"

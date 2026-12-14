@@ -413,9 +413,12 @@ export const en: Record<string, string> = {
 
   // ---- custom firmware ----
   "tab.custom_fw": "CUSTOM FW",
-  "customfw.status": "Status",
-  "customfw.settings": "Settings",
-  "customfw.energy": "Grid and PV",
+  "customfw.control": "Operation and control",
+  "customfw.pv": "PV and surplus",
+  "customfw.battery": "Battery",
+  "customfw.meter": "Meter (CT)",
+  "customfw.device": "Device",
+  "customfw.energy": "Energy",
   "customfw.codes": "Fault codes",
   "customfw.clock": "Device clock",
   "customfw.yes": "Yes",

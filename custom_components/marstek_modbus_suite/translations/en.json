@@ -1707,7 +1707,7 @@
         "name": "PV power limit"
       },
       "custom_fw_led_brightness": {
-        "name": "LED brightness (0 = brightest)"
+        "name": "LED brightness (7 = brightest)"
       },
       "custom_fw_power_offset": {
         "name": "Self-consumption power offset"

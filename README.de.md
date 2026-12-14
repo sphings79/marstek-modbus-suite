@@ -15,7 +15,7 @@
 
 **Kein Marstek-Konto · Keine Cloud · Kein MQTT-Broker · Kein YAML**
 
-🇩🇪 Deutsch · 🇬🇧 English · 🇳🇱 Nederlands — [English version of this page](README.md)
+🇩🇪 Deutsch · 🇬🇧 English · 🇳🇱 Nederlands · 🇺🇦 Українська — [English version of this page](README.md)
 
 </div>
 
@@ -160,8 +160,9 @@ die Vollansicht ihrer Batterie.
 | 🇩🇪 **Deutsch** | ✅ | ✅ | ✅ |
 | 🇬🇧 **English** | ✅ | ✅ | ✅ |
 | 🇳🇱 **Nederlands** | ✅ | ✅ | ✅ |
+| 🇺🇦 **Українська** | ✅ | ✅ | ✅ |
 
-Alle drei folgen der Sprache, auf die Home Assistant eingestellt ist — nichts zu konfigurieren. Die
+Alle folgen der Sprache, auf die Home Assistant eingestellt ist — nichts zu konfigurieren. Die
 Entitätsnamen kommen aus dem Übersetzungssystem von Home Assistant, und genau deshalb findet das
 Panel seine Werte über das **Register** hinter einer Entität statt über ihren Namen: Gerät
 umbenennen, in einen anderen Bereich verschieben, Sprache wechseln — das Panel arbeitet weiter.
@@ -477,8 +478,8 @@ von `scripts/generate_mirror_map.py`. Nach einem Schreibvorgang, der die Leistun
 | 9002 | 48003 = 2 | Überschusseinspeisung "Haus → Akku → Netz" |
 | 9003 | 20000-20009 | Fehler- und Warnbitmaske, Zählerdaten gültig und aktuell, Zähler-Quelltyp, Überschusseinspeisung aktiv, PV-Eingänge, MPPT-Betriebsmodus |
 | 9004 | 48008 | PV-Leistungsgrenze, 100-4000 W |
-| 9005 | 20010-20042 | EPS-Reserve eingeschaltet und aktiv, CT-Leistung je Phase, Energiezähler für Netzbezug, Netzeinspeisung und PV, MPPT-Fehler, -Warnung und aktiver Kanal, Controller-Fehlercodes, Fehlerwörter von Pack 1 |
-| 9005 | 48009, 48010, 48012, 48013, 48015 | LED-Helligkeit (0 = hell, 7 = dunkel), Leistungsoffset im Eigenverbrauch, CT-Profil, Regelanteil, Parallelbetrieb |
+| 9005 | 20010-20042 | EPS-Reserve eingeschaltet, Entladesperre aktiv, CT-Leistung je Phase, Energiezähler für Netzbezug, Netzeinspeisung und PV, MPPT-Fehler, -Warnung und aktiver Kanal, Controller-Fehlercodes, Fehlerwörter von Pack 1 |
+| 9005 | 48009, 48010, 48012, 48013, 48015 | LED-Helligkeit (0 = dunkel, 7 = hell), Leistungsoffset im Eigenverbrauch, CT-Profil, Regelanteil, Parallelbetrieb |
 | 9006 | 20043, 20044 | tatsächlicher Arbeitsmodus und Fernsteuer-Modus |
 | 9007 | 48002 | Entladetiefe bis 95 % statt 91 % |
 | 9008 | 48016 | Freigabe der Entladesperre, 2-20 Prozentpunkte über dem Floor |

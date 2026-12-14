@@ -408,9 +408,12 @@ export const nl: Record<string, string> = {
 
   // ---- custom firmware ----
   "tab.custom_fw": "CUSTOM FW",
-  "customfw.status": "Status",
-  "customfw.settings": "Instellingen",
-  "customfw.energy": "Net en PV",
+  "customfw.control": "Bedrijf en regeling",
+  "customfw.pv": "PV en overschot",
+  "customfw.battery": "Batterij",
+  "customfw.meter": "Meter (CT)",
+  "customfw.device": "Apparaat",
+  "customfw.energy": "Energie",
   "customfw.codes": "Foutcodes",
   "customfw.clock": "Apparaatklok",
   "customfw.yes": "Ja",

@@ -135,49 +135,25 @@ class MarstekSensor(CoordinatorEntity, SensorEntity):
         return isinstance(data, dict) and self._key in data
 
     def _scale(self, value):
-        """Apply the EMS version special case, or scale/offset/precision, to a number.
+        """Apply scale/offset/precision to a number.
 
         Anything that is not a number (text, list) is returned unchanged. Shared
         by `native_value` and the `raw_value` attribute, so both see the same
         number.
         """
         if isinstance(value, (int, float)):
-            # Special-case: EMS version is encoded as an integer where
-            # values with 4 digits encode a decimal in the last digit
-            # (e.g. 1573 -> 157.3), while 3-digit values are whole numbers
-            # (e.g. 158 -> 158). Handle that before applying generic scale.
-            if self._key == "ems_version":
-                try:
-                    iv = int(value)
-                except Exception:
-                    iv = None
+            # Apply scaling/offset and round according to precision.
+            scale = self.definition.get("scale", 1)
+            offset = self.definition.get("offset", 0)
+            precision = int(self.definition.get("precision", 0) or 0)
 
-                if iv is not None:
-                    if iv >= 1000:
-                        # interpret last digit as decimal (tenths)
-                        value = round(iv / 10.0, 1)
-                    else:
-                        value = int(iv)
-                    # the ems_version branch skips the generic scaling below
-                    if isinstance(value, float) and value.is_integer():
-                        value = int(value)
-                    # the states mapping is applied by native_value
-                else:
-                    # fall back to generic handling if conversion fails
-                    pass
-            else:
-                # Apply scaling/offset and round according to precision.
-                scale = self.definition.get("scale", 1)
-                offset = self.definition.get("offset", 0)
-                precision = int(self.definition.get("precision", 0) or 0)
+            value = float(value) * scale + offset
+            value = round(value, precision)
 
-                value = float(value) * scale + offset
-                value = round(value, precision)
-
-                # If the rounded value has no fractional component, return int
-                # so Home Assistant does not render an unnecessary trailing .0.
-                if isinstance(value, float) and value.is_integer():
-                    value = int(value)
+            # If the rounded value has no fractional component, return int
+            # so Home Assistant does not render an unnecessary trailing .0.
+            if isinstance(value, float) and value.is_integer():
+                value = int(value)
         return value
 
     @property

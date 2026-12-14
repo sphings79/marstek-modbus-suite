@@ -14,6 +14,7 @@ export type Strings = Record<string, string>;
 const LOADERS: Record<string, () => Promise<Strings>> = {
   de: () => import("./locales/de").then((m) => m.de),
   nl: () => import("./locales/nl").then((m) => m.nl),
+  uk: () => import("./locales/uk").then((m) => m.uk),
 };
 
 export const AVAILABLE_LANGUAGES = ["en", ...Object.keys(LOADERS)].sort();

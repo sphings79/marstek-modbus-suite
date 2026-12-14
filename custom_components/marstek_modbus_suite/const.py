@@ -170,6 +170,7 @@ def min_scan_intervals(version, custom_fw=False):
 DISCOVERY_MANUAL_LABELS = {
     "de": "Keines davon, Daten selbst eingeben",
     "nl": "Geen van deze, gegevens zelf invoeren",
+    "uk": "Жоден із них, ввести дані самостійно",
 }
 DISCOVERY_MANUAL_LABEL = "None of these, enter the details myself"
 

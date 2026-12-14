@@ -5,6 +5,24 @@ Entries before 3.0.0-beta.12 are in the
 
 ---
 
+## 4.1.0-beta.9
+
+### Added
+
+- Ukrainian: the panel (contributed by @AlexzeyK), the entity names and the config flow.
+
+### Changed
+
+- Panel, custom firmware tab: the cards are grouped by topic (operation and control, PV and
+  surplus, battery, meter, device, energy), so related settings and readings stand together.
+
+### Fixed
+
+- Venus D with the custom registers: the LED brightness was labelled the wrong way round - a
+  higher value is brighter.
+- All models: the EMS version sensor lost the last digit of a four-digit version - 9013 showed as
+  "901" instead of "901.3".
+
 ## 4.1.0-beta.8
 
 ### Changed
