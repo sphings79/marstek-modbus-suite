@@ -139,11 +139,9 @@ export class MkPackMatrix extends LitElement {
         margin: 0 0 0 10px;
         display: inline;
       }
-      /* The shared axis is the point of this card, and on a phone it is two
-         centimetres wide - every pack lands on the same pixel. Below that
-         width the range is written out instead. */
-      /* Only one of the two copies is ever visible; which one depends on
-         whether the row still has a bar to sit beside. */
+      /* On a phone the bar gets its own line under the name, so the shared
+         axis stays; the range is written out as well, because a bar a few
+         millimetres wide cannot be read to the millivolt. */
       .span {
         display: none;
         font-family: var(--mk-mono);
@@ -152,18 +150,33 @@ export class MkPackMatrix extends LitElement {
         color: var(--mk-fg-2);
       }
       @media (max-width: 640px) {
-        .axis,
-        .rail {
+        .axis {
+          grid-template-columns: 1fr;
+        }
+        .axis > :not(.ticks) {
           display: none;
         }
         .row {
           grid-template-columns: 1fr auto;
-          row-gap: 3px;
+          row-gap: 6px;
           padding: 9px 0;
+        }
+        .row > :nth-child(1) {
+          grid-column: 1;
+          grid-row: 1;
+        }
+        .row > .right {
+          grid-column: 2;
+          grid-row: 1;
+        }
+        .rail {
+          grid-column: 1 / -1;
+          grid-row: 2;
         }
         .span {
           display: block;
           grid-column: 1 / -1;
+          grid-row: 3;
         }
         .note {
           margin-left: 8px;

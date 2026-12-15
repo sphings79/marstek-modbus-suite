@@ -167,11 +167,14 @@ export const baseStyles = css`
   .head {
     display: flex;
     align-items: baseline;
-    gap: 12px;
+    gap: 4px 12px;
     margin-bottom: 13px;
+    /* A long second label (Ukrainian runs far longer than English) moves to
+       its own line instead of squeezing the first into one word per line. */
+    flex-wrap: wrap;
   }
   .head .label:first-child {
-    flex: 1;
+    flex: 1 1 auto;
   }
 
   .note {

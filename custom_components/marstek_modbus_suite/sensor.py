@@ -20,6 +20,7 @@ from homeassistant.util import dt as dt_util
 from . import charge_forecast
 from .coordinator import MarstekCoordinator
 from .const import DOMAIN, MANUFACTURER, MODEL, RS485_CONTROL_MODE_KEY
+from .state_texts import localize, unknown_bit
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -68,7 +69,26 @@ async def async_setup_entry(
     async_add_entities(entities)
 
 
-class MarstekSensor(CoordinatorEntity, SensorEntity):
+class _LocalizedTexts:
+    """Decoded register texts in the language Home Assistant is set to."""
+
+    _bit_descriptions: dict[int, str]
+
+    def _text(self, english: str) -> str:
+        """One mapped state or bit text, English when it has no translation."""
+        hass = getattr(self, "hass", None)
+        return localize(english, hass.config.language if hass else None)
+
+    def _bit_text(self, bit: int) -> str:
+        """The text of one set bit, or a label for a bit nobody described."""
+        text = self._bit_descriptions.get(bit)
+        if text is not None:
+            return self._text(text)
+        hass = getattr(self, "hass", None)
+        return unknown_bit(bit, hass.config.language if hass else None)
+
+
+class MarstekSensor(_LocalizedTexts, CoordinatorEntity, SensorEntity):
     """Generic Modbus sensor reading from the coordinator."""
 
     def __init__(self, coordinator: MarstekCoordinator, definition: dict):
@@ -211,7 +231,7 @@ class MarstekSensor(CoordinatorEntity, SensorEntity):
             return _format_version_part(value)
 
         if self.states and value in self.states:
-            return self.states[value]
+            return self._text(self.states[value])
 
         return value
 
@@ -253,9 +273,7 @@ class MarstekSensor(CoordinatorEntity, SensorEntity):
             bits = MarstekBitfieldTextSensor._active_bits(raw)
             return {
                 "active_bits": bits,
-                "active_faults": [
-                    self._bit_descriptions.get(bit, f"unknown bit {bit}") for bit in bits
-                ],
+                "active_faults": [self._bit_text(bit) for bit in bits],
             }
         if self.states:
             # A sensor that maps register values to texts keeps the text as its
@@ -662,7 +680,7 @@ class MarstekCellVoltageDeltaSensor(MarstekCalculatedSensor):
         return delta
 
 
-class MarstekBitfieldTextSensor(MarstekCalculatedSensor):
+class MarstekBitfieldTextSensor(_LocalizedTexts, MarstekCalculatedSensor):
     """
     Plain-text companion to a numeric bitfield sensor.
 
@@ -699,11 +717,9 @@ class MarstekBitfieldTextSensor(MarstekCalculatedSensor):
 
         bits = self._active_bits(raw)
         if not bits:
-            value = f"{raw} - OK"
+            value = f"{raw} - {self._text('OK')}"
         else:
-            value = f"{raw} - " + ", ".join(
-                self._bit_descriptions.get(bit, f"unknown bit {bit}") for bit in bits
-            )
+            value = f"{raw} - " + ", ".join(self._bit_text(bit) for bit in bits)
 
         self._attr_native_value = value
         return value
@@ -718,9 +734,7 @@ class MarstekBitfieldTextSensor(MarstekCalculatedSensor):
         return {
             "raw_value": raw,
             "active_bits": bits,
-            "active_faults": [
-                self._bit_descriptions.get(bit, f"unknown bit {bit}") for bit in bits
-            ],
+            "active_faults": [self._bit_text(bit) for bit in bits],
             "undecoded_bits": [bit for bit in bits if bit not in self._bit_descriptions],
         }
 

@@ -5,6 +5,24 @@ Entries before 3.0.0-beta.12 are in the
 
 ---
 
+## 4.1.0-beta.10
+
+### Changed
+
+- All models: the texts of mapped states and of decoded fault bits (for example the inverter state,
+  the Bluetooth status, the BMS warnings, the self-test result) follow the language Home Assistant is
+  set to: German, Dutch and Ukrainian, English otherwise. **In these languages the state of those
+  sensors is now text in that language instead of English**; an automation that compares such a
+  state against the English text has to be changed, or use the `raw_value` attribute, which keeps the
+  number. Sensors without a translation stay English.
+- Panel, cells tab: on a phone held upright the voltage axis and the bars are shown again, under the
+  pack name; the range is written below the bar.
+
+### Fixed
+
+- Panel: a long second label in the heading of a card (the cell voltage range in Ukrainian) no longer
+  squeezes the first one into a single word per line; it moves to its own line.
+
 ## 4.1.0-beta.9
 
 ### Added
