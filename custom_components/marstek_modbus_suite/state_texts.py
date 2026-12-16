@@ -346,7 +346,7 @@ TEXTS: dict[str, dict[str, str]] = {
     'FSM abnormal': {
         "de": 'Zustandsautomat fehlerhaft',
         "nl": 'Toestandsmachine afwijkend',
-        "uk": 'Збій скінченного автомата',
+        "uk": 'Збій кінцевого автомата',
     },
     'Factory test': {
         "de": 'Werkstest',
@@ -491,17 +491,17 @@ TEXTS: dict[str, dict[str, str]] = {
     'Hardware protection latch A': {
         "de": 'Hardware-Schutzspeicher A',
         "nl": 'Hardwarebeveiliging-vergrendeling A',
-        "uk": 'Фіксатор апаратного захисту A',
+        "uk": 'Блокування апаратного захисту A',
     },
     'Hardware protection latch B': {
         "de": 'Hardware-Schutzspeicher B',
         "nl": 'Hardwarebeveiliging-vergrendeling B',
-        "uk": 'Фіксатор апаратного захисту B',
+        "uk": 'Блокування апаратного захисту B',
     },
     'Hardware protection latch C': {
         "de": 'Hardware-Schutzspeicher C',
         "nl": 'Hardwarebeveiliging-vergrendeling C',
-        "uk": 'Фіксатор апаратного захисту C',
+        "uk": 'Блокування апаратного захисту C',
     },
     'Hardware protection triggered': {
         "de": 'Hardware-Schutz ausgelöst',
@@ -541,7 +541,7 @@ TEXTS: dict[str, dict[str, str]] = {
     'Invalid state-machine state': {
         "de": 'Ungültiger Zustand des Zustandsautomaten',
         "nl": 'Ongeldige toestand van de toestandsmachine',
-        "uk": 'Недійсний стан скінченного автомата',
+        "uk": 'Некоректний стан кінцевого автомата',
     },
     'Inverter over-current (above 15 A peak)': {
         "de": 'Wechselrichter-Überstrom (über 15 A Spitze)',
@@ -556,7 +556,7 @@ TEXTS: dict[str, dict[str, str]] = {
     'Limit exceeded for more than 3000 cycles': {
         "de": 'Grenzwert über mehr als 3000 Zyklen überschritten',
         "nl": 'Limiet gedurende meer dan 3000 cycli overschreden',
-        "uk": 'Межу перевищено понад 3000 циклів',
+        "uk": 'Перевищення межі понад 3000 циклів',
     },
     'Low Battery SOC Warning': {
         "de": 'Warnung: Batterie-SOC niedrig',
@@ -866,7 +866,7 @@ TEXTS: dict[str, dict[str, str]] = {
     'Shut down by supervisor, retry after 60 s': {
         "de": 'Vom Supervisor abgeschaltet, neuer Versuch nach 60 s',
         "nl": 'Uitgeschakeld door de supervisor, nieuwe poging na 60 s',
-        "uk": 'Вимкнено наглядачем, повторна спроба через 60 с',
+        "uk": 'Вимкнено супервізором, повторна спроба через 60 с',
     },
     'Sleep': {
         "de": 'Schlaf',
@@ -901,12 +901,12 @@ TEXTS: dict[str, dict[str, str]] = {
     'State-machine shutdown (reason 5)': {
         "de": 'Abschaltung des Zustandsautomaten (Grund 5)',
         "nl": 'Uitschakeling van de toestandsmachine (reden 5)',
-        "uk": 'Вимкнення скінченного автомата (причина 5)',
+        "uk": 'Вимкнення кінцевого автомата (причина 5)',
     },
     'Supervisor fault (low confidence)': {
         "de": 'Supervisor-Fehler (geringe Sicherheit)',
         "nl": 'Supervisorfout (lage zekerheid)',
-        "uk": 'Помилка наглядача (низька достовірність)',
+        "uk": 'Помилка супервізора (низька достовірність)',
     },
     'Voltage Dcover': {
         "de": 'Gleichspannungs-Überschreitung',

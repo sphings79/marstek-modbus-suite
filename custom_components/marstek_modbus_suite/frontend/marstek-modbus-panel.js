@@ -182,6 +182,8 @@
   .kv > b.wrap {
     white-space: normal;
     text-align: right;
+    min-width: 0;
+    overflow-wrap: anywhere;
   }
 
   .head {
@@ -248,10 +250,10 @@
           <span>${a.label??r.label(t)}</span>
           <b class=${a.tone??""}>${this.fmt.version(i.state)}</b>
         </div>
-      `;const n=a.raw?null:r.num(t),l=r.unit(t),p=n===null?i.state:`${this.fmt.num(n,s)}${l?` ${l}`:""}`;return o`
+      `;const n=a.raw?null:r.num(t),l=r.unit(t),p=n===null?i.state:`${this.fmt.num(n,s)}${l?` ${l}`:""}`,d=a.wrap??n===null;return o`
       <div class="kv" title=${a.title||c}>
         <span>${a.label??r.label(t)}</span>
-        <b class="${a.tone??""} ${a.wrap?"wrap":""}">${p}</b>
+        <b class="${a.tone??""} ${d?"wrap":""}">${p}</b>
       </div>
     `}codeLabel(t){const s=this.reader,a=s.codeText(t);if(a===null)return null;const r=s.code(t);if(r!==null){const i=`code.${t}.${r}`,n=this.t(i);if(n!==i)return n}return a}codeRow(t,s=""){const a=this.reader;if(!a.entityId(t)||!a.state(t))return c;const r=this.codeLabel(t);if(r===null)return this.kv(t,0,{raw:!0,tone:s});const i=a.code(t);return this.row(a.label(t),r,s,{title:i===null?void 0:String(i),wrap:!0})}kvFirst(t,s=1,a={}){const r=t.find(i=>this.reader.entityId(i));return r?this.kv(r,s,a):c}packElectrical(){const t=this.reader;if(!t.entityId("battery_1_voltage"))return[this.kv("battery_voltage",2),this.kv("battery_current",2)];const s=t.conductingPack(),a=s===null?this.t("common.standby"):this.t("common.active_pack",{pack:s}),r=this.t("common.active_pack_hint");if(s===null){const i=this.t("common.unavailable");return[this.row(`${this.t("common.voltage")} · ${a}`,i,"",{title:r}),this.row(`${this.t("common.current")} · ${a}`,i,"",{title:r})]}return[this.kv(`battery_${s}_voltage`,2,{label:`${this.t("common.voltage")} · ${a}`,title:r}),this.kv(`battery_${s}_current`,2,{label:`${this.t("common.current")} · ${a}`,title:r})]}row(t,s,a="",r={}){return o`
       <div class="kv">

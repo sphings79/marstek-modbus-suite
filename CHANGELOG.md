@@ -5,6 +5,18 @@ Entries before 3.0.0-beta.12 are in the
 
 ---
 
+## 4.1.0-beta.11
+
+### Changed
+
+- Ukrainian: corrected wording of eight fault texts (state machine, hardware protection latch,
+  supervisor, cycle limit), thanks to AlexzeyK.
+
+### Fixed
+
+- Panel, system tab: a long text state in the device card (the inverter state in Ukrainian) breaks over
+  lines instead of running out of the card.
+
 ## 4.1.0-beta.10
 
 ### Changed

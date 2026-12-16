@@ -68,10 +68,15 @@ export abstract class MkView extends LitElement {
         ? raw.state
         : `${this.fmt.num(numeric, digits)}${unit ? ` ${unit}` : ""}`;
 
+    // A text state (inverter state, Bluetooth status, self-test) can run to a
+    // sentence in a longer language, so it breaks over lines; a figure with
+    // its unit stays on one.
+    const wrap = opts.wrap ?? numeric === null;
+
     return html`
       <div class="kv" title=${opts.title || nothing}>
         <span>${opts.label ?? r.label(key)}</span>
-        <b class="${opts.tone ?? ""} ${opts.wrap ? "wrap" : ""}">${text}</b>
+        <b class="${opts.tone ?? ""} ${wrap ? "wrap" : ""}">${text}</b>
       </div>
     `;
   }

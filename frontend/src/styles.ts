@@ -162,6 +162,8 @@ export const baseStyles = css`
   .kv > b.wrap {
     white-space: normal;
     text-align: right;
+    min-width: 0;
+    overflow-wrap: anywhere;
   }
 
   .head {
