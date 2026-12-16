@@ -28,7 +28,7 @@
 | 🎛️ **Control & readout** | power, limits, modes, six schedules | |
 | 🔬 **Per pack, per cell** | 112 cell voltages on one shared axis | |
 | 🎨 **Seven colour schemes** | light and dark, yours to pick | |
-| 🌍 **Three languages** | and it follows Home Assistant | |
+| 🌍 **Four languages** | and it follows Home Assistant | |
 
 </div>
 
@@ -157,7 +157,7 @@ under the other. A tile opens the full view of its battery.
 | 🇳🇱 **Nederlands** | ✅ | ✅ | ✅ |
 | 🇺🇦 **Українська** | ✅ | ✅ | ✅ |
 
-All of them follow whatever language Home Assistant is set to — nothing to configure. Entity names
+All four follow whatever language Home Assistant is set to — nothing to configure. Entity names
 come from Home Assistant's own translation system, which is also why the panel finds its values by
 the **register** behind an entity rather than by its name: rename a device, move it to another area,
 switch language, and the panel keeps working.

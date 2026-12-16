@@ -28,7 +28,7 @@
 | 🎛️ **Steuern & Auslesen** | Leistung, Grenzwerte, Modi, sechs Zeitpläne | |
 | 🔬 **Je Pack, je Zelle** | 112 Zellspannungen auf einer gemeinsamen Achse | |
 | 🎨 **Sieben Farbschemata** | hell und dunkel, deine Wahl | |
-| 🌍 **Drei Sprachen** | und es folgt Home Assistant | |
+| 🌍 **Vier Sprachen** | und es folgt Home Assistant | |
 
 </div>
 
@@ -162,7 +162,7 @@ die Vollansicht ihrer Batterie.
 | 🇳🇱 **Nederlands** | ✅ | ✅ | ✅ |
 | 🇺🇦 **Українська** | ✅ | ✅ | ✅ |
 
-Alle folgen der Sprache, auf die Home Assistant eingestellt ist — nichts zu konfigurieren. Die
+Alle vier folgen der Sprache, auf die Home Assistant eingestellt ist — nichts zu konfigurieren. Die
 Entitätsnamen kommen aus dem Übersetzungssystem von Home Assistant, und genau deshalb findet das
 Panel seine Werte über das **Register** hinter einer Entität statt über ihren Namen: Gerät
 umbenennen, in einen anderen Bereich verschieben, Sprache wechseln — das Panel arbeitet weiter.
