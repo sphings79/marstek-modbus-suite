@@ -5,141 +5,77 @@ Entries before 3.0.0-beta.12 are in the
 
 ---
 
-## 4.1.0-beta.11
-
-### Changed
-
-- Ukrainian: corrected wording of eight fault texts (state machine, hardware protection latch,
-  supervisor, cycle limit), thanks to AlexzeyK.
-
-### Fixed
-
-- Panel, system tab: a long text state in the device card (the inverter state in Ukrainian) breaks over
-  lines instead of running out of the card.
-
-## 4.1.0-beta.10
-
-### Changed
-
-- All models: the texts of mapped states and of decoded fault bits (for example the inverter state,
-  the Bluetooth status, the BMS warnings, the self-test result) follow the language Home Assistant is
-  set to: German, Dutch and Ukrainian, English otherwise. **In these languages the state of those
-  sensors is now text in that language instead of English**; an automation that compares such a
-  state against the English text has to be changed, or use the `raw_value` attribute, which keeps the
-  number. Sensors without a translation stay English.
-- Panel, cells tab: on a phone held upright the voltage axis and the bars are shown again, under the
-  pack name; the range is written below the bar.
-
-### Fixed
-
-- Panel: a long second label in the heading of a card (the cell voltage range in Ukrainian) no longer
-  squeezes the first one into a single word per line; it moves to its own line.
-
-## 4.1.0-beta.9
-
-### Added
-
-- Ukrainian: the panel (contributed by @AlexzeyK), the entity names and the config flow.
-
-### Changed
-
-- Panel, custom firmware tab: the cards are grouped by topic (operation and control, PV and
-  surplus, battery, meter, device, energy), so related settings and readings stand together.
-
-### Fixed
-
-- Venus D with the custom registers: the LED brightness was labelled the wrong way round - a
-  higher value is brighter.
-- All models: the EMS version sensor lost the last digit of a four-digit version - 9013 showed as
-  "901" instead of "901.3".
-
-## 4.1.0-beta.8
-
-### Changed
-
-- Venus D with the custom registers: the six grid energy counters are now marked "(CT)" instead of
-  "(meter)", as they only come from the CT / smart meter data on the device and stay at 0 without
-  it. Only the display names change; existing entity IDs stay.
-- Venus D with the custom registers: "EPS reserve active" is now named "Discharge lock active". The
-  binary sensor (register 20011) is on while discharging is blocked after the discharge floor was
-  reached, also with the backup function off. Only the display name changes; existing entity IDs stay.
-
-## 4.1.0-beta.7
-
-### Fixed
-
-- All models: after setting a charge or discharge power, the re-read of `ac_power` never happened -
-  the lookup only searched writable entities, so the new value appeared with the next poll.
-- All models: switching or setting a value before the first poll had delivered anything failed
-  with a `TypeError`.
-- Schedule sensors no longer write a warning to the log every time their attributes are read.
-- The unused and broken re-authentication step of the config flow is removed.
-
-### Changed
-
-- After writing a charge or discharge power, a power limit, force mode, work mode or RS485 control,
-  `ac_power` and `battery_power` are followed: first read after 0.75 s, then every 0.5 s, until one
-  has moved and both hold steady for 2 s, at most 12 s. Writing the value a register already got
-  triggers nothing. With the mirror block active the readings come from there.
-
-## 4.1.0-beta.6
-
-### Added
-
-- Venus D with the custom registers on: the diagnostic sensor "Read source" (`custom_fw_read_source`)
-  shows where the polled values come from: `mirror` (mirror blocks), `mirror_fallback` (the firmware
-  offers them but a read failed or was refused, so the original registers are read) or `stock`
-  (original registers). Its attributes carry the firmware version and the number of mirrored
-  registers.
-- Venus D and A, pack count option on automatic: after the first poll cycle of every start or reload,
-  the entities of the packs above the count the BMS reports (register 32109) are disabled, and the
-  ones this integration disabled before are enabled again when more packs show up (Home Assistant
-  reloads the entry a few seconds later). Entities you disabled yourself are never touched. A
-  reading of 0 or above 7 changes nothing. With a fixed pack count the option decides as before.
-
-### Fixed
-
-- Custom FW panel tab: the device clock follows the time format of the Home Assistant profile.
-
-## 4.1.0-beta.5
-
-### Changed
-
-- With the custom firmware confirmed (register 30200), the high priority interval can be set down to
-  1 s (stock firmware: 3 s).
-
-## 4.1.0-beta.4
-
-### Fixed
-
-- No read asks for more than 122 registers. The control firmware of the Venus D stops answering
-  after a request for 123 or more, and the mirror block was read in requests of up to 125.
-
-## 4.1.0-beta.3
-
-### Fixed
-
-- The day and month counters of the custom firmware (PV energy, grid import and export) take their
-  reset to zero again. It was rejected as a suspicious regression, so they kept the old value and
-  wrote a warning on every poll.
-
-## 4.1.0-beta.2
+## 4.1.0
 
 > [!WARNING]
 > **Breaking change.** The DEV registers, the DEV buttons and the Wi-Fi setup are gone: the option
 > "Show DEV registers", every `DEV ...` entity, the service `marstek_modbus_suite.set_wifi` and the
 > Wi-Fi form of the panel. Their entities are removed on the update. Automations that use them have
 > to be changed.
+>
+> In German, Dutch and Ukrainian the state of mapped sensors (inverter state, Bluetooth status, BMS
+> warnings, self-test result) is now text in that language instead of English. An automation that
+> compares such a state against the English text has to be changed, or use the `raw_value` attribute,
+> which keeps the number.
 
 ### New
 
+- Ukrainian: the panel (contributed by @AlexzeyK), the entity names and the config flow.
 - With the **Custom FW registers** on and control firmware 902 or newer (beta 9012 or newer), the
   polled registers are read from the mirror block of the firmware: one request per polling group
   instead of one per register block, three per cycle with the default entities and four with all
   enabled. Writes still go to the original registers. Older builds, and any failed read, use the
-  original registers.
+  original registers. The diagnostic sensor "Read source" (`custom_fw_read_source`) shows where the
+  values come from: `mirror`, `mirror_fallback` (the firmware offers the block but a read failed or
+  was refused) or `stock`; its attributes carry the firmware version and the number of mirrored
+  registers.
 - The panel has a **Custom FW** tab with the status, settings, grid and PV counters, fault codes
-  and the device clock of the custom firmware.
+  and the device clock of the custom firmware, grouped by topic.
+- Venus D and A, pack count option on automatic: after the first poll cycle of every start or reload,
+  the entities of the packs above the count the BMS reports (register 32109) are disabled, and the
+  ones this integration disabled before are enabled again when more packs show up (Home Assistant
+  reloads the entry a few seconds later). Entities you disabled yourself are never touched. A
+  reading of 0 or above 7 changes nothing. With a fixed pack count the option decides as before.
+
+### Changed
+
+- All models: the texts of mapped states and of decoded fault bits follow the language Home
+  Assistant is set to: German, Dutch and Ukrainian, English otherwise. Sensors without a
+  translation stay English.
+- After writing a charge or discharge power, a power limit, force mode, work mode or RS485 control,
+  `ac_power` and `battery_power` are followed: first read after 0.75 s, then every 0.5 s, until one
+  has moved and both hold steady for 2 s, at most 12 s. Writing the value a register already got
+  triggers nothing. With the mirror block active the readings come from there.
+- With the custom firmware confirmed (register 30200), the high priority interval can be set down to
+  1 s (stock firmware: 3 s).
+- Venus D with the custom registers: the six grid energy counters are now marked "(CT)" instead of
+  "(meter)", as they only come from the CT / smart meter data on the device and stay at 0 without
+  it. "EPS reserve active" is now named "Discharge lock active": the binary sensor (register 20011)
+  is on while discharging is blocked after the discharge floor was reached, also with the backup
+  function off. Only the display names change; existing entity IDs stay.
+- Panel, cells tab: on a phone held upright the voltage axis and the bars are shown under the pack
+  name, the range is written below the bar.
+
+### Fixed
+
+- No read asks for more than 122 registers. The control firmware of the Venus D stops answering
+  after a request for 123 or more, and the mirror block was read in requests of up to 125.
+- The day and month counters of the custom firmware (PV energy, grid import and export) take their
+  reset to zero again. It was rejected as a suspicious regression, so they kept the old value and
+  wrote a warning on every poll.
+- All models: after setting a charge or discharge power, the re-read of `ac_power` never happened -
+  the lookup only searched writable entities, so the new value appeared with the next poll.
+- All models: switching or setting a value before the first poll had delivered anything failed
+  with a `TypeError`.
+- All models: the EMS version sensor lost the last digit of a four-digit version - 9013 showed as
+  "901" instead of "901.3".
+- Venus D with the custom registers: the LED brightness was labelled the wrong way round - a
+  higher value is brighter.
+- Schedule sensors no longer write a warning to the log every time their attributes are read.
+- The unused and broken re-authentication step of the config flow is removed.
+- Panel: a long second label in the heading of a card (the cell voltage range in Ukrainian) no longer
+  squeezes the first one into a single word per line, and a long text state in the device card of the
+  system tab breaks over lines instead of running out of the card.
 
 ### Removed
 
