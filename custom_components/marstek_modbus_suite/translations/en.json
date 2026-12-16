@@ -30,7 +30,12 @@
           "host": "IP Address",
           "port": "Port",
           "unit_id": "Unit ID",
-          "device_version": "Device Version"
+          "device_version": "Device Version",
+          "track_mac": "Follow IP address changes (DHCP)",
+          "mac": "MAC address of the network socket"
+        },
+        "data_description": {
+          "mac": "Leave empty to take it from what Home Assistant has seen for this IP address. It is the MAC of the battery's LAN interface, not the Bluetooth MAC. Home Assistant has to see the router's DHCP traffic, which needs the same network."
         }
       },
       "name": {
@@ -50,7 +55,10 @@
       "unit_id_no_response": "No response from Unit ID. Check if the device uses this Unit ID",
       "cannot_connect": "Cannot connect to the device",
       "name_exists": "A device with this name already exists. Please pick a different one.",
-      "old_entry_exists": "The old entry of this battery still exists. Delete it under Settings > Devices & services first."
+      "old_entry_exists": "The old entry of this battery still exists. Delete it under Settings > Devices & services first.",
+      "invalid_mac": "This is not a MAC address (for example aa:bb:cc:dd:ee:ff)",
+      "mac_not_found": "Home Assistant has not seen a MAC address for this IP yet. Enter it by hand, or switch following off",
+      "mac_in_use": "Another battery is already followed by this MAC address"
     },
     "abort": {
       "already_configured": "This device is already configured",
@@ -99,10 +107,13 @@
           "host": "IP Address",
           "port": "Port",
           "unit_id": "Unit ID",
-          "message_wait_milliseconds": "Wait between messages (ms)"
+          "message_wait_milliseconds": "Wait between messages (ms)",
+          "track_mac": "Follow IP address changes (DHCP)",
+          "mac": "MAC address of the network socket"
         },
         "data_description": {
-          "message_wait_milliseconds": "Pause between two Modbus requests. Default is 80 ms. Every increase lengthens each poll cycle and the integration's startup; raise it only when a gateway drops responses otherwise."
+          "message_wait_milliseconds": "Pause between two Modbus requests. Default is 80 ms. Every increase lengthens each poll cycle and the integration's startup; raise it only when a gateway drops responses otherwise.",
+          "mac": "Leave empty to take it from what Home Assistant has seen for this IP address. It is the MAC of the battery's LAN interface, not the Bluetooth MAC. Home Assistant has to see the router's DHCP traffic, which needs the same network."
         }
       },
       "dev": {
@@ -137,7 +148,10 @@
       }
     },
     "error": {
-      "custom_fw_not_detected": "The device does not report a custom firmware (version 9xx). It must be reachable, polling must not be paused, and the custom firmware by sphings79 (BMS, Control and Micro) must be installed."
+      "custom_fw_not_detected": "The device does not report a custom firmware (version 9xx). It must be reachable, polling must not be paused, and the custom firmware by sphings79 (BMS, Control and Micro) must be installed.",
+      "invalid_mac": "This is not a MAC address (for example aa:bb:cc:dd:ee:ff)",
+      "mac_not_found": "Home Assistant has not seen a MAC address for this IP yet. Enter it by hand, or switch following off",
+      "mac_in_use": "Another battery is already followed by this MAC address"
     }
   },
   "entity": {

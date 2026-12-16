@@ -29,6 +29,8 @@ from .const import (
     DEVICE_NAME_DEFAULTS,
     DEVICE_VERSION_LABELS,
     DOMAIN,
+    CONF_MAC,
+    CONF_TRACK_MAC,
     min_scan_intervals,
     polling_doc_url,
     MAX_PACK_COUNT,
@@ -38,8 +40,15 @@ from .const import (
     SUPPORTED_VERSIONS,
 )
 from .helpers.discovery import async_listen
+from .helpers.mac_tracking import normalise_mac
 from .helpers.modbus_client import MarstekModbusClient
 from .restore import CONF_RESTORE_FROM, OLD_DOMAIN, async_restorable
+from .tracking import (
+    async_apply_dhcp_lease,
+    async_detect_mac,
+    async_sync_mac_connection,
+    tracked_mac,
+)
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -55,6 +64,12 @@ SCHEMA_HOST_BASE = vol.Schema(
     }
 )
 
+# Following the battery by its MAC: asked for at setup and in the options.
+SCHEMA_TRACKING = {
+    vol.Optional(CONF_TRACK_MAC, default=False): bool,
+    vol.Optional(CONF_MAC): str,
+}
+
 # Connection options: the host fields plus the request pacing. The pacing is
 # deliberately absent from the initial setup form - the default is right for
 # every device tested, and it only needs raising when a gateway chokes.
@@ -64,7 +79,7 @@ SCHEMA_CONNECTION = SCHEMA_HOST_BASE.extend(
             CONF_MESSAGE_WAIT_MS, default=DEFAULT_MESSAGE_WAIT_MS
         ): vol.All(vol.Coerce(int), vol.Clamp(min=0, max=1000)),
     }
-)
+).extend(SCHEMA_TRACKING)
 
 # The version picker. A plain vol.In would put the stored identifiers on screen
 # - "D", "E v1/v2" - so the options carry their product name as a label instead.
@@ -79,6 +94,26 @@ DEVICE_VERSION_SELECTOR = selector.SelectSelector(
         mode=selector.SelectSelectorMode.DROPDOWN,
     )
 )
+
+
+def _tracking_data(hass, user_input, host, own_entry_id=None):
+    """What to store for following the battery, or why it cannot be followed.
+
+    Returns (data, None) or (None, error key). An empty MAC field is filled
+    from the DHCP leases Home Assistant has seen for the host.
+    """
+    if not user_input.get(CONF_TRACK_MAC):
+        return {}, None
+    typed = str(user_input.get(CONF_MAC) or "").strip()
+    mac = normalise_mac(typed) if typed else async_detect_mac(hass, host)
+    if mac is None:
+        return None, "invalid_mac" if typed else "mac_not_found"
+    if any(
+        entry.entry_id != own_entry_id and tracked_mac(entry) == mac
+        for entry in hass.config_entries.async_entries(DOMAIN)
+    ):
+        return None, "mac_in_use"
+    return {CONF_TRACK_MAC: True, CONF_MAC: mac}, None
 
 
 def _polling_schema(version, custom_fw=False):
@@ -307,7 +342,7 @@ class MarstekConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         # Extend base schema with device_version for initial config
         user_schema = SCHEMA_HOST_BASE.extend(
             {vol.Required(CONF_DEVICE_VERSION): DEVICE_VERSION_SELECTOR}
-        )
+        ).extend(SCHEMA_TRACKING)
 
         if user_input is not None:
             host = user_input.get(CONF_HOST)
@@ -348,8 +383,9 @@ class MarstekConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                     ):
                         return self.async_abort(reason="already_configured")
 
+                tracking, tracking_error = _tracking_data(self.hass, user_input, host)
                 # Test Modbus connection including unit_id validation
-                errors["base"] = await async_test_modbus_connection(
+                errors["base"] = tracking_error or await async_test_modbus_connection(
                     host, port, unit_id
                 )
 
@@ -360,13 +396,22 @@ class MarstekConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                         CONF_PORT: port,
                         CONF_DEVICE_VERSION: device_version,
                         CONF_UNIT_ID: unit_id,
+                        **tracking,
                     }
                     return await self.async_step_name()
+
+        # A battery picked from the beacon list has a known address, so the
+        # MAC Home Assistant saw there can be offered right away.
+        prefill = dict(self._prefill)
+        if prefill.get(CONF_HOST) and (
+            mac := async_detect_mac(self.hass, prefill[CONF_HOST])
+        ):
+            prefill[CONF_MAC] = mac
 
         return self.async_show_form(
             step_id="user",
             data_schema=self.add_suggested_values_to_schema(
-                user_schema, user_input or self._prefill
+                user_schema, user_input or prefill
             ),
             errors=errors,
         )
@@ -421,6 +466,21 @@ class MarstekConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             errors=errors,
             last_step=True,
         )
+
+    async def async_step_dhcp(self, discovery_info):
+        """Follow a battery the router gave another address.
+
+        Reached through the `registered_devices` matcher of the manifest, for
+        devices that carry their MAC because following is switched on. There
+        is nothing to ask the user, so it always ends here.
+        """
+        reason = await async_apply_dhcp_lease(
+            self.hass,
+            discovery_info.macaddress,
+            discovery_info.ip,
+            async_test_modbus_connection,
+        )
+        return self.async_abort(reason=reason)
 
     @staticmethod
     def async_get_options_flow(config_entry):
@@ -675,7 +735,13 @@ class MarstekOptionsFlow(config_entries.OptionsFlow):
             CONF_MESSAGE_WAIT_MS: config.data.get(
                 CONF_MESSAGE_WAIT_MS, DEFAULT_MESSAGE_WAIT_MS
             ),
+            CONF_TRACK_MAC: bool(config.data.get(CONF_TRACK_MAC, False)),
         }
+        mac = normalise_mac(config.data.get(CONF_MAC)) or async_detect_mac(
+            self.hass, defaults[CONF_HOST]
+        )
+        if mac:
+            defaults[CONF_MAC] = mac
 
         if user_input is not None:
             host = user_input.get(CONF_HOST)
@@ -690,6 +756,12 @@ class MarstekOptionsFlow(config_entries.OptionsFlow):
                 errors["base"] = "invalid_port"
             elif not (1 <= int(unit_id) <= 255):
                 errors["base"] = "invalid_unit_id"
+
+            tracking, tracking_error = _tracking_data(
+                self.hass, user_input, host, config.entry_id
+            )
+            if tracking_error and not errors:
+                errors["base"] = tracking_error
 
             if not errors:
                 coordinator = self.hass.data.get(DOMAIN, {}).get(config.entry_id)
@@ -733,9 +805,13 @@ class MarstekOptionsFlow(config_entries.OptionsFlow):
                         new_data[CONF_PORT] = int(port)
                         new_data[CONF_UNIT_ID] = int(unit_id)
                         new_data[CONF_MESSAGE_WAIT_MS] = message_wait_ms
+                        new_data.pop(CONF_TRACK_MAC, None)
+                        new_data.pop(CONF_MAC, None)
+                        new_data.update(tracking)
                         self.hass.config_entries.async_update_entry(
                             config, data=new_data
                         )
+                        async_sync_mac_connection(self.hass, config)
 
                         if coordinator:
                             coordinator.client = test_client
@@ -770,7 +846,7 @@ class MarstekOptionsFlow(config_entries.OptionsFlow):
         return self.async_show_form(
             step_id="connection",
             data_schema=self.add_suggested_values_to_schema(
-                SCHEMA_CONNECTION, defaults
+                SCHEMA_CONNECTION, user_input or defaults
             ),
             errors=errors,
             last_step=True,

@@ -23,6 +23,7 @@ from .const import (
 from .coordinator import MarstekCoordinator
 from .panel import async_register_panel, async_remove_panel_if_unused
 from .restore import async_restore_entry
+from .tracking import async_sync_mac_connection
 from .websocket import async_register_websocket_commands
 from .const import SUPPORTED_VERSIONS
 
@@ -193,6 +194,13 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         async_migrate_renamed_entities(hass, entry)
     except Exception as err:  # noqa: BLE001 - a failed rename must not stop setup
         _LOGGER.warning("Could not migrate renamed entities of %s: %s", entry.entry_id, err)
+
+    # The MAC an entry is followed by goes on the device, so that Home
+    # Assistant reports the DHCP leases of that device to this integration.
+    try:
+        async_sync_mac_connection(hass, entry)
+    except Exception as err:  # noqa: BLE001 - following by MAC is optional
+        _LOGGER.warning("Could not register the MAC of %s: %s", entry.entry_id, err)
 
     platforms_forwarded = False
     try:

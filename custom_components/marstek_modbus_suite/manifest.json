@@ -1,6 +1,9 @@
 {
   "domain": "marstek_modbus_suite",
   "name": "Marstek Modbus Suite",
+  "after_dependencies": [
+    "dhcp"
+  ],
   "codeowners": [
     "@sphings79"
   ],
@@ -11,6 +14,11 @@
     "lovelace",
     "panel_custom"
   ],
+  "dhcp": [
+    {
+      "registered_devices": true
+    }
+  ],
   "documentation": "https://github.com/sphings79/marstek-modbus-suite",
   "integration_type": "device",
   "iot_class": "local_polling",
@@ -18,5 +26,5 @@
   "requirements": [
     "tmodbus>=1.1.0,<1.2"
   ],
-  "version": "4.1.0"
+  "version": "4.2.0-beta.1"
 }

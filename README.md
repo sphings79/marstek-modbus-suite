@@ -394,6 +394,21 @@ That wait applies to every request, so raising it lengthens every poll cycle in 
 300 ms a cycle of 50 requests takes 15 seconds where 80 ms would take 4. Raise it only when a
 gateway drops responses at the default, and lower it again once the connection is stable.
 
+### Following a new IP address
+
+For a router that cannot reserve an address. Tick **Follow IP address changes (DHCP)** during setup
+or under **Options → Connection settings**. The **MAC address** is the one of the battery's LAN
+socket, not the Bluetooth MAC; leave the field empty and it is taken from what Home Assistant has
+seen for the IP address. It is off unless you switch it on.
+
+When the router hands the battery another address, the entry is moved only if the battery no longer
+answers at the old one, the new address is not used by another entry, and it answers over Modbus.
+A notification tells you what changed.
+
+This works only if Home Assistant sees the router's DHCP traffic (or a router integration reports
+its clients), which normally means the same network. With another VLAN, a DHCP relay or a container
+without host networking it does nothing.
+
 ### Energy window
 
 Under **Options → Energy window**: the **discharge floor** in percent, default 12.

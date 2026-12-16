@@ -5,6 +5,17 @@ Entries before 3.0.0-beta.12 are in the
 
 ---
 
+## 4.2.0-beta.1
+
+### New
+
+- All models: **follow IP address changes (DHCP)**, off by default, set during setup or under
+  Options → Connection settings with the MAC of the battery's LAN socket. When the router gives the
+  battery another address and Home Assistant sees the lease, the entry moves to it - only if the
+  battery no longer answers at the old address, no other entry uses the new one and it answers over
+  Modbus there ([#14](https://github.com/sphings79/marstek-modbus-suite/issues/14)). It does not
+  depend on the UDP broadcast, which a Venus E 3.0 does not appear to send.
+
 ## 4.1.0
 
 > [!WARNING]

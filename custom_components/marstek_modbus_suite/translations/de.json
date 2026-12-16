@@ -30,7 +30,12 @@
           "host": "IP-Adresse",
           "port": "Port",
           "unit_id": "Unit-ID",
-          "device_version": "Geräteversion"
+          "device_version": "Geräteversion",
+          "track_mac": "IP-Änderungen folgen (DHCP)",
+          "mac": "MAC-Adresse der Netzwerkbuchse"
+        },
+        "data_description": {
+          "mac": "Leer lassen, dann wird sie aus dem übernommen, was Home Assistant zu dieser IP-Adresse gesehen hat. Gemeint ist die MAC der LAN-Schnittstelle des Speichers, nicht die Bluetooth-MAC. Home Assistant muss den DHCP-Verkehr des Routers sehen, dafür braucht es dasselbe Netz."
         }
       },
       "name": {
@@ -50,7 +55,10 @@
       "unit_id_no_response": "Keine Antwort von Unit-ID. Prüfen Sie, ob das Gerät diese Unit-ID verwendet",
       "cannot_connect": "Verbindung zum Gerät nicht möglich",
       "name_exists": "Ein Gerät mit diesem Namen existiert bereits. Bitte einen anderen wählen.",
-      "old_entry_exists": "Der alte Eintrag dieser Batterie existiert noch. Lösche ihn zuerst unter Einstellungen > Geräte & Dienste."
+      "old_entry_exists": "Der alte Eintrag dieser Batterie existiert noch. Lösche ihn zuerst unter Einstellungen > Geräte & Dienste.",
+      "invalid_mac": "Das ist keine MAC-Adresse (zum Beispiel aa:bb:cc:dd:ee:ff)",
+      "mac_not_found": "Home Assistant hat zu dieser IP noch keine MAC-Adresse gesehen. Bitte von Hand eintragen oder das Folgen ausschalten",
+      "mac_in_use": "Unter dieser MAC-Adresse wird bereits ein anderer Speicher verfolgt"
     },
     "abort": {
       "already_configured": "Dieses Gerät ist bereits konfiguriert",
@@ -99,10 +107,13 @@
           "host": "IP-Adresse",
           "port": "Port",
           "unit_id": "Unit-ID",
-          "message_wait_milliseconds": "Wartezeit zwischen Nachrichten (ms)"
+          "message_wait_milliseconds": "Wartezeit zwischen Nachrichten (ms)",
+          "track_mac": "IP-Änderungen folgen (DHCP)",
+          "mac": "MAC-Adresse der Netzwerkbuchse"
         },
         "data_description": {
-          "message_wait_milliseconds": "Pause zwischen zwei Modbus-Anfragen. Standard 80 ms. Jede Erhöhung verlängert jeden Abfragezyklus und den Start der Integration; höher stellen nur, wenn ein Gateway sonst Antworten verschluckt."
+          "message_wait_milliseconds": "Pause zwischen zwei Modbus-Anfragen. Standard 80 ms. Jede Erhöhung verlängert jeden Abfragezyklus und den Start der Integration; höher stellen nur, wenn ein Gateway sonst Antworten verschluckt.",
+          "mac": "Leer lassen, dann wird sie aus dem übernommen, was Home Assistant zu dieser IP-Adresse gesehen hat. Gemeint ist die MAC der LAN-Schnittstelle des Speichers, nicht die Bluetooth-MAC. Home Assistant muss den DHCP-Verkehr des Routers sehen, dafür braucht es dasselbe Netz."
         }
       },
       "dev": {
@@ -137,7 +148,10 @@
       }
     },
     "error": {
-      "custom_fw_not_detected": "Das Gerät meldet keine Custom-Firmware (Version 9xx). Es muss erreichbar sein, das Polling darf nicht pausiert sein, und die Custom-Firmware von sphings79 (BMS, Control und Micro) muss installiert sein."
+      "custom_fw_not_detected": "Das Gerät meldet keine Custom-Firmware (Version 9xx). Es muss erreichbar sein, das Polling darf nicht pausiert sein, und die Custom-Firmware von sphings79 (BMS, Control und Micro) muss installiert sein.",
+      "invalid_mac": "Das ist keine MAC-Adresse (zum Beispiel aa:bb:cc:dd:ee:ff)",
+      "mac_not_found": "Home Assistant hat zu dieser IP noch keine MAC-Adresse gesehen. Bitte von Hand eintragen oder das Folgen ausschalten",
+      "mac_in_use": "Unter dieser MAC-Adresse wird bereits ein anderer Speicher verfolgt"
     }
   },
   "entity": {
