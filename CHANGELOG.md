@@ -5,6 +5,15 @@ Entries before 3.0.0-beta.12 are in the
 
 ---
 
+## 4.2.0-beta.2
+
+### Fixed
+
+- Options → Connection settings: saving failed with "cannot connect" on a Venus E 3.0 that was
+  connected. The test connection was opened a few milliseconds after the one of the integration was
+  closed, and the device, which serves one connection, refused it. The test now waits a second and
+  asks again up to twice. The same wait applies when following a new IP address.
+
 ## 4.2.0-beta.1
 
 ### New

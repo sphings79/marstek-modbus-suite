@@ -36,8 +36,9 @@ _LOGGER = logging.getLogger(__name__)
 _UNIT_ID = "unit_id"
 
 # The device keeps one Modbus connection and needs a moment to free it before
-# it takes the next one; the same margins as the options flow.
-_SETTLE_SECONDS = 0.5
+# it takes the next one (a Venus E 3.0 refused a connection 7 ms after ours was
+# closed).
+_SETTLE_SECONDS = 1.0
 
 _NOTIFICATION = {
     "en": ("{name}: new IP address", "The router gave {name} a new address. It is now reached at {new} instead of {old}."),

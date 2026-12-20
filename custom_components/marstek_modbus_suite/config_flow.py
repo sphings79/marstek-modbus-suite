@@ -52,6 +52,12 @@ from .tracking import (
 
 _LOGGER = logging.getLogger(__name__)
 
+# After our own connection was closed the device needs a moment before it takes
+# the next one; a test right away is refused.
+SETTLE_SECONDS = 1.0
+RETRY_SECONDS = 2.0
+CONNECT_ATTEMPTS = 3
+
 CONF_DEVICE_VERSION = "device_version"
 CONF_UNIT_ID = "unit_id"
 
@@ -478,7 +484,7 @@ class MarstekConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             self.hass,
             discovery_info.macaddress,
             discovery_info.ip,
-            async_test_modbus_connection,
+            _async_probe_released,
         )
         return self.async_abort(reason=reason)
 
@@ -775,27 +781,43 @@ class MarstekOptionsFlow(config_entries.OptionsFlow):
                             "Existing coordinator client close failed or was not connected"
                         )
 
-                # Test connection with new parameters
-                try:
-                    test_client = MarstekModbusClient(
-                        host,
-                        int(port),
-                        message_wait_ms=message_wait_ms,
-                        timeout=getattr(coordinator, "timeout", 3),
-                        unit_id=int(unit_id),
-                    )
-                    connected = await test_client.async_connect()
-                except Exception as exc:
-                    _LOGGER.debug(
-                        "Error while testing new Modbus connection: %s", exc
-                    )
-                    connected = False
+                # Test connection with new parameters. The device serves one
+                # connection and needs a moment to free it after ours was
+                # closed: asking at once is answered with a refusal (seen on a
+                # Venus E 3.0, 7 ms after the close), so it waits, and asks
+                # again a little later before giving up.
+                connected = False
+                test_client = None
+                for attempt in range(CONNECT_ATTEMPTS):
+                    if coordinator:
+                        await asyncio.sleep(
+                            SETTLE_SECONDS if attempt == 0 else RETRY_SECONDS
+                        )
+                    elif attempt:
+                        await asyncio.sleep(RETRY_SECONDS)
+                    try:
+                        test_client = MarstekModbusClient(
+                            host,
+                            int(port),
+                            message_wait_ms=message_wait_ms,
+                            timeout=getattr(coordinator, "timeout", 3),
+                            unit_id=int(unit_id),
+                        )
+                        connected = await test_client.async_connect()
+                    except Exception as exc:
+                        _LOGGER.debug(
+                            "Error while testing new Modbus connection: %s", exc
+                        )
+                        connected = False
+                    if connected:
+                        break
+                    if test_client is not None:
+                        try:
+                            await test_client.async_close()
+                        except Exception:
+                            pass
 
                 if not connected:
-                    try:
-                        await test_client.async_close()
-                    except Exception:
-                        pass
                     errors["base"] = "cannot_connect"
                 else:
                     # Connection successful, update config and coordinator
@@ -851,6 +873,22 @@ class MarstekOptionsFlow(config_entries.OptionsFlow):
             errors=errors,
             last_step=True,
         )
+
+
+async def _async_probe_released(host: str, port: int, unit_id: int = 1):
+    """Test an address right after our own connection was closed.
+
+    Asked again when the first answer is a refusal or silence, because the
+    device may not have freed its one connection yet.
+    """
+    error = None
+    for attempt in range(CONNECT_ATTEMPTS):
+        if attempt:
+            await asyncio.sleep(RETRY_SECONDS)
+        error = await async_test_modbus_connection(host, port, unit_id)
+        if error not in ("cannot_connect", "connection_refused"):
+            break
+    return error
 
 
 async def async_is_connection_refused(host: str, port: int, timeout: float = 3.0) -> bool:
