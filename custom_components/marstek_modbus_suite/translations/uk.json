@@ -1373,6 +1373,9 @@
           "mirror_fallback": "Дзеркало недоступне, оригінальні регістри",
           "stock": "Оригінальні регістри"
         }
+      },
+      "custom_fw_balancing_mask": {
+        "name": "Маска балансування"
       }
     },
     "binary_sensor": {
@@ -1408,6 +1411,30 @@
       },
       "custom_fw_eps_reserve_active": {
         "name": "Блокування розряду активне"
+      },
+      "custom_fw_balancing_pack_1": {
+        "name": "Блок 1 балансує"
+      },
+      "custom_fw_balancing_pack_2": {
+        "name": "Блок 2 балансує"
+      },
+      "custom_fw_balancing_pack_3": {
+        "name": "Блок 3 балансує"
+      },
+      "custom_fw_balancing_pack_4": {
+        "name": "Блок 4 балансує"
+      },
+      "custom_fw_balancing_pack_5": {
+        "name": "Блок 5 балансує"
+      },
+      "custom_fw_balancing_pack_6": {
+        "name": "Блок 6 балансує"
+      },
+      "custom_fw_balancing_pack_7": {
+        "name": "Блок 7 балансує"
+      },
+      "custom_fw_balancing_active": {
+        "name": "Балансування активне"
       }
     },
     "select": {

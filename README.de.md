@@ -484,6 +484,7 @@ von `scripts/generate_mirror_map.py`. Nach einem Schreibvorgang, der die Leistun
 | 9007 | 48002 | Entladetiefe bis 95 % statt 91 % |
 | 9008 | 48016 | Freigabe der Entladesperre, 2-20 Prozentpunkte über dem Floor |
 | 9009 | 48017, 48018 | Kalibrierungsladung (Schalter und Status) und deren Ladeleistung, 800-2500 W; braucht BMS 7003 auf allen Packs |
+| 9021 | 20045 | Zellbalancing: welche Packs gerade balancieren (Maske, dazu ein Binärsensor je Pack und einer für den ganzen Stack); braucht BMS 7021 auf allen Packs |
 
 Die Kalibrierungsladung lädt jedes Pack nacheinander auf 100 %. Max-SoC muss auf 100 % stehen.
 Andere Werte auf 42000, 42010 oder 42020 während des Laufs brechen sie ab, ein Neustart beendet sie.

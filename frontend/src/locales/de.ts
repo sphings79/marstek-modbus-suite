@@ -408,6 +408,7 @@ export const de: Record<string, string> = {
   "customfw.control": "Betrieb und Regelung",
   "customfw.pv": "PV und Überschuss",
   "customfw.battery": "Akku",
+  "customfw.balancing": "Zellbalancing",
   "customfw.meter": "Stromzähler (CT)",
   "customfw.device": "Gerät",
   "customfw.energy": "Energie",

@@ -43,7 +43,11 @@ def pack_index_by_key(definitions: Iterable[dict]) -> dict[str, int]:
     result: dict[str, int] = {}
     for definition in definitions:
         key = definition.get("key")
-        index = pack_index_of_register(definition.get("register"))
+        # A definition built in code names its pack itself (the balancing
+        # sensors read one bit of a mask and have no register of their own).
+        index = definition.get("pack_index") or pack_index_of_register(
+            definition.get("register")
+        )
         if key and index is not None:
             result[key] = index
     for definition in definitions:

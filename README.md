@@ -474,6 +474,7 @@ original registers are being read.
 | 9007 | 48002 | depth of discharge up to 95 % instead of 91 % |
 | 9008 | 48016 | discharge lock release, 2-20 percentage points above the floor |
 | 9009 | 48017, 48018 | calibration charge (switch and status) and its charge power, 800-2500 W; needs BMS 7003 on all packs |
+| 9021 | 20045 | cell balancing: which packs balance right now (mask, plus one binary sensor per pack and one for the stack); needs BMS 7021 on all packs |
 
 The calibration charge charges every pack to 100 %, one after the other. Max SoC must be 100 %.
 Writing other values to 42000, 42010 or 42020 while it runs aborts it, and a reboot ends it.

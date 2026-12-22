@@ -45,6 +45,13 @@ const CARDS: [title: string, keys: string[]][] = [
     ],
   ],
   [
+    "customfw.balancing",
+    [
+      "custom_fw_balancing_active",
+      ...[1, 2, 3, 4, 5, 6, 7].map((n) => `custom_fw_balancing_pack_${n}`),
+    ],
+  ],
+  [
     "customfw.meter",
     [
       "custom_fw_ct_profile",
@@ -85,6 +92,8 @@ const FLAGS = [
   "custom_fw_eps_reserve_active",
   "custom_fw_meter_data_valid",
   "custom_fw_meter_data_fresh",
+  "custom_fw_balancing_active",
+  ...[1, 2, 3, 4, 5, 6, 7].map((n) => `custom_fw_balancing_pack_${n}`),
 ];
 const NUMBERS = [
   "custom_fw_depth_of_discharge",
@@ -188,6 +197,10 @@ export class MkViewCustomFw extends MkView {
     const r = this.reader;
     const raw = r.entityId(key) ? r.str(key) : null;
     if (raw === null) return nothing;
+    // A pack the stack does not have, or a control firmware without the
+    // balancing register, leaves the sensor unavailable: show no answer rather
+    // than a "No" it did not give.
+    if (key.startsWith("custom_fw_balancing_") && raw !== "on" && raw !== "off") return nothing;
     return this.row(r.label(key), this.t(raw === "on" ? "customfw.yes" : "customfw.no"));
   }
 

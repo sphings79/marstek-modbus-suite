@@ -414,6 +414,7 @@ export const uk: Record<string, string> = {
   "customfw.control": "Керування та регулювання",
   "customfw.pv": "PV та надлишок",
   "customfw.battery": "Акумулятор",
+  "customfw.balancing": "Балансування комірок",
   "customfw.meter": "Лічильник (CT)",
   "customfw.device": "Пристрій",
   "customfw.energy": "Енергія",

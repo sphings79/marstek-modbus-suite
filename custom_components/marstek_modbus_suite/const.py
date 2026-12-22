@@ -275,6 +275,13 @@ CUSTOM_FW_SELECT_STATE_SOURCES = {
         "options": {0: "anti_feed", 1: "manual", 3: "passive", 5: "ai", 10: "rs485"},
     },
 }
+# Register 20045 (control firmware 9021, BMS 7021): bit n-1 is set while pack n
+# balances its cells. The raw value flickers, so the binary sensors built on it
+# keep a pack on for this long after the bit was last seen.
+BALANCING_MASK_KEY = "custom_fw_balancing_mask"
+BALANCING_ACTIVE_KEY = "custom_fw_balancing_active"
+BALANCING_HOLD_SECONDS = 10
+
 # How long an answer of the version check is trusted while the connection stays
 # the same. A new connection (a flashed device reboots) is always checked again.
 CUSTOM_FW_RECHECK_SECONDS = 300

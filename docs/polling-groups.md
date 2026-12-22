@@ -12,7 +12,7 @@ disabled entity is not read at all.
 | Default | 10 s | 60 s | 300 s |
 | Minimum | 3 s | 10 s | 60 s |
 
-**113 readings on the fast rate**, 97 of them on by default. 69 are on
+**114 readings on the fast rate**, 97 of them on by default. 69 are on
 the ultra-low rate and the remaining 244 on the slow one.
 
 An empty cell means that model does not have the reading.
@@ -138,6 +138,7 @@ An empty cell means that model does not have the reading.
 | `bms_charge_current_limit` | 32106 | 32106 | 32106 |  | on |
 | `bms_discharge_current_limit` | 32107 | 32107 | 32107 |  | on |
 | `charging_cutoff_capacity` |  |  |  | 44000 | off |
+| `custom_fw_balancing_mask` |  | 20045 |  |  | off |
 | `custom_fw_bms_force_charge` |  | 48007 |  |  | on |
 | `custom_fw_calibration` |  | 48017 |  |  | on |
 | `custom_fw_calibration_status` |  | 48017 |  |  | on |

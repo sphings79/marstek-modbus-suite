@@ -5,6 +5,25 @@ Entries before 3.0.0-beta.12 are in the
 
 ---
 
+## 4.3.0-beta.1
+
+### New
+
+- Venus D with the custom control firmware 9021 and BMS 7021 on every pack: register 20045 shows
+  which packs balance their cells.
+  - Sensor "Balancing mask" (`custom_fw_balancing_mask`, raw value, bit 0 = pack 1 ... bit 6 =
+    pack 7): diagnostic, off by default.
+  - One binary sensor "Pack n balancing" per pack of the stack and "Balancing active" for the whole
+    stack. The mask flickers within seconds, so a pack counts as balancing for 10 s after its bit
+    was last seen. The register is read at most every 2 s, whatever the high priority interval says.
+  - The pack sensors follow the pack count (BMS or option) like the other per-pack entities. The
+    panel shows them in the Custom FW tab under "Cell balancing".
+  - "Off" is not proof of "not balancing": the register also reads 0 when no BMS frame came in for
+    5 s, and always with an older BMS. With control firmware older than 9021 the register is
+    refused (Modbus exception 2), and the entities stay unavailable.
+
+---
+
 ## 4.1.0
 
 > [!WARNING]

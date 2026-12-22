@@ -4459,6 +4459,24 @@ CUSTOM_FW_SENSOR_DEFINITIONS:
     enabled_by_default: true
     scan_interval: high
 
+  # 20045, from control firmware 9021 with BMS 7021 on every pack: which packs
+  # balance their cells right now. Bit 0 is pack 1 (master), bit 1 pack 2, up to
+  # bit 6 for pack 7; read-only, a write is refused with exception 2.
+  # 0 does not prove "not balancing": it is also what the register holds without
+  # a BMS frame for 5 s, and always with BMS 702 or older. Control firmware older
+  # than 9021 answers exception 2, which leaves the entities unavailable.
+  # The value flickers within seconds (the BMS drops to 0 at the end of every
+  # round, a slave bit can arrive late), so the binary sensors built on it hold
+  # a pack on for 10 s, and `min_interval` keeps the poll at 2 s or slower.
+  custom_fw_balancing_mask:
+    register: 20045
+    data_type: uint16
+    category: diagnostic
+    icon: mdi:battery-sync
+    enabled_by_default: false
+    scan_interval: high
+    min_interval: 2
+
   # Calibration charge: every pack to 100 %, one after the other (BMS 7003).
   # Reading 48017 gives the status; the switch below starts and stops it.
   custom_fw_calibration_status:

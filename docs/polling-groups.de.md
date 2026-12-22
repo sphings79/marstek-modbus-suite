@@ -12,7 +12,7 @@ eine andere Frage — eine ausgeschaltete Entität wird gar nicht gelesen.
 | Vorgabe | 10 s | 60 s | 300 s |
 | Minimum | 3 s | 10 s | 60 s |
 
-**113 Messwerte im schnellen Takt**, davon 97 standardmäßig eingeschaltet.
+**114 Messwerte im schnellen Takt**, davon 97 standardmäßig eingeschaltet.
 69 liegen im Ultra-Low-Takt, die übrigen 244 im langsamen.
 
 Ein leeres Feld heißt: dieses Modell kennt den Wert nicht.
@@ -138,6 +138,7 @@ Ein leeres Feld heißt: dieses Modell kennt den Wert nicht.
 | `bms_charge_current_limit` | 32106 | 32106 | 32106 |  | an |
 | `bms_discharge_current_limit` | 32107 | 32107 | 32107 |  | an |
 | `charging_cutoff_capacity` |  |  |  | 44000 | aus |
+| `custom_fw_balancing_mask` |  | 20045 |  |  | aus |
 | `custom_fw_bms_force_charge` |  | 48007 |  |  | an |
 | `custom_fw_calibration` |  | 48017 |  |  | an |
 | `custom_fw_calibration_status` |  | 48017 |  |  | an |

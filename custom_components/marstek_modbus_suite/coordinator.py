@@ -35,7 +35,7 @@ from .const import (MAX_READ_WORDS, DEFAULT_SCAN_INTERVALS, SUPPORTED_VERSIONS, 
                     CONF_POLLING_MODE, DEFAULT_POLLING_MODE, POLLING_MODES,
                     POLLING_MODE_ACTIVE, POLLING_MODE_PAUSED_UNAVAILABLE,
                     DEFAULT_MAX_READ_GAP, CONF_BAD_GAPS, CONF_BAD_GAPS_FIRMWARE,
-                    GAP_MEMORY_FIRMWARE_KEY)
+                    GAP_MEMORY_FIRMWARE_KEY, BALANCING_MASK_KEY, BALANCING_ACTIVE_KEY)
 
 from .helpers.mirror import MirrorMap, is_mirror_version
 from .helpers.packs import pack_index_by_key, plan_pack_visibility
@@ -141,6 +141,7 @@ class MarstekCoordinator(DataUpdateCoordinator):
         # asynchronously to avoid blocking the event loop during __init__.
         self.SENSOR_DEFINITIONS = []
         self.BINARY_SENSOR_DEFINITIONS = []
+        self.BALANCING_BINARY_SENSOR_DEFINITIONS = []
         self.SELECT_DEFINITIONS = []
         self.SWITCH_DEFINITIONS = []
         self.NUMBER_DEFINITIONS = []
@@ -1524,6 +1525,7 @@ class MarstekCoordinator(DataUpdateCoordinator):
                 "PACK_AGGREGATE_SENSOR_DEFINITIONS", []
             )
             self._custom_fw_keys = set()
+            self.BALANCING_BINARY_SENSOR_DEFINITIONS = []
             self._mirror = None
             if self.custom_fw_enabled and str(used_version).strip().lower() in CUSTOM_FW_DEVICE_VERSIONS:
                 self._append_custom_fw_definitions(data)
@@ -1582,7 +1584,55 @@ class MarstekCoordinator(DataUpdateCoordinator):
             else definition
             for definition in self.SELECT_DEFINITIONS
         ]
+        self._append_balancing_definitions()
         _LOGGER.info("Custom FW registers on: %d definitions", len(self._custom_fw_keys))
+
+    def _append_balancing_definitions(self) -> None:
+        """Add the binary sensors that are read off the balancing mask (20045).
+
+        One per pack slot plus one for the whole stack. They have no register of
+        their own: they depend on `custom_fw_balancing_mask`, which is how it
+        keeps being polled while its own (diagnostic) sensor is switched off.
+        The pack slots the stack does not have are disabled by the pack sync.
+        """
+        if BALANCING_MASK_KEY not in self._custom_fw_keys:
+            return
+        dependency = {"mask": BALANCING_MASK_KEY}
+        definitions = [
+            {
+                "key": f"custom_fw_balancing_pack_{index}",
+                "pack_index": index,
+                "dependency_keys": dependency,
+                "custom_fw": True,
+                "category": "diagnostic",
+                "icon": "mdi:battery-sync",
+            }
+            for index in range(1, MAX_PACK_COUNT + 1)
+        ]
+        definitions.append(
+            {
+                "key": BALANCING_ACTIVE_KEY,
+                "dependency_keys": dependency,
+                "custom_fw": True,
+                "category": "diagnostic",
+                "icon": "mdi:battery-sync",
+            }
+        )
+        self._custom_fw_keys.update(definition["key"] for definition in definitions)
+        self.BALANCING_BINARY_SENSOR_DEFINITIONS = definitions
+
+    @property
+    def active_pack_count(self) -> int:
+        """How many packs the stack has: the option if pinned, else the BMS's own count.
+
+        MAX_PACK_COUNT while neither is known, so nothing is hidden on a guess.
+        """
+        if self.pack_count != PACK_COUNT_AUTO:
+            return self.pack_count
+        count = self.data.get("bms_pack_count") if isinstance(self.data, dict) else None
+        if isinstance(count, (int, float)) and 1 <= int(count) <= MAX_PACK_COUNT:
+            return int(count)
+        return MAX_PACK_COUNT
 
     @property
     def discharge_floor(self) -> float:
@@ -2281,6 +2331,7 @@ class MarstekCoordinator(DataUpdateCoordinator):
             + self.BATTERY_POWER_SENSOR_DEFINITIONS
             + self.MIRROR_SENSOR_DEFINITIONS
             + self.PACK_AGGREGATE_SENSOR_DEFINITIONS
+            + self.BALANCING_BINARY_SENSOR_DEFINITIONS
         )
         # Only a calculated sensor that is actually enabled needs its inputs. Without
         # this check the source registers are polled even when nothing consumes them,
@@ -2353,6 +2404,10 @@ class MarstekCoordinator(DataUpdateCoordinator):
             interval = None
             if interval_name:
                 interval = self.scan_intervals.get(interval_name)
+
+            if interval is not None and sensor.get("min_interval"):
+                # A register that flickers faster than it is worth reading.
+                interval = max(interval, sensor["min_interval"])
 
             if interval is None:
                 if key not in self._unknown_interval_warned:

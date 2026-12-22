@@ -1373,6 +1373,9 @@
           "mirror_fallback": "Mirror unavailable, original registers",
           "stock": "Original registers"
         }
+      },
+      "custom_fw_balancing_mask": {
+        "name": "Balancing mask"
       }
     },
     "binary_sensor": {
@@ -1408,6 +1411,30 @@
       },
       "custom_fw_eps_reserve_active": {
         "name": "Discharge lock active"
+      },
+      "custom_fw_balancing_pack_1": {
+        "name": "Pack 1 balancing"
+      },
+      "custom_fw_balancing_pack_2": {
+        "name": "Pack 2 balancing"
+      },
+      "custom_fw_balancing_pack_3": {
+        "name": "Pack 3 balancing"
+      },
+      "custom_fw_balancing_pack_4": {
+        "name": "Pack 4 balancing"
+      },
+      "custom_fw_balancing_pack_5": {
+        "name": "Pack 5 balancing"
+      },
+      "custom_fw_balancing_pack_6": {
+        "name": "Pack 6 balancing"
+      },
+      "custom_fw_balancing_pack_7": {
+        "name": "Pack 7 balancing"
+      },
+      "custom_fw_balancing_active": {
+        "name": "Balancing active"
       }
     },
     "select": {

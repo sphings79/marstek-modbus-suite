@@ -411,6 +411,7 @@ export const nl: Record<string, string> = {
   "customfw.control": "Bedrijf en regeling",
   "customfw.pv": "PV en overschot",
   "customfw.battery": "Batterij",
+  "customfw.balancing": "Celbalancering",
   "customfw.meter": "Meter (CT)",
   "customfw.device": "Apparaat",
   "customfw.energy": "Energie",

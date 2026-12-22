@@ -416,6 +416,7 @@ export const en: Record<string, string> = {
   "customfw.control": "Operation and control",
   "customfw.pv": "PV and surplus",
   "customfw.battery": "Battery",
+  "customfw.balancing": "Cell balancing",
   "customfw.meter": "Meter (CT)",
   "customfw.device": "Device",
   "customfw.energy": "Energy",
