@@ -10,7 +10,8 @@ from homeassistant.components.http import StaticPathConfig
 from homeassistant.core import HomeAssistant
 from homeassistant.loader import async_get_integration
 
-from .const import DOMAIN
+from .const import CONF_SHOW_PANEL, DEFAULT_SHOW_PANEL, DOMAIN
+from .helpers.panel_option import panel_wanted
 from .schedules import DATA_COMMAND_REGISTERED as DATA_SCHEDULE_REGISTERED
 from .schedules import async_register_schedule_api
 from .panel_settings import (
@@ -116,6 +117,14 @@ async def async_register_panel(hass: HomeAssistant) -> None:
             data[DATA_ICONS_REGISTERED] = True
         icon = PANEL_ICON
 
+    if not panel_wanted(
+        (entry.options for entry in hass.config_entries.async_entries(DOMAIN)),
+        CONF_SHOW_PANEL,
+        DEFAULT_SHOW_PANEL,
+    ):
+        _remove_panel(hass)
+        return
+
     if data.get(DATA_PANEL_REGISTERED):
         return
 
@@ -147,6 +156,14 @@ def async_remove_panel_if_unused(hass: HomeAssistant) -> None:
     if any(key not in _OWN_DATA_KEYS for key in data):
         return
 
+    _remove_panel(hass)
+
+
+def _remove_panel(hass: HomeAssistant) -> None:
+    """Take the sidebar item away, if there is one."""
+    data = hass.data.get(DOMAIN, {})
+    if not data.get(DATA_PANEL_REGISTERED):
+        return
     frontend.async_remove_panel(hass, PANEL_URL_PATH)
     data[DATA_PANEL_REGISTERED] = False
-    _LOGGER.info("Panel removed, no battery left")
+    _LOGGER.info("Panel removed")

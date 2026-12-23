@@ -83,7 +83,8 @@
           "limits": "Energiefenster",
           "packs": "Batteriepacks",
           "dev": "Entwickleroptionen",
-          "custom_fw": "Custom-FW-Register"
+          "custom_fw": "Custom-FW-Register",
+          "panel": "Seitenleisten-Panel"
         }
       },
       "polling": {
@@ -144,6 +145,13 @@
         "description": "Legt Entitäten für die zusätzlichen Modbus-Register der Custom-Firmware an. Dafür muss die Custom-Firmware von sphings79 (BMS, Control und Micro) installiert sein.\n\n**Warnung:** Nur aktivieren, wenn die Batterie nachweislich diese Firmware läuft. Die Original-Firmware kennt die Register nicht. Die Option lässt sich nur einschalten, solange das Gerät die Custom-Firmware meldet; sonst wird nichts gelesen oder geschrieben.\n\n- Bluetooth-Advertising ausschalten bleibt dauerhaft gespeichert. Bluetooth ist der einzige Weg, das Gerät drahtlos zu flashen.\n- Ein Wechsel der Geräteklasse auf 800 W begrenzt alle Zeitplan-Slots dauerhaft auf 800 W.\n- Die Entladetiefe nicht zyklisch per Automation schreiben.\n\nNach einer Änderung wird die Integration neu geladen.",
         "data": {
           "custom_fw_registers": "Custom-FW-Register aktivieren"
+        }
+      },
+      "panel": {
+        "title": "Seitenleisten-Panel",
+        "description": "Die Marstek-Modbus-Seite in der Seitenleiste ein- oder ausblenden. Es gibt eine für alle Speicher, die Einstellung gilt daher für alle.",
+        "data": {
+          "show_panel": "Panel in der Seitenleiste anzeigen"
         }
       }
     },

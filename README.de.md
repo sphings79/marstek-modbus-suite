@@ -40,6 +40,9 @@ Die Integration bringt ihre eigene Seite mit. Sie erscheint in der Seitenleiste,
 Speicher eingerichtet ist, und braucht keine installierten Custom Cards — jedes Element darin
 gehört zur Integration.
 
+Wer den Eintrag in der Seitenleiste nicht möchte, schaltet ihn unter **Optionen →
+Seitenleisten-Panel** aus. Er ist standardmäßig an, und die Einstellung gilt für alle Speicher.
+
 ### Übersicht
 
 <div align="center">

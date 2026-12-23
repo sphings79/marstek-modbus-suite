@@ -18,6 +18,8 @@ Entries before 3.0.0-beta.12 are in the
   - The calibration status has two more states: running in the balancing hold, and finished with a
     pack ended after 60 min.
   - The calibration switch stays on during the hold.
+- All models: the sidebar entry of the panel can be switched off under Options → Sidebar panel. On
+  by default; one setting for all batteries, effective at once.
 - Contains the fixes and the DHCP following of 4.2.0-beta.2.
 
 ---

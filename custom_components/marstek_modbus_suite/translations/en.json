@@ -83,7 +83,8 @@
           "limits": "Energy window",
           "packs": "Battery packs",
           "dev": "Developer options",
-          "custom_fw": "Custom FW registers"
+          "custom_fw": "Custom FW registers",
+          "panel": "Sidebar panel"
         }
       },
       "polling": {
@@ -144,6 +145,13 @@
         "description": "Creates entities for the additional Modbus registers of the custom firmware. It needs the custom firmware by sphings79 (BMS, Control and Micro) to be installed.\n\n**Warning:** enable this only if the battery really runs that firmware. Stock firmware does not serve these registers. The option can only be switched on while the device reports the custom firmware, and nothing is read or written otherwise.\n\n- Switching BLE advertising off is persistent. Bluetooth is the only way to flash the device over the air.\n- Changing the device class to 800 W limits every schedule slot to 800 W permanently.\n- Do not write the depth of discharge cyclically from automations.\n\nThe integration reloads after a change.",
         "data": {
           "custom_fw_registers": "Enable custom FW registers"
+        }
+      },
+      "panel": {
+        "title": "Sidebar panel",
+        "description": "Show or hide the Marstek Modbus page in the sidebar. There is one for all batteries, so this applies to all of them.",
+        "data": {
+          "show_panel": "Show panel in the sidebar"
         }
       }
     },

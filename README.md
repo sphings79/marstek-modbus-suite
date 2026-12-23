@@ -39,6 +39,9 @@
 The integration brings its own page. It appears in the sidebar as soon as a battery is set up, and
 it needs no custom cards installed — every element in it ships with the integration.
 
+If you do not want the sidebar entry, switch it off under **Options → Sidebar panel**. It is on by
+default, and the choice applies to all batteries.
+
 ### Overview
 
 <div align="center">

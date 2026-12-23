@@ -255,6 +255,11 @@ DEFAULT_NO_SINGLE_FALLBACK = False
 CONF_TRACK_MAC = "track_mac"
 CONF_MAC = "mac"
 
+# Option step "Sidebar panel". The panel is one for all batteries, so the step
+# writes this to every entry, and one that says no hides it.
+CONF_SHOW_PANEL = "show_panel"
+DEFAULT_SHOW_PANEL = True
+
 # Option step "Custom FW registers": the Modbus registers that only the custom
 # Venus D control firmware serves (48000-48008 and 20000-20009). The firmware is identified by register 30200.
 CONF_CUSTOM_FW_REGISTERS = "custom_fw_registers"
