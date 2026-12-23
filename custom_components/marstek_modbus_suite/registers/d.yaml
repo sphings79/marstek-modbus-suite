@@ -4496,6 +4496,10 @@ CUSTOM_FW_SENSOR_DEFINITIONS:
       8: mode_changed
       9: device_error
       10: grid_lost
+      # From control firmware 9022: the balancing hold of a running
+      # calibration, and finished with a pack ended after 60 min of it.
+      11: balance_hold
+      12: finished_hold_timeout
     enabled_by_default: true
     scan_interval: high
 
@@ -4628,12 +4632,32 @@ CUSTOM_FW_NUMBER_DEFINITIONS:
     enabled_by_default: true
     scan_interval: low
 
+  # Power at the battery during the balancing hold of the calibration charge,
+  # from control firmware 9022 with BMS 7021 on every pack. 0 = off (default) or
+  # 25-200 W; the device refuses 1-24 with exception 3. Kept across restarts.
+  custom_fw_calibration_hold_power:
+    register: 48019
+    data_type: uint16
+    min: 0
+    max: 200
+    step: 5
+    zero_or_min: 25
+    # First beta (four digits) and first release (three) that serve it.
+    min_firmware: 9022
+    min_release: 903
+    unit: "W"
+    category: config
+    icon: mdi:scale-balance
+    enabled_by_default: true
+    scan_interval: low
+
 CUSTOM_FW_SWITCH_DEFINITIONS:
-  # On only while the status reads running.
+  # On while the status reads running (1) or balancing hold (11, from 9022).
   custom_fw_calibration:
     register: 48017
     data_type: uint16
     command_on: 1
+    on_values: [1, 11]
     command_off: 0
     icon: mdi:battery-sync
     enabled_by_default: true

@@ -5,6 +5,23 @@ Entries before 3.0.0-beta.12 are in the
 
 ---
 
+## 4.3.0-beta.2
+
+### New
+
+- Venus D with the custom control firmware 9022 (releases from 903) and BMS 7021 on every pack:
+  balancing hold of the calibration charge.
+  - Number "Calibration charge balancing power" (`custom_fw_calibration_hold_power`, register
+    48019): power at the battery during the hold, 0 = off (default) or 25-200 W. 1-24 W are
+    refused; the slider of the panel snaps to 0 or 25. On older builds the entity is unavailable and
+    the register is neither read nor written.
+  - The calibration status has two more states: running in the balancing hold, and finished with a
+    pack ended after 60 min.
+  - The calibration switch stays on during the hold.
+- Contains the fixes and the DHCP following of 4.2.0-beta.2.
+
+---
+
 ## 4.3.0-beta.1
 
 ### New

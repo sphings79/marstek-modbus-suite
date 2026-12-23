@@ -19,6 +19,8 @@ export class MkSlider extends LitElement {
   @property({ type: Number }) min = 0;
   @property({ type: Number }) max = 100;
   @property({ type: Number }) step = 1;
+  /** Smallest value besides 0 (off); what lies between snaps to the nearer one. */
+  @property({ type: Number }) zeroOrMin = 0;
   @property({ type: String }) unit = "";
   @property({ type: Boolean }) disabled = false;
   @property({ attribute: false }) formatNumber: (v: number | null) => string = (v) =>
@@ -147,6 +149,9 @@ export class MkSlider extends LitElement {
 
   private commit(value: number) {
     this.dragging = null;
+    if (value > 0 && value < this.zeroOrMin) {
+      value = value < this.zeroOrMin / 2 ? 0 : this.zeroOrMin;
+    }
     if (value === this.value) return;
     this.pending = value;
     const result = this.onCommit?.(value);

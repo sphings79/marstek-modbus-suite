@@ -13,7 +13,7 @@ eine andere Frage — eine ausgeschaltete Entität wird gar nicht gelesen.
 | Minimum | 3 s | 10 s | 60 s |
 
 **114 Messwerte im schnellen Takt**, davon 97 standardmäßig eingeschaltet.
-69 liegen im Ultra-Low-Takt, die übrigen 244 im langsamen.
+69 liegen im Ultra-Low-Takt, die übrigen 245 im langsamen.
 
 Ein leeres Feld heißt: dieses Modell kennt den Wert nicht.
 

@@ -41,6 +41,7 @@ const CARDS: [title: string, keys: string[]][] = [
       "custom_fw_bms_force_charge",
       "custom_fw_calibration",
       "custom_fw_calibration_power",
+      "custom_fw_calibration_hold_power",
       "custom_fw_calibration_status",
     ],
   ],
@@ -102,8 +103,13 @@ const NUMBERS = [
   "custom_fw_power_offset",
   "custom_fw_control_ratio",
   "custom_fw_calibration_power",
+  "custom_fw_calibration_hold_power",
   "custom_fw_led_brightness",
 ];
+/** Settings only some builds serve: shown once the device answers for them. */
+const BUILD_GATED = ["custom_fw_calibration_hold_power"];
+/** 0 is off, anything else starts here. */
+const ZERO_OR_MIN: Record<string, number> = { custom_fw_calibration_hold_power: 25 };
 const SELECTS = [
   "custom_fw_surplus_mode",
   "custom_fw_device_class",
@@ -207,6 +213,7 @@ export class MkViewCustomFw extends MkView {
   private slider(key: string) {
     const r = this.reader;
     if (!r.entityId(key)) return nothing;
+    if (BUILD_GATED.includes(key) && r.num(key) === null) return nothing;
     return html`
       <mk-slider
         label=${r.label(key)}
@@ -215,6 +222,7 @@ export class MkViewCustomFw extends MkView {
         .max=${r.attr(key, "max", 100)}
         .step=${r.attr(key, "step", 1)}
         unit=${r.unit(key)}
+        .zeroOrMin=${ZERO_OR_MIN[key] ?? 0}
         ?disabled=${!r.writable(key)}
         .formatNumber=${(v: number | null) => this.fmt.num(v, 0)}
         .onCommit=${(value: number) => this.write(this.controls.setNumber(key, value))}

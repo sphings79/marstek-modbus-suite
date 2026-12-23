@@ -466,9 +466,9 @@ writing them can stop the output, bypass the protections or disable Modbus for g
 ### Custom FW registers (Venus D)
 
 **Options → Custom FW registers** adds entities for the registers of the custom Venus D control
-firmware. The builds are not told apart: any build reading 9xx or 9xxx in register 30200 gets all
-entities, and the register map describes the latest one. On an older build, the entities of newer
-registers have no value. The table shows which build introduced what:
+firmware. Any build reading 9xx or 9xxx in register 30200 gets the entities, and the register map
+describes the latest one. On an older build, the entities of newer registers have no value; register
+48019 is not even read or written below 9022 (releases: 903). The table shows which build introduced what:
 
 From control firmware 902 (beta 9012) the polled registers are also served as a mirror block at
 20100, 20200 and 20600. The integration then reads each polling group in one request; writes and the
@@ -490,6 +490,7 @@ original registers are being read.
 | 9008 | 48016 | discharge lock release, 2-20 percentage points above the floor |
 | 9009 | 48017, 48018 | calibration charge (switch and status) and its charge power, 800-2500 W; needs BMS 7003 on all packs |
 | 9021 | 20045 | cell balancing: which packs balance right now (mask, plus one binary sensor per pack and one for the stack); needs BMS 7021 on all packs |
+| 9022 (releases from 903) | 48019 | balancing hold of the calibration charge: power at the battery, 0 (off) or 25-200 W, and two more calibration states; needs BMS 7021 on all packs |
 
 The calibration charge charges every pack to 100 %, one after the other. Max SoC must be 100 %.
 Writing other values to 42000, 42010 or 42020 while it runs aborts it, and a reboot ends it.

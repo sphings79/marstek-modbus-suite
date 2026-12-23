@@ -1377,7 +1377,9 @@
           "packs_changed": "Abbruch: Packs geändert oder BMS weg",
           "mode_changed": "Abbruch: Modus oder Ladevorgabe geändert",
           "device_error": "Abbruch: Gerätefehler",
-          "grid_lost": "Abbruch: Netz weg"
+          "grid_lost": "Abbruch: Netz weg",
+          "balance_hold": "Läuft: Haltephase zum Balancieren",
+          "finished_hold_timeout": "Fertig: Pack nach 60 min beendet"
         }
       },
       "custom_fw_read_source": {
@@ -1761,6 +1763,9 @@
       },
       "custom_fw_calibration_power": {
         "name": "Kalibrierungsladung Ladeleistung"
+      },
+      "custom_fw_calibration_hold_power": {
+        "name": "Kalibrierungsladung Balancing-Leistung"
       }
     },
     "button": {
@@ -1837,6 +1842,9 @@
     },
     "press_write_failed": {
       "message": "Das Schreiben des Befehls an die Batterie ist fehlgeschlagen. Die Verbindung prüfen und es erneut versuchen."
+    },
+    "zero_or_minimum": {
+      "message": "{value} W sind nicht möglich: 0 (aus) oder mindestens {minimum} W."
     }
   }
 }

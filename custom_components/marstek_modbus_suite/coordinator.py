@@ -37,6 +37,7 @@ from .const import (MAX_READ_WORDS, DEFAULT_SCAN_INTERVALS, SUPPORTED_VERSIONS, 
                     DEFAULT_MAX_READ_GAP, CONF_BAD_GAPS, CONF_BAD_GAPS_FIRMWARE,
                     GAP_MEMORY_FIRMWARE_KEY, BALANCING_MASK_KEY, BALANCING_ACTIVE_KEY)
 
+from .helpers.firmware import serves_definition
 from .helpers.mirror import MirrorMap, is_mirror_version
 from .helpers.packs import pack_index_by_key, plan_pack_visibility
 from .helpers.settle import (
@@ -1650,7 +1651,11 @@ class MarstekCoordinator(DataUpdateCoordinator):
 
     def definition_available(self, definition: dict) -> bool:
         """False for a custom firmware definition on a device without it."""
-        return not definition.get("custom_fw") or self.custom_fw_verified
+        if not definition.get("custom_fw"):
+            return True
+        return self.custom_fw_verified and serves_definition(
+            self.custom_fw_version, definition
+        )
 
     def source_option(self, definition: dict) -> tuple[bool, str | None]:
         """Return (applies, option) for a select with a `state_source`.
@@ -2135,6 +2140,15 @@ class MarstekCoordinator(DataUpdateCoordinator):
             if not await self.async_verify_custom_fw(force=True):
                 _LOGGER.warning(
                     "Not writing %s '%s': custom firmware not confirmed", entity_type, key
+                )
+                return False
+            definition = next(
+                (d for d in self.NUMBER_DEFINITIONS if d.get("key") == key), {}
+            )
+            if not serves_definition(self.custom_fw_version, definition):
+                _LOGGER.warning(
+                    "Not writing %s '%s': control firmware %s does not serve it",
+                    entity_type, key, self.custom_fw_version,
                 )
                 return False
 

@@ -9,12 +9,14 @@ import logging
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.components.number import NumberEntity
 from homeassistant.core import HomeAssistant
+from homeassistant.exceptions import ServiceValidationError
 from homeassistant.helpers.entity import EntityCategory
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from .coordinator import MarstekCoordinator
 from .const import DOMAIN, MANUFACTURER, MODEL
+from .helpers.firmware import in_zero_gap
 from .schedules import async_write_slot, parse_key
 
 _LOGGER = logging.getLogger(__name__)
@@ -135,6 +137,17 @@ class MarstekNumber(CoordinatorEntity, NumberEntity):
         Write the given value to the Modbus register via the coordinator.
         This updates the number entity in Home Assistant.
         """
+        # Refused here, as the device would answer with exception 3.
+        if in_zero_gap(value, self.definition):
+            raise ServiceValidationError(
+                translation_domain=DOMAIN,
+                translation_key="zero_or_minimum",
+                translation_placeholders={
+                    "value": f"{value:g}",
+                    "minimum": str(self.definition["zero_or_min"]),
+                },
+            )
+
         # Convert the float value to an integer for Modbus
         raw_value = int(value / self._scale)
 

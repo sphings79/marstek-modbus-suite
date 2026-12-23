@@ -1377,7 +1377,9 @@
           "packs_changed": "Afgebroken: packs gewijzigd of BMS weg",
           "mode_changed": "Afgebroken: modus of laadinstelling gewijzigd",
           "device_error": "Afgebroken: apparaatfout",
-          "grid_lost": "Afgebroken: net weg"
+          "grid_lost": "Afgebroken: net weg",
+          "balance_hold": "Bezig: houdfase voor balanceren",
+          "finished_hold_timeout": "Klaar: pack na 60 min beëindigd"
         }
       },
       "custom_fw_read_source": {
@@ -1761,6 +1763,9 @@
       },
       "custom_fw_calibration_power": {
         "name": "Laadvermogen kalibratielading"
+      },
+      "custom_fw_calibration_hold_power": {
+        "name": "Kalibratielading balanceervermogen"
       }
     },
     "button": {
@@ -1837,6 +1842,9 @@
     },
     "press_write_failed": {
       "message": "Het schrijven van de opdracht naar de batterij is mislukt. Controleer de verbinding en probeer het opnieuw."
+    },
+    "zero_or_minimum": {
+      "message": "{value} W is niet mogelijk: gebruik 0 (uit) of minstens {minimum} W."
     }
   }
 }

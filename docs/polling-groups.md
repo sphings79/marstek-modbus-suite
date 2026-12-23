@@ -13,7 +13,7 @@ disabled entity is not read at all.
 | Minimum | 3 s | 10 s | 60 s |
 
 **114 readings on the fast rate**, 97 of them on by default. 69 are on
-the ultra-low rate and the remaining 244 on the slow one.
+the ultra-low rate and the remaining 245 on the slow one.
 
 An empty cell means that model does not have the reading.
 

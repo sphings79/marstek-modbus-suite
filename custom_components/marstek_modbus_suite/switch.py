@@ -15,6 +15,7 @@ from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from .coordinator import MarstekCoordinator
 from .const import DOMAIN, MANUFACTURER, MODEL
+from .helpers.firmware import switch_is_on
 from .schedules import async_write_slot, parse_key
 
 _LOGGER = logging.getLogger(__name__)
@@ -125,7 +126,7 @@ class MarstekSwitch(CoordinatorEntity, SwitchEntity):
             return None
 
         current_value = data[self._key]
-        return current_value == self.definition.get("command_on")
+        return switch_is_on(current_value, self.definition)
 
     async def async_turn_on(self, **kwargs) -> None:
         """

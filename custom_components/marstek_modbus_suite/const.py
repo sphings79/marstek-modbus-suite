@@ -266,7 +266,8 @@ CUSTOM_FW_DEVICE_VERSIONS = {"d"}
 def is_custom_fw_version(version) -> bool:
     """Whether register 30200 reads a custom build (9xx or 9xxx).
 
-    The builds are not told apart: the register map describes the latest one.
+    The register map describes the latest build; a single definition is only held
+    back by build if it names `min_firmware` (helpers/firmware.py).
     9999 is a tool build without the registers.
     """
     return version is not None and (900 <= version <= 999 or 9000 <= version <= 9998)
