@@ -249,6 +249,12 @@ PACK_COUNT_VERSIONS = {"d", "a"}
 CONF_NO_SINGLE_FALLBACK = "no_single_read_fallback"
 DEFAULT_NO_SINGLE_FALLBACK = False
 
+# Following the battery when its router hands it another address. The MAC is the
+# one of the Ethernet interface, which is the one Home Assistant sees in a DHCP
+# lease; it is not the Bluetooth MAC the beacon carries. Off unless asked for.
+CONF_TRACK_MAC = "track_mac"
+CONF_MAC = "mac"
+
 # Option step "Custom FW registers": the Modbus registers that only the custom
 # Venus D control firmware serves (48000-48008 and 20000-20009). The firmware is identified by register 30200.
 CONF_CUSTOM_FW_REGISTERS = "custom_fw_registers"

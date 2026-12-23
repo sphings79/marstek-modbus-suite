@@ -30,7 +30,12 @@
           "host": "IP-adres",
           "port": "Poort",
           "unit_id": "Unit-ID",
-          "device_version": "Apparaatversie"
+          "device_version": "Apparaatversie",
+          "track_mac": "IP-adreswijzigingen volgen (DHCP)",
+          "mac": "MAC-adres van de netwerkaansluiting"
+        },
+        "data_description": {
+          "mac": "Leeg laten om het over te nemen van wat Home Assistant voor dit IP-adres heeft gezien. Het is het MAC-adres van de LAN-aansluiting van de batterij, niet het Bluetooth-MAC-adres. Home Assistant moet het DHCP-verkeer van de router zien, daarvoor is hetzelfde netwerk nodig."
         }
       },
       "name": {
@@ -50,7 +55,10 @@
       "unit_id_no_response": "Geen reactie van Unit-ID. Controleer of het apparaat deze Unit-ID gebruikt",
       "cannot_connect": "Kan geen verbinding maken",
       "name_exists": "Er bestaat al een apparaat met deze naam. Kies een andere.",
-      "old_entry_exists": "De oude vermelding van deze batterij bestaat nog. Verwijder die eerst onder Instellingen > Apparaten en diensten."
+      "old_entry_exists": "De oude vermelding van deze batterij bestaat nog. Verwijder die eerst onder Instellingen > Apparaten en diensten.",
+      "invalid_mac": "Dit is geen MAC-adres (bijvoorbeeld aa:bb:cc:dd:ee:ff)",
+      "mac_not_found": "Home Assistant heeft voor dit IP-adres nog geen MAC-adres gezien. Voer het handmatig in of zet het volgen uit",
+      "mac_in_use": "Een andere batterij wordt al via dit MAC-adres gevolgd"
     },
     "abort": {
       "already_configured": "Dit apparaat is al geconfigureerd",
@@ -99,10 +107,13 @@
           "host": "IP-adres",
           "port": "Poort",
           "unit_id": "Unit-ID",
-          "message_wait_milliseconds": "Wachttijd tussen berichten (ms)"
+          "message_wait_milliseconds": "Wachttijd tussen berichten (ms)",
+          "track_mac": "IP-adreswijzigingen volgen (DHCP)",
+          "mac": "MAC-adres van de netwerkaansluiting"
         },
         "data_description": {
-          "message_wait_milliseconds": "Pauze tussen twee Modbus-verzoeken. Standaard 80 ms. Elke verhoging verlengt iedere pollingcyclus en het opstarten van de integratie; verhoog dit alleen als een gateway anders antwoorden laat vallen."
+          "message_wait_milliseconds": "Pauze tussen twee Modbus-verzoeken. Standaard 80 ms. Elke verhoging verlengt iedere pollingcyclus en het opstarten van de integratie; verhoog dit alleen als een gateway anders antwoorden laat vallen.",
+          "mac": "Leeg laten om het over te nemen van wat Home Assistant voor dit IP-adres heeft gezien. Het is het MAC-adres van de LAN-aansluiting van de batterij, niet het Bluetooth-MAC-adres. Home Assistant moet het DHCP-verkeer van de router zien, daarvoor is hetzelfde netwerk nodig."
         }
       },
       "dev": {
@@ -137,7 +148,10 @@
       }
     },
     "error": {
-      "custom_fw_not_detected": "Het apparaat meldt geen aangepaste firmware (versie 9xx). Het moet bereikbaar zijn, polling mag niet gepauzeerd zijn en de aangepaste firmware van sphings79 (BMS, Control en Micro) moet geïnstalleerd zijn."
+      "custom_fw_not_detected": "Het apparaat meldt geen aangepaste firmware (versie 9xx). Het moet bereikbaar zijn, polling mag niet gepauzeerd zijn en de aangepaste firmware van sphings79 (BMS, Control en Micro) moet geïnstalleerd zijn.",
+      "invalid_mac": "Dit is geen MAC-adres (bijvoorbeeld aa:bb:cc:dd:ee:ff)",
+      "mac_not_found": "Home Assistant heeft voor dit IP-adres nog geen MAC-adres gezien. Voer het handmatig in of zet het volgen uit",
+      "mac_in_use": "Een andere batterij wordt al via dit MAC-adres gevolgd"
     }
   },
   "entity": {

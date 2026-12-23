@@ -1,6 +1,9 @@
 {
   "domain": "marstek_modbus_suite",
   "name": "Marstek Modbus Suite",
+  "after_dependencies": [
+    "dhcp"
+  ],
   "codeowners": [
     "@sphings79"
   ],
@@ -10,6 +13,11 @@
     "http",
     "lovelace",
     "panel_custom"
+  ],
+  "dhcp": [
+    {
+      "registered_devices": true
+    }
   ],
   "documentation": "https://github.com/sphings79/marstek-modbus-suite",
   "integration_type": "device",

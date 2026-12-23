@@ -400,6 +400,21 @@ entsprechend: Bei 300 ms dauert ein Zyklus mit 50 Anfragen 15 Sekunden, bei 80 m
 nur, wenn ein Gateway beim Standardwert Antworten verliert, und senke sie wieder, sobald die
 Verbindung stabil läuft.
 
+### Einer neuen IP-Adresse folgen
+
+Für Router, die keine Adresse reservieren können. Bei der Einrichtung oder unter **Optionen →
+Verbindungseinstellungen** den Haken **IP-Änderungen folgen (DHCP)** setzen. Die **MAC-Adresse** ist
+die der LAN-Buchse des Speichers, nicht die Bluetooth-MAC; bleibt das Feld leer, wird sie aus dem
+übernommen, was Home Assistant zu dieser IP gesehen hat. Ohne den Haken ändert sich nichts.
+
+Gibt der Router dem Speicher eine neue Adresse, wird der Eintrag nur umgestellt, wenn der Speicher
+unter der alten nicht mehr antwortet, die neue Adresse von keinem anderen Eintrag benutzt wird und
+er dort über Modbus antwortet. Eine Benachrichtigung nennt die Änderung.
+
+Das funktioniert nur, wenn Home Assistant den DHCP-Verkehr des Routers sieht (oder eine
+Router-Integration dessen Clients meldet), in der Regel also im selben Netz. Bei anderem VLAN,
+DHCP-Relay oder Container ohne Host-Netzwerk passiert nichts.
+
 ### Energiefenster
 
 Unter **Optionen → Energiefenster**: die **Entladegrenze** in Prozent, Standard 12.
