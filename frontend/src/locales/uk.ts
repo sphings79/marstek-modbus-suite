@@ -442,6 +442,8 @@ export const uk: Record<string, string> = {
   "customfw.opt.mode_changed": "Перервано: змінено режим або параметр заряду",
   "customfw.opt.device_error": "Перервано: помилка пристрою",
   "customfw.opt.grid_lost": "Перервано: зникла мережа",
+  "customfw.opt.balance_hold": "Триває: фаза утримання для балансування",
+  "customfw.opt.finished_hold_timeout": "Завершено: пак зупинено через 60 хв",
   "customfw.opt.w800": "800 Вт",
   "customfw.opt.w2200": "2200 Вт",
   "customfw.opt.w2500": "2500 Вт",

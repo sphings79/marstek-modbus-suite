@@ -62,6 +62,13 @@ class CalibrationTest(unittest.TestCase):
             texts = data["entity"]["sensor"]["custom_fw_calibration_status"]["state"]
             self.assertEqual(set(texts), states, path.name)
 
+    def test_the_panel_has_a_text_for_every_state(self):
+        locales = _ROOT.parents[1] / "frontend/src/locales"
+        for path in locales.glob("*.ts"):
+            text = path.read_text(encoding="utf-8")
+            for state in STATUS["states"].values():
+                self.assertIn(f'"customfw.opt.{state}"', text, path.name)
+
 
 if __name__ == "__main__":
     unittest.main()

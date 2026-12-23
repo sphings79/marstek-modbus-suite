@@ -439,6 +439,8 @@ export const nl: Record<string, string> = {
   "customfw.opt.mode_changed": "Afgebroken: modus of laadinstelling gewijzigd",
   "customfw.opt.device_error": "Afgebroken: apparaatfout",
   "customfw.opt.grid_lost": "Afgebroken: net weg",
+  "customfw.opt.balance_hold": "Bezig: houdfase voor balanceren",
+  "customfw.opt.finished_hold_timeout": "Klaar: pack na 60 min beëindigd",
   "customfw.opt.w800": "800 W",
   "customfw.opt.w2200": "2200 W",
   "customfw.opt.w2500": "2500 W",

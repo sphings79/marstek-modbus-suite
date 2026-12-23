@@ -436,6 +436,8 @@ export const de: Record<string, string> = {
   "customfw.opt.mode_changed": "Abbruch: Modus oder Ladevorgabe geändert",
   "customfw.opt.device_error": "Abbruch: Gerätefehler",
   "customfw.opt.grid_lost": "Abbruch: Netz weg",
+  "customfw.opt.balance_hold": "Läuft: Haltephase zum Balancieren",
+  "customfw.opt.finished_hold_timeout": "Fertig: Pack nach 60 min beendet",
   "customfw.opt.w800": "800 W",
   "customfw.opt.w2200": "2200 W",
   "customfw.opt.w2500": "2500 W",

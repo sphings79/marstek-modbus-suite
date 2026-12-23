@@ -444,6 +444,8 @@ export const en: Record<string, string> = {
   "customfw.opt.mode_changed": "Aborted: mode or charge setting changed",
   "customfw.opt.device_error": "Aborted: device error",
   "customfw.opt.grid_lost": "Aborted: grid lost",
+  "customfw.opt.balance_hold": "Running: balancing hold",
+  "customfw.opt.finished_hold_timeout": "Finished: pack ended after 60 min",
   "customfw.opt.w800": "800 W",
   "customfw.opt.w2200": "2200 W",
   "customfw.opt.w2500": "2500 W",
