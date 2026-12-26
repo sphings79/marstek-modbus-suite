@@ -10,11 +10,11 @@ from homeassistant.helpers import selector
 from homeassistant.helpers.device_registry import format_mac
 from homeassistant.util import slugify
 
-from .helpers.panel_option import panel_wanted
+from .helpers.panel_option import panel_visibility
 from .panel import async_register_panel
 from .const import (
-    CONF_SHOW_PANEL,
-    DEFAULT_SHOW_PANEL,
+    CONF_PANEL_VISIBILITY,
+    PANEL_VISIBILITY_OPTIONS,
     BEACON_MODEL_VERSIONS,
     CONF_CUSTOM_FW_REGISTERS,
     DEFAULT_CUSTOM_FW_REGISTERS,
@@ -575,29 +575,42 @@ class MarstekOptionsFlow(config_entries.OptionsFlow):
         )
 
     async def async_step_panel(self, user_input=None):
-        """Show or hide the sidebar panel.
+        """Choose who sees the sidebar panel.
 
         There is one panel for all batteries, so the choice goes to every entry.
         It takes effect at once, without a reload.
         """
         if user_input is not None:
-            show = bool(user_input.get(CONF_SHOW_PANEL, DEFAULT_SHOW_PANEL))
             for entry in self.hass.config_entries.async_entries(DOMAIN):
                 self.hass.config_entries.async_update_entry(
-                    entry, options={**entry.options, CONF_SHOW_PANEL: show}
+                    entry,
+                    options={
+                        **entry.options,
+                        CONF_PANEL_VISIBILITY: user_input[CONF_PANEL_VISIBILITY],
+                    },
                 )
             await async_register_panel(self.hass)
             return await self.async_step_menu()
 
-        current = panel_wanted(
+        current = panel_visibility(
             (e.options for e in self.hass.config_entries.async_entries(DOMAIN)),
-            CONF_SHOW_PANEL,
-            DEFAULT_SHOW_PANEL,
+            CONF_PANEL_VISIBILITY,
+            PANEL_VISIBILITY_OPTIONS,
         )
         return self.async_show_form(
             step_id="panel",
             data_schema=vol.Schema(
-                {vol.Optional(CONF_SHOW_PANEL, default=current): bool}
+                {
+                    vol.Required(
+                        CONF_PANEL_VISIBILITY, default=current
+                    ): selector.SelectSelector(
+                        selector.SelectSelectorConfig(
+                            options=PANEL_VISIBILITY_OPTIONS,
+                            translation_key=CONF_PANEL_VISIBILITY,
+                            mode=selector.SelectSelectorMode.LIST,
+                        )
+                    )
+                }
             ),
             last_step=True,
         )

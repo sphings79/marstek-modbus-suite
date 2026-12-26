@@ -149,9 +149,9 @@
       },
       "panel": {
         "title": "Paneel in de zijbalk",
-        "description": "Toon of verberg de Marstek Modbus-pagina in de zijbalk. Er is er één voor alle batterijen, dus dit geldt voor alle.",
+        "description": "Kies wie de Marstek Modbus-pagina in de zijbalk ziet. Er is er één voor alle batterijen, dus dit geldt voor alle. Het betreft alleen de pagina: de entiteiten blijven voor elke gebruiker bedienbaar.",
         "data": {
-          "show_panel": "Paneel in de zijbalk tonen"
+          "panel_visibility": "Paneel tonen aan"
         }
       }
     },
@@ -1853,6 +1853,15 @@
     },
     "zero_or_minimum": {
       "message": "{value} W is niet mogelijk: gebruik 0 (uit) of minstens {minimum} W."
+    }
+  },
+  "selector": {
+    "panel_visibility": {
+      "options": {
+        "all": "Iedereen",
+        "admin": "Alleen beheerders",
+        "off": "Niemand (uit)"
+      }
     }
   }
 }

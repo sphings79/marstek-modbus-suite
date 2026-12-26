@@ -10,8 +10,14 @@ from homeassistant.components.http import StaticPathConfig
 from homeassistant.core import HomeAssistant
 from homeassistant.loader import async_get_integration
 
-from .const import CONF_SHOW_PANEL, DEFAULT_SHOW_PANEL, DOMAIN
-from .helpers.panel_option import panel_wanted
+from .const import (
+    CONF_PANEL_VISIBILITY,
+    DOMAIN,
+    PANEL_VISIBILITY_ADMIN,
+    PANEL_VISIBILITY_OFF,
+    PANEL_VISIBILITY_OPTIONS,
+)
+from .helpers.panel_option import panel_visibility
 from .schedules import DATA_COMMAND_REGISTERED as DATA_SCHEDULE_REGISTERED
 from .schedules import async_register_schedule_api
 from .panel_settings import (
@@ -44,6 +50,7 @@ PANEL_ICON = f"{ICONSET_PREFIX}:logo"
 PANEL_ICON_FALLBACK = "mdi:home-battery"
 
 DATA_PANEL_REGISTERED = "panel_registered"
+DATA_PANEL_ADMIN_ONLY = "panel_admin_only"
 DATA_STATIC_REGISTERED = "static_registered"
 DATA_ICONS_REGISTERED = "icons_registered"
 
@@ -52,6 +59,7 @@ DATA_ICONS_REGISTERED = "icons_registered"
 _OWN_DATA_KEYS = frozenset(
     {
         DATA_PANEL_REGISTERED,
+        DATA_PANEL_ADMIN_ONLY,
         DATA_STATIC_REGISTERED,
         DATA_ICONS_REGISTERED,
         DATA_STORE,
@@ -117,16 +125,21 @@ async def async_register_panel(hass: HomeAssistant) -> None:
             data[DATA_ICONS_REGISTERED] = True
         icon = PANEL_ICON
 
-    if not panel_wanted(
+    visibility = panel_visibility(
         (entry.options for entry in hass.config_entries.async_entries(DOMAIN)),
-        CONF_SHOW_PANEL,
-        DEFAULT_SHOW_PANEL,
-    ):
+        CONF_PANEL_VISIBILITY,
+        PANEL_VISIBILITY_OPTIONS,
+    )
+    if visibility == PANEL_VISIBILITY_OFF:
         _remove_panel(hass)
         return
 
+    admin_only = visibility == PANEL_VISIBILITY_ADMIN
     if data.get(DATA_PANEL_REGISTERED):
-        return
+        if data.get(DATA_PANEL_ADMIN_ONLY) == admin_only:
+            return
+        # Who may see a panel is fixed at registration.
+        _remove_panel(hass)
 
     await panel_custom.async_register_panel(
         hass,
@@ -135,9 +148,10 @@ async def async_register_panel(hass: HomeAssistant) -> None:
         module_url=f"{STATIC_URL}/{BUNDLE_NAME}?v={version}",
         sidebar_title=PANEL_TITLE,
         sidebar_icon=icon,
-        require_admin=False,
+        require_admin=admin_only,
     )
     data[DATA_PANEL_REGISTERED] = True
+    data[DATA_PANEL_ADMIN_ONLY] = admin_only
     _LOGGER.info("Panel registered at /%s", PANEL_URL_PATH)
 
 

@@ -149,9 +149,9 @@
       },
       "panel": {
         "title": "Seitenleisten-Panel",
-        "description": "Die Marstek-Modbus-Seite in der Seitenleiste ein- oder ausblenden. Es gibt eine für alle Speicher, die Einstellung gilt daher für alle.",
+        "description": "Legt fest, wer die Marstek-Modbus-Seite in der Seitenleiste sieht. Es gibt eine für alle Speicher, die Einstellung gilt daher für alle. Sie betrifft nur die Seite: Die Entitäten bleiben für jeden Benutzer bedienbar.",
         "data": {
-          "show_panel": "Panel in der Seitenleiste anzeigen"
+          "panel_visibility": "Panel anzeigen für"
         }
       }
     },
@@ -1853,6 +1853,15 @@
     },
     "zero_or_minimum": {
       "message": "{value} W sind nicht möglich: 0 (aus) oder mindestens {minimum} W."
+    }
+  },
+  "selector": {
+    "panel_visibility": {
+      "options": {
+        "all": "Alle",
+        "admin": "Nur Administratoren",
+        "off": "Niemanden (aus)"
+      }
     }
   }
 }

@@ -256,9 +256,17 @@ CONF_TRACK_MAC = "track_mac"
 CONF_MAC = "mac"
 
 # Option step "Sidebar panel". The panel is one for all batteries, so the step
-# writes this to every entry, and one that says no hides it.
-CONF_SHOW_PANEL = "show_panel"
-DEFAULT_SHOW_PANEL = True
+# writes this to every entry, and the strictest one wins.
+CONF_PANEL_VISIBILITY = "panel_visibility"
+PANEL_VISIBILITY_ALL = "all"
+PANEL_VISIBILITY_ADMIN = "admin"
+PANEL_VISIBILITY_OFF = "off"
+# Least strict first.
+PANEL_VISIBILITY_OPTIONS = [
+    PANEL_VISIBILITY_ALL,
+    PANEL_VISIBILITY_ADMIN,
+    PANEL_VISIBILITY_OFF,
+]
 
 # Option step "Custom FW registers": the Modbus registers that only the custom
 # Venus D control firmware serves (48000-48008 and 20000-20009). The firmware is identified by register 30200.

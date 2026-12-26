@@ -40,8 +40,9 @@ Die Integration bringt ihre eigene Seite mit. Sie erscheint in der Seitenleiste,
 Speicher eingerichtet ist, und braucht keine installierten Custom Cards — jedes Element darin
 gehört zur Integration.
 
-Wer den Eintrag in der Seitenleiste nicht möchte, schaltet ihn unter **Optionen →
-Seitenleisten-Panel** aus. Er ist standardmäßig an, und die Einstellung gilt für alle Speicher.
+Unter **Optionen → Seitenleisten-Panel** legst du fest, wer den Eintrag in der Seitenleiste sieht:
+alle (Vorgabe), nur Administratoren oder niemand. Die Einstellung gilt für alle Speicher. Sie
+betrifft nur das Panel; die Entitäten bleiben für jeden Benutzer bedienbar.
 
 ### Übersicht
 

@@ -1,4 +1,4 @@
-"""Whether the sidebar panel is wanted.
+"""Who the sidebar panel is for.
 
 Needs no Home Assistant: python -m unittest discover -s tests
 """
@@ -15,19 +15,32 @@ panel_option = importlib.util.module_from_spec(_SPEC)
 _SPEC.loader.exec_module(panel_option)
 
 
-def wanted(*options):
-    return panel_option.panel_wanted(options, "show_panel")
+def visibility(*options):
+    return panel_option.panel_visibility(
+        options, "panel_visibility", ["all", "admin", "off"]
+    )
 
 
-class PanelWantedTest(unittest.TestCase):
-    def test_on_by_default(self):
-        self.assertTrue(wanted({}, {}))
+class PanelVisibilityTest(unittest.TestCase):
+    def test_everyone_by_default(self):
+        self.assertEqual(visibility({}, {}), "all")
 
-    def test_one_no_hides_it_also_with_a_new_battery(self):
-        self.assertFalse(wanted({"show_panel": False}, {}))
+    def test_new_battery_keeps_the_restriction(self):
+        self.assertEqual(visibility({"panel_visibility": "admin"}, {}), "admin")
 
-    def test_on_again(self):
-        self.assertTrue(wanted({"show_panel": True}, {"show_panel": True}))
+    def test_strictest_wins(self):
+        self.assertEqual(
+            visibility({"panel_visibility": "off"}, {"panel_visibility": "admin"}),
+            "off",
+        )
+
+    def test_open_again(self):
+        self.assertEqual(
+            visibility({"panel_visibility": "all"}, {"panel_visibility": "all"}), "all"
+        )
+
+    def test_unknown_value_is_ignored(self):
+        self.assertEqual(visibility({"panel_visibility": "kids"}), "all")
 
 
 if __name__ == "__main__":

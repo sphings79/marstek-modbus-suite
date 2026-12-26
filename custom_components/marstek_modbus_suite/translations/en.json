@@ -149,9 +149,9 @@
       },
       "panel": {
         "title": "Sidebar panel",
-        "description": "Show or hide the Marstek Modbus page in the sidebar. There is one for all batteries, so this applies to all of them.",
+        "description": "Choose who sees the Marstek Modbus page in the sidebar. There is one for all batteries, so this applies to all of them. It only affects the page: the entities stay usable for every user.",
         "data": {
-          "show_panel": "Show panel in the sidebar"
+          "panel_visibility": "Show the panel to"
         }
       }
     },
@@ -1853,6 +1853,15 @@
     },
     "zero_or_minimum": {
       "message": "{value} W is not possible: use 0 (off) or at least {minimum} W."
+    }
+  },
+  "selector": {
+    "panel_visibility": {
+      "options": {
+        "all": "Everyone",
+        "admin": "Administrators only",
+        "off": "Nobody (off)"
+      }
     }
   }
 }
