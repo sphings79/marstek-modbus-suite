@@ -422,6 +422,8 @@ export const de: Record<string, string> = {
   "customfw.external_off": "Ausschalten",
   "customfw.external_state": "Zustand",
   "customfw.external_hint": "Eingeschaltet speist das Gerät nichts über den Netzstecker ein. Laden und Backup-Steckdose laufen weiter. Ausschalten geht nur, wenn kein Netz vorhanden ist!",
+  "customfw.calibration_ask": "Die Kalibrierungsladung lädt den Akku voll, auch aus dem Netz. Ab Control 9023 nimmt das Gerät währenddessen kaum andere Änderungen an.",
+  "customfw.external_ask": "Danach speist das Gerät nichts mehr über den Netzstecker ein. Ausschalten geht nur, wenn kein Netz vorhanden ist!",
   "common.balancing": "Balancing aktiv",
   "customfw.state_on": "An",
   "customfw.state_off": "Aus",

@@ -425,6 +425,8 @@ export const nl: Record<string, string> = {
   "customfw.external_off": "Uitschakelen",
   "customfw.external_state": "Status",
   "customfw.external_hint": "Ingeschakeld levert het apparaat niets via de netstekker terug. Laden en het backup-stopcontact blijven werken. Uitschakelen kan alleen als er geen net aanwezig is!",
+  "customfw.calibration_ask": "De kalibratielading laadt de accu vol, ook uit het net. Vanaf control 9023 accepteert het apparaat intussen nauwelijks andere wijzigingen.",
+  "customfw.external_ask": "Daarna levert het apparaat niets meer via de netstekker terug. Uitschakelen kan alleen als er geen net aanwezig is!",
   "common.balancing": "Balancing actief",
   "customfw.state_on": "Aan",
   "customfw.state_off": "Uit",

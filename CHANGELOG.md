@@ -11,6 +11,7 @@ Entries before 3.0.0-beta.12 are in the
 
 - Custom firmware 9025: "Grid-independent charge source" (register 48022), a button on Control.
   While on, nothing is fed into the grid plug; it can only be switched off while no grid is present.
+- Panel: starting a calibration charge and switching the charge source on are confirmed first.
 - Panel: a pack shows "Balancing active" on Packs and on Cells while its cells are balanced.
 - Custom firmware: the bits of the error mask (20000) are named, and 20002, so far shown as
   "Warning bit mask", is named for what it holds: the cause of the last restart. The two fault

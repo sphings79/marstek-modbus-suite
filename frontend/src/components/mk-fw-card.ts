@@ -3,6 +3,7 @@ import { property, state } from "lit/decorators.js";
 import { customElement } from "../define";
 import { MkView } from "../views/view-base";
 import { baseStyles } from "../styles";
+import "./mk-confirm";
 import type { DeviceControls } from "../controls";
 import type { DeviceReader } from "../entities";
 import type { Formatter } from "../format";
@@ -60,6 +61,11 @@ const SELECTS = [
 const SWITCHES = ["custom_fw_led", "custom_fw_ble_advertising"];
 /** A switch entity, but a run one starts: a button says that better. */
 const EXTERNAL = "custom_fw_external_charge";
+/** Switching these on is asked for first: the text of the question. */
+const ASK_BEFORE_ON: Record<string, string> = {
+  custom_fw_calibration: "customfw.calibration_ask",
+  custom_fw_external_charge: "customfw.external_ask",
+};
 const CALIBRATION = "custom_fw_calibration";
 const CODES = [
   "custom_fw_error_mask",
@@ -155,6 +161,8 @@ export class MkFwCard extends MkView {
 
   /** Why the last write was refused; empty once one goes through. */
   @state() private error = "";
+  /** The switch whose question is open. */
+  @state() private asking: string | null = null;
 
   static styles = [
     baseStyles,
@@ -312,11 +320,40 @@ export class MkFwCard extends MkView {
         class="action"
         ?disabled=${state !== "on" && state !== "off"}
         @click=${() => {
-          this.write(this.controls.setSwitch(key, !running)).catch(() => undefined);
+          this.switchTo(key, !running);
         }}
       >
         ${this.t(running ? "customfw.calibration_stop" : "customfw.calibration_start")}
       </button>
+    `;
+  }
+
+  /** Off and stop go straight through, on waits for the answer. */
+  private switchTo(key: string, on: boolean) {
+    if (on && ASK_BEFORE_ON[key]) {
+      this.asking = key;
+      return;
+    }
+    this.write(this.controls.setSwitch(key, on)).catch(() => undefined);
+  }
+
+  private question() {
+    const key = this.asking;
+    return html`
+      <mk-confirm
+        ?open=${key !== null}
+        heading=${key ? this.reader.label(key) : ""}
+        message=${key ? this.t(ASK_BEFORE_ON[key]) : ""}
+        confirmLabel=${key
+          ? this.t(key === CALIBRATION ? "customfw.calibration_start" : "customfw.external_on")
+          : ""}
+        cancelLabel=${this.t("control.cancel")}
+        .onConfirm=${() => {
+          this.asking = null;
+          if (key) this.write(this.controls.setSwitch(key, true)).catch(() => undefined);
+        }}
+        .onCancel=${() => (this.asking = null)}
+      ></mk-confirm>
     `;
   }
 
@@ -334,7 +371,7 @@ export class MkFwCard extends MkView {
         class="action"
         ?disabled=${!known || !this.reader.writable(key)}
         @click=${() => {
-          this.write(this.controls.setSwitch(key, !on)).catch(() => undefined);
+          this.switchTo(key, !on);
         }}
       >
         ${this.t(on ? "customfw.external_off" : "customfw.external_on")}
@@ -434,6 +471,7 @@ export class MkFwCard extends MkView {
           .filter((key) => SINCE_FULL.test(key))
           .map((key) => this.field(key))}
       </div>
+      ${this.question()}
     `;
   }
 }
