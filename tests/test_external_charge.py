@@ -24,3 +24,15 @@ def test_offered_from_9025():
     assert not serves_definition(9024, switch)
     assert serves_definition(9025, switch)
     assert serves_definition(903, switch)
+
+
+def test_own_charge_power_from_9026():
+    number = _find(yaml.safe_load(D.read_text(encoding="utf-8")), "custom_fw_external_charge_power")
+    assert number["register"] == 48023 and number["storage"] == "ram"
+    assert (number["min"], number["max"]) == (0, 2500)
+    assert not serves_definition(9025, number)
+    assert serves_definition(9026, number)
+
+def test_own_charge_power_is_a_number():
+    definitions = yaml.safe_load(D.read_text(encoding="utf-8"))
+    assert "custom_fw_external_charge_power" in definitions["CUSTOM_FW_NUMBER_DEFINITIONS"]

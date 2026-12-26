@@ -2314,6 +2314,17 @@ class MarstekCoordinator(DataUpdateCoordinator):
                     raise ServiceValidationError(
                         translation_domain=DOMAIN, translation_key="grid_present"
                     )
+                # From firmware 9026 the charge source has a power of its own.
+                if (
+                    key in ("set_charge_power", "custom_fw_calibration")
+                    and value_to_send
+                    and isinstance(self.data, dict)
+                    and self.data.get("custom_fw_external_charge")
+                ):
+                    raise ServiceValidationError(
+                        translation_domain=DOMAIN,
+                        translation_key="external_source_active",
+                    )
                 _LOGGER.warning(
                     "Device busy, %s '%s' was not written", entity_type, key
                 )

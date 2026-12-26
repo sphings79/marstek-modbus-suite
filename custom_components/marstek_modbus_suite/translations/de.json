@@ -1817,6 +1817,9 @@
       "custom_fw_calibration_power": {
         "name": "Kalibrierungsladung Ladeleistung"
       },
+      "custom_fw_external_charge_power": {
+        "name": "Ladeleistung Netzunabhängige Ladequelle"
+      },
       "custom_fw_calibration_hold_power": {
         "name": "Kalibrierungsladung Balancing-Leistung"
       },
@@ -1904,6 +1907,9 @@
     },
     "zero_or_minimum": {
       "message": "{value} W sind nicht möglich: 0 (aus) oder mindestens {minimum} W."
+    },
+    "external_source_active": {
+      "message": "Solange die netzunabhängige Ladequelle an ist, gilt nur „Ladeleistung Netzunabhängige Ladequelle“. Es wurde nichts geschrieben."
     },
     "grid_present": {
       "message": "Erst den Netzstecker ziehen. Solange dort Spannung anliegt, lehnt das Gerät das Ausschalten ab."

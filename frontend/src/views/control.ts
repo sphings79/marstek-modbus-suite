@@ -18,7 +18,10 @@ const LIMIT_KEYS = ["max_charge_power", "max_discharge_power"];
 const SCHEDULES = [1, 2, 3, 4, 5, 6];
 
 const FW_CARDS: FwCard[] = [
-  { title: "customfw.external", keys: ["custom_fw_external_charge"] },
+  {
+    title: "customfw.external",
+    keys: ["custom_fw_external_charge_power", "custom_fw_external_charge"],
+  },
   {
     title: "customfw.calibration",
     keys: [
@@ -198,6 +201,14 @@ export class MkViewControl extends MkView {
     }
   }
 
+  /** The device takes no other charge power while the charge source is on. */
+  private get externalOn(): boolean {
+    return (
+      this.reader.num("custom_fw_external_charge_power") !== null &&
+      this.reader.rawState("custom_fw_external_charge")?.state === "on"
+    );
+  }
+
   private slider(key: string) {
     const r = this.reader;
     if (!r.entityId(key)) return nothing;
@@ -211,7 +222,7 @@ export class MkViewControl extends MkView {
         .step=${r.attr(key, "step", 1)}
         unit=${r.unit(key)}
         offText=${key === "charge_to_soc" ? this.t("control.no_target") : ""}
-        ?disabled=${!r.writable(key)}
+        ?disabled=${!r.writable(key) || (key === "set_charge_power" && this.externalOn)}
         .formatNumber=${(v: number | null) => this.fmt.num(v, 0)}
         .onCommit=${(value: number) => {
           this.note(key);
@@ -336,6 +347,9 @@ export class MkViewControl extends MkView {
           <div class="head"><div class="label">${t("control.power")}</div></div>
           ${POWER_KEYS.map((k) => this.slider(k))}
           <div class="note">${t("control.power_hint")}</div>
+          ${this.externalOn
+            ? html`<div class="note">${t("control.external_locked")}</div>`
+            : nothing}
         </div>
 
         <div class="panel stack">

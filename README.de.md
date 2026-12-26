@@ -507,6 +507,7 @@ von `scripts/generate_mirror_map.py`. Nach einem Schreibvorgang, der die Leistun
 | 9024 (Releases ab 903) | 48020, 48021 | Ladegrenze je Pack, 50-100 % (100 = aus), und wie weit darunter ein Pack wieder lädt, 2-20 Punkte; braucht BMS 7024 (Release 703) auf allen Packs |
 | 9024 (Releases ab 903) | 20046-20059 | Tage und Ladezyklen seit der letzten Vollladung je Pack; nur für vorhandene Packs |
 | 9025 (Releases ab 903) | 48022 | netzunabhängige Ladequelle: eingeschaltet wird nichts über den Netzstecker eingespeist; ausschalten geht nur, wenn kein Netz vorhanden ist |
+| 9026 (Releases ab 903) | 48023 | Ladeleistung der netzunabhängigen Ladequelle, 0–2500 W, unabhängig vom Modus; nach einem Neustart 0. Solange die Quelle an ist, werden die erzwungene Ladeleistung und ein Kalibrierungsstart abgelehnt |
 
 Die Kalibrierungsladung lädt jedes Pack nacheinander auf 100 %. Max-SoC muss auf 100 % stehen.
 Andere Werte auf 42000, 42010 oder 42020 während des Laufs brechen sie ab, ein Neustart beendet sie.

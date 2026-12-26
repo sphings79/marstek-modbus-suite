@@ -5012,6 +5012,24 @@ CUSTOM_FW_NUMBER_DEFINITIONS:
     enabled_by_default: true
     scan_interval: ultra
 
+  # 48023, from firmware 9026: while 48022 is on and this is above 0, the device
+  # charges with this power whatever the work mode asks for. 0 leaves only the
+  # discharge lock. RAM only: 0 after every restart. With 48022 on the firmware
+  # refuses 42020 and a calibration start (exception 6).
+  custom_fw_external_charge_power:
+    register: 48023
+    storage: ram
+    data_type: uint16
+    min: 0
+    max: 2500
+    step: 50
+    min_firmware: 9026
+    min_release: 903
+    unit: "W"
+    icon: mdi:car-electric
+    enabled_by_default: true
+    scan_interval: high
+
   # Power at the battery during the balancing hold of the calibration charge,
   # offered from control firmware 9023 with BMS 7021 on every pack. 0 = off
   # (default) or 50-200 W; the device refuses 1-49 with exception 3. Kept across

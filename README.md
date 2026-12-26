@@ -498,6 +498,7 @@ original registers are being read.
 | 9024 (releases from 903) | 48020, 48021 | charge limit per pack, 50-100 % (100 = off), and how far below it a pack charges again, 2-20 points; needs BMS 7024 (release 703) on all packs |
 | 9024 (releases from 903) | 20046-20059 | days and charge cycles since each pack was last full; only for the installed packs |
 | 9025 (releases from 903) | 48022 | grid-independent charge source: nothing is fed into the grid plug while on; can only be switched off while no grid is present |
+| 9026 (releases from 903) | 48023 | charge power of the grid-independent charge source, 0–2500 W, whatever the work mode; 0 after a restart. While the source is on, the forced charge power and a calibration start are refused |
 
 The calibration charge charges every pack to 100 %, one after the other. Max SoC must be 100 %.
 From control firmware 9023 the device refuses every other Modbus write while the calibration runs

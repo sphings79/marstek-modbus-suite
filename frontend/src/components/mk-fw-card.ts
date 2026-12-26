@@ -22,6 +22,7 @@ const FLAGS = [
   ...[1, 2, 3, 4, 5, 6, 7].map((n) => `custom_fw_balancing_pack_${n}`),
 ];
 const NUMBERS = [
+  "custom_fw_external_charge_power",
   "custom_fw_depth_of_discharge",
   "custom_fw_discharge_release_offset",
   "custom_fw_pv_power_limit",
@@ -39,6 +40,7 @@ const BUILD_GATED = [
   "custom_fw_charge_limit",
   "custom_fw_charge_limit_offset",
   "custom_fw_external_charge",
+  "custom_fw_external_charge_power",
 ];
 /** 0 is off, anything else starts here. */
 const ZERO_OR_MIN: Record<string, number> = { custom_fw_calibration_hold_power: 50 };
@@ -404,6 +406,9 @@ export class MkFwCard extends MkView {
         ${this.t(on ? "customfw.external_off" : "customfw.external_on")}
       </button>
       <div class="note">${this.t("customfw.external_hint")}</div>
+      ${this.reader.num("custom_fw_external_charge_power") === null
+        ? nothing
+        : html`<div class="note">${this.t("customfw.external_power_hint")}</div>`}
     `;
   }
 
