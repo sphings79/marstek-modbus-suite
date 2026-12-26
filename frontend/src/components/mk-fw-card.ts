@@ -29,11 +29,19 @@ const NUMBERS = [
   "custom_fw_calibration_power",
   "custom_fw_calibration_hold_power",
   "custom_fw_led_brightness",
+  "custom_fw_charge_limit",
+  "custom_fw_charge_limit_offset",
 ];
 /** Settings only some builds serve: shown once the device answers for them. */
-const BUILD_GATED = ["custom_fw_calibration_hold_power"];
+const BUILD_GATED = [
+  "custom_fw_calibration_hold_power",
+  "custom_fw_charge_limit",
+  "custom_fw_charge_limit_offset",
+];
 /** 0 is off, anything else starts here. */
-const ZERO_OR_MIN: Record<string, number> = { custom_fw_calibration_hold_power: 25 };
+const ZERO_OR_MIN: Record<string, number> = { custom_fw_calibration_hold_power: 50 };
+/** The two figures a pack has since its last full charge, shown in one row. */
+const SINCE_FULL = /^custom_fw_pack_(\d)_(days|cycles)_since_full$/;
 const SELECTS = [
   "custom_fw_surplus_mode",
   "custom_fw_device_class",
@@ -61,6 +69,19 @@ export interface FwCard {
 /** Whether the battery still has an entity behind this key. */
 const present = (reader: DeviceReader, key: string) =>
   reader.entityId(key) !== undefined && !reader.isOrphan(key);
+
+/**
+ * Whether a key puts anything into a card. What only some builds or packs serve
+ * has an entity on every custom firmware, unavailable where it is not served.
+ */
+const shows = (reader: DeviceReader, key: string) => {
+  if (!present(reader, key)) return false;
+  const gated =
+    BUILD_GATED.includes(key) ||
+    SINCE_FULL.test(key) ||
+    key.startsWith("custom_fw_balancing_");
+  return !gated || reader.rawState(key)?.state !== "unavailable";
+};
 
 interface FwHost {
   reader: DeviceReader;
@@ -98,7 +119,7 @@ export const fwStyles = css`
  * out, so a battery on the original firmware shows nothing of this at all.
  */
 export function fwCards(host: FwHost, cards: FwCard[]) {
-  const visible = cards.filter((c) => c.keys.some((key) => present(host.reader, key)));
+  const visible = cards.filter((c) => c.keys.some((key) => shows(host.reader, key)));
   if (!visible.length) return nothing;
   return html`
     <div class="grid fw-cards">
@@ -138,6 +159,10 @@ export class MkFwCard extends MkView {
         padding: 2px 7px;
         border: 1px solid var(--mk-accent);
         color: var(--mk-accent);
+      }
+      .since {
+        display: block;
+        margin-top: 14px;
       }
     `,
   ];
@@ -229,6 +254,7 @@ export class MkFwCard extends MkView {
     return html`
       <mk-toggle
         label=${r.label(key)}
+        ?disabled=${r.locked(key)}
         .checked=${raw && raw.state !== "unavailable" ? raw.state === "on" : null}
         .onToggle=${(on: boolean) => {
           this.write(this.controls.setSwitch(key, on)).catch(() => undefined);
@@ -248,7 +274,43 @@ export class MkFwCard extends MkView {
     );
   }
 
+  /** "Pack 2: 3 d · 4 cycles"; a dash for what the device does not know. */
+  private sinceFull(key: string) {
+    const r = this.reader;
+    const [, pack, kind] = SINCE_FULL.exec(key)!;
+    const days = `custom_fw_pack_${pack}_days_since_full`;
+    const cycles = `custom_fw_pack_${pack}_cycles_since_full`;
+    // One row per pack, written by the first of the two that is there.
+    if (kind === "cycles" && shows(r, days)) return nothing;
+    const figure = (k: string) => (shows(r, k) ? r.num(k) : null);
+    const d = figure(days);
+    const c = figure(cycles);
+    return this.row(
+      `${this.t("common.pack")} ${pack}`,
+      [
+        d === null ? "—" : this.t("customfw.days", { count: this.fmt.num(d, 0) }),
+        c === null ? "—" : this.t("customfw.cycles", { count: this.fmt.num(c, 0) }),
+      ].join(" · "),
+    );
+  }
+
+  /** What belongs under the limit card's sliders. */
+  private limitNotes() {
+    const keys = this.card.keys;
+    if (!keys.includes("custom_fw_charge_limit")) return nothing;
+    const counters = keys.some((k) => SINCE_FULL.test(k) && shows(this.reader, k));
+    return html`
+      ${counters && !shows(this.reader, "custom_fw_charge_limit")
+        ? html`<div class="note">${this.t("customfw.limit_needs_bms")}</div>`
+        : nothing}
+      ${counters
+        ? html`<div class="label since">${this.t("customfw.since_full")}</div>`
+        : nothing}
+    `;
+  }
+
   private field(key: string) {
+    if (SINCE_FULL.test(key)) return shows(this.reader, key) ? this.sinceFull(key) : nothing;
     if (CODES.includes(key)) return this.codeRow(key);
     if (key === "custom_fw_device_clock") return this.clock(key);
     if (SELECTS.includes(key)) return this.segment(key);
@@ -268,7 +330,13 @@ export class MkFwCard extends MkView {
           <span class="badge">Custom FW</span>
         </div>
         ${this.error ? html`<p role="alert">${this.error}</p>` : nothing}
-        ${this.card.keys.filter((key) => present(this.reader, key)).map((key) => this.field(key))}
+        ${this.card.keys
+          .filter((key) => present(this.reader, key) && !SINCE_FULL.test(key))
+          .map((key) => this.field(key))}
+        ${this.limitNotes()}
+        ${this.card.keys
+          .filter((key) => SINCE_FULL.test(key))
+          .map((key) => this.field(key))}
       </div>
     `;
   }

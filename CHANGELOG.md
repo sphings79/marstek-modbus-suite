@@ -5,6 +5,33 @@ Entries before 3.0.0-beta.12 are in the
 
 ---
 
+## 4.3.0-beta.5
+
+The custom firmware registers of 9023 and 9024 have been built against the firmware description and
+not yet been tried on a device.
+
+### New
+
+- Venus D custom firmware, control 9024: charge limit per pack (48020) and its restart offset (48021),
+  offered with BMS 7024 (release 703) on every pack and only written when the value changes.
+- Venus D custom firmware, control 9024: days and charge cycles since each pack was last full
+  (20046-20059), for the installed packs.
+- Panel: a "Charge limit" card on Packs, and a notice while a calibration charge runs, with what the
+  device refuses greyed out.
+
+### Changed
+
+- While a calibration charge runs, a refused write fails with a message saying why, once in the log,
+  and is not retried.
+- Calibration balancing power: 0 or 50-200 W, offered from control firmware 9023. Calibration charge
+  power and balancing power are read with the ultra group.
+- The balancing mask is only read from control firmware 9021.
+- "Charge to SoC" is now "Target SoC (charges/discharges)". The panel shows "no target" while the
+  register reads 0.
+- Panel: the firmware cards of a tab fill two columns, without a gap under the shorter one.
+
+---
+
 ## 4.3.0-beta.4
 
 ### Changed

@@ -273,24 +273,28 @@ class MarstekSelect(CoordinatorEntity, SelectEntity):
 
         value = options_map[option]
 
-        # Optimistically update the coordinator data so HA shows the new state immediately
-        self.coordinator.data[self._key] = value
-        if self.coordinator.source_option(self.definition)[0]:
-            source = self.definition["state_source"]
-            for raw, name in source["options"].items():
-                if name == option:
-                    self.coordinator.data[source["key"]] = raw
-        self.async_write_ha_state()
+        keys = [self._key]
+        if self.definition.get("state_source"):
+            keys.append(self.definition["state_source"]["key"])
+        with self.coordinator.undo_on_refusal(*keys):
+            # Optimistically update the coordinator data so HA shows the new state immediately
+            self.coordinator.data[self._key] = value
+            if self.coordinator.source_option(self.definition)[0]:
+                source = self.definition["state_source"]
+                for raw, name in source["options"].items():
+                    if name == option:
+                        self.coordinator.data[source["key"]] = raw
+            self.async_write_ha_state()
 
-        # Write the new value to the register via the coordinator
-        await self.coordinator.async_write_value(
-            register=self._register,
-            value=value,
-            key=self._key,
-            scale=self.definition.get("scale", 1),
-            unit=self.definition.get("unit"),
-            entity_type=self.entity_type,
-        )
+            # Write the new value to the register via the coordinator
+            await self.coordinator.async_write_value(
+                register=self._register,
+                value=value,
+                key=self._key,
+                scale=self.definition.get("scale", 1),
+                unit=self.definition.get("unit"),
+                entity_type=self.entity_type,
+            )
 
     @property
     def device_info(self) -> dict:

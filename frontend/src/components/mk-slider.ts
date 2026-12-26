@@ -22,6 +22,8 @@ export class MkSlider extends LitElement {
   /** Smallest value besides 0 (off); what lies between snaps to the nearer one. */
   @property({ type: Number }) zeroOrMin = 0;
   @property({ type: String }) unit = "";
+  /** Shown instead of the figure while the value is 0; empty shows the figure. */
+  @property({ type: String }) offText = "";
   @property({ type: Boolean }) disabled = false;
   @property({ attribute: false }) formatNumber: (v: number | null) => string = (v) =>
     v === null ? "—" : String(v);
@@ -120,11 +122,12 @@ export class MkSlider extends LitElement {
 
   render() {
     const shown = this.shown;
+    const off = shown === 0 && this.offText !== "";
     return html`
       <div class="row">
         <span class="label">${this.label}</span>
         <span class="val ${this.pending !== null ? "pending" : ""}">
-          ${this.formatNumber(shown)}${this.unit
+          ${off ? this.offText : this.formatNumber(shown)}${this.unit && !off
             ? html`<span class="unit">${this.unit}</span>`
             : nothing}
         </span>

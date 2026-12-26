@@ -302,6 +302,14 @@ BALANCING_MASK_KEY = "custom_fw_balancing_mask"
 BALANCING_ACTIVE_KEY = "custom_fw_balancing_active"
 BALANCING_HOLD_SECONDS = 10
 
+# Register 48017 (calibration charge): while its status reads running or balance
+# hold, control firmware 9023 and newer refuses every other write with Modbus
+# exception 6, except 48017-48019 and, from 9024, the backup socket 41200.
+CALIBRATION_STATUS_KEY = "custom_fw_calibration_status"
+CALIBRATION_SWITCH_KEY = "custom_fw_calibration"
+CALIBRATION_STATUS_REGISTER = 48017
+CALIBRATION_RUNNING_STATES = (1, 11)
+
 # How long an answer of the version check is trusted while the connection stays
 # the same. A new connection (a flashed device reboots) is always checked again.
 CUSTOM_FW_RECHECK_SECONDS = 300

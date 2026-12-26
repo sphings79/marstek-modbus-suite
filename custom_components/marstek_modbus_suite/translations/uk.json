@@ -1400,6 +1400,48 @@
       },
       "custom_fw_balancing_mask": {
         "name": "Маска балансування"
+      },
+      "custom_fw_pack_1_days_since_full": {
+        "name": "Пак 1: днів від повного заряду"
+      },
+      "custom_fw_pack_1_cycles_since_full": {
+        "name": "Пак 1: циклів від повного заряду"
+      },
+      "custom_fw_pack_2_days_since_full": {
+        "name": "Пак 2: днів від повного заряду"
+      },
+      "custom_fw_pack_2_cycles_since_full": {
+        "name": "Пак 2: циклів від повного заряду"
+      },
+      "custom_fw_pack_3_days_since_full": {
+        "name": "Пак 3: днів від повного заряду"
+      },
+      "custom_fw_pack_3_cycles_since_full": {
+        "name": "Пак 3: циклів від повного заряду"
+      },
+      "custom_fw_pack_4_days_since_full": {
+        "name": "Пак 4: днів від повного заряду"
+      },
+      "custom_fw_pack_4_cycles_since_full": {
+        "name": "Пак 4: циклів від повного заряду"
+      },
+      "custom_fw_pack_5_days_since_full": {
+        "name": "Пак 5: днів від повного заряду"
+      },
+      "custom_fw_pack_5_cycles_since_full": {
+        "name": "Пак 5: циклів від повного заряду"
+      },
+      "custom_fw_pack_6_days_since_full": {
+        "name": "Пак 6: днів від повного заряду"
+      },
+      "custom_fw_pack_6_cycles_since_full": {
+        "name": "Пак 6: циклів від повного заряду"
+      },
+      "custom_fw_pack_7_days_since_full": {
+        "name": "Пак 7: днів від повного заряду"
+      },
+      "custom_fw_pack_7_cycles_since_full": {
+        "name": "Пак 7: циклів від повного заряду"
       }
     },
     "binary_sensor": {
@@ -1677,7 +1719,7 @@
         "name": "Межа ємності при розряді"
       },
       "charge_to_soc": {
-        "name": "Заряджати до SoC"
+        "name": "Цільовий SoC (заряджає/розряджає)"
       },
       "schedule_1_start": {
         "name": "Розклад 1 · початок"
@@ -1774,6 +1816,12 @@
       },
       "custom_fw_calibration_hold_power": {
         "name": "Потужність балансування калібрувального заряду"
+      },
+      "custom_fw_charge_limit": {
+        "name": "Межа заряду на пак"
+      },
+      "custom_fw_charge_limit_offset": {
+        "name": "Відступ для відновлення заряду"
       }
     },
     "button": {
@@ -1853,6 +1901,9 @@
     },
     "zero_or_minimum": {
       "message": "{value} Вт неможливо: задайте 0 (вимкнено) або щонайменше {minimum} Вт."
+    },
+    "calibration_locked": {
+      "message": "Триває калібрувальний заряд, пристрій зараз не приймає змін."
     }
   },
   "selector": {

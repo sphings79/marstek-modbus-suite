@@ -482,10 +482,8 @@ Register.
 
 **Optionen → Custom-FW-Register** legt Entitäten für die Register der eigenen
 Venus-D-Control-Firmware an. Jeder Build, der in Register 30200 9xx oder 9xxx meldet, bekommt die
-Entitäten, und die Registerliste beschreibt den neuesten. Auf einem älteren Build haben die
-Entitäten neuerer Register keinen Wert; Register 48019 wird unter 9022 (Releases: 903) weder gelesen
-noch geschrieben. Die Tabelle zeigt, welcher
-Build was eingeführt hat:
+Entitäten, und die Registerliste beschreibt den neuesten. Register ab 9021 werden nur bei einem Build gelesen und
+geschrieben, der sie bedient; sonst sind ihre Entitäten nicht verfügbar. Die Tabelle zeigt, welcher Build was mitbrachte:
 
 Ab Control-Firmware 902 (Beta 9012) liegen die gelesenen Register zusätzlich als Spiegelblock bei
 20100, 20200 und 20600. Die Integration liest dann jede Polling-Gruppe in einer Anfrage; Schreiben
@@ -505,7 +503,9 @@ von `scripts/generate_mirror_map.py`. Nach einem Schreibvorgang, der die Leistun
 | 9008 | 48016 | Freigabe der Entladesperre, 2-20 Prozentpunkte über dem Floor |
 | 9009 | 48017, 48018 | Kalibrierungsladung (Schalter und Status) und deren Ladeleistung, 800-2500 W; braucht BMS 7003 auf allen Packs |
 | 9021 | 20045 | Zellbalancing: welche Packs gerade balancieren (Maske, dazu ein Binärsensor je Pack und einer für den ganzen Stack); braucht BMS 7021 auf allen Packs |
-| 9022 (Releases ab 903) | 48019 | Haltephase der Kalibrierungsladung zum Balancieren: Leistung am Akku, 0 (aus) oder 25-200 W, dazu zwei weitere Kalibrierungszustände; braucht BMS 7021 auf allen Packs |
+| 9023 (Releases ab 903) | 48019 | Haltephase der Kalibrierungsladung zum Balancieren: Leistung am Akku, 0 (aus) oder 50-200 W, dazu zwei weitere Kalibrierungszustände; braucht BMS 7021 auf allen Packs |
+| 9024 (Releases ab 903) | 48020, 48021 | Ladegrenze je Pack, 50-100 % (100 = aus), und wie weit darunter ein Pack wieder lädt, 2-20 Punkte; braucht BMS 7024 (Release 703) auf allen Packs |
+| 9024 (Releases ab 903) | 20046-20059 | Tage und Ladezyklen seit der letzten Vollladung je Pack; nur für vorhandene Packs |
 
 Die Kalibrierungsladung lädt jedes Pack nacheinander auf 100 %. Max-SoC muss auf 100 % stehen.
 Andere Werte auf 42000, 42010 oder 42020 während des Laufs brechen sie ab, ein Neustart beendet sie.

@@ -160,18 +160,24 @@ class MarstekNumber(CoordinatorEntity, NumberEntity):
         # Optimistically update the coordinator data so HA shows the new state immediately
         if not isinstance(self.coordinator.data, dict):
             self.coordinator.data = {}
-        self.coordinator.data[self._key] = raw_value
-        self.async_write_ha_state()
+        with self.coordinator.undo_on_refusal(self._key):
+            # A value kept in EEPROM is compared with the device first.
+            if not self.definition.get("write_on_change"):
+                self.coordinator.data[self._key] = raw_value
+                self.async_write_ha_state()
 
-        # Write the value using the coordinator's async_write_value method
-        success = await self.coordinator.async_write_value(
-            register=self._register,
-            value=raw_value,
-            key=self._key,
-            scale=self._scale,
-            unit=self._unit,
-            entity_type=self.entity_type,
-        )
+            # Write the value using the coordinator's async_write_value method
+            success = await self.coordinator.async_write_value(
+                register=self._register,
+                value=raw_value,
+                key=self._key,
+                scale=self._scale,
+                unit=self._unit,
+                entity_type=self.entity_type,
+            )
+        if success and self.definition.get("write_on_change"):
+            self.coordinator.data[self._key] = raw_value
+            self.async_write_ha_state()
         
         # Only refresh if write failed to get actual device state
         if not success:

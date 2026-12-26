@@ -37,7 +37,7 @@ from typing import TYPE_CHECKING, Any
 import voluptuous as vol
 from homeassistant.components import websocket_api
 from homeassistant.core import HomeAssistant, callback
-from homeassistant.exceptions import ServiceValidationError
+from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
 from homeassistant.helpers import entity_registry as er
 
 from .const import DOMAIN
@@ -246,14 +246,19 @@ async def async_write_slot(
             continue
         previous = data.get(key)
         data[key] = value
-        written = await coordinator.async_write_value(
-            register=definition["register"],
-            value=value,
-            key=key,
-            scale=definition.get("scale", 1),
-            unit=definition.get("unit"),
-            entity_type="schedule",
-        )
+        try:
+            written = await coordinator.async_write_value(
+                register=definition["register"],
+                value=value,
+                key=key,
+                scale=definition.get("scale", 1),
+                unit=definition.get("unit"),
+                entity_type="schedule",
+            )
+        except HomeAssistantError:
+            data[key] = previous
+            coordinator.async_update_listeners()
+            raise
         if not written:
             data[key] = previous
             ok = False

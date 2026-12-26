@@ -115,6 +115,14 @@ const SINGLE_PACK_ALIASES: Record<string, string> = {
  * unavailable, so a view can decide what to show instead of rendering the
  * string "unavailable" as if it were a measurement.
  */
+/** What the device still accepts while it calibrates. */
+const UNLOCKED_KEYS = [
+  "custom_fw_calibration",
+  "custom_fw_calibration_power",
+  "custom_fw_calibration_hold_power",
+  "polling_mode",
+];
+
 export class DeviceReader {
   constructor(
     private readonly hass: HomeAssistant,
@@ -311,10 +319,32 @@ export class DeviceReader {
     return (value as T) ?? fallback;
   }
 
-  /** True when the entity exists and is not currently unavailable. */
+  /** Whether a calibration charge of the custom firmware is running. */
+  calibrating(): boolean {
+    const status = this.str("custom_fw_calibration_status");
+    return (
+      status === "running" ||
+      status === "balance_hold" ||
+      this.str("custom_fw_calibration") === "on"
+    );
+  }
+
+  /**
+   * True while the device refuses this write: during a calibration charge only
+   * the calibration's own settings and, from control firmware 9024, the backup
+   * socket are accepted. The polling mode is Home Assistant's own.
+   */
+  locked(key: string): boolean {
+    if (!this.calibrating() || UNLOCKED_KEYS.includes(key)) return false;
+    if (key !== "backup_function") return true;
+    const build = Number(this.attr("custom_fw_read_source", "custom_fw_version", 0));
+    return !((build >= 903 && build <= 999) || (build >= 9024 && build <= 9998));
+  }
+
+  /** True when the entity exists, is not unavailable and the device takes writes. */
   writable(key: string): boolean {
     const entity = this.rawState(key);
-    return !!entity && entity.state !== "unavailable";
+    return !!entity && entity.state !== "unavailable" && !this.locked(key);
   }
 
   /**

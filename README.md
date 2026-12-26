@@ -471,8 +471,8 @@ writing them can stop the output, bypass the protections or disable Modbus for g
 
 **Options → Custom FW registers** adds entities for the registers of the custom Venus D control
 firmware. Any build reading 9xx or 9xxx in register 30200 gets the entities, and the register map
-describes the latest one. On an older build, the entities of newer registers have no value; register
-48019 is not even read or written below 9022 (releases: 903). The table shows which build introduced what:
+describes the latest one. Registers from 9021 on are only read and written on a build that serves them; their
+entities are unavailable otherwise. The table shows which build introduced what:
 
 From control firmware 902 (beta 9012) the polled registers are also served as a mirror block at
 20100, 20200 and 20600. The integration then reads each polling group in one request; writes and the
@@ -494,10 +494,19 @@ original registers are being read.
 | 9008 | 48016 | discharge lock release, 2-20 percentage points above the floor |
 | 9009 | 48017, 48018 | calibration charge (switch and status) and its charge power, 800-2500 W; needs BMS 7003 on all packs |
 | 9021 | 20045 | cell balancing: which packs balance right now (mask, plus one binary sensor per pack and one for the stack); needs BMS 7021 on all packs |
-| 9022 (releases from 903) | 48019 | balancing hold of the calibration charge: power at the battery, 0 (off) or 25-200 W, and two more calibration states; needs BMS 7021 on all packs |
+| 9023 (releases from 903) | 48019 | balancing hold of the calibration charge: power at the battery, 0 (off) or 50-200 W, and two more calibration states; needs BMS 7021 on all packs |
+| 9024 (releases from 903) | 48020, 48021 | charge limit per pack, 50-100 % (100 = off), and how far below it a pack charges again, 2-20 points; needs BMS 7024 (release 703) on all packs |
+| 9024 (releases from 903) | 20046-20059 | days and charge cycles since each pack was last full; only for the installed packs |
 
 The calibration charge charges every pack to 100 %, one after the other. Max SoC must be 100 %.
-Writing other values to 42000, 42010 or 42020 while it runs aborts it, and a reboot ends it.
+From control firmware 9023 the device refuses every other Modbus write while the calibration runs
+(Modbus exception 6), except the calibration's own settings and, from 9024, the backup socket. The
+action then fails with a message saying so, automations included, and the panel greys out what is
+locked. Before 9023, writing other values to 42000, 42010 or 42020 aborts the calibration. A reboot
+ends it.
+
+The charge limit and its offset are kept in the device's EEPROM, so they are only written when the
+value changes. Do not set them from a repeating automation for any other reason either.
 
 From 9006 the user work mode select shows the mode the firmware really runs (register 20043). Passive
 mode and RS485 control are shown while they are active, but cannot be selected. It still writes

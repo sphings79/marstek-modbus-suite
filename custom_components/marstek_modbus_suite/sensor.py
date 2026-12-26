@@ -182,6 +182,9 @@ class MarstekSensor(_LocalizedTexts, CoordinatorEntity, SensorEntity):
         if self._key not in self.coordinator.data:
             return None
         value = self.coordinator.data[self._key]
+        # A marker such as 65535: the device does not know the figure.
+        if "unknown_value" in self.definition and value == self.definition["unknown_value"]:
+            return None
 
         # Special handling for schedule data type: the sensor state should
         # represent whether the schedule is enabled (boolean). The raw

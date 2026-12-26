@@ -1,4 +1,4 @@
-"""Register 48019 and the calibration states of control firmware 9022.
+"""Register 48019 and the calibration states of control firmware 9023.
 
 Needs no Home Assistant, only PyYAML: python -m unittest discover -s tests
 """
@@ -21,12 +21,12 @@ STATUS = _MAP["CUSTOM_FW_SENSOR_DEFINITIONS"]["custom_fw_calibration_status"]
 
 
 class BuildTest(unittest.TestCase):
-    def test_served_from_9022_and_release_903(self):
-        for version in (9022, 9023, 9998, 903, 999):
+    def test_served_from_9023_and_release_903(self):
+        for version in (9023, 9024, 9998, 903, 999):
             self.assertTrue(firmware.serves_definition(version, HOLD), version)
 
     def test_not_served_before(self):
-        for version in (None, 149, 900, 902, 9013, 9021, 9999):
+        for version in (None, 149, 900, 902, 9013, 9022, 9999):
             self.assertFalse(firmware.serves_definition(version, HOLD), version)
 
     def test_other_definitions_are_not_told_apart(self):
@@ -35,10 +35,10 @@ class BuildTest(unittest.TestCase):
 
 
 class RangeTest(unittest.TestCase):
-    def test_gap_between_off_and_25(self):
-        for value in (0.5, 1, 24, 24.5):
+    def test_gap_between_off_and_50(self):
+        for value in (0.5, 1, 49, 49.5):
             self.assertTrue(firmware.in_zero_gap(value, HOLD), value)
-        for value in (0, 25, 100, 200):
+        for value in (0, 50, 100, 200):
             self.assertFalse(firmware.in_zero_gap(value, HOLD), value)
 
     def test_limits(self):

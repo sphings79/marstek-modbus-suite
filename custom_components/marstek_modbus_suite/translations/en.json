@@ -1400,6 +1400,48 @@
       },
       "custom_fw_balancing_mask": {
         "name": "Balancing mask"
+      },
+      "custom_fw_pack_1_days_since_full": {
+        "name": "Pack 1 days since full charge"
+      },
+      "custom_fw_pack_1_cycles_since_full": {
+        "name": "Pack 1 cycles since full charge"
+      },
+      "custom_fw_pack_2_days_since_full": {
+        "name": "Pack 2 days since full charge"
+      },
+      "custom_fw_pack_2_cycles_since_full": {
+        "name": "Pack 2 cycles since full charge"
+      },
+      "custom_fw_pack_3_days_since_full": {
+        "name": "Pack 3 days since full charge"
+      },
+      "custom_fw_pack_3_cycles_since_full": {
+        "name": "Pack 3 cycles since full charge"
+      },
+      "custom_fw_pack_4_days_since_full": {
+        "name": "Pack 4 days since full charge"
+      },
+      "custom_fw_pack_4_cycles_since_full": {
+        "name": "Pack 4 cycles since full charge"
+      },
+      "custom_fw_pack_5_days_since_full": {
+        "name": "Pack 5 days since full charge"
+      },
+      "custom_fw_pack_5_cycles_since_full": {
+        "name": "Pack 5 cycles since full charge"
+      },
+      "custom_fw_pack_6_days_since_full": {
+        "name": "Pack 6 days since full charge"
+      },
+      "custom_fw_pack_6_cycles_since_full": {
+        "name": "Pack 6 cycles since full charge"
+      },
+      "custom_fw_pack_7_days_since_full": {
+        "name": "Pack 7 days since full charge"
+      },
+      "custom_fw_pack_7_cycles_since_full": {
+        "name": "Pack 7 cycles since full charge"
       }
     },
     "binary_sensor": {
@@ -1677,7 +1719,7 @@
         "name": "Discharging Cutoff Capacity"
       },
       "charge_to_soc": {
-        "name": "Charge to SoC"
+        "name": "Target SoC (charges/discharges)"
       },
       "schedule_1_start": {
         "name": "Schedule 1 Start"
@@ -1774,6 +1816,12 @@
       },
       "custom_fw_calibration_hold_power": {
         "name": "Calibration charge balancing power"
+      },
+      "custom_fw_charge_limit": {
+        "name": "Charge limit per pack"
+      },
+      "custom_fw_charge_limit_offset": {
+        "name": "Charge limit restart offset"
       }
     },
     "button": {
@@ -1853,6 +1901,9 @@
     },
     "zero_or_minimum": {
       "message": "{value} W is not possible: use 0 (off) or at least {minimum} W."
+    },
+    "calibration_locked": {
+      "message": "A calibration charge is running, the device is not accepting changes right now."
     }
   },
   "selector": {

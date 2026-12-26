@@ -59,6 +59,8 @@ export class MkSchedule extends LitElement {
 
   /** 12-hour clock with AM/PM instead of 24-hour, from the user profile. */
   @property({ type: Boolean }) amPm = false;
+  /** Set while the device takes no writes. */
+  @property({ type: Boolean }) disabled = false;
 
   /** Resolves to false when the device side refused the change. */
   @property({ attribute: false }) onEnable?: (index: number, on: boolean) => unknown;
@@ -209,6 +211,7 @@ export class MkSchedule extends LitElement {
             <mk-toggle
               bare
               .checked=${row.enabled}
+              ?disabled=${this.disabled}
               label=${`${l.active} ${row.index}`}
               .onToggle=${(on: boolean) => this.onEnable?.(row.index, on)}
             ></mk-toggle>
@@ -216,6 +219,7 @@ export class MkSchedule extends LitElement {
             <div class="times">
               <input
                 type="text"
+                ?disabled=${this.disabled}
                 inputmode=${this.amPm ? "text" : "numeric"}
                 autocomplete="off"
                 .value=${formatClock(row.start, this.amPm)}
@@ -226,6 +230,7 @@ export class MkSchedule extends LitElement {
               <span class="dash">–</span>
               <input
                 type="text"
+                ?disabled=${this.disabled}
                 inputmode=${this.amPm ? "text" : "numeric"}
                 autocomplete="off"
                 .value=${formatClock(row.end, this.amPm)}
@@ -238,6 +243,7 @@ export class MkSchedule extends LitElement {
             <div class="power">
               <input
                 type="number"
+                ?disabled=${this.disabled}
                 .value=${row.power === null ? "" : String(row.power)}
                 min=${row.powerMin}
                 max=${row.powerMax}
@@ -255,7 +261,7 @@ export class MkSchedule extends LitElement {
                   <button
                     class="day ${on ? "on" : ""}"
                     aria-pressed=${on ? "true" : "false"}
-                    ?disabled=${row.days === null}
+                    ?disabled=${this.disabled || row.days === null}
                     @click=${() => this.toggleDay(row, d)}
                   >
                     ${this.dayLabel(d)}

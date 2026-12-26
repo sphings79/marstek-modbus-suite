@@ -8,6 +8,7 @@ from tmodbus.client import AsyncModbusClient
 from tmodbus.exceptions import (
     ModbusConnectionError,
     ModbusResponseError,
+    ServerDeviceBusyError,
     TModbusError,
 )
 import asyncio
@@ -49,6 +50,10 @@ RECONNECT_SETTLE_SEC = 0.3
 # and any success clears it.
 CONNECT_BACKOFF_BASE_SEC = 1.0
 CONNECT_BACKOFF_MAX_SEC = 30.0
+
+
+class DeviceBusyError(Exception):
+    """The device refused a write with Modbus exception 6 (server busy)."""
 
 
 class MarstekModbusClient:
@@ -940,6 +945,7 @@ class MarstekModbusClient:
         values: list[int],
         max_retries: int = 3,
         retry_delay: float = 0.2,
+        raise_busy: bool = False,
     ) -> bool:
         """Write consecutive registers in one request (function code 16).
 
@@ -976,6 +982,15 @@ class MarstekModbusClient:
                 return True
             except asyncio.CancelledError:
                 raise
+            except ServerDeviceBusyError as err:
+                if raise_busy:
+                    raise DeviceBusyError from err
+                _LOGGER.warning(
+                    "Device busy, block write at register %d (0x%04X) failed on attempt %d",
+                    register,
+                    register,
+                    attempt,
+                )
             except Exception as err:  # noqa: BLE001 - every failure is retried alike
                 _LOGGER.warning(
                     "Block write at register %d (0x%04X) failed on attempt %d: %s: %s",
@@ -1003,6 +1018,7 @@ class MarstekModbusClient:
         value: int,
         max_retries: int = 3,
         retry_delay: float = 0.2,
+        raise_busy: bool = False,
     ) -> bool:
         """
         Write a single value to a Modbus holding register asynchronously with retries.
@@ -1112,6 +1128,11 @@ class MarstekModbusClient:
                     e,
                 )
             except ModbusResponseError as e:
+                # One attempt only when the caller wants to hear about "busy":
+                # on the custom firmware it is the calibration lock, which
+                # repeating the frame does not get past.
+                if raise_busy and isinstance(e, ServerDeviceBusyError):
+                    raise DeviceBusyError from e
                 _LOGGER.warning(
                     "Modbus write error at register %d (0x%04X) on attempt %d: %s",
                     register,

@@ -12,8 +12,8 @@ disabled entity is not read at all.
 | Default | 10 s | 60 s | 300 s |
 | Minimum | 3 s | 10 s | 60 s |
 
-**114 readings on the fast rate**, 97 of them on by default. 69 are on
-the ultra-low rate and the remaining 245 on the slow one.
+**114 readings on the fast rate**, 97 of them on by default. 87 are on
+the ultra-low rate and the remaining 243 on the slow one.
 
 An empty cell means that model does not have the reading.
 
@@ -221,6 +221,24 @@ here. That is the whole cost of this group.
 | `battery_total_energy` |  |  |  | 32105 | on |
 | `ble_mac_address` | 30304 | 30304 | 30304 | 30402 | on |
 | `bms_version` |  |  | 30204 | 31102 | on |
+| `custom_fw_calibration_hold_power` |  | 48019 |  |  | on |
+| `custom_fw_calibration_power` |  | 48018 |  |  | on |
+| `custom_fw_charge_limit` |  | 48020 |  |  | on |
+| `custom_fw_charge_limit_offset` |  | 48021 |  |  | on |
+| `custom_fw_pack_1_cycles_since_full` |  | 20053 |  |  | on |
+| `custom_fw_pack_1_days_since_full` |  | 20046 |  |  | on |
+| `custom_fw_pack_2_cycles_since_full` |  | 20054 |  |  | on |
+| `custom_fw_pack_2_days_since_full` |  | 20047 |  |  | on |
+| `custom_fw_pack_3_cycles_since_full` |  | 20055 |  |  | on |
+| `custom_fw_pack_3_days_since_full` |  | 20048 |  |  | on |
+| `custom_fw_pack_4_cycles_since_full` |  | 20056 |  |  | on |
+| `custom_fw_pack_4_days_since_full` |  | 20049 |  |  | on |
+| `custom_fw_pack_5_cycles_since_full` |  | 20057 |  |  | on |
+| `custom_fw_pack_5_days_since_full` |  | 20050 |  |  | on |
+| `custom_fw_pack_6_cycles_since_full` |  | 20058 |  |  | on |
+| `custom_fw_pack_6_days_since_full` |  | 20051 |  |  | on |
+| `custom_fw_pack_7_cycles_since_full` |  | 20059 |  |  | on |
+| `custom_fw_pack_7_days_since_full` |  | 20052 |  |  | on |
 | `device_ip_address` | 30400 | 30400 |  |  | on |
 | `device_model` | 31000 | 31000 | 31000 |  | on |
 | `ems_boot_version` | 30201 | 30201 | 30201 |  | on |

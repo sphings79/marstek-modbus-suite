@@ -13,7 +13,7 @@ eine andere Frage — eine ausgeschaltete Entität wird gar nicht gelesen.
 | Minimum | 3 s | 10 s | 60 s |
 
 **114 Messwerte im schnellen Takt**, davon 97 standardmäßig eingeschaltet.
-69 liegen im Ultra-Low-Takt, die übrigen 245 im langsamen.
+87 liegen im Ultra-Low-Takt, die übrigen 243 im langsamen.
 
 Ein leeres Feld heißt: dieses Modell kennt den Wert nicht.
 
@@ -221,6 +221,24 @@ später hier. Das ist der ganze Preis dieser Gruppe.
 | `battery_total_energy` |  |  |  | 32105 | an |
 | `ble_mac_address` | 30304 | 30304 | 30304 | 30402 | an |
 | `bms_version` |  |  | 30204 | 31102 | an |
+| `custom_fw_calibration_hold_power` |  | 48019 |  |  | an |
+| `custom_fw_calibration_power` |  | 48018 |  |  | an |
+| `custom_fw_charge_limit` |  | 48020 |  |  | an |
+| `custom_fw_charge_limit_offset` |  | 48021 |  |  | an |
+| `custom_fw_pack_1_cycles_since_full` |  | 20053 |  |  | an |
+| `custom_fw_pack_1_days_since_full` |  | 20046 |  |  | an |
+| `custom_fw_pack_2_cycles_since_full` |  | 20054 |  |  | an |
+| `custom_fw_pack_2_days_since_full` |  | 20047 |  |  | an |
+| `custom_fw_pack_3_cycles_since_full` |  | 20055 |  |  | an |
+| `custom_fw_pack_3_days_since_full` |  | 20048 |  |  | an |
+| `custom_fw_pack_4_cycles_since_full` |  | 20056 |  |  | an |
+| `custom_fw_pack_4_days_since_full` |  | 20049 |  |  | an |
+| `custom_fw_pack_5_cycles_since_full` |  | 20057 |  |  | an |
+| `custom_fw_pack_5_days_since_full` |  | 20050 |  |  | an |
+| `custom_fw_pack_6_cycles_since_full` |  | 20058 |  |  | an |
+| `custom_fw_pack_6_days_since_full` |  | 20051 |  |  | an |
+| `custom_fw_pack_7_cycles_since_full` |  | 20059 |  |  | an |
+| `custom_fw_pack_7_days_since_full` |  | 20052 |  |  | an |
 | `device_ip_address` | 30400 | 30400 |  |  | an |
 | `device_model` | 31000 | 31000 | 31000 |  | an |
 | `ems_boot_version` | 30201 | 30201 | 30201 |  | an |

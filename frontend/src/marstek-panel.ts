@@ -310,6 +310,17 @@ export class MarstekPanel extends LitElement {
         }
       }
 
+      .calibrating {
+        padding: 10px 13px;
+        border: 1px solid var(--mk-warn);
+        background: var(--mk-surface-2);
+        margin-bottom: var(--mk-gap);
+        font-family: var(--mk-mono);
+        font-size: 11px;
+        line-height: 1.6;
+        color: var(--mk-fg-2);
+      }
+
       .update {
         display: flex;
         align-items: center;
@@ -655,6 +666,9 @@ export class MarstekPanel extends LitElement {
         </header>
 
         <main>
+          ${reader.calibrating()
+            ? html`<div class="calibrating" role="status">${this.t("panel.calibrating")}</div>`
+            : nothing}
           ${this.showSettings
             ? html`<mk-view-settings
                 .settings=${this.settings}

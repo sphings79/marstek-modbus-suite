@@ -28,3 +28,25 @@ def in_zero_gap(value, definition: dict) -> bool:
 def switch_is_on(value, definition: dict) -> bool:
     """Whether a register value means the switch is on."""
     return value in definition.get("on_values", [definition.get("command_on")])
+
+
+def bms_serves(definition: dict, data: dict, pack_count: int) -> bool:
+    """Whether every installed pack runs a BMS that serves a definition.
+
+    Only definitions with `min_bms` are told apart; as with the control
+    firmware, a release (three digits) has its own floor. A pack whose version
+    has not been read yet counts as not serving it.
+    """
+    minimum = definition.get("min_bms")
+    if minimum is None:
+        return True
+    release = definition.get("min_bms_release")
+    for index in range(1, pack_count + 1):
+        version = data.get(f"battery_{index}_bms_version")
+        if not isinstance(version, int):
+            return False
+        if release is not None and release <= version <= 999:
+            continue
+        if not minimum <= version <= 9998:
+            return False
+    return True

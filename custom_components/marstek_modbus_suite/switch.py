@@ -145,18 +145,19 @@ class MarstekSwitch(CoordinatorEntity, SwitchEntity):
             return
 
         # Optimistically update the coordinator data so HA shows the new state immediately
-        self.coordinator.data[self._key] = value
-        self.async_write_ha_state()
+        with self.coordinator.undo_on_refusal(self._key):
+            self.coordinator.data[self._key] = value
+            self.async_write_ha_state()
 
-        # Write the value using the coordinator's async_write_value method
-        await self.coordinator.async_write_value(
-            register=self._register,
-            value=value,
-            key=self._key,
-            scale=self.definition.get("scale", 1),
-            unit=self.definition.get("unit"),
-            entity_type=self.entity_type,
-        )
+            # Write the value using the coordinator's async_write_value method
+            await self.coordinator.async_write_value(
+                register=self._register,
+                value=value,
+                key=self._key,
+                scale=self.definition.get("scale", 1),
+                unit=self.definition.get("unit"),
+                entity_type=self.entity_type,
+            )
 
     async def async_turn_off(self, **kwargs) -> None:
         """
@@ -175,18 +176,19 @@ class MarstekSwitch(CoordinatorEntity, SwitchEntity):
             return
 
         # Optimistically update the coordinator data so HA shows the new state immediately
-        self.coordinator.data[self._key] = value
-        self.async_write_ha_state()
+        with self.coordinator.undo_on_refusal(self._key):
+            self.coordinator.data[self._key] = value
+            self.async_write_ha_state()
 
-        # Write the value using the coordinator's async_write_value method
-        await self.coordinator.async_write_value(
-            register=self._register,
-            value=value,
-            key=self._key,
-            scale=self.definition.get("scale", 1),
-            unit=self.definition.get("unit"),
-            entity_type=self.entity_type,
-        )
+            # Write the value using the coordinator's async_write_value method
+            await self.coordinator.async_write_value(
+                register=self._register,
+                value=value,
+                key=self._key,
+                scale=self.definition.get("scale", 1),
+                unit=self.definition.get("unit"),
+                entity_type=self.entity_type,
+            )
 
     @property
     def device_info(self) -> dict:

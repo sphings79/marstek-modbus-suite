@@ -199,6 +199,7 @@ export class MkViewControl extends MkView {
         .max=${r.attr(key, "max", 100)}
         .step=${r.attr(key, "step", 1)}
         unit=${r.unit(key)}
+        offText=${key === "charge_to_soc" ? this.t("control.no_target") : ""}
         ?disabled=${!r.writable(key)}
         .formatNumber=${(v: number | null) => this.fmt.num(v, 0)}
         .onCommit=${(value: number) => {
@@ -239,6 +240,7 @@ export class MkViewControl extends MkView {
       <mk-toggle
         label=${r.label(key)}
         hint=${this.t(hintKey)}
+        ?disabled=${r.locked(key)}
         .checked=${raw && raw.state !== "unavailable" ? raw.state === "on" : null}
         .onToggle=${(on: boolean) => {
           this.note(key);
@@ -366,6 +368,7 @@ export class MkViewControl extends MkView {
             ? html`
                 <mk-schedule
                   .rows=${rows}
+                  ?disabled=${this.reader.locked("schedule")}
                   .amPm=${this.fmt.amPm}
                   .labels=${{
                     window: t("control.window"),
@@ -410,7 +413,11 @@ export class MkViewControl extends MkView {
               <div class="panel">
                 <div class="head"><div class="label">${t("control.device")}</div></div>
                 <div class="danger">
-                  <button class="action" @click=${() => (this.confirmReset = true)}>
+                  <button
+                    class="action"
+                    ?disabled=${!this.reader.writable("reset_device")}
+                    @click=${() => (this.confirmReset = true)}
+                  >
                     ${t("control.reset")}
                   </button>
                 </div>

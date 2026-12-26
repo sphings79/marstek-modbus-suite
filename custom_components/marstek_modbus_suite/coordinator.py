@@ -5,18 +5,22 @@ with per-sensor intervals and optional skipping if not due.
 
 import asyncio
 import logging
+from contextlib import contextmanager
 from datetime import datetime, timedelta
 from time import monotonic, perf_counter
 
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
+from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
 from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.entity import Entity
 from homeassistant.helpers.storage import Store
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator
 from homeassistant.util import dt as dt_util
 
-from .const import (MAX_READ_WORDS, DEFAULT_SCAN_INTERVALS, SUPPORTED_VERSIONS, DEFAULT_UNIT_ID,
+from .const import (CALIBRATION_RUNNING_STATES, CALIBRATION_STATUS_KEY,
+                    CALIBRATION_STATUS_REGISTER, CALIBRATION_SWITCH_KEY,
+                    MAX_READ_WORDS, DEFAULT_SCAN_INTERVALS, SUPPORTED_VERSIONS, DEFAULT_UNIT_ID,
                     LEGACY_DEVICE_VERSIONS,
                     DEFAULT_TIMEOUT, DEFAULT_MESSAGE_WAIT_MS, CONF_MESSAGE_WAIT_MS,
                     CONF_NO_SINGLE_FALLBACK,
@@ -37,7 +41,7 @@ from .const import (MAX_READ_WORDS, DEFAULT_SCAN_INTERVALS, SUPPORTED_VERSIONS, 
                     DEFAULT_MAX_READ_GAP, CONF_BAD_GAPS, CONF_BAD_GAPS_FIRMWARE,
                     GAP_MEMORY_FIRMWARE_KEY, BALANCING_MASK_KEY, BALANCING_ACTIVE_KEY)
 
-from .helpers.firmware import serves_definition
+from .helpers.firmware import bms_serves, serves_definition
 from .helpers.mirror import MirrorMap, is_mirror_version
 from .helpers.packs import pack_index_by_key, plan_pack_visibility
 from .helpers.settle import (
@@ -47,7 +51,7 @@ from .helpers.settle import (
     TIMEOUT as SETTLE_TIMEOUT,
     SettleTracker,
 )
-from .helpers.modbus_client import MarstekModbusClient
+from .helpers.modbus_client import DeviceBusyError, MarstekModbusClient
 from pathlib import Path
 
 _LOGGER = logging.getLogger(__name__)
@@ -113,6 +117,8 @@ class MarstekCoordinator(DataUpdateCoordinator):
             _opts.get(CONF_CUSTOM_FW_REGISTERS, DEFAULT_CUSTOM_FW_REGISTERS)
         )
         self.custom_fw_verified = False
+        # Whether the running calibration has been reported as locking writes.
+        self._calibration_lock_logged = False
         # Register 30200 as last read, and the mirror block of the custom
         # firmware: its map, and the connection on which the device refused it.
         self.custom_fw_version: int | None = None
@@ -762,14 +768,17 @@ class MarstekCoordinator(DataUpdateCoordinator):
             _LOGGER.error("The RS485 control mode definition is incomplete")
             return False
 
-        written = await self.async_write_value(
-            register=register,
-            value=value,
-            key=RS485_CONTROL_MODE_KEY,
-            scale=definition.get("scale", 1),
-            unit=definition.get("unit"),
-            entity_type="switch",
-        )
+        try:
+            written = await self.async_write_value(
+                register=register,
+                value=value,
+                key=RS485_CONTROL_MODE_KEY,
+                scale=definition.get("scale", 1),
+                unit=definition.get("unit"),
+                entity_type="switch",
+            )
+        except HomeAssistantError:
+            return False
         if not written:
             return False
 
@@ -1653,8 +1662,81 @@ class MarstekCoordinator(DataUpdateCoordinator):
         """False for a custom firmware definition on a device without it."""
         if not definition.get("custom_fw"):
             return True
-        return self.custom_fw_verified and serves_definition(
+        if not self.custom_fw_verified or not serves_definition(
             self.custom_fw_version, definition
+        ):
+            return False
+        pack = definition.get("pack_index")
+        if pack is not None and pack > self.active_pack_count:
+            return False
+        if "min_bms" not in definition:
+            return True
+        data = self.data if isinstance(self.data, dict) else {}
+        return bms_serves(definition, data, self.active_pack_count)
+
+    @property
+    def calibration_running(self) -> bool:
+        """Whether the last reading says a calibration charge is running."""
+        data = self.data if isinstance(self.data, dict) else {}
+        return any(
+            data.get(key) in CALIBRATION_RUNNING_STATES
+            for key in (CALIBRATION_STATUS_KEY, CALIBRATION_SWITCH_KEY)
+        )
+
+    @contextmanager
+    def undo_on_refusal(self, *keys: str):
+        """Take back optimistic values when the write inside is refused."""
+        data = self.data if isinstance(self.data, dict) else {}
+        before = {key: data[key] for key in keys if key in data}
+        try:
+            yield
+        except HomeAssistantError:
+            if isinstance(self.data, dict):
+                for key in keys:
+                    if key in before:
+                        self.data[key] = before[key]
+                    else:
+                        self.data.pop(key, None)
+            self.async_update_listeners()
+            raise
+
+    @property
+    def _can_calibrate(self) -> bool:
+        """Whether this model can run the calibration that locks writes.
+
+        Asked of the model, not of the custom firmware option: the lock holds
+        whoever started the calibration and whatever is configured here.
+        """
+        version = (self.config_entry.data or {}).get("device_version")
+        return str(version or "").strip().lower() in CUSTOM_FW_DEVICE_VERSIONS
+
+    async def _async_refuse_if_calibrating(self) -> None:
+        """Raise a readable error when a "busy" answer is the calibration lock.
+
+        Reads the status, so the switch and the panel show the lock at once.
+        """
+        status = await self.async_read_value(
+            {"register": CALIBRATION_STATUS_REGISTER, "data_type": "uint16"},
+            CALIBRATION_STATUS_KEY,
+            track_failure=False,
+        )
+        if status not in CALIBRATION_RUNNING_STATES:
+            return
+        if not isinstance(self.data, dict):
+            self.data = {}
+        self.data[CALIBRATION_STATUS_KEY] = status
+        self.data[CALIBRATION_SWITCH_KEY] = status
+        self.async_update_listeners()
+        if not self._calibration_lock_logged:
+            self._calibration_lock_logged = True
+            _LOGGER.info(
+                "%s:%s: a calibration charge is running, the device refuses other "
+                "writes until it ends",
+                self.host,
+                self.port,
+            )
+        raise ServiceValidationError(
+            translation_domain=DOMAIN, translation_key="calibration_locked"
         )
 
     def source_option(self, definition: dict) -> tuple[bool, str | None]:
@@ -1746,9 +1828,15 @@ class MarstekCoordinator(DataUpdateCoordinator):
         words = [(seconds >> 16) & 0xFFFF, seconds & 0xFFFF]
         try:
             success = await asyncio.wait_for(
-                self.client.async_write_registers(register=48000, values=words),
+                self.client.async_write_registers(
+                    register=48000, values=words, raise_busy=self._can_calibrate
+                ),
                 timeout=self._call_guard_timeout(retry_delay=0.2),
             )
+        except DeviceBusyError:
+            await self._async_refuse_if_calibrating()
+            _LOGGER.warning("Device busy, the clock was not set")
+            return False
         except asyncio.TimeoutError:
             _LOGGER.error("Timeout setting the device clock - connection may be half-open")
             await self._async_recover_half_open("write of the device clock")
@@ -2145,12 +2233,19 @@ class MarstekCoordinator(DataUpdateCoordinator):
             definition = next(
                 (d for d in self.NUMBER_DEFINITIONS if d.get("key") == key), {}
             )
-            if not serves_definition(self.custom_fw_version, definition):
+            if not self.definition_available(definition):
                 _LOGGER.warning(
-                    "Not writing %s '%s': control firmware %s does not serve it",
+                    "Not writing %s '%s': control firmware %s or a pack's BMS does not serve it",
                     entity_type, key, self.custom_fw_version,
                 )
                 return False
+            # Kept in the device's EEPROM: only a real change is written.
+            if definition.get("write_on_change"):
+                current = await self.async_read_value(definition, key, track_failure=False)
+                if current == value:
+                    if isinstance(self.data, dict):
+                        self.data[key] = current
+                    return True
 
         _LOGGER.debug(
             "Writing to %s '%s': register=%d (0x%04X), value=%s",
@@ -2198,9 +2293,19 @@ class MarstekCoordinator(DataUpdateCoordinator):
             import asyncio as _asyncio
             try:
                 success = await _asyncio.wait_for(
-                    self.client.async_write_register(register=register, value=value_to_send),
+                    self.client.async_write_register(
+                        register=register,
+                        value=value_to_send,
+                        raise_busy=self._can_calibrate,
+                    ),
                     timeout=self._call_guard_timeout(retry_delay=0.2),
                 )
+            except DeviceBusyError:
+                await self._async_refuse_if_calibrating()
+                _LOGGER.warning(
+                    "Device busy, %s '%s' was not written", entity_type, key
+                )
+                return False
             except _asyncio.TimeoutError:
                 _LOGGER.error(
                     "Timeout writing to register 0x%X for %s '%s' - connection may be half-open",
@@ -2244,6 +2349,8 @@ class MarstekCoordinator(DataUpdateCoordinator):
                 )
                 return False
                 
+        except HomeAssistantError:
+            raise
         except Exception as e:
             _LOGGER.error(
                 "Failed to write value %s to register 0x%X for %s '%s': %s",
@@ -2346,6 +2453,8 @@ class MarstekCoordinator(DataUpdateCoordinator):
             + self.MIRROR_SENSOR_DEFINITIONS
             + self.PACK_AGGREGATE_SENSOR_DEFINITIONS
             + self.BALANCING_BINARY_SENSOR_DEFINITIONS
+            # The charge limit depends on the BMS version of every pack.
+            + self.NUMBER_DEFINITIONS
         )
         # Only a calculated sensor that is actually enabled needs its inputs. Without
         # this check the source registers are polled even when nothing consumes them,
@@ -2381,6 +2490,8 @@ class MarstekCoordinator(DataUpdateCoordinator):
         failover_single_requests = 0
 
         custom_fw_ok = bool(self._custom_fw_keys) and await self.async_verify_custom_fw()
+        if not self.calibration_running:
+            self._calibration_lock_logged = False
         # What the device no longer serves loses its last value.
         if self._custom_fw_keys and self.data:
             for definition in self._all_definitions:

@@ -4476,6 +4476,8 @@ CUSTOM_FW_SENSOR_DEFINITIONS:
     enabled_by_default: false
     scan_interval: high
     min_interval: 2
+    min_firmware: 9021
+    min_release: 903
 
   # Calibration charge: every pack to 100 %, one after the other (BMS 7003).
   # Reading 48017 gives the status; the switch below starts and stops it.
@@ -4502,6 +4504,192 @@ CUSTOM_FW_SENSOR_DEFINITIONS:
       12: finished_hold_timeout
     enabled_by_default: true
     scan_interval: high
+
+  # 20046-20059, from control firmware 9024, read only: days and BMS charge
+  # cycles since each pack was last at 100 %. 65535 = unknown (days also
+  # while the device clock is not set). Not part of the mirror block.
+  custom_fw_pack_1_days_since_full:
+    register: 20046
+    data_type: uint16
+    pack_index: 1
+    unknown_value: 65535
+    state_class: measurement
+    device_class: duration
+    unit: "d"
+    icon: mdi:calendar-clock
+    category: diagnostic
+    min_firmware: 9024
+    min_release: 903
+    enabled_by_default: true
+    scan_interval: ultra
+  custom_fw_pack_2_days_since_full:
+    register: 20047
+    data_type: uint16
+    pack_index: 2
+    unknown_value: 65535
+    state_class: measurement
+    device_class: duration
+    unit: "d"
+    icon: mdi:calendar-clock
+    category: diagnostic
+    min_firmware: 9024
+    min_release: 903
+    enabled_by_default: true
+    scan_interval: ultra
+  custom_fw_pack_3_days_since_full:
+    register: 20048
+    data_type: uint16
+    pack_index: 3
+    unknown_value: 65535
+    state_class: measurement
+    device_class: duration
+    unit: "d"
+    icon: mdi:calendar-clock
+    category: diagnostic
+    min_firmware: 9024
+    min_release: 903
+    enabled_by_default: true
+    scan_interval: ultra
+  custom_fw_pack_4_days_since_full:
+    register: 20049
+    data_type: uint16
+    pack_index: 4
+    unknown_value: 65535
+    state_class: measurement
+    device_class: duration
+    unit: "d"
+    icon: mdi:calendar-clock
+    category: diagnostic
+    min_firmware: 9024
+    min_release: 903
+    enabled_by_default: true
+    scan_interval: ultra
+  custom_fw_pack_5_days_since_full:
+    register: 20050
+    data_type: uint16
+    pack_index: 5
+    unknown_value: 65535
+    state_class: measurement
+    device_class: duration
+    unit: "d"
+    icon: mdi:calendar-clock
+    category: diagnostic
+    min_firmware: 9024
+    min_release: 903
+    enabled_by_default: true
+    scan_interval: ultra
+  custom_fw_pack_6_days_since_full:
+    register: 20051
+    data_type: uint16
+    pack_index: 6
+    unknown_value: 65535
+    state_class: measurement
+    device_class: duration
+    unit: "d"
+    icon: mdi:calendar-clock
+    category: diagnostic
+    min_firmware: 9024
+    min_release: 903
+    enabled_by_default: true
+    scan_interval: ultra
+  custom_fw_pack_7_days_since_full:
+    register: 20052
+    data_type: uint16
+    pack_index: 7
+    unknown_value: 65535
+    state_class: measurement
+    device_class: duration
+    unit: "d"
+    icon: mdi:calendar-clock
+    category: diagnostic
+    min_firmware: 9024
+    min_release: 903
+    enabled_by_default: true
+    scan_interval: ultra
+  custom_fw_pack_1_cycles_since_full:
+    register: 20053
+    data_type: uint16
+    pack_index: 1
+    unknown_value: 65535
+    state_class: measurement
+    icon: mdi:counter
+    category: diagnostic
+    min_firmware: 9024
+    min_release: 903
+    enabled_by_default: true
+    scan_interval: ultra
+  custom_fw_pack_2_cycles_since_full:
+    register: 20054
+    data_type: uint16
+    pack_index: 2
+    unknown_value: 65535
+    state_class: measurement
+    icon: mdi:counter
+    category: diagnostic
+    min_firmware: 9024
+    min_release: 903
+    enabled_by_default: true
+    scan_interval: ultra
+  custom_fw_pack_3_cycles_since_full:
+    register: 20055
+    data_type: uint16
+    pack_index: 3
+    unknown_value: 65535
+    state_class: measurement
+    icon: mdi:counter
+    category: diagnostic
+    min_firmware: 9024
+    min_release: 903
+    enabled_by_default: true
+    scan_interval: ultra
+  custom_fw_pack_4_cycles_since_full:
+    register: 20056
+    data_type: uint16
+    pack_index: 4
+    unknown_value: 65535
+    state_class: measurement
+    icon: mdi:counter
+    category: diagnostic
+    min_firmware: 9024
+    min_release: 903
+    enabled_by_default: true
+    scan_interval: ultra
+  custom_fw_pack_5_cycles_since_full:
+    register: 20057
+    data_type: uint16
+    pack_index: 5
+    unknown_value: 65535
+    state_class: measurement
+    icon: mdi:counter
+    category: diagnostic
+    min_firmware: 9024
+    min_release: 903
+    enabled_by_default: true
+    scan_interval: ultra
+  custom_fw_pack_6_cycles_since_full:
+    register: 20058
+    data_type: uint16
+    pack_index: 6
+    unknown_value: 65535
+    state_class: measurement
+    icon: mdi:counter
+    category: diagnostic
+    min_firmware: 9024
+    min_release: 903
+    enabled_by_default: true
+    scan_interval: ultra
+  custom_fw_pack_7_cycles_since_full:
+    register: 20059
+    data_type: uint16
+    pack_index: 7
+    unknown_value: 65535
+    state_class: measurement
+    icon: mdi:counter
+    category: diagnostic
+    min_firmware: 9024
+    min_release: 903
+    enabled_by_default: true
+    scan_interval: ultra
 
 CUSTOM_FW_BINARY_SENSOR_DEFINITIONS:
   custom_fw_meter_data_valid:
@@ -4630,26 +4818,82 @@ CUSTOM_FW_NUMBER_DEFINITIONS:
     category: config
     icon: mdi:battery-charging-high
     enabled_by_default: true
-    scan_interval: low
+    scan_interval: ultra
 
   # Power at the battery during the balancing hold of the calibration charge,
-  # from control firmware 9022 with BMS 7021 on every pack. 0 = off (default) or
-  # 25-200 W; the device refuses 1-24 with exception 3. Kept across restarts.
+  # offered from control firmware 9023 with BMS 7021 on every pack. 0 = off
+  # (default) or 50-200 W; the device refuses 1-49 with exception 3. Kept across
+  # restarts.
   custom_fw_calibration_hold_power:
     register: 48019
     data_type: uint16
     min: 0
     max: 200
     step: 5
-    zero_or_min: 25
+    zero_or_min: 50
     # First beta (four digits) and first release (three) that serve it.
-    min_firmware: 9022
+    min_firmware: 9023
     min_release: 903
     unit: "W"
     category: config
     icon: mdi:scale-balance
     enabled_by_default: true
-    scan_interval: low
+    scan_interval: ultra
+
+  # Charge limit of every pack, from control firmware 9024 with BMS 7024 (release
+  # 703) on every pack; 100 = off. Kept in EEPROM, so only a change is written.
+  custom_fw_charge_limit:
+    register: 48020
+    data_type: uint16
+    min: 50
+    max: 100
+    step: 1
+    unit: "%"
+    category: config
+    icon: mdi:battery-lock
+    write_on_change: true
+    min_firmware: 9024
+    min_release: 903
+    min_bms: 7024
+    min_bms_release: 703
+    dependency_keys:
+      pack_count: bms_pack_count
+      bms_1: battery_1_bms_version
+      bms_2: battery_2_bms_version
+      bms_3: battery_3_bms_version
+      bms_4: battery_4_bms_version
+      bms_5: battery_5_bms_version
+      bms_6: battery_6_bms_version
+      bms_7: battery_7_bms_version
+    enabled_by_default: true
+    scan_interval: ultra
+
+  # How far below the limit a pack has to fall before it charges again.
+  custom_fw_charge_limit_offset:
+    register: 48021
+    data_type: uint16
+    min: 2
+    max: 20
+    step: 1
+    unit: "%"
+    category: config
+    icon: mdi:battery-sync-outline
+    write_on_change: true
+    min_firmware: 9024
+    min_release: 903
+    min_bms: 7024
+    min_bms_release: 703
+    dependency_keys:
+      pack_count: bms_pack_count
+      bms_1: battery_1_bms_version
+      bms_2: battery_2_bms_version
+      bms_3: battery_3_bms_version
+      bms_4: battery_4_bms_version
+      bms_5: battery_5_bms_version
+      bms_6: battery_6_bms_version
+      bms_7: battery_7_bms_version
+    enabled_by_default: true
+    scan_interval: ultra
 
 CUSTOM_FW_SWITCH_DEFINITIONS:
   # On while the status reads running (1) or balancing hold (11, from 9022).
