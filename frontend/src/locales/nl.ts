@@ -420,6 +420,8 @@ export const nl: Record<string, string> = {
   "customfw.codes": "Foutcodes",
   "customfw.yes": "Ja",
   "customfw.no": "Nee",
+  "customfw.calibration_start": "Kalibratie starten",
+  "customfw.calibration_stop": "Kalibratie stoppen",
   "customfw.limit": "Laadgrens",
   "customfw.since_full": "Sinds de laatste volledige lading",
   "customfw.days": "{count} d",

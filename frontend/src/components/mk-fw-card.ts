@@ -48,7 +48,9 @@ const SELECTS = [
   "custom_fw_ct_profile",
   "custom_fw_parallel_mode",
 ];
-const SWITCHES = ["custom_fw_calibration", "custom_fw_led", "custom_fw_ble_advertising"];
+const SWITCHES = ["custom_fw_led", "custom_fw_ble_advertising"];
+/** A switch entity, but a run one starts: a button says that better. */
+const CALIBRATION = "custom_fw_calibration";
 const CODES = [
   "custom_fw_error_mask",
   "custom_fw_warning_mask",
@@ -160,6 +162,27 @@ export class MkFwCard extends MkView {
         border: 1px solid var(--mk-accent);
         color: var(--mk-accent);
       }
+      button.action {
+        display: block;
+        margin: 14px 0 10px;
+        font-family: var(--mk-mono);
+        font-size: 10.5px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        padding: 9px 15px;
+        color: var(--mk-accent);
+        background: var(--mk-inset);
+        border: 1px solid var(--mk-accent);
+        cursor: pointer;
+      }
+      button.action:disabled {
+        opacity: 0.4;
+        cursor: default;
+      }
+      button.action:focus-visible {
+        outline: 2px solid var(--mk-accent);
+        outline-offset: 2px;
+      }
       .since {
         display: block;
         margin-top: 14px;
@@ -263,6 +286,25 @@ export class MkFwCard extends MkView {
     `;
   }
 
+  /** Start while nothing runs, stop while a calibration charge does. */
+  private calibrationButton(key: string) {
+    const r = this.reader;
+    const state = r.rawState(key)?.state;
+    if (state === undefined) return nothing;
+    const running = state === "on";
+    return html`
+      <button
+        class="action"
+        ?disabled=${state !== "on" && state !== "off"}
+        @click=${() => {
+          this.write(this.controls.setSwitch(key, !running)).catch(() => undefined);
+        }}
+      >
+        ${this.t(running ? "customfw.calibration_stop" : "customfw.calibration_start")}
+      </button>
+    `;
+  }
+
   private clock(key: string) {
     const r = this.reader;
     const raw = r.entityId(key) ? r.str(key) : null;
@@ -314,6 +356,7 @@ export class MkFwCard extends MkView {
     if (CODES.includes(key)) return this.codeRow(key);
     if (key === "custom_fw_device_clock") return this.clock(key);
     if (SELECTS.includes(key)) return this.segment(key);
+    if (key === CALIBRATION) return this.calibrationButton(key);
     if (SWITCHES.includes(key)) return this.toggle(key);
     if (NUMBERS.includes(key)) return this.slider(key);
     if (FLAGS.includes(key)) return this.flag(key);

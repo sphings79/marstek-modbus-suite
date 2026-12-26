@@ -19,6 +19,15 @@ const SCHEDULES = [1, 2, 3, 4, 5, 6];
 
 const FW_CARDS: FwCard[] = [
   {
+    title: "customfw.calibration",
+    keys: [
+      "custom_fw_calibration_power",
+      "custom_fw_calibration_hold_power",
+      "custom_fw_calibration",
+      "custom_fw_calibration_status",
+    ],
+  },
+  {
     title: "customfw.control",
     keys: [
       "custom_fw_work_mode",

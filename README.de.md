@@ -515,7 +515,7 @@ Ab 9006 zeigt die Auswahl Benutzer-Arbeitsmodus den Modus, den die Firmware wirk
 und RS485-Steuerung werden angezeigt, solange sie aktiv sind, lassen sich aber nicht auswählen.
 Geschrieben wird weiterhin Register 43000.
 
-Im Seitenleisten-Panel stehen diese Werte in den Tabs, zu denen sie gehören (Zellen, Packs, Solar,
+Im Seitenleisten-Panel stehen diese Werte in den Tabs, zu denen sie gehören (Packs, Solar,
 Energie, Steuerung, System), in Karten mit der Kennzeichnung „Custom FW“. Ohne Custom-Entitäten
 erscheinen die Karten nicht, und ein ausgeblendeter oder fehlender Tab nimmt seine Karten mit.
 

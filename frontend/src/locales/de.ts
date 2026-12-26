@@ -417,6 +417,8 @@ export const de: Record<string, string> = {
   "customfw.codes": "Fehlercodes",
   "customfw.yes": "Ja",
   "customfw.no": "Nein",
+  "customfw.calibration_start": "Kalibrierung starten",
+  "customfw.calibration_stop": "Kalibrierung stoppen",
   "customfw.limit": "Ladegrenze",
   "customfw.since_full": "Seit der letzten Vollladung",
   "customfw.days": "{count} d",

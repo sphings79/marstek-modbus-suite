@@ -872,7 +872,6 @@ export class MarstekPanel extends LitElement {
           .reader=${shared.reader}
           .fmt=${shared.fmt}
           .t=${shared.t}
-          .controls=${new DeviceControls(this.hass, reader)}
         ></mk-view-cells>`;
       case "packs":
         return html`<mk-view-packs

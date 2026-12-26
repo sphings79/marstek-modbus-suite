@@ -425,6 +425,8 @@ export const en: Record<string, string> = {
   "customfw.codes": "Fault codes",
   "customfw.yes": "Yes",
   "customfw.no": "No",
+  "customfw.calibration_start": "Start calibration",
+  "customfw.calibration_stop": "Stop calibration",
   "customfw.limit": "Charge limit",
   "customfw.since_full": "Since the last full charge",
   "customfw.days": "{count} d",

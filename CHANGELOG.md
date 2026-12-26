@@ -5,6 +5,15 @@ Entries before 3.0.0-beta.12 are in the
 
 ---
 
+## 4.3.0-beta.6
+
+### Changed
+
+- Panel: the calibration charge card moved from Cells to Control, first of the firmware cards.
+  A start button, which reads "Stop" while a calibration runs, replaces its switch.
+
+---
+
 ## 4.3.0-beta.5
 
 The custom firmware registers of 9023 and 9024 have been built against the firmware description and

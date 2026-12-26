@@ -423,6 +423,8 @@ export const uk: Record<string, string> = {
   "customfw.codes": "Коди помилок",
   "customfw.yes": "Так",
   "customfw.no": "Ні",
+  "customfw.calibration_start": "Почати калібрування",
+  "customfw.calibration_stop": "Зупинити калібрування",
   "customfw.limit": "Межа заряду",
   "customfw.since_full": "Від останнього повного заряду",
   "customfw.days": "{count} дн",
