@@ -425,6 +425,7 @@ export const en: Record<string, string> = {
   "customfw.codes": "Fault codes",
   "customfw.yes": "Yes",
   "customfw.no": "No",
+  "customfw.no_flags": "None",
   "storage.eeprom": "Writing goes to the EEPROM, the device's permanent memory.",
   "storage.ram": "Writing stays in working memory, nothing goes to the EEPROM.",
   "storage.legend": "EEPROM: writing wears the permanent memory, so do not set it from a repeating automation. RAM: working memory only. No badge: not verified.",

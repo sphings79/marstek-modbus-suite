@@ -423,6 +423,7 @@ export const uk: Record<string, string> = {
   "customfw.codes": "Коди помилок",
   "customfw.yes": "Так",
   "customfw.no": "Ні",
+  "customfw.no_flags": "Немає",
   "storage.eeprom": "Запис потрапляє в EEPROM — постійну пам'ять пристрою.",
   "storage.ram": "Запис лишається в оперативній пам'яті, в EEPROM нічого не пишеться.",
   "storage.legend": "EEPROM: запис зношує постійну пам'ять, тому не змінюйте це з повторюваних автоматизацій. RAM: лише оперативна пам'ять. Без позначки: не перевірено.",

@@ -417,6 +417,7 @@ export const de: Record<string, string> = {
   "customfw.codes": "Fehlercodes",
   "customfw.yes": "Ja",
   "customfw.no": "Nein",
+  "customfw.no_flags": "Keine",
   "storage.eeprom": "Schreiben geht ins EEPROM, den dauerhaften Speicher des Geräts.",
   "storage.ram": "Schreiben bleibt im Arbeitsspeicher, nichts geht ins EEPROM.",
   "storage.legend": "EEPROM: Schreiben belastet den dauerhaften Speicher, also nicht laufend aus Automationen setzen. RAM: nur Arbeitsspeicher. Ohne Schild: nicht geprüft.",

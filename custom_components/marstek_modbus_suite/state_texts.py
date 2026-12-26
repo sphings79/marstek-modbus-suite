@@ -368,15 +368,20 @@ TEXTS: dict[str, dict[str, str]] = {
         "nl": 'Flashfout',
         "uk": 'Помилка flash',
     },
-    'Forced charge bit 0': {
-        "de": 'Zwangsladung Bit 0',
-        "nl": 'Geforceerd laden bit 0',
-        "uk": 'Примусовий заряд, біт 0',
+    'Forced charge requested': {
+        "de": 'Zwangsladung angefordert',
+        "nl": 'Geforceerd laden gevraagd',
+        "uk": 'Запитано примусовий заряд',
     },
-    'Forced charge bit 1': {
-        "de": 'Zwangsladung Bit 1',
-        "nl": 'Geforceerd laden bit 1',
-        "uk": 'Примусовий заряд, біт 1',
+    'Pack data not ready yet': {
+        "de": 'Packdaten noch nicht fertig',
+        "nl": 'Pakketgegevens nog niet gereed',
+        "uk": 'Дані пакетів ще не готові',
+    },
+    'Calibration charge': {
+        "de": 'Kalibrierungsladung',
+        "nl": 'Kalibratielading',
+        "uk": 'Калібрувальний заряд',
     },
     'Grid Overfrequency': {
         "de": 'Netz-Überfrequenz',

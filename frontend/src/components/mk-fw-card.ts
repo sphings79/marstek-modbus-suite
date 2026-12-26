@@ -213,6 +213,9 @@ export class MkFwCard extends MkView {
     if (!r.entityId(key)) return nothing;
     const raw = r.str(key);
     if (raw === null) return nothing;
+    // A flag byte keeps its number as the state and names the set bits.
+    const flags = r.attr<string[] | null>(key, "active_faults", null);
+    if (flags) return this.row(r.label(key), flags.join(", ") || this.t("customfw.no_flags"));
     // A state name such as "target_soc" has a text of its own; numbers do not.
     if (Number.isNaN(Number(raw)) && this.option(raw) !== raw) {
       return this.row(r.label(key), this.option(raw));

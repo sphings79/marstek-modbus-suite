@@ -4296,7 +4296,8 @@ CUSTOM_FW_SENSOR_DEFINITIONS:
     icon: mdi:clock-outline
     enabled_by_default: true
     scan_interval: low
-  # Raw byte; bit 0 and bit 1 are independent flags of the BMS.
+  # Raw byte of the BMS, the flags are independent. Bit 2 is set by BMS 7004
+  # while a calibration charge runs.
   custom_fw_bms_force_charge:
     register: 48007
     data_type: uint16
@@ -4305,8 +4306,9 @@ CUSTOM_FW_SENSOR_DEFINITIONS:
     enabled_by_default: true
     scan_interval: high
     bit_descriptions:
-      0: "Forced charge bit 0"
-      1: "Forced charge bit 1"
+      0: "Forced charge requested"
+      1: "Pack data not ready yet"
+      2: "Calibration charge"
 
   # 20000-20009: read-only status, from firmware 9003. The bit meanings of the
   # two masks are not known, so they stay raw numbers.

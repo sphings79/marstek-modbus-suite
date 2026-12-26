@@ -1282,7 +1282,7 @@
         "name": "Device clock"
       },
       "custom_fw_bms_force_charge": {
-        "name": "BMS forced charge flags"
+        "name": "BMS charge flags"
       },
       "custom_fw_error_mask": {
         "name": "Error bit mask"

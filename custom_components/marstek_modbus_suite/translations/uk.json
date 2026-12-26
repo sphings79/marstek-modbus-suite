@@ -1282,7 +1282,7 @@
         "name": "Годинник пристрою"
       },
       "custom_fw_bms_force_charge": {
-        "name": "Прапорці примусового заряду BMS"
+        "name": "Прапорці заряду BMS"
       },
       "custom_fw_error_mask": {
         "name": "Бітова маска помилок"

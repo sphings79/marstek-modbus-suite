@@ -483,7 +483,7 @@ original registers are being read.
 
 | From build | Registers | Entities |
 |---|---|---|
-| 900 | 48000-48007 | device clock (with a button that sets it), depth of discharge (with a reset button), surplus feed-in, LED, Bluetooth advertising, device power class, BMS forced charge flags |
+| 900 | 48000-48007 | device clock (with a button that sets it), depth of discharge (with a reset button), surplus feed-in, LED, Bluetooth advertising, device power class, BMS charge flags |
 | 9002 | 48003 = 2 | surplus feed-in mode "house, battery, grid" |
 | 9003 | 20000-20009 | error and warning bit mask, meter data valid and fresh, meter source type, surplus feed-in active, PV inputs, MPPT operation mode |
 | 9004 | 48008 | PV power limit, 100-4000 W |

@@ -420,6 +420,7 @@ export const nl: Record<string, string> = {
   "customfw.codes": "Foutcodes",
   "customfw.yes": "Ja",
   "customfw.no": "Nee",
+  "customfw.no_flags": "Geen",
   "storage.eeprom": "Schrijven gaat naar de EEPROM, het permanente geheugen van het apparaat.",
   "storage.ram": "Schrijven blijft in het werkgeheugen, niets gaat naar de EEPROM.",
   "storage.legend": "EEPROM: schrijven belast het permanente geheugen, stel dit dus niet herhaaldelijk in via automatiseringen. RAM: alleen werkgeheugen. Zonder label: niet geverifieerd.",

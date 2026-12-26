@@ -1282,7 +1282,7 @@
         "name": "Apparaatklok"
       },
       "custom_fw_bms_force_charge": {
-        "name": "BMS-geforceerd-laden-vlaggen"
+        "name": "BMS-laadvlaggen"
       },
       "custom_fw_error_mask": {
         "name": "Foutbitmasker"

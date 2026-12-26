@@ -9,6 +9,9 @@ Entries before 3.0.0-beta.12 are in the
 
 ### New
 
+- Custom firmware: the BMS flags of register 48007 are named, in the panel and in the attribute
+  `active_faults`: forced charge requested, pack data not ready yet, calibration charge. The entity
+  is now called "BMS charge flags"; its state stays the number.
 - Panel (Venus D): controls carry an "EEPROM" or "RAM" badge that says where a write ends up, as far
   as the firmware analysis shows it. Without a badge it has not been verified. 42000 shows EEPROM on
   custom firmware 9010 or newer, the schedules from 9025. The entities expose the same as the attribute `write_storage`.

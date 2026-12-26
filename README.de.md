@@ -492,7 +492,7 @@ von `scripts/generate_mirror_map.py`. Nach einem Schreibvorgang, der die Leistun
 
 | Ab Version | Register | Entitäten |
 |---|---|---|
-| 900 | 48000-48007 | Geräteuhr (mit Taste zum Stellen), Entladetiefe (mit Reset-Taste), Überschusseinspeisung, LED, Bluetooth-Advertising, Geräteklasse, BMS-Zwangsladeflags |
+| 900 | 48000-48007 | Geräteuhr (mit Taste zum Stellen), Entladetiefe (mit Reset-Taste), Überschusseinspeisung, LED, Bluetooth-Advertising, Geräteklasse, BMS-Ladeflags |
 | 9002 | 48003 = 2 | Überschusseinspeisung "Haus → Akku → Netz" |
 | 9003 | 20000-20009 | Fehler- und Warnbitmaske, Zählerdaten gültig und aktuell, Zähler-Quelltyp, Überschusseinspeisung aktiv, PV-Eingänge, MPPT-Betriebsmodus |
 | 9004 | 48008 | PV-Leistungsgrenze, 100-4000 W |
