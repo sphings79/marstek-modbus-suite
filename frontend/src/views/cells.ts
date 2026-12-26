@@ -205,7 +205,7 @@ export class MkViewCells extends MkView {
           ${this.kv("bms_pack_count", 0)} ${this.kv("bms_online_mask", 0)}
           ${this.kv("bms_active_pack_index", 0)} ${this.kv("bms_battery_voltage", 2)}
           ${this.kv("bms_charge_voltage_limit", 2)}
-          ${this.kv("bms_charge_current_limit", 1)} ${this.kv("bms_discharge_current_limit", 1)}
+          ${this.currentLimit("bms_charge_current_limit")} ${this.currentLimit("bms_discharge_current_limit")}
           ${this.kv("battery_1_profile", 0, { raw: true })}
         </div>
       </div>
@@ -268,6 +268,27 @@ export class MkViewCells extends MkView {
    * user has enabled them. A stack of seven packs would make this a wall of
    * 112 numbers, and the range bars above already say what matters there.
    */
+  /** A current limit of the BMS, with what it is in watts at the voltage now. */
+  private currentLimit(key: string) {
+    const r = this.reader;
+    const amps = r.num(key);
+    const volts = r.num("bms_battery_voltage");
+    if (amps === null || volts === null) return this.kv(key, 1);
+    return this.row(
+      r.label(key),
+      `${this.fmt.num(amps, 1)} A · ≈ ${this.fmt.num(amps * volts, 0)} W`,
+    );
+  }
+
+  /** The fault word; zero reads "None", as on the system tab. */
+  private faultStatus() {
+    const r = this.reader;
+    if (r.entityId("fault_status") && r.codeText("fault_status") === null && r.code("fault_status") === 0) {
+      return this.row(r.label("fault_status"), this.t("customfw.no_flags"), "ok");
+    }
+    return this.kv("fault_status", 0, { raw: true });
+  }
+
   private cellVoltages() {
     const r = this.reader;
     if (this.packs.length !== 1) return nothing;
@@ -369,7 +390,7 @@ export class MkViewCells extends MkView {
           )
         : nothing}
       ${odd.map((line) => this.row(line, t("cells.mos_unexpected"), "warn"))}
-      ${this.kv("fault_status", 0, { raw: true })}
+      ${this.faultStatus()}
       ${this.bmsVersions()}
       ${mosKnown ? html`<div class="note">${t("cells.conducting_hint")}</div>` : nothing}
     `;

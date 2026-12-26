@@ -18,6 +18,7 @@ Entries before 3.0.0-beta.12 are in the
   words of pack 1 (20041, 20042) are named as well.
 - Venus D: the set bits of "Protection 2" of every pack are named.
 - Panel: fault and error fields that are zero read "None".
+- Panel, Cells: the current limits of the BMS also in watts, at the present battery voltage.
 - Custom firmware: the BMS flags of register 48007 are named, in the panel and in the attribute
   `active_faults`: forced charge requested, pack data not ready yet, calibration charge. The entity
   is now called "BMS charge flags"; its state stays the number.

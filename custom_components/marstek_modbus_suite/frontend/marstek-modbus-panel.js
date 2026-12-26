@@ -883,7 +883,7 @@
           ${this.kv("bms_pack_count",0)} ${this.kv("bms_online_mask",0)}
           ${this.kv("bms_active_pack_index",0)} ${this.kv("bms_battery_voltage",2)}
           ${this.kv("bms_charge_voltage_limit",2)}
-          ${this.kv("bms_charge_current_limit",1)} ${this.kv("bms_discharge_current_limit",1)}
+          ${this.currentLimit("bms_charge_current_limit")} ${this.currentLimit("bms_discharge_current_limit")}
           ${this.kv("battery_1_profile",0,{raw:!0})}
         </div>
       </div>
@@ -898,7 +898,7 @@
       value=${s.num(n===null||c===null?null:n-c,1)}
       unit=${e}
       foot=${n===null||c===null?"":`${s.num(c,1)} – ${s.num(n,1)}${r}`}
-    ></mk-stat>`}cellVoltages(){const e=this.reader;if(this.packs.length!==1)return l;const t=e.cellsPerPack();if(!t)return l;const s=Array.from({length:t},(n,c)=>c+1).filter(n=>e.entityId(`battery_1_cell_${n}_voltage`)),a=s.map(n=>e.num(`battery_1_cell_${n}_voltage`)).filter(n=>n!==null),r=a.length?Math.max(...a):null,i=a.length?Math.min(...a):null;return o`
+    ></mk-stat>`}currentLimit(e){const t=this.reader,s=t.num(e),a=t.num("bms_battery_voltage");return s===null||a===null?this.kv(e,1):this.row(t.label(e),`${this.fmt.num(s,1)} A · ≈ ${this.fmt.num(s*a,0)} W`)}faultStatus(){const e=this.reader;return e.entityId("fault_status")&&e.codeText("fault_status")===null&&e.code("fault_status")===0?this.row(e.label("fault_status"),this.t("customfw.no_flags"),"ok"):this.kv("fault_status",0,{raw:!0})}cellVoltages(){const e=this.reader;if(this.packs.length!==1)return l;const t=e.cellsPerPack();if(!t)return l;const s=Array.from({length:t},(n,c)=>c+1).filter(n=>e.entityId(`battery_1_cell_${n}_voltage`)),a=s.map(n=>e.num(`battery_1_cell_${n}_voltage`)).filter(n=>n!==null),r=a.length?Math.max(...a):null,i=a.length?Math.min(...a):null;return o`
       <div class="panel" style="margin-top:var(--mk-gap)">
         <div class="head">
           <div class="label">${this.t("cells.cell_voltages")}</div>
@@ -916,7 +916,7 @@
       ${a}
       ${p?this.row(t("cells.conducting"),r.length?r.join(", "):t("cells.conducting_none"),r.length?"ok":""):l}
       ${i.map(d=>this.row(d,t("cells.mos_unexpected"),"warn"))}
-      ${this.kv("fault_status",0,{raw:!0})}
+      ${this.faultStatus()}
       ${this.bmsVersions()}
       ${p?o`<div class="note">${t("cells.conducting_hint")}</div>`:l}
     `}bitRow(e,t,s){const a=this.reader.activeFaults(e);return this.row(this.reader.label(e),a&&a.length?a.join(", "):String(t),s,{title:String(t),wrap:!0})}lockRows(){const e=this.reader,t=this.t;return["bms_lock_active","bms_factory_mode"].map(s=>e.has(s)?this.row(e.label(s),e.isOn(s)?t("cells.lock_on"):t("cells.lock_off"),e.isOn(s)?"warn":"ok"):l)}bmsVersions(){const e=this.reader,t=new Map;for(const s of this.packs){const a=e.str(e.packKey(s,"bms_version"));a!==null&&t.set(a,[...t.get(a)??[],s])}if(!t.size)return l;if(t.size===1){const[s]=[...t.keys()];return this.row(this.t("cells.bms_version"),`${this.fmt.version(s)} · ${this.t("cells.uniform")}`)}return[...t.entries()].map(([s,a])=>this.row(`${this.t("cells.bms_version")} ${this.fmt.version(s)}`,a.map(r=>`#${r}`).join(" "),"warn"))}};ee.styles=[b,_`
