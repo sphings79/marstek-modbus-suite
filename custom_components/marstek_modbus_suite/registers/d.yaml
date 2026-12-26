@@ -3126,6 +3126,8 @@ SELECT_DEFINITIONS:
     schedule_1_days:
         register: 43100
         storage: ram
+        eeprom_from_firmware: 9025
+        eeprom_from_release: 903
         bitmask: true
         enabled_by_default: true
         scan_interval: ultra
@@ -3141,6 +3143,8 @@ SELECT_DEFINITIONS:
     schedule_2_days:
         register: 43105
         storage: ram
+        eeprom_from_firmware: 9025
+        eeprom_from_release: 903
         bitmask: true
         enabled_by_default: true
         scan_interval: ultra
@@ -3156,6 +3160,8 @@ SELECT_DEFINITIONS:
     schedule_3_days:
         register: 43110
         storage: ram
+        eeprom_from_firmware: 9025
+        eeprom_from_release: 903
         bitmask: true
         enabled_by_default: true
         scan_interval: ultra
@@ -3171,6 +3177,8 @@ SELECT_DEFINITIONS:
     schedule_4_days:
         register: 43115
         storage: ram
+        eeprom_from_firmware: 9025
+        eeprom_from_release: 903
         bitmask: true
         enabled_by_default: true
         scan_interval: ultra
@@ -3186,6 +3194,8 @@ SELECT_DEFINITIONS:
     schedule_5_days:
         register: 43120
         storage: ram
+        eeprom_from_firmware: 9025
+        eeprom_from_release: 903
         bitmask: true
         enabled_by_default: true
         scan_interval: ultra
@@ -3201,6 +3211,8 @@ SELECT_DEFINITIONS:
     schedule_6_days:
         register: 43125
         storage: ram
+        eeprom_from_firmware: 9025
+        eeprom_from_release: 903
         bitmask: true
         enabled_by_default: true
         scan_interval: ultra
@@ -3251,6 +3263,8 @@ SWITCH_DEFINITIONS:
     schedule_1_enabled:
         register: 43104
         storage: ram
+        eeprom_from_firmware: 9025
+        eeprom_from_release: 903
         command_on: 1
         command_off: 0
         icon: "mdi:power"
@@ -3261,6 +3275,8 @@ SWITCH_DEFINITIONS:
     schedule_2_enabled:
         register: 43109
         storage: ram
+        eeprom_from_firmware: 9025
+        eeprom_from_release: 903
         command_on: 1
         command_off: 0
         icon: "mdi:power"
@@ -3271,6 +3287,8 @@ SWITCH_DEFINITIONS:
     schedule_3_enabled:
         register: 43114
         storage: ram
+        eeprom_from_firmware: 9025
+        eeprom_from_release: 903
         command_on: 1
         command_off: 0
         icon: "mdi:power"
@@ -3281,6 +3299,8 @@ SWITCH_DEFINITIONS:
     schedule_4_enabled:
         register: 43119
         storage: ram
+        eeprom_from_firmware: 9025
+        eeprom_from_release: 903
         command_on: 1
         command_off: 0
         icon: "mdi:power"
@@ -3291,6 +3311,8 @@ SWITCH_DEFINITIONS:
     schedule_5_enabled:
         register: 43124
         storage: ram
+        eeprom_from_firmware: 9025
+        eeprom_from_release: 903
         command_on: 1
         command_off: 0
         icon: "mdi:power"
@@ -3301,6 +3323,8 @@ SWITCH_DEFINITIONS:
     schedule_6_enabled:
         register: 43129
         storage: ram
+        eeprom_from_firmware: 9025
+        eeprom_from_release: 903
         command_on: 1
         command_off: 0
         icon: "mdi:power"
@@ -3392,6 +3416,8 @@ NUMBER_DEFINITIONS:
     schedule_1_start:
         register: 43101
         storage: ram
+        eeprom_from_firmware: 9025
+        eeprom_from_release: 903
         enabled_by_default: true
         icon: "mdi:clock-start"
         min: 0
@@ -3403,6 +3429,8 @@ NUMBER_DEFINITIONS:
     schedule_2_start:
         register: 43106
         storage: ram
+        eeprom_from_firmware: 9025
+        eeprom_from_release: 903
         enabled_by_default: true
         icon: "mdi:clock-start"
         min: 0
@@ -3414,6 +3442,8 @@ NUMBER_DEFINITIONS:
     schedule_3_start:
         register: 43111
         storage: ram
+        eeprom_from_firmware: 9025
+        eeprom_from_release: 903
         enabled_by_default: true
         icon: "mdi:clock-start"
         min: 0
@@ -3425,6 +3455,8 @@ NUMBER_DEFINITIONS:
     schedule_4_start:
         register: 43116
         storage: ram
+        eeprom_from_firmware: 9025
+        eeprom_from_release: 903
         enabled_by_default: true
         icon: "mdi:clock-start"
         min: 0
@@ -3436,6 +3468,8 @@ NUMBER_DEFINITIONS:
     schedule_5_start:
         register: 43121
         storage: ram
+        eeprom_from_firmware: 9025
+        eeprom_from_release: 903
         enabled_by_default: true
         icon: "mdi:clock-start"
         min: 0
@@ -3447,6 +3481,8 @@ NUMBER_DEFINITIONS:
     schedule_6_start:
         register: 43126
         storage: ram
+        eeprom_from_firmware: 9025
+        eeprom_from_release: 903
         enabled_by_default: true
         icon: "mdi:clock-start"
         min: 0
@@ -3458,6 +3494,8 @@ NUMBER_DEFINITIONS:
     schedule_1_end:
         register: 43102
         storage: ram
+        eeprom_from_firmware: 9025
+        eeprom_from_release: 903
         enabled_by_default: true
         icon: "mdi:clock-end"
         min: 1
@@ -3469,6 +3507,8 @@ NUMBER_DEFINITIONS:
     schedule_2_end:
         register: 43107
         storage: ram
+        eeprom_from_firmware: 9025
+        eeprom_from_release: 903
         enabled_by_default: true
         icon: "mdi:clock-end"
         min: 1
@@ -3480,6 +3520,8 @@ NUMBER_DEFINITIONS:
     schedule_3_end:
         register: 43112
         storage: ram
+        eeprom_from_firmware: 9025
+        eeprom_from_release: 903
         enabled_by_default: true
         icon: "mdi:clock-end"
         min: 1
@@ -3491,6 +3533,8 @@ NUMBER_DEFINITIONS:
     schedule_4_end:
         register: 43117
         storage: ram
+        eeprom_from_firmware: 9025
+        eeprom_from_release: 903
         enabled_by_default: true
         icon: "mdi:clock-end"
         min: 1
@@ -3502,6 +3546,8 @@ NUMBER_DEFINITIONS:
     schedule_5_end:
         register: 43122
         storage: ram
+        eeprom_from_firmware: 9025
+        eeprom_from_release: 903
         enabled_by_default: true
         icon: "mdi:clock-end"
         min: 1
@@ -3513,6 +3559,8 @@ NUMBER_DEFINITIONS:
     schedule_6_end:
         register: 43127
         storage: ram
+        eeprom_from_firmware: 9025
+        eeprom_from_release: 903
         enabled_by_default: true
         icon: "mdi:clock-end"
         min: 1
@@ -3526,6 +3574,8 @@ NUMBER_DEFINITIONS:
     schedule_1_power:
         register: 43103
         storage: ram
+        eeprom_from_firmware: 9025
+        eeprom_from_release: 903
         enabled_by_default: true
         icon: "mdi:cog"
         min: -2500
@@ -3538,6 +3588,8 @@ NUMBER_DEFINITIONS:
     schedule_2_power:
         register: 43108
         storage: ram
+        eeprom_from_firmware: 9025
+        eeprom_from_release: 903
         enabled_by_default: true
         icon: "mdi:cog"
         min: -2500
@@ -3550,6 +3602,8 @@ NUMBER_DEFINITIONS:
     schedule_3_power:
         register: 43113
         storage: ram
+        eeprom_from_firmware: 9025
+        eeprom_from_release: 903
         enabled_by_default: true
         icon: "mdi:cog"
         min: -2500
@@ -3562,6 +3616,8 @@ NUMBER_DEFINITIONS:
     schedule_4_power:
         register: 43118
         storage: ram
+        eeprom_from_firmware: 9025
+        eeprom_from_release: 903
         enabled_by_default: true
         icon: "mdi:cog"
         min: -2500
@@ -3574,6 +3630,8 @@ NUMBER_DEFINITIONS:
     schedule_5_power:
         register: 43123
         storage: ram
+        eeprom_from_firmware: 9025
+        eeprom_from_release: 903
         enabled_by_default: true
         icon: "mdi:cog"
         min: -2500
@@ -3586,6 +3644,8 @@ NUMBER_DEFINITIONS:
     schedule_6_power:
         register: 43128
         storage: ram
+        eeprom_from_firmware: 9025
+        eeprom_from_release: 903
         enabled_by_default: true
         icon: "mdi:cog"
         min: -2500

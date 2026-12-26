@@ -33,3 +33,14 @@ def test_rs485_mode_is_stored_from_control_9010():
     assert write_storage(mode, 9010) == "eeprom"
     assert write_storage(mode, 902) == "eeprom"
     assert write_storage(mode, None) is None
+
+
+def test_schedules_are_stored_from_control_9025():
+    slots = {k: d for k, d in _writable() if k.startswith("schedule_")}
+    assert len(slots) == 30
+    for definition in slots.values():
+        assert write_storage(definition, 149) == "ram"
+        assert write_storage(definition, 9024) == "ram"
+        assert write_storage(definition, 902) == "ram"
+        assert write_storage(definition, 9025) == "eeprom"
+        assert write_storage(definition, 903) == "eeprom"

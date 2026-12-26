@@ -11,7 +11,7 @@ Entries before 3.0.0-beta.12 are in the
 
 - Panel (Venus D): controls carry an "EEPROM" or "RAM" badge that says where a write ends up, as far
   as the firmware analysis shows it. Without a badge it has not been verified. 42000 shows EEPROM on
-  custom firmware 9010 or newer. The entities expose the same as the attribute `write_storage`.
+  custom firmware 9010 or newer, the schedules from 9025. The entities expose the same as the attribute `write_storage`.
 
 ### Changed
 
