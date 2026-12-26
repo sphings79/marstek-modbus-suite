@@ -36,3 +36,10 @@ def test_error_mask_and_restart_cause_are_named():
         assert sorted(texts) == bits
         for text in texts.values():
             assert localize(text, "de") != text or text in ("Reset pin", "Pack offline")
+
+
+def test_protection_2_of_every_pack_is_named():
+    data = yaml.safe_load(D.read_text(encoding="utf-8"))
+    for pack in range(1, 8):
+        texts = _find(data, f"battery_{pack}_protection_2")["bit_descriptions"]
+        assert sorted(texts) == [9, 11, 12, 14, 15]

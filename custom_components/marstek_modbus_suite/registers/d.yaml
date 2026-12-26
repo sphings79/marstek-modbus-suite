@@ -1699,6 +1699,12 @@ SENSOR_DEFINITIONS:
         category: diagnostic
         enabled_by_default: true
         scan_interval: high
+        bit_descriptions:
+            9: "Temperature sensor defective"
+            11: "Cell voltage measurement implausible"
+            12: "MOSFET over-temperature"
+            14: "Pack BMS versions differ"
+            15: "Pack offline"
     battery_2_env_temperature:
         register: 34111
         scale: 0.1
@@ -1746,6 +1752,12 @@ SENSOR_DEFINITIONS:
         category: diagnostic
         enabled_by_default: true
         scan_interval: high
+        bit_descriptions:
+            9: "Temperature sensor defective"
+            11: "Cell voltage measurement implausible"
+            12: "MOSFET over-temperature"
+            14: "Pack BMS versions differ"
+            15: "Pack offline"
     battery_3_env_temperature:
         register: 34211
         scale: 0.1
@@ -1793,6 +1805,12 @@ SENSOR_DEFINITIONS:
         category: diagnostic
         enabled_by_default: true
         scan_interval: high
+        bit_descriptions:
+            9: "Temperature sensor defective"
+            11: "Cell voltage measurement implausible"
+            12: "MOSFET over-temperature"
+            14: "Pack BMS versions differ"
+            15: "Pack offline"
     battery_4_env_temperature:
         register: 34311
         scale: 0.1
@@ -1840,6 +1858,12 @@ SENSOR_DEFINITIONS:
         category: diagnostic
         enabled_by_default: true
         scan_interval: high
+        bit_descriptions:
+            9: "Temperature sensor defective"
+            11: "Cell voltage measurement implausible"
+            12: "MOSFET over-temperature"
+            14: "Pack BMS versions differ"
+            15: "Pack offline"
     battery_5_env_temperature:
         register: 34411
         scale: 0.1
@@ -1887,6 +1911,12 @@ SENSOR_DEFINITIONS:
         category: diagnostic
         enabled_by_default: true
         scan_interval: high
+        bit_descriptions:
+            9: "Temperature sensor defective"
+            11: "Cell voltage measurement implausible"
+            12: "MOSFET over-temperature"
+            14: "Pack BMS versions differ"
+            15: "Pack offline"
     battery_6_env_temperature:
         register: 34511
         scale: 0.1
@@ -1934,6 +1964,12 @@ SENSOR_DEFINITIONS:
         category: diagnostic
         enabled_by_default: true
         scan_interval: high
+        bit_descriptions:
+            9: "Temperature sensor defective"
+            11: "Cell voltage measurement implausible"
+            12: "MOSFET over-temperature"
+            14: "Pack BMS versions differ"
+            15: "Pack offline"
     battery_7_env_temperature:
         register: 34611
         scale: 0.1
@@ -1981,6 +2017,12 @@ SENSOR_DEFINITIONS:
         category: diagnostic
         enabled_by_default: true
         scan_interval: high
+        bit_descriptions:
+            9: "Temperature sensor defective"
+            11: "Cell voltage measurement implausible"
+            12: "MOSFET over-temperature"
+            14: "Pack BMS versions differ"
+            15: "Pack offline"
     # --- Per-pack cell voltage extremes and cell NTC block (firmware-confirmed) ---
     battery_1_max_cell_voltage:
         register: 34005

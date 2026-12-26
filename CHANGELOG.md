@@ -12,6 +12,7 @@ Entries before 3.0.0-beta.12 are in the
 - Custom firmware: the bits of the error mask (20000) are named, and 20002, so far shown as
   "Warning bit mask", is named for what it holds: the cause of the last restart. The two fault
   words of pack 1 (20041, 20042) are named as well.
+- Venus D: the set bits of "Protection 2" of every pack are named.
 - Panel: fault and error fields that are zero read "None".
 - Custom firmware: the BMS flags of register 48007 are named, in the panel and in the attribute
   `active_faults`: forced charge requested, pack data not ready yet, calibration charge. The entity
