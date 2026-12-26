@@ -506,6 +506,7 @@ von `scripts/generate_mirror_map.py`. Nach einem Schreibvorgang, der die Leistun
 | 9023 (Releases ab 903) | 48019 | Haltephase der Kalibrierungsladung zum Balancieren: Leistung am Akku, 0 (aus) oder 50-200 W, dazu zwei weitere Kalibrierungszustände; braucht BMS 7021 auf allen Packs |
 | 9024 (Releases ab 903) | 48020, 48021 | Ladegrenze je Pack, 50-100 % (100 = aus), und wie weit darunter ein Pack wieder lädt, 2-20 Punkte; braucht BMS 7024 (Release 703) auf allen Packs |
 | 9024 (Releases ab 903) | 20046-20059 | Tage und Ladezyklen seit der letzten Vollladung je Pack; nur für vorhandene Packs |
+| 9025 (Releases ab 903) | 48022 | netzunabhängige Ladequelle: eingeschaltet wird nichts über den Netzstecker eingespeist; ausschalten geht nur, wenn kein Netz vorhanden ist |
 
 Die Kalibrierungsladung lädt jedes Pack nacheinander auf 100 %. Max-SoC muss auf 100 % stehen.
 Andere Werte auf 42000, 42010 oder 42020 während des Laufs brechen sie ab, ein Neustart beendet sie.

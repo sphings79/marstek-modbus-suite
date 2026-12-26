@@ -1697,6 +1697,9 @@
       },
       "custom_fw_calibration": {
         "name": "Kalibrierungsladung"
+      },
+      "custom_fw_external_charge": {
+        "name": "Netzunabhängige Ladequelle"
       }
     },
     "number": {
@@ -1901,6 +1904,9 @@
     },
     "zero_or_minimum": {
       "message": "{value} W sind nicht möglich: 0 (aus) oder mindestens {minimum} W."
+    },
+    "grid_present": {
+      "message": "Ausschalten geht nur, wenn kein Netz vorhanden ist. Zieh den Netzstecker und versuche es erneut."
     },
     "calibration_locked": {
       "message": "Kalibrierungsladung läuft, das Gerät nimmt gerade keine Änderungen an."

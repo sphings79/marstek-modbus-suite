@@ -341,6 +341,11 @@ export class DeviceReader {
     return !((build >= 903 && build <= 999) || (build >= 9024 && build <= 9998));
   }
 
+  /** True while the firmware reports cell balancing running on this pack. */
+  balancing(pack: number): boolean {
+    return this.rawState(`custom_fw_balancing_pack_${pack}`)?.state === "on";
+  }
+
   /** True when the entity exists, is not unavailable and the device takes writes. */
   writable(key: string): boolean {
     const entity = this.rawState(key);

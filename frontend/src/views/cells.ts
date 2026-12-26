@@ -95,7 +95,9 @@ export class MkViewCells extends MkView {
     const r = this.reader;
     const f = this.fmt;
     const t = this.t;
-    const ranges = this.ranges;
+    const ranges = this.ranges.map((x) =>
+      r.balancing(x.index) ? { ...x, balancing: t("common.balancing") } : x,
+    );
 
     const highs = ranges.map((x) => x.max);
     const lows = ranges.map((x) => x.min);
@@ -285,7 +287,9 @@ export class MkViewCells extends MkView {
       <div class="panel" style="margin-top:var(--mk-gap)">
         <div class="head">
           <div class="label">${this.t("cells.cell_voltages")}</div>
-          <div class="label">${this.t("cells.cells_total", { count: cells.length })}</div>
+          <div class="label">
+            ${r.balancing(1) ? `${this.t("common.balancing")} · ` : ""}${this.t("cells.cells_total", { count: cells.length })}
+          </div>
         </div>
         <div class="cellgrid">
           ${cells.map((cell) => {

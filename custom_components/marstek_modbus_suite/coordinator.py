@@ -2310,6 +2310,10 @@ class MarstekCoordinator(DataUpdateCoordinator):
                 )
             except DeviceBusyError:
                 await self._async_refuse_if_calibrating()
+                if key == "custom_fw_external_charge" and not value_to_send:
+                    raise ServiceValidationError(
+                        translation_domain=DOMAIN, translation_key="grid_present"
+                    )
                 _LOGGER.warning(
                     "Device busy, %s '%s' was not written", entity_type, key
                 )

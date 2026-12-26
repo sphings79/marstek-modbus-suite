@@ -11,6 +11,8 @@ export interface PackRange {
   max: number;
   /** Free text shown on the right, e.g. cycles and MOSFET temperature. */
   note?: string;
+  /** Set while cell balancing runs on this pack; the text to show. */
+  balancing?: string;
 }
 
 /**
@@ -129,6 +131,11 @@ export class MkPackMatrix extends LitElement {
       .right {
         text-align: right;
       }
+      .balancing {
+        font-family: var(--mk-mono);
+        font-size: 10px;
+        color: var(--mk-accent);
+      }
       .delta {
         font-family: var(--mk-mono);
         font-size: 12.5px;
@@ -240,7 +247,12 @@ export class MkPackMatrix extends LitElement {
 
         return html`
           <div class="row">
-            <div><span class="name ${tone}">${this.packLabel} ${range.index}</span></div>
+            <div>
+              <span class="name ${tone}">${this.packLabel} ${range.index}</span>
+              ${range.balancing
+                ? html`<div class="balancing">${range.balancing}</div>`
+                : nothing}
+            </div>
             <div class="rail">
               ${ticks.map((t) => html`<i class="gl" style="left:${t.at}%"></i>`)}
               <i class="bar ${tone}" style="left:${left}%;width:${width}%"></i>

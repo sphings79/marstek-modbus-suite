@@ -91,6 +91,11 @@ export class MkViewPacks extends MkView {
       tr.conducting > td:first-child {
         box-shadow: inset 2px 0 0 var(--mk-accent);
       }
+      .balancing {
+        font-size: 10px;
+        color: var(--mk-accent);
+        white-space: nowrap;
+      }
       .live {
         display: inline-block;
         width: 6px;
@@ -330,6 +335,9 @@ export class MkViewPacks extends MkView {
                       ${t("common.pack")} ${i}
                       ${conducting
                         ? html`<span class="live" title=${t("packs.conducting")}></span>`
+                        : nothing}
+                      ${r.balancing(i)
+                        ? html`<div class="balancing">${t("common.balancing")}</div>`
                         : nothing}
                     </td>
                     <td class="n ${odd ? "warn" : ""}">${f.num(soc, 1)} %</td>

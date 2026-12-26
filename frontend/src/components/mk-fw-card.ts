@@ -37,6 +37,7 @@ const BUILD_GATED = [
   "custom_fw_calibration_hold_power",
   "custom_fw_charge_limit",
   "custom_fw_charge_limit_offset",
+  "custom_fw_external_charge",
 ];
 /** 0 is off, anything else starts here. */
 const ZERO_OR_MIN: Record<string, number> = { custom_fw_calibration_hold_power: 50 };
@@ -58,6 +59,7 @@ const SELECTS = [
 ];
 const SWITCHES = ["custom_fw_led", "custom_fw_ble_advertising"];
 /** A switch entity, but a run one starts: a button says that better. */
+const EXTERNAL = "custom_fw_external_charge";
 const CALIBRATION = "custom_fw_calibration";
 const CODES = [
   "custom_fw_error_mask",
@@ -318,6 +320,29 @@ export class MkFwCard extends MkView {
     `;
   }
 
+  /** The state, a button that changes it, and what has to be known before. */
+  private externalCharge(key: string) {
+    const state = this.reader.rawState(key)?.state;
+    if (state === undefined) return nothing;
+    const on = state === "on";
+    const known = on || state === "off";
+    return html`
+      ${known
+        ? this.row(this.t("customfw.external_state"), this.t(on ? "customfw.state_on" : "customfw.state_off"))
+        : nothing}
+      <button
+        class="action"
+        ?disabled=${!known || !this.reader.writable(key)}
+        @click=${() => {
+          this.write(this.controls.setSwitch(key, !on)).catch(() => undefined);
+        }}
+      >
+        ${this.t(on ? "customfw.external_off" : "customfw.external_on")}
+      </button>
+      <div class="note">${this.t("customfw.external_hint")}</div>
+    `;
+  }
+
   private clock(key: string) {
     const r = this.reader;
     const raw = r.entityId(key) ? r.str(key) : null;
@@ -384,6 +409,7 @@ export class MkFwCard extends MkView {
     if (key === "custom_fw_device_clock") return this.clock(key);
     if (SELECTS.includes(key)) return this.segment(key);
     if (key === CALIBRATION) return this.calibrationButton(key);
+    if (key === EXTERNAL) return this.externalCharge(key);
     if (SWITCHES.includes(key)) return this.toggle(key);
     if (NUMBERS.includes(key)) return this.slider(key);
     if (FLAGS.includes(key)) return this.flag(key);

@@ -18,6 +18,7 @@ const LIMIT_KEYS = ["max_charge_power", "max_discharge_power"];
 const SCHEDULES = [1, 2, 3, 4, 5, 6];
 
 const FW_CARDS: FwCard[] = [
+  { title: "customfw.external", keys: ["custom_fw_external_charge"] },
   {
     title: "customfw.calibration",
     keys: [
