@@ -199,12 +199,10 @@ class MarstekSelect(CoordinatorEntity, SelectEntity):
     @property
     def extra_state_attributes(self) -> dict[str, Any] | None:
         """Expose the full set of days, which the state alone cannot show."""
-        if not self._bitmask:
-            return None
-        mask = self._mask()
-        if mask is None:
-            return None
-        return {"days_mask": mask, "days": days_from_mask(mask)}
+        attributes = self.coordinator.storage_attributes(self.definition)
+        if self._bitmask and (mask := self._mask()) is not None:
+            attributes |= {"days_mask": mask, "days": days_from_mask(mask)}
+        return attributes or None
 
     @property
     def current_option(self) -> str | None:

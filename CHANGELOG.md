@@ -7,6 +7,12 @@ Entries before 3.0.0-beta.12 are in the
 
 ## 4.3.0-beta.6
 
+### New
+
+- Panel (Venus D): controls carry an "EEPROM" or "RAM" badge that says where a write ends up, as far
+  as the firmware analysis shows it. Without a badge it has not been verified. 42000 shows EEPROM on
+  custom firmware 9010 or newer. The entities expose the same as the attribute `write_storage`.
+
 ### Changed
 
 - Panel: the calibration charge card moved from Cells to Control, first of the firmware cards.

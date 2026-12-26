@@ -23,6 +23,15 @@ export abstract class MkView extends LitElement {
 
   static styles = [baseStyles];
 
+  /** The "EEPROM" or "RAM" badge of a control, as far as the firmware is known. */
+  protected storageTag(key: string): TemplateResult | typeof nothing {
+    const storage = this.reader.attr<string>(key, "write_storage", "");
+    if (storage !== "eeprom" && storage !== "ram") return nothing;
+    return html`<span class="storage ${storage}" title=${this.t(`storage.${storage}`)}
+      >${storage.toUpperCase()}</span
+    >`;
+  }
+
   /**
    * One row, named and scaled by the entity itself. Rows whose entity is
    * missing or disabled are skipped rather than shown empty: a battery that

@@ -3104,6 +3104,7 @@ SELECT_DEFINITIONS:
             - ac_power
             - battery_power
         register: 43000
+        storage: eeprom
         enabled_by_default: true
         scan_interval: high
         options:
@@ -3115,6 +3116,7 @@ SELECT_DEFINITIONS:
             - ac_power
             - battery_power
         register: 42010
+        storage: ram
         enabled_by_default: true
         scan_interval: high
         options:
@@ -3123,6 +3125,7 @@ SELECT_DEFINITIONS:
             discharge: 2
     schedule_1_days:
         register: 43100
+        storage: ram
         bitmask: true
         enabled_by_default: true
         scan_interval: ultra
@@ -3137,6 +3140,7 @@ SELECT_DEFINITIONS:
             saturday: 32
     schedule_2_days:
         register: 43105
+        storage: ram
         bitmask: true
         enabled_by_default: true
         scan_interval: ultra
@@ -3151,6 +3155,7 @@ SELECT_DEFINITIONS:
             saturday: 32
     schedule_3_days:
         register: 43110
+        storage: ram
         bitmask: true
         enabled_by_default: true
         scan_interval: ultra
@@ -3165,6 +3170,7 @@ SELECT_DEFINITIONS:
             saturday: 32
     schedule_4_days:
         register: 43115
+        storage: ram
         bitmask: true
         enabled_by_default: true
         scan_interval: ultra
@@ -3179,6 +3185,7 @@ SELECT_DEFINITIONS:
             saturday: 32
     schedule_5_days:
         register: 43120
+        storage: ram
         bitmask: true
         enabled_by_default: true
         scan_interval: ultra
@@ -3193,6 +3200,7 @@ SELECT_DEFINITIONS:
             saturday: 32
     schedule_6_days:
         register: 43125
+        storage: ram
         bitmask: true
         enabled_by_default: true
         scan_interval: ultra
@@ -3209,6 +3217,7 @@ SELECT_DEFINITIONS:
 SWITCH_DEFINITIONS:
     backup_function:
         register: 41200
+        storage: eeprom
         command_on: 0
         command_off: 1
         enabled_by_default: true
@@ -3231,6 +3240,9 @@ SWITCH_DEFINITIONS:
             - ac_power
             - battery_power
         register: 42000
+        storage: ram
+        eeprom_from_firmware: 9010
+        eeprom_from_release: 902
         command_on: 21930
         command_off: 21947
         enabled_by_default: true
@@ -3238,6 +3250,7 @@ SWITCH_DEFINITIONS:
         scan_interval: low
     schedule_1_enabled:
         register: 43104
+        storage: ram
         command_on: 1
         command_off: 0
         icon: "mdi:power"
@@ -3247,6 +3260,7 @@ SWITCH_DEFINITIONS:
         scan_interval: ultra
     schedule_2_enabled:
         register: 43109
+        storage: ram
         command_on: 1
         command_off: 0
         icon: "mdi:power"
@@ -3256,6 +3270,7 @@ SWITCH_DEFINITIONS:
         scan_interval: ultra
     schedule_3_enabled:
         register: 43114
+        storage: ram
         command_on: 1
         command_off: 0
         icon: "mdi:power"
@@ -3265,6 +3280,7 @@ SWITCH_DEFINITIONS:
         scan_interval: ultra
     schedule_4_enabled:
         register: 43119
+        storage: ram
         command_on: 1
         command_off: 0
         icon: "mdi:power"
@@ -3274,6 +3290,7 @@ SWITCH_DEFINITIONS:
         scan_interval: ultra
     schedule_5_enabled:
         register: 43124
+        storage: ram
         command_on: 1
         command_off: 0
         icon: "mdi:power"
@@ -3283,6 +3300,7 @@ SWITCH_DEFINITIONS:
         scan_interval: ultra
     schedule_6_enabled:
         register: 43129
+        storage: ram
         command_on: 1
         command_off: 0
         icon: "mdi:power"
@@ -3294,6 +3312,7 @@ SWITCH_DEFINITIONS:
 NUMBER_DEFINITIONS:
     set_charge_power:
         register: 42020
+        storage: ram
         enabled_by_default: true
         icon: "mdi:battery-arrow-up-outline"
         min: 0
@@ -3307,6 +3326,7 @@ NUMBER_DEFINITIONS:
             - battery_power
     set_discharge_power:
         register: 42021
+        storage: ram
         enabled_by_default: true
         icon: "mdi:battery-arrow-down-outline"
         min: 0
@@ -3324,6 +3344,7 @@ NUMBER_DEFINITIONS:
     # again: that means unknown.
     max_charge_power:
         register: 44002
+        storage: eeprom
         enabled_by_default: true
         icon: "mdi:battery-arrow-up-outline"
         min: 0
@@ -3337,6 +3358,7 @@ NUMBER_DEFINITIONS:
             - battery_power
     max_discharge_power:
         register: 44003
+        storage: eeprom
         enabled_by_default: true
         icon: "mdi:battery-arrow-down-outline"
         min: 0
@@ -3352,6 +3374,7 @@ NUMBER_DEFINITIONS:
     # mode a write starts charging or discharging towards this value at once.
     charge_to_soc:
         register: 42011
+        storage: ram
         enabled_by_default: true
         icon: "mdi:battery-sync-outline"
         min: 13
@@ -3368,6 +3391,7 @@ NUMBER_DEFINITIONS:
     # firmware would reject them and switch the slot off.
     schedule_1_start:
         register: 43101
+        storage: ram
         enabled_by_default: true
         icon: "mdi:clock-start"
         min: 0
@@ -3378,6 +3402,7 @@ NUMBER_DEFINITIONS:
         scan_interval: ultra
     schedule_2_start:
         register: 43106
+        storage: ram
         enabled_by_default: true
         icon: "mdi:clock-start"
         min: 0
@@ -3388,6 +3413,7 @@ NUMBER_DEFINITIONS:
         scan_interval: ultra
     schedule_3_start:
         register: 43111
+        storage: ram
         enabled_by_default: true
         icon: "mdi:clock-start"
         min: 0
@@ -3398,6 +3424,7 @@ NUMBER_DEFINITIONS:
         scan_interval: ultra
     schedule_4_start:
         register: 43116
+        storage: ram
         enabled_by_default: true
         icon: "mdi:clock-start"
         min: 0
@@ -3408,6 +3435,7 @@ NUMBER_DEFINITIONS:
         scan_interval: ultra
     schedule_5_start:
         register: 43121
+        storage: ram
         enabled_by_default: true
         icon: "mdi:clock-start"
         min: 0
@@ -3418,6 +3446,7 @@ NUMBER_DEFINITIONS:
         scan_interval: ultra
     schedule_6_start:
         register: 43126
+        storage: ram
         enabled_by_default: true
         icon: "mdi:clock-start"
         min: 0
@@ -3428,6 +3457,7 @@ NUMBER_DEFINITIONS:
         scan_interval: ultra
     schedule_1_end:
         register: 43102
+        storage: ram
         enabled_by_default: true
         icon: "mdi:clock-end"
         min: 1
@@ -3438,6 +3468,7 @@ NUMBER_DEFINITIONS:
         scan_interval: ultra
     schedule_2_end:
         register: 43107
+        storage: ram
         enabled_by_default: true
         icon: "mdi:clock-end"
         min: 1
@@ -3448,6 +3479,7 @@ NUMBER_DEFINITIONS:
         scan_interval: ultra
     schedule_3_end:
         register: 43112
+        storage: ram
         enabled_by_default: true
         icon: "mdi:clock-end"
         min: 1
@@ -3458,6 +3490,7 @@ NUMBER_DEFINITIONS:
         scan_interval: ultra
     schedule_4_end:
         register: 43117
+        storage: ram
         enabled_by_default: true
         icon: "mdi:clock-end"
         min: 1
@@ -3468,6 +3501,7 @@ NUMBER_DEFINITIONS:
         scan_interval: ultra
     schedule_5_end:
         register: 43122
+        storage: ram
         enabled_by_default: true
         icon: "mdi:clock-end"
         min: 1
@@ -3478,6 +3512,7 @@ NUMBER_DEFINITIONS:
         scan_interval: ultra
     schedule_6_end:
         register: 43127
+        storage: ram
         enabled_by_default: true
         icon: "mdi:clock-end"
         min: 1
@@ -3490,6 +3525,7 @@ NUMBER_DEFINITIONS:
     # CT meter (self-consumption). Called schedule_N_mode before 3.1.0-beta.3.
     schedule_1_power:
         register: 43103
+        storage: ram
         enabled_by_default: true
         icon: "mdi:cog"
         min: -2500
@@ -3501,6 +3537,7 @@ NUMBER_DEFINITIONS:
         scan_interval: ultra
     schedule_2_power:
         register: 43108
+        storage: ram
         enabled_by_default: true
         icon: "mdi:cog"
         min: -2500
@@ -3512,6 +3549,7 @@ NUMBER_DEFINITIONS:
         scan_interval: ultra
     schedule_3_power:
         register: 43113
+        storage: ram
         enabled_by_default: true
         icon: "mdi:cog"
         min: -2500
@@ -3523,6 +3561,7 @@ NUMBER_DEFINITIONS:
         scan_interval: ultra
     schedule_4_power:
         register: 43118
+        storage: ram
         enabled_by_default: true
         icon: "mdi:cog"
         min: -2500
@@ -3534,6 +3573,7 @@ NUMBER_DEFINITIONS:
         scan_interval: ultra
     schedule_5_power:
         register: 43123
+        storage: ram
         enabled_by_default: true
         icon: "mdi:cog"
         min: -2500
@@ -3545,6 +3585,7 @@ NUMBER_DEFINITIONS:
         scan_interval: ultra
     schedule_6_power:
         register: 43128
+        storage: ram
         enabled_by_default: true
         icon: "mdi:cog"
         min: -2500
@@ -3558,6 +3599,7 @@ NUMBER_DEFINITIONS:
 BUTTON_DEFINITIONS:
     reset_device:
         register: 41000
+        storage: eeprom
         command: 21930
         icon: "mdi:restart"
         category: diagnostic
@@ -3570,6 +3612,7 @@ BUTTON_DEFINITIONS:
     # only shows the warning, a second press within the window runs it.
     factory_reset:
         register: 41000
+        storage: eeprom
         command: 43537
         icon: "mdi:factory"
         category: config
@@ -3579,6 +3622,7 @@ BUTTON_DEFINITIONS:
     # Front panel LED lamp test; the value is the duration in ms (1-29999).
     led_test:
         register: 45012
+        storage: ram
         command: 3000
         icon: "mdi:led-on"
         category: config
@@ -3588,6 +3632,7 @@ BUTTON_DEFINITIONS:
     # answer lands in the DEV sensor 30211 (DEV registers).
     read_inverter_input_pb1:
         register: 45006
+        storage: ram
         command: 1
         icon: "mdi:chip"
         category: diagnostic
@@ -3598,6 +3643,7 @@ BUTTON_DEFINITIONS:
     # not mapped: this button gives no visible result.
     inverter_eeprom_test:
         register: 45001
+        storage: eeprom
         command: 1
         icon: "mdi:memory"
         category: diagnostic
@@ -4732,6 +4778,7 @@ CUSTOM_FW_NUMBER_DEFINITIONS:
   # Writing 0 resets to the firmware default, see the button below.
   custom_fw_depth_of_discharge:
     register: 48002
+    storage: eeprom
     data_type: uint16
     min: 30
     max: 95
@@ -4745,6 +4792,7 @@ CUSTOM_FW_NUMBER_DEFINITIONS:
   # Limit for all four PV inputs together, kept across restarts. 4000 = no limit.
   custom_fw_pv_power_limit:
     register: 48008
+    storage: eeprom
     data_type: uint16
     min: 100
     max: 4000
@@ -4758,6 +4806,7 @@ CUSTOM_FW_NUMBER_DEFINITIONS:
   # 0 is the brightest setting, 7 the dimmest.
   custom_fw_led_brightness:
     register: 48009
+    storage: eeprom
     data_type: uint16
     min: 0
     max: 7
@@ -4770,6 +4819,7 @@ CUSTOM_FW_NUMBER_DEFINITIONS:
   # configured charge and discharge power limits.
   custom_fw_power_offset:
     register: 48010
+    storage: eeprom
     data_type: int16
     min: -2500
     max: 2500
@@ -4783,6 +4833,7 @@ CUSTOM_FW_NUMBER_DEFINITIONS:
     scan_interval: low
   custom_fw_control_ratio:
     register: 48013
+    storage: eeprom
     data_type: uint16
     min: 30
     max: 100
@@ -4797,6 +4848,7 @@ CUSTOM_FW_NUMBER_DEFINITIONS:
   # released. Kept across restarts, 5 is the stock behaviour.
   custom_fw_discharge_release_offset:
     register: 48016
+    storage: eeprom
     data_type: uint16
     min: 2
     max: 20
@@ -4810,6 +4862,7 @@ CUSTOM_FW_NUMBER_DEFINITIONS:
   # Charge power of the calibration charge, kept across restarts.
   custom_fw_calibration_power:
     register: 48018
+    storage: eeprom
     data_type: uint16
     min: 800
     max: 2500
@@ -4826,6 +4879,7 @@ CUSTOM_FW_NUMBER_DEFINITIONS:
   # restarts.
   custom_fw_calibration_hold_power:
     register: 48019
+    storage: eeprom
     data_type: uint16
     min: 0
     max: 200
@@ -4844,6 +4898,7 @@ CUSTOM_FW_NUMBER_DEFINITIONS:
   # 703) on every pack; 100 = off. Kept in EEPROM, so only a change is written.
   custom_fw_charge_limit:
     register: 48020
+    storage: eeprom
     data_type: uint16
     min: 50
     max: 100
@@ -4871,6 +4926,7 @@ CUSTOM_FW_NUMBER_DEFINITIONS:
   # How far below the limit a pack has to fall before it charges again.
   custom_fw_charge_limit_offset:
     register: 48021
+    storage: eeprom
     data_type: uint16
     min: 2
     max: 20
@@ -4899,6 +4955,7 @@ CUSTOM_FW_SWITCH_DEFINITIONS:
   # On while the status reads running (1) or balancing hold (11, from 9022).
   custom_fw_calibration:
     register: 48017
+    storage: ram
     data_type: uint16
     command_on: 1
     on_values: [1, 11]
@@ -4911,6 +4968,7 @@ CUSTOM_FW_SWITCH_DEFINITIONS:
   # RAM only in the firmware: back to the default after a reboot.
   custom_fw_led:
     register: 48005
+    storage: ram
     data_type: uint16
     command_on: 1
     command_off: 0
@@ -4921,6 +4979,7 @@ CUSTOM_FW_SWITCH_DEFINITIONS:
   # Off is persistent, and BLE is the only way to flash the device over the air.
   custom_fw_ble_advertising:
     register: 48006
+    storage: eeprom
     data_type: uint16
     command_on: 1
     command_off: 0
@@ -4934,6 +4993,7 @@ CUSTOM_FW_SELECT_DEFINITIONS:
   # the house, then charges the battery, the rest goes to the grid.
   custom_fw_surplus_mode:
     register: 48003
+    storage: eeprom
     data_type: uint16
     category: config
     icon: mdi:transmission-tower-export
@@ -4946,6 +5006,7 @@ CUSTOM_FW_SELECT_DEFINITIONS:
   # A change to 800 W clamps every schedule slot to 800 W for good.
   custom_fw_device_class:
     register: 48004
+    storage: eeprom
     data_type: uint16
     category: config
     icon: mdi:speedometer
@@ -4960,6 +5021,7 @@ CUSTOM_FW_SELECT_DEFINITIONS:
   # CT type / stabilization profile. The firmware gives the values no names.
   custom_fw_ct_profile:
     register: 48012
+    storage: eeprom
     data_type: uint16
     category: config
     icon: mdi:meter-electric-outline
@@ -4973,6 +5035,7 @@ CUSTOM_FW_SELECT_DEFINITIONS:
   # a Modbus write has no such check.
   custom_fw_parallel_mode:
     register: 48015
+    storage: eeprom
     data_type: uint16
     category: config
     icon: mdi:set-split
@@ -4986,6 +5049,7 @@ CUSTOM_FW_SELECT_DEFINITIONS:
 CUSTOM_FW_BUTTON_DEFINITIONS:
   custom_fw_reset_dod:
     register: 48002
+    storage: eeprom
     command: 0
     category: config
     icon: mdi:battery-sync-outline
@@ -4995,6 +5059,7 @@ CUSTOM_FW_BUTTON_DEFINITIONS:
   # Writes the local time of Home Assistant to 48000/48001 in one request.
   custom_fw_set_clock:
     register: 48000
+    storage: ram
     set_device_clock: true
     category: config
     icon: mdi:clock-check-outline

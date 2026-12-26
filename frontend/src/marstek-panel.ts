@@ -79,6 +79,9 @@ const STORAGE_DEVICE = "marstek-panel.device";
 /** The tab last looked at, for the "resume where I was" start option. */
 const STORAGE_TAB = "marstek-panel.tab";
 
+/** The tabs that carry controls, and so the legend of their badges. */
+const STORAGE_TABS: string[] = ["control", "solar", "packs", "system"];
+
 @customElement("marstek-modbus-panel")
 export class MarstekPanel extends LitElement {
   @property({ attribute: false }) hass!: import("./types").HomeAssistant;
@@ -308,6 +311,10 @@ export class MarstekPanel extends LitElement {
           padding: 9px 11px 12px;
           letter-spacing: 0.1em;
         }
+      }
+
+      .storage-legend {
+        margin-top: var(--mk-gap);
       }
 
       .calibrating {
@@ -684,6 +691,12 @@ export class MarstekPanel extends LitElement {
                 ?light=${this.hasAttribute("light")}
               ></mk-view-settings>`
             : this.renderTab(reader, active)}
+          ${!this.showSettings &&
+          STORAGE_TABS.includes(active) &&
+          reader.has("max_charge_power") &&
+          reader.attr("max_charge_power", "write_storage", "")
+            ? html`<div class="note storage-legend">${this.t("storage.legend")}</div>`
+            : nothing}
         </main>
       </div>
     `;

@@ -50,3 +50,21 @@ def bms_serves(definition: dict, data: dict, pack_count: int) -> bool:
         if not minimum <= version <= 9998:
             return False
     return True
+
+
+def write_storage(definition: dict, version) -> str | None:
+    """Where a write of this definition ends up: "eeprom", "ram" or unknown.
+
+    Only what the firmware analysis shows is marked. A definition a custom build
+    turns into a stored one needs the build (register 30200) to answer.
+    """
+    storage = definition.get("storage")
+    minimum = definition.get("eeprom_from_firmware")
+    if minimum is None:
+        return storage
+    if not isinstance(version, int):
+        return None
+    release = definition.get("eeprom_from_release")
+    if release is not None and release <= version <= 999:
+        return "eeprom"
+    return "eeprom" if minimum <= version <= 9998 else storage

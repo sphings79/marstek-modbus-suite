@@ -16,6 +16,8 @@ export interface SegmentOption {
 @customElement("mk-segment")
 export class MkSegment extends LitElement {
   @property({ type: String }) label = "";
+  /** Sits right behind the caption. */
+  @property({ attribute: false }) tag: unknown = "";
   /** Sits between the caption and the bar, so it reads as this one's. */
   @property({ type: String }) hint = "";
   @property({ attribute: false }) options: SegmentOption[] = [];
@@ -110,7 +112,7 @@ export class MkSegment extends LitElement {
   render() {
     const shown = this.pending ?? this.value;
     return html`
-      <span class="label">${this.label}</span>
+      <span class="label">${this.label}${this.tag}</span>
       ${this.hint ? html`<span class="hint">${this.hint}</span>` : nothing}
       <div class="bar" role="group" aria-label=${this.label}>
         ${this.options.map(

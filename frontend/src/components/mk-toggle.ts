@@ -13,6 +13,8 @@ import { baseStyles } from "../styles";
 @customElement("mk-toggle")
 export class MkToggle extends LitElement {
   @property({ type: String }) label = "";
+  /** Sits right behind the caption. */
+  @property({ attribute: false }) tag: unknown = "";
   @property({ type: String }) hint = "";
   /** Keep the caption for screen readers but out of the layout. */
   @property({ type: Boolean }) bare = false;
@@ -119,7 +121,7 @@ export class MkToggle extends LitElement {
         ? nothing
         : html`
             <div class="text">
-              <div class="name">${this.label}</div>
+              <div class="name">${this.label}${this.tag}</div>
               ${this.hint ? html`<div class="hint">${this.hint}</div>` : nothing}
             </div>
           `}

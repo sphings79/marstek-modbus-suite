@@ -238,6 +238,7 @@ export class MkFwCard extends MkView {
     return html`
       <mk-slider
         label=${r.label(key)}
+        .tag=${this.storageTag(key)}
         .value=${r.num(key)}
         .min=${r.attr(key, "min", 0)}
         .max=${r.attr(key, "max", 100)}
@@ -257,6 +258,7 @@ export class MkFwCard extends MkView {
     return html`
       <mk-segment
         label=${r.label(key)}
+        .tag=${this.storageTag(key)}
         .value=${r.rawState(key)?.state ?? null}
         .options=${r.attr<string[]>(key, "options", []).map((value) => ({
           value,
@@ -277,6 +279,7 @@ export class MkFwCard extends MkView {
     return html`
       <mk-toggle
         label=${r.label(key)}
+        .tag=${this.storageTag(key)}
         ?disabled=${r.locked(key)}
         .checked=${raw && raw.state !== "unavailable" ? raw.state === "on" : null}
         .onToggle=${(on: boolean) => {

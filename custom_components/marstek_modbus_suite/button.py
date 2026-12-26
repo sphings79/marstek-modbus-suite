@@ -283,6 +283,10 @@ class MarstekButton(ButtonEntity):
         return bool(success)
 
     @property
+    def extra_state_attributes(self) -> dict:
+        return self.coordinator.storage_attributes(self.definition)
+
+    @property
     def device_info(self) -> dict:
         """
         Return device information for Home Assistant's device registry.

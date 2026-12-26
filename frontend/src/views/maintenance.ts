@@ -370,7 +370,7 @@ export class MkMaintenance extends MkView {
     const blocked = this.busy !== null || this.armed !== null || this.asking !== null;
     return html`
       <div class="btn-row">
-        <span>${this.reader.label(key)}</span>
+        <span>${this.reader.label(key)}${this.storageTag(key)}</span>
         <button
           class="action"
           ?disabled=${blocked || !this.controls.isAdmin || !this.reader.writable(key)}

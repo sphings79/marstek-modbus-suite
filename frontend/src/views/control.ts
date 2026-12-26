@@ -203,6 +203,7 @@ export class MkViewControl extends MkView {
     return html`
       <mk-slider
         label=${r.label(key)}
+        .tag=${this.storageTag(key)}
         .value=${r.num(key)}
         .min=${r.attr(key, "min", 0)}
         .max=${r.attr(key, "max", 100)}
@@ -226,6 +227,7 @@ export class MkViewControl extends MkView {
     return html`
       <mk-segment
         label=${r.label(key)}
+        .tag=${this.storageTag(key)}
         hint=${hintKey ? this.t(hintKey) : ""}
         .value=${r.rawState(key)?.state ?? null}
         .options=${options.map((value) => ({
@@ -248,6 +250,7 @@ export class MkViewControl extends MkView {
     return html`
       <mk-toggle
         label=${r.label(key)}
+        .tag=${this.storageTag(key)}
         hint=${this.t(hintKey)}
         ?disabled=${r.locked(key)}
         .checked=${raw && raw.state !== "unavailable" ? raw.state === "on" : null}
@@ -370,7 +373,7 @@ export class MkViewControl extends MkView {
       <div class="grid below">
         <div class="panel">
           <div class="head">
-            <div class="label">${t("control.schedules")}</div>
+            <div class="label">${t("control.schedules")}${this.storageTag("schedule_1_start")}</div>
             <div class="label">${t("control.schedules_axis")}</div>
           </div>
           ${rows.length
@@ -429,6 +432,7 @@ export class MkViewControl extends MkView {
                   >
                     ${t("control.reset")}
                   </button>
+                  ${this.storageTag("reset_device")}
                 </div>
                 <mk-confirm
                   ?open=${this.confirmReset}

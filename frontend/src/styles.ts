@@ -225,4 +225,23 @@ export const baseStyles = css`
       animation: none !important;
     }
   }
+
+  .storage {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 0 4px;
+    border: 1px solid var(--mk-line);
+    font-family: var(--mk-mono);
+    font-size: 8.5px;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    line-height: 1.5;
+    text-transform: none;
+    color: var(--mk-dim);
+    vertical-align: 1px;
+  }
+  .storage.eeprom {
+    border-color: var(--mk-warn);
+    color: var(--mk-warn);
+  }
 `;

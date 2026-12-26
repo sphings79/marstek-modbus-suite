@@ -41,7 +41,7 @@ from .const import (CALIBRATION_RUNNING_STATES, CALIBRATION_STATUS_KEY,
                     DEFAULT_MAX_READ_GAP, CONF_BAD_GAPS, CONF_BAD_GAPS_FIRMWARE,
                     GAP_MEMORY_FIRMWARE_KEY, BALANCING_MASK_KEY, BALANCING_ACTIVE_KEY)
 
-from .helpers.firmware import bms_serves, serves_definition
+from .helpers.firmware import bms_serves, serves_definition, write_storage
 from .helpers.mirror import MirrorMap, is_mirror_version
 from .helpers.packs import pack_index_by_key, plan_pack_visibility
 from .helpers.settle import (
@@ -1673,6 +1673,14 @@ class MarstekCoordinator(DataUpdateCoordinator):
             return True
         data = self.data if isinstance(self.data, dict) else {}
         return bms_serves(definition, data, self.active_pack_count)
+
+    def storage_attributes(self, definition: dict) -> dict:
+        """The `write_storage` attribute the panel marks its controls with."""
+        version = self.custom_fw_version
+        if version is None and isinstance(self.data, dict):
+            version = self.data.get("ems_version")
+        storage = write_storage(definition, version)
+        return {"write_storage": storage} if storage else {}
 
     @property
     def calibration_running(self) -> bool:

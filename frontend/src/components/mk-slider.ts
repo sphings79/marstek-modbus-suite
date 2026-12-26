@@ -15,6 +15,8 @@ import { baseStyles } from "../styles";
 @customElement("mk-slider")
 export class MkSlider extends LitElement {
   @property({ type: String }) label = "";
+  /** Sits right behind the caption. */
+  @property({ attribute: false }) tag: unknown = "";
   @property({ type: Number }) value: number | null = null;
   @property({ type: Number }) min = 0;
   @property({ type: Number }) max = 100;
@@ -125,7 +127,7 @@ export class MkSlider extends LitElement {
     const off = shown === 0 && this.offText !== "";
     return html`
       <div class="row">
-        <span class="label">${this.label}</span>
+        <span class="label">${this.label}${this.tag}</span>
         <span class="val ${this.pending !== null ? "pending" : ""}">
           ${off ? this.offText : this.formatNumber(shown)}${this.unit && !off
             ? html`<span class="unit">${this.unit}</span>`
