@@ -42,6 +42,10 @@ const BUILD_GATED = [
 ];
 /** 0 is off, anything else starts here. */
 const ZERO_OR_MIN: Record<string, number> = { custom_fw_calibration_hold_power: 50 };
+/** Numbers whose 0 is not a figure: the text shown instead. */
+const ZERO_TEXT: Record<string, string> = {
+  custom_fw_calibration_hold_power: "customfw.firmware_default",
+};
 /** Fault words whose bits have no names: zero still means there is nothing. */
 const ZERO_IS_NONE = new Set([
   "custom_fw_controller_error_1",
@@ -265,6 +269,7 @@ export class MkFwCard extends MkView {
         .step=${r.attr(key, "step", 1)}
         unit=${r.unit(key)}
         .zeroOrMin=${ZERO_OR_MIN[key] ?? 0}
+        offText=${ZERO_TEXT[key] ? this.t(ZERO_TEXT[key]) : ""}
         ?disabled=${!r.writable(key)}
         .formatNumber=${(v: number | null) => this.fmt.num(v, 0)}
         .onCommit=${(value: number) => this.write(this.controls.setNumber(key, value))}

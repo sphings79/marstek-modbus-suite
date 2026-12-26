@@ -423,6 +423,7 @@ export const uk: Record<string, string> = {
   "customfw.codes": "Коди помилок",
   "customfw.yes": "Так",
   "customfw.no": "Ні",
+  "customfw.firmware_default": "Стандарт прошивки",
   "customfw.external": "Незалежне від мережі джерело заряду",
   "customfw.external_on": "Увімкнути",
   "customfw.external_off": "Вимкнути",

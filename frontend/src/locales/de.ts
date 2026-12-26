@@ -417,6 +417,7 @@ export const de: Record<string, string> = {
   "customfw.codes": "Fehlercodes",
   "customfw.yes": "Ja",
   "customfw.no": "Nein",
+  "customfw.firmware_default": "Firmware-Standard",
   "customfw.external": "Netzunabhängige Ladequelle",
   "customfw.external_on": "Einschalten",
   "customfw.external_off": "Ausschalten",

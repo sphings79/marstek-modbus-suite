@@ -425,6 +425,7 @@ export const en: Record<string, string> = {
   "customfw.codes": "Fault codes",
   "customfw.yes": "Yes",
   "customfw.no": "No",
+  "customfw.firmware_default": "Firmware default",
   "customfw.external": "Grid-independent charge source",
   "customfw.external_on": "Switch on",
   "customfw.external_off": "Switch off",

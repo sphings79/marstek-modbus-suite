@@ -420,6 +420,7 @@ export const nl: Record<string, string> = {
   "customfw.codes": "Foutcodes",
   "customfw.yes": "Ja",
   "customfw.no": "Nee",
+  "customfw.firmware_default": "Firmwarestandaard",
   "customfw.external": "Netonafhankelijke laadbron",
   "customfw.external_on": "Inschakelen",
   "customfw.external_off": "Uitschakelen",
