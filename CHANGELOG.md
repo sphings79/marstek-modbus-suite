@@ -5,6 +5,25 @@ Entries before 3.0.0-beta.12 are in the
 
 ---
 
+## 4.3.0-beta.4
+
+### Changed
+
+- Panel: the Custom FW tab is gone. Its values stand on the tabs they belong to, in cards marked
+  "Custom FW": calibration charge on Cells, cell balancing on Packs, PV and surplus on Solar, PV and
+  grid energy on Energy, operation, battery limits and CT meter on Control, device, clock and error
+  codes on System. Without custom firmware entities nothing of this appears; a hidden or missing tab
+  takes its cards with it.
+- Panel: the firmware's work mode is no longer listed a second time beside the user work mode
+  select, which already shows it. The button that sets the device clock is where the other device
+  buttons are, on System.
+
+### Fixed
+
+- Panel: the user work mode select named passive mode and RS485 control by their internal keys.
+
+---
+
 ## 4.3.0-beta.3
 
 ### New

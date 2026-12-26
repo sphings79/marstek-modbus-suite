@@ -1,7 +1,10 @@
 import { html, css, nothing } from "lit";
+import { property } from "lit/decorators.js";
+import type { DeviceControls } from "../controls";
 import { customElement } from "../define";
 import { MkView } from "./view-base";
 import { baseStyles } from "../styles";
+import { fwCards, fwStyles, type FwCard } from "../components/mk-fw-card";
 import "../components/mk-stat";
 import { CAPACITY_KEYS } from "../entities";
 
@@ -37,10 +40,29 @@ const PERIODS: Period[] = [
   },
 ];
 
+const FW_CARDS: FwCard[] = [
+  {
+    title: "customfw.energy",
+    keys: [
+      "custom_fw_pv_energy_day",
+      "custom_fw_pv_energy_month",
+      "custom_fw_grid_buy_day",
+      "custom_fw_grid_buy_month",
+      "custom_fw_grid_buy_total",
+      "custom_fw_grid_sell_day",
+      "custom_fw_grid_sell_month",
+      "custom_fw_grid_sell_total",
+    ],
+  },
+];
+
 @customElement("mk-view-energy")
 export class MkViewEnergy extends MkView {
+  @property({ attribute: false }) controls!: DeviceControls;
+
   static styles = [
     baseStyles,
+    fwStyles,
     css`
       .periods {
         grid-template-columns: repeat(3, 1fr);
@@ -128,6 +150,8 @@ export class MkViewEnergy extends MkView {
           ${this.kv("remaining_cycles", 0)} ${this.kv("battery_health", 2)}
         </div>
       </div>
+
+      ${fwCards(this, FW_CARDS)}
     `;
   }
 

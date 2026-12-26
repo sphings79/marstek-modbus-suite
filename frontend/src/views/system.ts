@@ -3,6 +3,7 @@ import { property } from "lit/decorators.js";
 import { customElement } from "../define";
 import { MkView } from "./view-base";
 import { baseStyles } from "../styles";
+import { fwCards, fwStyles, type FwCard } from "../components/mk-fw-card";
 import type { DeviceControls } from "../controls";
 import {
   CAPACITY_KEYS,
@@ -62,12 +63,39 @@ interface Notice {
   title?: string;
 }
 
+const FW_CARDS: FwCard[] = [
+  {
+    title: "customfw.device",
+    keys: [
+      "custom_fw_device_clock",
+      "custom_fw_device_class",
+      "custom_fw_led",
+      "custom_fw_led_brightness",
+      "custom_fw_ble_advertising",
+    ],
+  },
+  {
+    title: "customfw.codes",
+    keys: [
+      "custom_fw_error_mask",
+      "custom_fw_warning_mask",
+      "custom_fw_controller_error_1",
+      "custom_fw_controller_error_2",
+      "custom_fw_pack_1_error_1",
+      "custom_fw_pack_1_error_2",
+      "custom_fw_mppt_error",
+      "custom_fw_mppt_warning",
+    ],
+  },
+];
+
 @customElement("mk-view-system")
 export class MkViewSystem extends MkView {
   @property({ attribute: false }) controls!: DeviceControls;
 
   static styles = [
     baseStyles,
+    fwStyles,
     css`
       .quad {
         grid-template-columns: repeat(4, 1fr);
@@ -310,6 +338,8 @@ export class MkViewSystem extends MkView {
           ${this.kv("ac_voltage", 1)} ${this.kv("ac_frequency", 2)}
         </div>
       </div>
+
+      ${fwCards(this, FW_CARDS)}
 
       <mk-maintenance
         .reader=${this.reader}

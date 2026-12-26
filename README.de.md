@@ -515,6 +515,10 @@ Ab 9006 zeigt die Auswahl Benutzer-Arbeitsmodus den Modus, den die Firmware wirk
 und RS485-Steuerung werden angezeigt, solange sie aktiv sind, lassen sich aber nicht auswählen.
 Geschrieben wird weiterhin Register 43000.
 
+Im Seitenleisten-Panel stehen diese Werte in den Tabs, zu denen sie gehören (Zellen, Packs, Solar,
+Energie, Steuerung, System), in Karten mit der Kennzeichnung „Custom FW“. Ohne Custom-Entitäten
+erscheinen die Karten nicht, und ein ausgeblendeter oder fehlender Tab nimmt seine Karten mit.
+
 Die Option ist standardmäßig aus, lässt sich nur einschalten,
 solange Register 30200 einen Custom-Build meldet (9999, ein Werkzeug-Build, zählt nicht). Bei jeder
 anderen Firmware wird nichts gelesen oder geschrieben.

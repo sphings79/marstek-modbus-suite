@@ -11,10 +11,46 @@ import "../components/mk-confirm";
 import "../components/mk-segment";
 import "../components/mk-toggle";
 import "../components/mk-schedule";
+import { fwCards, fwStyles, type FwCard } from "../components/mk-fw-card";
 
 const POWER_KEYS = ["set_charge_power", "set_discharge_power"];
 const LIMIT_KEYS = ["max_charge_power", "max_discharge_power"];
 const SCHEDULES = [1, 2, 3, 4, 5, 6];
+
+const FW_CARDS: FwCard[] = [
+  {
+    title: "customfw.control",
+    keys: [
+      "custom_fw_work_mode",
+      "custom_fw_remote_mode",
+      "custom_fw_power_offset",
+      "custom_fw_control_ratio",
+      "custom_fw_parallel_mode",
+    ],
+  },
+  {
+    title: "customfw.battery",
+    keys: [
+      "custom_fw_depth_of_discharge",
+      "custom_fw_discharge_release_offset",
+      "custom_fw_eps_reserve_enabled",
+      "custom_fw_eps_reserve_active",
+      "custom_fw_bms_force_charge",
+    ],
+  },
+  {
+    title: "customfw.meter",
+    keys: [
+      "custom_fw_ct_profile",
+      "custom_fw_meter_source_type",
+      "custom_fw_meter_data_valid",
+      "custom_fw_meter_data_fresh",
+      "custom_fw_ct_power_phase_1",
+      "custom_fw_ct_power_phase_2",
+      "custom_fw_ct_power_phase_3",
+    ],
+  },
+];
 
 /** Seconds within which an outside change counts as having overwritten us. */
 const OVERWRITE_WINDOW_S = 30;
@@ -33,6 +69,7 @@ export class MkViewControl extends MkView {
 
   static styles = [
     baseStyles,
+    fwStyles,
     css`
       .top {
         grid-template-columns: 1fr 1fr 1fr;
@@ -250,6 +287,18 @@ export class MkViewControl extends MkView {
     });
   }
 
+  /**
+   * The user work mode select already shows the mode the custom firmware runs,
+   * so its own reading of it only stands in where that select is not there.
+   */
+  private fwCards(): FwCard[] {
+    if (!this.reader.entityId("user_work_mode")) return FW_CARDS;
+    return FW_CARDS.map((c) => ({
+      ...c,
+      keys: c.keys.filter((key) => key !== "custom_fw_work_mode"),
+    }));
+  }
+
   render() {
     const t = this.t;
     const clashes = [...POWER_KEYS, ...LIMIT_KEYS].filter((k) => this.overwritten(k));
@@ -296,6 +345,8 @@ export class MkViewControl extends MkView {
             <b>!</b><span>${this.actionError}</span>
           </div>`
         : nothing}
+
+      ${fwCards(this, this.fwCards())}
 
       <div class="grid below">
         <div class="panel stack">

@@ -1,7 +1,10 @@
 import { html, css, nothing } from "lit";
+import { property } from "lit/decorators.js";
+import type { DeviceControls } from "../controls";
 import { customElement } from "../define";
 import { MkView } from "./view-base";
 import { baseStyles } from "../styles";
+import { fwCards, fwStyles, type FwCard } from "../components/mk-fw-card";
 import type { PackFill } from "../components/mk-pack-bars";
 import "../components/mk-pack-bars";
 import "../components/mk-stat";
@@ -15,8 +18,20 @@ import {
   packIsOutlier,
 } from "../thresholds";
 
+const FW_CARDS: FwCard[] = [
+  {
+    title: "customfw.balancing",
+    keys: [
+      "custom_fw_balancing_active",
+      ...[1, 2, 3, 4, 5, 6, 7].map((n) => `custom_fw_balancing_pack_${n}`),
+    ],
+  },
+];
+
 @customElement("mk-view-packs")
 export class MkViewPacks extends MkView {
+  @property({ attribute: false }) controls!: DeviceControls;
+
   /** Discharge floor in percent, so the columns can show where it sits. */
   static properties = {
     floor: { type: Number },
@@ -58,6 +73,7 @@ export class MkViewPacks extends MkView {
 
   static styles = [
     baseStyles,
+    fwStyles,
     css`
       /* The working pack, marked rather than coloured: it is information, and
          the two alarm tones in this table are already spoken for. */
@@ -229,6 +245,7 @@ export class MkViewPacks extends MkView {
       </div>
 
       ${fills.length ? this.table(spread) : nothing}
+      ${fwCards(this, FW_CARDS)}
     `;
   }
 

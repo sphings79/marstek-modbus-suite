@@ -503,6 +503,10 @@ From 9006 the user work mode select shows the mode the firmware really runs (reg
 mode and RS485 control are shown while they are active, but cannot be selected. It still writes
 register 43000.
 
+In the sidebar panel these values stand on the tabs they belong to (Cells, Packs, Solar, Energy,
+Control, System), in cards marked "Custom FW". Without custom entities the cards do not appear, and
+a hidden or missing tab takes its cards with it.
+
 The option is off by default, can only be switched on while
 register 30200 reads a custom build (9999, a tool build, does not count). On any other firmware
 nothing is read or written.

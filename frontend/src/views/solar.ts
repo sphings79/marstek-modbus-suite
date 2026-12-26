@@ -1,7 +1,10 @@
 import { html, css, nothing } from "lit";
+import { property } from "lit/decorators.js";
+import type { DeviceControls } from "../controls";
 import { customElement } from "../define";
 import { MkView } from "./view-base";
 import { baseStyles } from "../styles";
+import { fwCards, fwStyles, type FwCard } from "../components/mk-fw-card";
 import "../components/mk-stat";
 
 const CHANNELS = [1, 2, 3, 4];
@@ -9,10 +12,27 @@ const CHANNELS = [1, 2, 3, 4];
 /** Above this the input is carrying something rather than floating. */
 const ACTIVE_W = 1;
 
+const FW_CARDS: FwCard[] = [
+  {
+    title: "customfw.pv",
+    keys: [
+      "custom_fw_surplus_mode",
+      "custom_fw_surplus_active",
+      "custom_fw_pv_power_limit",
+      "custom_fw_pv_inputs",
+      "custom_fw_mppt_mode",
+      "custom_fw_mppt_channel",
+    ],
+  },
+];
+
 @customElement("mk-view-solar")
 export class MkViewSolar extends MkView {
+  @property({ attribute: false }) controls!: DeviceControls;
+
   static styles = [
     baseStyles,
+    fwStyles,
     css`
       .channels {
         grid-template-columns: repeat(4, 1fr);
@@ -138,6 +158,8 @@ export class MkViewSolar extends MkView {
             : this.row(t("solar.channels_reporting"), `${powers.filter((p) => p !== null).length} / ${CHANNELS.length}`)}
         </div>
       </div>
+
+      ${fwCards(this, FW_CARDS)}
     `;
   }
 }

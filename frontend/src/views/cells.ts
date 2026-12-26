@@ -1,8 +1,11 @@
 import { html, css, nothing, type TemplateResult } from "lit";
+import { property } from "lit/decorators.js";
+import type { DeviceControls } from "../controls";
 import { customElement } from "../define";
 import { MkView } from "./view-base";
 import { MIN_CELL_TEMP_KEYS, MOS_BOTH, MOS_CHARGE_ONLY, MOS_DISCHARGE_ONLY, MOS_OFF, mosConducts } from "../entities";
 import { baseStyles } from "../styles";
+import { fwCards, fwStyles, type FwCard } from "../components/mk-fw-card";
 import type { PackRange } from "../components/mk-pack-matrix";
 import "../components/mk-pack-matrix";
 import "../components/mk-stat";
@@ -27,10 +30,25 @@ const MOS_TEXT: Record<number, string> = {
   [MOS_BOTH]: "cells.mos_both",
 };
 
+const FW_CARDS: FwCard[] = [
+  {
+    title: "customfw.calibration",
+    keys: [
+      "custom_fw_calibration",
+      "custom_fw_calibration_power",
+      "custom_fw_calibration_hold_power",
+      "custom_fw_calibration_status",
+    ],
+  },
+];
+
 @customElement("mk-view-cells")
 export class MkViewCells extends MkView {
+  @property({ attribute: false }) controls!: DeviceControls;
+
   static styles = [
     baseStyles,
+    fwStyles,
     css`
       .tiles {
         grid-template-columns: repeat(6, 1fr);
@@ -206,6 +224,8 @@ export class MkViewCells extends MkView {
           ${this.kv("battery_1_profile", 0, { raw: true })}
         </div>
       </div>
+
+      ${fwCards(this, FW_CARDS)}
     `;
   }
 
