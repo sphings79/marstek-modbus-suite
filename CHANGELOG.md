@@ -5,6 +5,16 @@ Entries before 3.0.0-beta.12 are in the
 
 ---
 
+## 4.3.0-beta.3
+
+### New
+
+- All models: Options → Sidebar panel sets who sees the panel in the sidebar: everyone (default),
+  administrators only, or nobody. One setting for all batteries, effective at once. It only affects
+  the panel; the entities stay usable for every user.
+
+---
+
 ## 4.3.0-beta.2
 
 ### New
@@ -18,9 +28,6 @@ Entries before 3.0.0-beta.12 are in the
   - The calibration status has two more states: running in the balancing hold, and finished with a
     pack ended after 60 min.
   - The calibration switch stays on during the hold.
-- All models: Options → Sidebar panel sets who sees the panel in the sidebar: everyone (default),
-  administrators only, or nobody. One setting for all batteries, effective at once. It only affects
-  the panel; the entities stay usable for every user.
 - Contains the fixes and the DHCP following of 4.2.0-beta.2.
 
 ---
