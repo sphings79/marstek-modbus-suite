@@ -373,6 +373,76 @@ TEXTS: dict[str, dict[str, str]] = {
         "nl": 'Geforceerd laden gevraagd',
         "uk": 'Запитано примусовий заряд',
     },
+    'No link to the BMS': {
+        "de": 'Keine Verbindung zum BMS',
+        "nl": 'Geen verbinding met de BMS',
+        "uk": "Немає зв'язку з BMS",
+    },
+    'No link to the MPPT': {
+        "de": 'Keine Verbindung zum MPPT',
+        "nl": 'Geen verbinding met de MPPT',
+        "uk": "Немає зв'язку з MPPT",
+    },
+    'No link to the Micro': {
+        "de": 'Keine Verbindung zum Micro',
+        "nl": 'Geen verbinding met de Micro',
+        "uk": "Немає зв'язку з Micro",
+    },
+    'Pack BMS versions differ': {
+        "de": 'BMS-Versionen der Packs verschieden',
+        "nl": 'BMS-versies van de packs verschillen',
+        "uk": 'Версії BMS пакетів відрізняються',
+    },
+    'EEPROM error': {
+        "de": 'EEPROM-Fehler',
+        "nl": 'EEPROM-fout',
+        "uk": 'Помилка EEPROM',
+    },
+    'Flash memory not detected': {
+        "de": 'Flash-Speicher nicht erkannt',
+        "nl": 'Flashgeheugen niet herkend',
+        "uk": "Флеш-пам'ять не виявлено",
+    },
+    'Network chip failed to start': {
+        "de": 'Netzwerkchip nicht gestartet',
+        "nl": 'Netwerkchip niet gestart',
+        "uk": 'Мережевий чип не запустився',
+    },
+    'Watchdog reset': {
+        "de": 'Watchdog-Reset',
+        "nl": 'Watchdog-reset',
+        "uk": 'Перезапуск сторожовим таймером',
+    },
+    'Window watchdog reset': {
+        "de": 'Fenster-Watchdog-Reset',
+        "nl": 'Window-watchdog-reset',
+        "uk": 'Перезапуск віконним сторожовим таймером',
+    },
+    'Software restart': {
+        "de": 'Neustart per Software',
+        "nl": 'Herstart door software',
+        "uk": 'Програмний перезапуск',
+    },
+    'Power on or power loss': {
+        "de": 'Einschalten oder Stromausfall',
+        "nl": 'Inschakelen of stroomuitval',
+        "uk": 'Увімкнення або зникнення живлення',
+    },
+    'Reset pin': {
+        "de": 'Reset-Pin',
+        "nl": 'Resetpin',
+        "uk": 'Вивід скидання',
+    },
+    'Low-power reset': {
+        "de": 'Low-Power-Reset',
+        "nl": 'Low-power-reset',
+        "uk": 'Скидання з режиму енергозбереження',
+    },
+    'Unknown cause': {
+        "de": 'Unbekannte Ursache',
+        "nl": 'Onbekende oorzaak',
+        "uk": 'Невідома причина',
+    },
     'Pack data not ready yet': {
         "de": 'Packdaten noch nicht fertig',
         "nl": 'Pakketgegevens nog niet gereed',

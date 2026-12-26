@@ -25,3 +25,13 @@ def test_bms_flags_are_named():
     for text in texts.values():
         for language in ("de", "nl", "uk"):
             assert localize(text, language) != text
+
+
+def test_error_mask_and_restart_cause_are_named():
+    data = yaml.safe_load(D.read_text(encoding="utf-8"))
+    expected = {"custom_fw_error_mask": [0, 1, 2, 3, 8, 9, 11], "custom_fw_warning_mask": list(range(7))}
+    for key, bits in expected.items():
+        texts = _find(data, key)["bit_descriptions"]
+        assert sorted(texts) == bits
+        for text in texts.values():
+            assert localize(text, "de") != text or text == "Reset pin"

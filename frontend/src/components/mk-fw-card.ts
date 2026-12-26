@@ -40,6 +40,16 @@ const BUILD_GATED = [
 ];
 /** 0 is off, anything else starts here. */
 const ZERO_OR_MIN: Record<string, number> = { custom_fw_calibration_hold_power: 50 };
+/** Fault words whose bits have no names: zero still means there is nothing. */
+const ZERO_IS_NONE = new Set([
+  "custom_fw_controller_error_1",
+  "custom_fw_controller_error_2",
+  "custom_fw_pack_1_error_1",
+  "custom_fw_pack_1_error_2",
+  "custom_fw_mppt_error",
+  "custom_fw_mppt_warning",
+]);
+
 /** The two figures a pack has since its last full charge, shown in one row. */
 const SINCE_FULL = /^custom_fw_pack_(\d)_(days|cycles)_since_full$/;
 const SELECTS = [
@@ -213,9 +223,8 @@ export class MkFwCard extends MkView {
     if (!r.entityId(key)) return nothing;
     const raw = r.str(key);
     if (raw === null) return nothing;
-    // A flag byte keeps its number as the state and names the set bits.
-    const flags = r.attr<string[] | null>(key, "active_faults", null);
-    if (flags) return this.row(r.label(key), flags.join(", ") || this.t("customfw.no_flags"));
+    const flags = this.flags(key);
+    if (flags) return flags;
     // A state name such as "target_soc" has a text of its own; numbers do not.
     if (Number.isNaN(Number(raw)) && this.option(raw) !== raw) {
       return this.row(r.label(key), this.option(raw));
@@ -357,9 +366,21 @@ export class MkFwCard extends MkView {
     `;
   }
 
+  /**
+   * The row of a fault or flag word: its set bits by name, or "None" for zero.
+   * Null when there is a number that has no name.
+   */
+  private flags(key: string) {
+    const r = this.reader;
+    const names = r.attr<string[] | null>(key, "active_faults", null);
+    const zero = ZERO_IS_NONE.has(key) && r.str(key) !== null && Number(r.str(key)) === 0;
+    if (!names && !zero) return null;
+    return this.row(r.label(key), names?.join(", ") || this.t("customfw.no_flags"), "", { wrap: true });
+  }
+
   private field(key: string) {
     if (SINCE_FULL.test(key)) return shows(this.reader, key) ? this.sinceFull(key) : nothing;
-    if (CODES.includes(key)) return this.codeRow(key);
+    if (CODES.includes(key)) return this.flags(key) ?? this.codeRow(key);
     if (key === "custom_fw_device_clock") return this.clock(key);
     if (SELECTS.includes(key)) return this.segment(key);
     if (key === CALIBRATION) return this.calibrationButton(key);

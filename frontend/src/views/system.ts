@@ -260,6 +260,16 @@ export class MkViewSystem extends MkView {
     `;
   }
 
+  /** A fault register's row; a zero without a text of its own reads "None". */
+  private faultRow(key: string) {
+    const r = this.reader;
+    const tone = this.faultTone(key);
+    if (r.entityId(key) && r.codeText(key) === null && r.code(key) === 0) {
+      return this.row(r.label(key), this.t("customfw.no_flags"), tone);
+    }
+    return this.codeRow(key, tone);
+  }
+
   /** Tone of a fault register's row: the E v3 grid-wait bit alone is a hint. */
   private faultTone(key: string): string {
     const value = this.reader.code(key);
@@ -310,7 +320,7 @@ export class MkViewSystem extends MkView {
 
         <div class="panel">
           <div class="head"><div class="label">${t("system.faults")}</div></div>
-          ${FAULT_KEYS.map((key) => this.codeRow(key, this.faultTone(key)))}
+          ${FAULT_KEYS.map((key) => this.faultRow(key))}
         </div>
       </div>
 

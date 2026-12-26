@@ -1288,7 +1288,7 @@
         "name": "Fehlerbitmaske"
       },
       "custom_fw_warning_mask": {
-        "name": "Warnbitmaske"
+        "name": "Letzter Neustartgrund"
       },
       "custom_fw_meter_source_type": {
         "name": "Zähler-Quelltyp"

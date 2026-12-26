@@ -1288,7 +1288,7 @@
         "name": "Foutbitmasker"
       },
       "custom_fw_warning_mask": {
-        "name": "Waarschuwingsbitmasker"
+        "name": "Oorzaak laatste herstart"
       },
       "custom_fw_meter_source_type": {
         "name": "Meterbrontype"

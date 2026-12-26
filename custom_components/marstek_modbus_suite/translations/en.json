@@ -1288,7 +1288,7 @@
         "name": "Error bit mask"
       },
       "custom_fw_warning_mask": {
-        "name": "Warning bit mask"
+        "name": "Last restart cause"
       },
       "custom_fw_meter_source_type": {
         "name": "Meter source type"

@@ -4310,8 +4310,9 @@ CUSTOM_FW_SENSOR_DEFINITIONS:
       1: "Pack data not ready yet"
       2: "Calibration charge"
 
-  # 20000-20009: read-only status, from firmware 9003. The bit meanings of the
-  # two masks are not known, so they stay raw numbers.
+  # 20000-20009: read-only status, from firmware 9003. The error bits named here
+  # are the ones with a known source, others show as unknown. 20002 is not a
+  # warning word: it holds one bit for the cause of the last restart.
   custom_fw_error_mask:
     register: 20000
     count: 2
@@ -4320,6 +4321,14 @@ CUSTOM_FW_SENSOR_DEFINITIONS:
     icon: mdi:alert-circle-outline
     enabled_by_default: true
     scan_interval: high
+    bit_descriptions:
+      0: "No link to the BMS"
+      1: "No link to the MPPT"
+      2: "No link to the Micro"
+      3: "Pack BMS versions differ"
+      8: "EEPROM error"
+      9: "Flash memory not detected"
+      11: "Network chip failed to start"
   custom_fw_warning_mask:
     register: 20002
     count: 2
@@ -4328,6 +4337,14 @@ CUSTOM_FW_SENSOR_DEFINITIONS:
     icon: mdi:alert-outline
     enabled_by_default: true
     scan_interval: high
+    bit_descriptions:
+      0: "Watchdog reset"
+      1: "Window watchdog reset"
+      2: "Software restart"
+      3: "Power on or power loss"
+      4: "Reset pin"
+      5: "Low-power reset"
+      6: "Unknown cause"
   custom_fw_meter_source_type:
     register: 20006
     data_type: uint16
