@@ -373,7 +373,9 @@ export class MkFwCard extends MkView {
     const names = r.attr<string[] | null>(key, "active_faults", null);
     const zero = ZERO_IS_NONE.has(key) && r.str(key) !== null && Number(r.str(key)) === 0;
     if (!names && !zero) return null;
-    return this.row(r.label(key), names?.join(", ") || this.t("customfw.no_flags"), "", { wrap: true });
+    return this.row(r.label(key), names?.join(", ") || this.t("customfw.no_flags"), names?.length ? "" : "ok", {
+      wrap: true,
+    });
   }
 
   private field(key: string) {

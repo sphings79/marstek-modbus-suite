@@ -74,6 +74,10 @@ const FW_CARDS: FwCard[] = [
       "custom_fw_ble_advertising",
     ],
   },
+];
+
+/** Stands under the fault registers, in their column. */
+const FW_CODE_CARDS: FwCard[] = [
   {
     title: "customfw.codes",
     keys: [
@@ -109,6 +113,14 @@ export class MkViewSystem extends MkView {
         .quad {
           grid-template-columns: 1fr;
         }
+      }
+      .faults {
+        display: flex;
+        flex-direction: column;
+        gap: var(--mk-gap);
+      }
+      .faults .fw-cards > * {
+        margin-bottom: 0;
       }
       .below {
         margin-top: var(--mk-gap);
@@ -318,9 +330,12 @@ export class MkViewSystem extends MkView {
           ${this.kv("ble_mac_address", 0, { raw: true })}
         </div>
 
-        <div class="panel">
-          <div class="head"><div class="label">${t("system.faults")}</div></div>
-          ${FAULT_KEYS.map((key) => this.faultRow(key))}
+        <div class="faults">
+          <div class="panel">
+            <div class="head"><div class="label">${t("system.faults")}</div></div>
+            ${FAULT_KEYS.map((key) => this.faultRow(key))}
+          </div>
+          ${fwCards(this, FW_CODE_CARDS)}
         </div>
       </div>
 
