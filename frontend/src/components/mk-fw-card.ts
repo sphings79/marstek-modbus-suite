@@ -70,6 +70,10 @@ const ASK_BEFORE_ON: Record<string, string> = {
   custom_fw_calibration: "customfw.calibration_ask",
   custom_fw_external_charge: "customfw.external_ask",
 };
+/** The same for switching off. */
+const ASK_BEFORE_OFF: Record<string, string> = {
+  custom_fw_external_charge: "customfw.external_ask_off",
+};
 const CALIBRATION = "custom_fw_calibration";
 const CODES = [
   "custom_fw_error_mask",
@@ -165,8 +169,8 @@ export class MkFwCard extends MkView {
 
   /** Why the last write was refused; empty once one goes through. */
   @state() private error = "";
-  /** The switch whose question is open. */
-  @state() private asking: string | null = null;
+  /** The switch whose question is open, and where it is to go. */
+  @state() private asking: { key: string; on: boolean } | null = null;
 
   static styles = [
     baseStyles,
@@ -333,29 +337,37 @@ export class MkFwCard extends MkView {
     `;
   }
 
-  /** Off and stop go straight through, on waits for the answer. */
+  /** Waits for the answer where there is a question for this direction. */
   private switchTo(key: string, on: boolean) {
-    if (on && ASK_BEFORE_ON[key]) {
-      this.asking = key;
+    if ((on ? ASK_BEFORE_ON : ASK_BEFORE_OFF)[key]) {
+      this.asking = { key, on };
       return;
     }
     this.write(this.controls.setSwitch(key, on)).catch(() => undefined);
   }
 
   private question() {
-    const key = this.asking;
+    const asked = this.asking;
+    const key = asked?.key ?? null;
+    const on = asked?.on ?? true;
     return html`
       <mk-confirm
         ?open=${key !== null}
         heading=${key ? this.reader.label(key) : ""}
-        message=${key ? this.t(ASK_BEFORE_ON[key]) : ""}
+        message=${key ? this.t((on ? ASK_BEFORE_ON : ASK_BEFORE_OFF)[key]) : ""}
         confirmLabel=${key
-          ? this.t(key === CALIBRATION ? "customfw.calibration_start" : "customfw.external_on")
+          ? this.t(
+              key === CALIBRATION
+                ? "customfw.calibration_start"
+                : on
+                  ? "customfw.external_on"
+                  : "customfw.external_off",
+            )
           : ""}
         cancelLabel=${this.t("control.cancel")}
         .onConfirm=${() => {
           this.asking = null;
-          if (key) this.write(this.controls.setSwitch(key, true)).catch(() => undefined);
+          if (key) this.write(this.controls.setSwitch(key, on)).catch(() => undefined);
         }}
         .onCancel=${() => (this.asking = null)}
       ></mk-confirm>

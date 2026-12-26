@@ -433,6 +433,7 @@ export const en: Record<string, string> = {
   "customfw.external_hint": "While on, the device feeds nothing into the grid plug. Charging and the backup socket keep working. It can only be switched off while no grid is present!",
   "customfw.calibration_ask": "The calibration charge fills the battery, from the grid too. From control 9023 the device takes hardly any other changes meanwhile.",
   "customfw.external_ask": "The device then feeds nothing into the grid plug. It can only be switched off while no grid is present!",
+  "customfw.external_ask_off": "Unplug the grid plug first: while there is voltage on it, the device refuses to switch this off.",
   "common.balancing": "Balancing active",
   "customfw.state_on": "On",
   "customfw.state_off": "Off",

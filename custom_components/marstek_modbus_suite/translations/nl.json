@@ -1906,7 +1906,7 @@
       "message": "{value} W is niet mogelijk: gebruik 0 (uit) of minstens {minimum} W."
     },
     "grid_present": {
-      "message": "Uitschakelen kan alleen als er geen net aanwezig is. Trek de netstekker eruit en probeer het opnieuw."
+      "message": "Trek eerst de netstekker eruit. Zolang daar spanning op staat, weigert het apparaat uit te schakelen."
     },
     "calibration_locked": {
       "message": "Er loopt een kalibratielading, het apparaat accepteert nu geen wijzigingen."

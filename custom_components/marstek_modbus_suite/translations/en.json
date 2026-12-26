@@ -1906,7 +1906,7 @@
       "message": "{value} W is not possible: use 0 (off) or at least {minimum} W."
     },
     "grid_present": {
-      "message": "It can only be switched off while no grid is present. Unplug the grid plug and try again."
+      "message": "Unplug the grid plug first. While there is voltage on it, the device refuses to switch this off."
     },
     "calibration_locked": {
       "message": "A calibration charge is running, the device is not accepting changes right now."

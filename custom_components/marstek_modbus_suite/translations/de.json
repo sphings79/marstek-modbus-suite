@@ -1906,7 +1906,7 @@
       "message": "{value} W sind nicht möglich: 0 (aus) oder mindestens {minimum} W."
     },
     "grid_present": {
-      "message": "Ausschalten geht nur, wenn kein Netz vorhanden ist. Zieh den Netzstecker und versuche es erneut."
+      "message": "Erst den Netzstecker ziehen. Solange dort Spannung anliegt, lehnt das Gerät das Ausschalten ab."
     },
     "calibration_locked": {
       "message": "Kalibrierungsladung läuft, das Gerät nimmt gerade keine Änderungen an."
