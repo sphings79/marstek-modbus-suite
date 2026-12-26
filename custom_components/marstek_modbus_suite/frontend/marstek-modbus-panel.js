@@ -883,14 +883,24 @@
         outline-offset: 2px;
       }
     `];q([h({type:String})],W.prototype,"label",2);q([h({type:String})],W.prototype,"hint",2);q([h({type:Boolean})],W.prototype,"bare",2);q([h({type:Boolean})],W.prototype,"checked",2);q([h({type:Boolean})],W.prototype,"disabled",2);q([h({attribute:!1})],W.prototype,"onToggle",2);q([g()],W.prototype,"pending",2);W=q([w("mk-toggle")],W);var Ca=Object.defineProperty,Oa=Object.getOwnPropertyDescriptor,Ft=(e,t,s,a)=>{for(var r=a>1?void 0:a?Oa(t,s):t,i=e.length-1,n;i>=0;i--)(n=e[i])&&(r=(a?n(t,s,r):n(r))||r);return a&&r&&Ca(t,s,r),r};const Ma=["custom_fw_surplus_active","custom_fw_eps_reserve_enabled","custom_fw_eps_reserve_active","custom_fw_meter_data_valid","custom_fw_meter_data_fresh","custom_fw_balancing_active",...[1,2,3,4,5,6,7].map(e=>`custom_fw_balancing_pack_${e}`)],Na=["custom_fw_depth_of_discharge","custom_fw_discharge_release_offset","custom_fw_pv_power_limit","custom_fw_power_offset","custom_fw_control_ratio","custom_fw_calibration_power","custom_fw_calibration_hold_power","custom_fw_led_brightness"],Da=["custom_fw_calibration_hold_power"],Ra={custom_fw_calibration_hold_power:25},La=["custom_fw_surplus_mode","custom_fw_device_class","custom_fw_ct_profile","custom_fw_parallel_mode"],Wa=["custom_fw_calibration","custom_fw_led","custom_fw_ble_advertising"],Ia=["custom_fw_error_mask","custom_fw_warning_mask","custom_fw_controller_error_1","custom_fw_controller_error_2","custom_fw_pack_1_error_1","custom_fw_pack_1_error_2","custom_fw_mppt_error","custom_fw_mppt_warning"],cs=(e,t)=>e.entityId(t)!==void 0&&!e.isOrphan(t),nt=b`
+  /* Columns rather than a grid: the cards differ a lot in height, and a grid
+     row would leave a hole under the shorter one. */
   .fw-cards {
-    grid-template-columns: 1fr 1fr;
-    align-items: start;
+    display: block;
+    columns: 2;
+    column-gap: var(--mk-gap);
     margin-top: var(--mk-gap);
+  }
+  .fw-cards > * {
+    break-inside: avoid;
+    margin-bottom: var(--mk-gap);
+  }
+  .fw-cards > :only-child {
+    column-span: all;
   }
   @media (max-width: 1100px) {
     .fw-cards {
-      grid-template-columns: 1fr;
+      columns: 1;
     }
   }
 `;function ot(e,t){const s=t.filter(a=>a.keys.some(r=>cs(e.reader,r)));return s.length?o`

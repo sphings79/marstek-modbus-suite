@@ -71,14 +71,24 @@ interface FwHost {
 
 /** The grid around the cards a tab adds for the custom firmware. */
 export const fwStyles = css`
+  /* Columns rather than a grid: the cards differ a lot in height, and a grid
+     row would leave a hole under the shorter one. */
   .fw-cards {
-    grid-template-columns: 1fr 1fr;
-    align-items: start;
+    display: block;
+    columns: 2;
+    column-gap: var(--mk-gap);
     margin-top: var(--mk-gap);
+  }
+  .fw-cards > * {
+    break-inside: avoid;
+    margin-bottom: var(--mk-gap);
+  }
+  .fw-cards > :only-child {
+    column-span: all;
   }
   @media (max-width: 1100px) {
     .fw-cards {
-      grid-template-columns: 1fr;
+      columns: 1;
     }
   }
 `;

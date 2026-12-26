@@ -1677,7 +1677,7 @@
         "name": "Entladeabschaltkapazität"
       },
       "charge_to_soc": {
-        "name": "Maximaler SoC"
+        "name": "Ziel-SoC (Zwangsladen/-entladen)"
       },
       "schedule_1_start": {
         "name": "Zeitplan 1 Start"
