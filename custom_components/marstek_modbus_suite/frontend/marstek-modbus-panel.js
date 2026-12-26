@@ -1409,7 +1409,7 @@
           <div class="label">${this.t(this.card.title)}</div>
           <span class="badge">Custom FW</span>
         </div>
-        ${this.error?o`<p role="alert">${this.error}</p>`:l}
+        ${this.error?o`<p class="error" role="alert">${this.error}</p>`:l}
         ${this.card.keys.filter(e=>gs(this.reader,e)&&!at.test(e)).map(e=>this.field(e))}
         ${this.limitNotes()}
         ${this.card.keys.filter(e=>at.test(e)).map(e=>this.field(e))}
@@ -1418,6 +1418,16 @@
     `}};Q.styles=[b,_`
       :host {
         display: block;
+      }
+      /* A refused write, set apart from the hints around it. */
+      p.error {
+        font-family: var(--mk-mono);
+        font-size: 11px;
+        line-height: 1.6;
+        color: var(--mk-crit);
+        border: 1px solid var(--mk-crit);
+        padding: 9px 12px;
+        margin: 12px 0 0;
       }
       .badge {
         font-family: var(--mk-mono);

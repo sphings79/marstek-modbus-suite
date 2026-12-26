@@ -178,6 +178,16 @@ export class MkFwCard extends MkView {
       :host {
         display: block;
       }
+      /* A refused write, set apart from the hints around it. */
+      p.error {
+        font-family: var(--mk-mono);
+        font-size: 11px;
+        line-height: 1.6;
+        color: var(--mk-crit);
+        border: 1px solid var(--mk-crit);
+        padding: 9px 12px;
+        margin: 12px 0 0;
+      }
       .badge {
         font-family: var(--mk-mono);
         font-size: 9.5px;
@@ -479,7 +489,7 @@ export class MkFwCard extends MkView {
           <div class="label">${this.t(this.card.title)}</div>
           <span class="badge">Custom FW</span>
         </div>
-        ${this.error ? html`<p role="alert">${this.error}</p>` : nothing}
+        ${this.error ? html`<p class="error" role="alert">${this.error}</p>` : nothing}
         ${this.card.keys
           .filter((key) => present(this.reader, key) && !SINCE_FULL.test(key))
           .map((key) => this.field(key))}

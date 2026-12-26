@@ -19,6 +19,7 @@ Entries before 3.0.0-beta.12 are in the
 - Venus D: the set bits of "Protection 2" of every pack are named.
 - Panel: fault and error fields that are zero read "None".
 - Panel: a balancing hold power of 0 reads "Firmware default".
+- Panel: a refused write is shown in a red box.
 - Panel, Cells: the current limits of the BMS also in watts, at the present battery voltage.
 - Custom firmware: the BMS flags of register 48007 are named, in the panel and in the attribute
   `active_faults`: forced charge requested, pack data not ready yet, calibration charge. The entity
