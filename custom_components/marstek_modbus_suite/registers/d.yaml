@@ -4328,6 +4328,7 @@ CUSTOM_FW_SENSOR_DEFINITIONS:
       3: "Pack BMS versions differ"
       8: "EEPROM error"
       9: "Flash memory not detected"
+      10: "External RAM test failed"
       11: "Network chip failed to start"
   custom_fw_warning_mask:
     register: 20002
@@ -4341,9 +4342,9 @@ CUSTOM_FW_SENSOR_DEFINITIONS:
       0: "Watchdog reset"
       1: "Window watchdog reset"
       2: "Software restart"
-      3: "Power on or power loss"
+      3: "Power on"
       4: "Reset pin"
-      5: "Low-power reset"
+      5: "Wake-up from low-power mode"
       6: "Unknown cause"
   custom_fw_meter_source_type:
     register: 20006
@@ -4547,6 +4548,17 @@ CUSTOM_FW_SENSOR_DEFINITIONS:
     icon: mdi:battery-alert-variant-outline
     enabled_by_default: true
     scan_interval: high
+    bit_descriptions:
+      0: "Cell under-voltage (level 2)"
+      1: "Cell over-voltage (level 2)"
+      2: "Charge over-current (level 2)"
+      3: "Discharge over-current (level 2)"
+      4: "Charge under-temperature (level 2)"
+      5: "Charge over-temperature (level 2)"
+      6: "Discharge under-temperature (level 2)"
+      7: "Discharge over-temperature (level 2)"
+      8: "MOSFET over-temperature (level 2)"
+      9: "Relay, MOSFET driver or pre-charge fault"
   custom_fw_pack_1_error_2:
     register: 20042
     data_type: uint16
@@ -4554,6 +4566,12 @@ CUSTOM_FW_SENSOR_DEFINITIONS:
     icon: mdi:battery-alert-variant-outline
     enabled_by_default: true
     scan_interval: high
+    bit_descriptions:
+      9: "Temperature sensor defective"
+      11: "Cell voltage measurement implausible"
+      12: "MOSFET over-temperature"
+      14: "Pack BMS versions differ"
+      15: "Pack offline"
 
   # 20043/20044, from firmware 9006: the mode byte behind register 43000, which
   # reads anti_feed for AI, passive and RS485 control as well.

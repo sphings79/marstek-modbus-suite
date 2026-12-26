@@ -29,9 +29,10 @@ def test_bms_flags_are_named():
 
 def test_error_mask_and_restart_cause_are_named():
     data = yaml.safe_load(D.read_text(encoding="utf-8"))
-    expected = {"custom_fw_error_mask": [0, 1, 2, 3, 8, 9, 11], "custom_fw_warning_mask": list(range(7))}
+    expected = {"custom_fw_error_mask": [0, 1, 2, 3, 8, 9, 10, 11], "custom_fw_warning_mask": list(range(7)),
+        "custom_fw_pack_1_error_1": list(range(10)), "custom_fw_pack_1_error_2": [9, 11, 12, 14, 15]}
     for key, bits in expected.items():
         texts = _find(data, key)["bit_descriptions"]
         assert sorted(texts) == bits
         for text in texts.values():
-            assert localize(text, "de") != text or text == "Reset pin"
+            assert localize(text, "de") != text or text in ("Reset pin", "Pack offline")

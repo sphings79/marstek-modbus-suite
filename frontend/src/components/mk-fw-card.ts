@@ -44,8 +44,6 @@ const ZERO_OR_MIN: Record<string, number> = { custom_fw_calibration_hold_power: 
 const ZERO_IS_NONE = new Set([
   "custom_fw_controller_error_1",
   "custom_fw_controller_error_2",
-  "custom_fw_pack_1_error_1",
-  "custom_fw_pack_1_error_2",
   "custom_fw_mppt_error",
   "custom_fw_mppt_warning",
 ]);

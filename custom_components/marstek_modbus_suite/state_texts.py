@@ -423,25 +423,50 @@ TEXTS: dict[str, dict[str, str]] = {
         "nl": 'Herstart door software',
         "uk": 'Програмний перезапуск',
     },
-    'Power on or power loss': {
-        "de": 'Einschalten oder Stromausfall',
-        "nl": 'Inschakelen of stroomuitval',
-        "uk": 'Увімкнення або зникнення живлення',
-    },
     'Reset pin': {
         "de": 'Reset-Pin',
         "nl": 'Resetpin',
         "uk": 'Вивід скидання',
     },
-    'Low-power reset': {
-        "de": 'Low-Power-Reset',
-        "nl": 'Low-power-reset',
-        "uk": 'Скидання з режиму енергозбереження',
-    },
     'Unknown cause': {
         "de": 'Unbekannte Ursache',
         "nl": 'Onbekende oorzaak',
         "uk": 'Невідома причина',
+    },
+    'Power on': {
+        "de": 'Strom eingeschaltet',
+        "nl": 'Stroom ingeschakeld',
+        "uk": 'Увімкнення живлення',
+    },
+    'Wake-up from low-power mode': {
+        "de": 'Aufwachen aus dem Stromsparmodus',
+        "nl": 'Ontwaken uit de energiebesparingsstand',
+        "uk": 'Вихід з режиму енергозбереження',
+    },
+    'External RAM test failed': {
+        "de": 'Test des externen RAM fehlgeschlagen',
+        "nl": 'Test van het externe RAM mislukt',
+        "uk": 'Тест зовнішньої RAM не пройдено',
+    },
+    'Temperature sensor defective': {
+        "de": 'Temperatursensor defekt',
+        "nl": 'Temperatuursensor defect',
+        "uk": 'Несправний датчик температури',
+    },
+    'Cell voltage measurement implausible': {
+        "de": 'Zellspannungsmessung unplausibel',
+        "nl": 'Celspanningsmeting onaannemelijk',
+        "uk": 'Неправдоподібне вимірювання напруги елементів',
+    },
+    'MOSFET over-temperature': {
+        "de": 'MOSFET-Übertemperatur',
+        "nl": 'MOSFET-overtemperatuur',
+        "uk": 'Перегрів MOSFET',
+    },
+    'Pack offline': {
+        "de": 'Pack offline',
+        "nl": 'Pack offline',
+        "uk": 'Пакет не в мережі',
     },
     'Pack data not ready yet': {
         "de": 'Packdaten noch nicht fertig',
