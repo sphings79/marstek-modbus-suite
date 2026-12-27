@@ -2316,8 +2316,7 @@ class MarstekCoordinator(DataUpdateCoordinator):
                     )
                 # From firmware 9026 the charge source has a power of its own.
                 if (
-                    key in ("set_charge_power", "custom_fw_calibration")
-                    and value_to_send
+                    (key == "set_charge_power" or (key == "custom_fw_calibration" and value_to_send))
                     and isinstance(self.data, dict)
                     and self.data.get("custom_fw_external_charge")
                 ):
