@@ -433,6 +433,9 @@ export const en: Record<string, string> = {
   "customfw.external_hint": "While on, the device feeds nothing into the grid plug. Charging and the backup socket keep working. It can only be switched off while no grid is present!",
   "customfw.packs_for_run": "Packs for this run",
   "customfw.pack_skipped": "(skipped)",
+  "customfw.recommended_hint":
+    "Framed packs are recommended: {days} days without a full charge, or cells {delta} mV apart or more.",
+  "customfw.only_recommended": "Recommended packs only",
   "customfw.no_pack_chosen": "No pack to charge: tick one that is not full yet.",
   "customfw.packs_running": "Being calibrated",
   "customfw.packs_selected": "Selected for the next run",

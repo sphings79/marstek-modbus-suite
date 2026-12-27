@@ -431,6 +431,9 @@ export const uk: Record<string, string> = {
   "customfw.external_hint": "Коли увімкнено, пристрій нічого не віддає через мережеву вилку. Заряджання та резервна розетка працюють далі. Вимкнути можна лише за відсутності мережі!",
   "customfw.packs_for_run": "Блоки для цього запуску",
   "customfw.pack_skipped": "(буде пропущено)",
+  "customfw.recommended_hint":
+    "Рамкою виділено рекомендовані паки: {days} днів без повного заряду або різниця комірок від {delta} мВ.",
+  "customfw.only_recommended": "Лише рекомендовані паки",
   "customfw.no_pack_chosen": "Немає блока для заряджання: виберіть ще не повний.",
   "customfw.packs_running": "Калібруються",
   "customfw.packs_selected": "Вибрано для наступного запуску",

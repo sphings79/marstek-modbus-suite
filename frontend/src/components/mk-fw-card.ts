@@ -86,6 +86,9 @@ const ASK_BEFORE_OFF: Record<string, string> = {
 const CALIBRATION = "custom_fw_calibration";
 /** The packs a calibration charge takes, bit 0 = pack 1, 0 = all. */
 const PACKS = "custom_fw_calibration_packs";
+/** A calibration charge is recommended for a pack from either of these on. */
+const RECOMMEND_DAYS = 30;
+const RECOMMEND_DELTA_MV = 75;
 const CODES = [
   "custom_fw_error_mask",
   "custom_fw_warning_mask",
@@ -244,10 +247,18 @@ export class MkFwCard extends MkView {
         grid-template-columns: 13px minmax(6ch, 1fr) 5ch 5ch 5ch 4ch;
         column-gap: 9px;
         align-items: center;
-        padding: 4px 0;
+        padding: 3px 6px;
+        border: 1px solid transparent;
       }
       .packs label {
         cursor: pointer;
+        margin-bottom: 2px;
+      }
+      .packs label.recommended {
+        border-color: var(--mk-accent);
+      }
+      .packs button.action {
+        margin: 10px 0 0;
       }
       .packs .cols {
         font-size: 9.5px;
@@ -438,6 +449,18 @@ export class MkFwCard extends MkView {
     return this.choosablePacks().filter((n) => !this.isFull(n) && !this.skipped.has(n));
   }
 
+  /** Long since its last full charge, or its cells far apart. */
+  private isRecommended(pack: number): boolean {
+    if (this.isFull(pack)) return false;
+    const days = this.reader.num(`custom_fw_pack_${pack}_days_since_full`);
+    const min = this.reader.packNum(pack, "min_cell_voltage");
+    const max = this.reader.packNum(pack, "max_cell_voltage");
+    return (
+      (days !== null && days >= RECOMMEND_DAYS) ||
+      (min !== null && max !== null && Math.round((max - min) * 1000) >= RECOMMEND_DELTA_MV)
+    );
+  }
+
   /** The mask to write: 0, all of them, unless a pack was unticked. */
   private packMask(): number {
     const open = this.choosablePacks().filter((n) => !this.isFull(n));
@@ -457,6 +480,7 @@ export class MkFwCard extends MkView {
   private packChoice() {
     const packs = this.choosablePacks();
     if (!packs.length) return nothing;
+    const recommended = packs.filter((n) => this.isRecommended(n));
     return html`
       <div class="packs">
         <div class="label">${this.t("customfw.packs_for_run")}</div>
@@ -470,7 +494,7 @@ export class MkFwCard extends MkView {
           const max = this.reader.packNum(n, "max_cell_voltage");
           const delta = min !== null && max !== null ? max - min : null;
           return html`
-            <label class=${full ? "full" : ""}>
+            <label class=${full ? "full" : this.isRecommended(n) ? "recommended" : ""}>
               <input
                 type="checkbox"
                 .checked=${!full && !this.skipped.has(n)}
@@ -493,6 +517,23 @@ export class MkFwCard extends MkView {
             </label>
           `;
         })}
+        <div class="note">
+          ${this.t("customfw.recommended_hint", {
+            days: String(RECOMMEND_DAYS),
+            delta: String(RECOMMEND_DELTA_MV),
+          })}
+        </div>
+        ${recommended.length
+          ? html`<button
+              type="button"
+              class="action"
+              @click=${() => {
+                this.skipped = new Set(packs.filter((n) => !recommended.includes(n)));
+              }}
+            >
+              ${this.t("customfw.only_recommended")}
+            </button>`
+          : nothing}
         ${this.chosenPacks().length
           ? nothing
           : html`<div class="note">${this.t("customfw.no_pack_chosen")}</div>`}

@@ -428,6 +428,9 @@ export const nl: Record<string, string> = {
   "customfw.external_hint": "Ingeschakeld levert het apparaat niets via de netstekker terug. Laden en het backup-stopcontact blijven werken. Uitschakelen kan alleen als er geen net aanwezig is!",
   "customfw.packs_for_run": "Pakketten voor deze run",
   "customfw.pack_skipped": "(wordt overgeslagen)",
+  "customfw.recommended_hint":
+    "Omkaderde packs worden aanbevolen: {days} dagen niet vol geladen of een celverschil vanaf {delta} mV.",
+  "customfw.only_recommended": "Alleen aanbevolen packs",
   "customfw.no_pack_chosen": "Geen pakket om te laden: kies er een dat nog niet vol is.",
   "customfw.packs_running": "Wordt gekalibreerd",
   "customfw.packs_selected": "Gekozen voor de volgende run",
