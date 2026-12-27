@@ -22,6 +22,9 @@ Entries before 3.0.0-beta.12 are in the
 - Panel: a refused write is shown in a red box.
 - Control 9026, register 48023: charge power of the grid-independent charge source. While the source is
   on, the forced charge power is locked.
+- Control 9027, register 48024: choose the packs of a calibration charge when starting it, or with the
+  number entity "Calibration pack selection" (bit mask, 0 = all). With inverter firmware 8022 the panel
+  notes the wider grid frequency window of the grid-independent charge source.
 - Panel, Cells: the current limits of the BMS also in watts, at the present battery voltage.
 - Custom firmware: the BMS flags of register 48007 are named, in the panel and in the attribute
   `active_faults`: forced charge requested, pack data not ready yet, calibration charge. The entity

@@ -1823,6 +1823,9 @@
       "custom_fw_calibration_hold_power": {
         "name": "Kalibratielading balanceervermogen"
       },
+      "custom_fw_calibration_packs": {
+        "name": "Kalibratie pakketkeuze"
+      },
       "custom_fw_charge_limit": {
         "name": "Laadgrens per pack"
       },
@@ -1913,6 +1916,12 @@
     },
     "grid_present": {
       "message": "Trek eerst de netstekker eruit. Zolang daar spanning op staat, weigert het apparaat uit te schakelen."
+    },
+    "calibration_pack_missing": {
+      "message": "Een gekozen pakket is niet aanwezig, de kalibratielading is niet gestart."
+    },
+    "calibration_packs_not_set": {
+      "message": "De pakketkeuze is niet overgenomen, er is niets gestart."
     },
     "calibration_locked": {
       "message": "Er loopt een kalibratielading, het apparaat accepteert nu geen wijzigingen."

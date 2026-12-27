@@ -151,6 +151,7 @@ export class MkConfirm extends LitElement {
         <div class="body">
           <h2 id="heading">${this.heading}</h2>
           <p>${this.message}</p>
+          <slot></slot>
           ${this.note ? html`<p class="note" role="timer">${this.note}</p>` : ""}
           <div class="buttons">
             <!-- Cancel first, so the dialog opens with the harmless answer

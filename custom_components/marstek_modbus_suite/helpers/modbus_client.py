@@ -6,6 +6,7 @@ a Marstek Venus battery system asynchronously.
 
 from tmodbus.client import AsyncModbusClient
 from tmodbus.exceptions import (
+    IllegalDataValueError,
     ModbusConnectionError,
     ModbusResponseError,
     ServerDeviceBusyError,
@@ -101,6 +102,7 @@ class MarstekModbusClient:
         # that fails while the battery is switched off is the expected outcome,
         # and repeating it in the log once a minute tells nobody anything.
         self.quiet = False
+        self.value_refused = False
 
         # Normalize and guard the timeout. The config flow has no timeout field,
         # so entry.data.get("timeout") is None for every entry created through
@@ -1053,6 +1055,8 @@ class MarstekModbusClient:
             )
             return False
         value_to_send = value
+        # Whether the device answered this write with "illegal data value".
+        self.value_refused = False
 
         attempt = 0
         while attempt < max_retries:
@@ -1133,6 +1137,7 @@ class MarstekModbusClient:
                 # repeating the frame does not get past.
                 if raise_busy and isinstance(e, ServerDeviceBusyError):
                     raise DeviceBusyError from e
+                self.value_refused = isinstance(e, IllegalDataValueError)
                 _LOGGER.warning(
                     "Modbus write error at register %d (0x%04X) on attempt %d: %s",
                     register,

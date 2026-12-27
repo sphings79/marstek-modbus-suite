@@ -2361,6 +2361,19 @@ class MarstekCoordinator(DataUpdateCoordinator):
                 self._schedule_post_write_refresh(key, changed)
                 return True
             else:
+                # From firmware 9027 a calibration start names its packs, and
+                # one that is not there is answered with exception 3.
+                if (
+                    key == "custom_fw_calibration"
+                    and value_to_send
+                    and self.client.value_refused
+                    and isinstance(self.data, dict)
+                    and self.data.get("custom_fw_calibration_packs")
+                ):
+                    raise ServiceValidationError(
+                        translation_domain=DOMAIN,
+                        translation_key="calibration_pack_missing",
+                    )
                 _LOGGER.warning(
                     "Write operation failed for %s '%s': register=%d (0x%04X), value=%s",
                     entity_type,

@@ -27,6 +27,7 @@ const FW_CARDS: FwCard[] = [
     keys: [
       "custom_fw_calibration_power",
       "custom_fw_calibration_hold_power",
+      "custom_fw_calibration_packs",
       "custom_fw_calibration",
       "custom_fw_calibration_status",
     ],

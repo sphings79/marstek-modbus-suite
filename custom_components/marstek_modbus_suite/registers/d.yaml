@@ -5051,6 +5051,23 @@ CUSTOM_FW_NUMBER_DEFINITIONS:
     enabled_by_default: true
     scan_interval: ultra
 
+  # 48024, from control firmware 9027: the packs the next calibration charge
+  # takes, bit 0 = pack 1, 0 = all. The firmware sets it back to 0 when the run
+  # ends and after a restart, and refuses writes while one runs.
+  custom_fw_calibration_packs:
+    register: 48024
+    storage: ram
+    data_type: uint16
+    min: 0
+    max: 127
+    step: 1
+    min_firmware: 9027
+    min_release: 903
+    category: config
+    icon: mdi:battery-check
+    enabled_by_default: true
+    scan_interval: high
+
   # Charge limit of every pack, from control firmware 9024 with BMS 7024 (release
   # 703) on every pack; 100 = off. Kept in EEPROM, so only a change is written.
   custom_fw_charge_limit:
@@ -5122,6 +5139,7 @@ CUSTOM_FW_SWITCH_DEFINITIONS:
     scan_interval: high
     affects:
       - custom_fw_calibration_status
+      - custom_fw_calibration_packs
   # 48022, from firmware 9025: while on, nothing is fed into the grid plug.
   # Charging and the backup socket stay as they are. Kept in the EEPROM. The
   # firmware refuses "off" (exception 6) as long as it measures a grid.

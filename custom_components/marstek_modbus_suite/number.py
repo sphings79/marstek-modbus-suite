@@ -175,6 +175,13 @@ class MarstekNumber(CoordinatorEntity, NumberEntity):
                 unit=self._unit,
                 entity_type=self.entity_type,
             )
+            # A selection that did not arrive must not look accepted: whoever
+            # starts the calibration next would charge other packs.
+            if not success and self._key == "custom_fw_calibration_packs":
+                raise ServiceValidationError(
+                    translation_domain=DOMAIN,
+                    translation_key="calibration_packs_not_set",
+                )
         if success and self.definition.get("write_on_change"):
             self.coordinator.data[self._key] = raw_value
             self.async_write_ha_state()

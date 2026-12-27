@@ -1823,6 +1823,9 @@
       "custom_fw_calibration_hold_power": {
         "name": "Kalibrierungsladung Balancing-Leistung"
       },
+      "custom_fw_calibration_packs": {
+        "name": "Kalibrierung Pack-Auswahl"
+      },
       "custom_fw_charge_limit": {
         "name": "Ladegrenze je Pack"
       },
@@ -1913,6 +1916,12 @@
     },
     "grid_present": {
       "message": "Erst den Netzstecker ziehen. Solange dort Spannung anliegt, lehnt das Gerät das Ausschalten ab."
+    },
+    "calibration_pack_missing": {
+      "message": "Ein gewähltes Pack ist nicht vorhanden, die Kalibrierungsladung wurde nicht gestartet."
+    },
+    "calibration_packs_not_set": {
+      "message": "Die Pack-Auswahl wurde nicht übernommen, es wurde nichts gestartet."
     },
     "calibration_locked": {
       "message": "Kalibrierungsladung läuft, das Gerät nimmt gerade keine Änderungen an."

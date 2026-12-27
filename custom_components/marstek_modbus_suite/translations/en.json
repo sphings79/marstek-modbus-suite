@@ -1823,6 +1823,9 @@
       "custom_fw_calibration_hold_power": {
         "name": "Calibration charge balancing power"
       },
+      "custom_fw_calibration_packs": {
+        "name": "Calibration pack selection"
+      },
       "custom_fw_charge_limit": {
         "name": "Charge limit per pack"
       },
@@ -1913,6 +1916,12 @@
     },
     "grid_present": {
       "message": "Unplug the grid plug first. While there is voltage on it, the device refuses to switch this off."
+    },
+    "calibration_pack_missing": {
+      "message": "A selected pack is not there, the calibration charge was not started."
+    },
+    "calibration_packs_not_set": {
+      "message": "The pack selection was not accepted, nothing was started."
     },
     "calibration_locked": {
       "message": "A calibration charge is running, the device is not accepting changes right now."

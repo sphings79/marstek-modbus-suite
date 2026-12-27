@@ -41,6 +41,7 @@ const BUILD_GATED = [
   "custom_fw_charge_limit_offset",
   "custom_fw_external_charge",
   "custom_fw_external_charge_power",
+  "custom_fw_calibration_packs",
 ];
 /** 0 is off, anything else starts here. */
 const ZERO_OR_MIN: Record<string, number> = { custom_fw_calibration_hold_power: 50 };
@@ -77,6 +78,8 @@ const ASK_BEFORE_OFF: Record<string, string> = {
   custom_fw_external_charge: "customfw.external_ask_off",
 };
 const CALIBRATION = "custom_fw_calibration";
+/** The packs a calibration charge takes, bit 0 = pack 1, 0 = all. */
+const PACKS = "custom_fw_calibration_packs";
 const CODES = [
   "custom_fw_error_mask",
   "custom_fw_warning_mask",
@@ -173,6 +176,8 @@ export class MkFwCard extends MkView {
   @state() private error = "";
   /** The switch whose question is open, and where it is to go. */
   @state() private asking: { key: string; on: boolean } | null = null;
+  /** Packs unticked in the open calibration question. */
+  @state() private skipped = new Set<number>();
 
   static styles = [
     baseStyles,
@@ -220,6 +225,26 @@ export class MkFwCard extends MkView {
       button.action:focus-visible {
         outline: 2px solid var(--mk-accent);
         outline-offset: 2px;
+      }
+      .packs {
+        font-family: var(--mk-mono);
+        font-size: 12px;
+        margin: 0 0 14px;
+      }
+      .packs label {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        padding: 4px 0;
+        cursor: pointer;
+      }
+      .packs label.full {
+        opacity: 0.55;
+        cursor: default;
+      }
+      .packs input {
+        accent-color: var(--mk-accent);
+        margin: 0;
       }
       .since {
         display: block;
@@ -336,21 +361,28 @@ export class MkFwCard extends MkView {
     const state = r.rawState(key)?.state;
     if (state === undefined) return nothing;
     const running = state === "on";
+    // Since 9026 the charge source rules a calibration start out.
+    const blocked =
+      !running &&
+      r.num("custom_fw_external_charge_power") !== null &&
+      r.rawState(EXTERNAL)?.state === "on";
     return html`
       <button
         class="action"
-        ?disabled=${state !== "on" && state !== "off"}
+        ?disabled=${(state !== "on" && state !== "off") || blocked}
         @click=${() => {
           this.switchTo(key, !running);
         }}
       >
         ${this.t(running ? "customfw.calibration_stop" : "customfw.calibration_start")}
       </button>
+      ${blocked ? html`<div class="note">${this.t("customfw.calibration_blocked")}</div>` : nothing}
     `;
   }
 
   /** Waits for the answer where there is a question for this direction. */
   private switchTo(key: string, on: boolean) {
+    this.skipped = new Set();
     if ((on ? ASK_BEFORE_ON : ASK_BEFORE_OFF)[key]) {
       this.asking = { key, on };
       return;
@@ -358,10 +390,91 @@ export class MkFwCard extends MkView {
     this.write(this.controls.setSwitch(key, on)).catch(() => undefined);
   }
 
+  /** The packs to choose from; none where the firmware takes no selection. */
+  private choosablePacks(): number[] {
+    return this.reader.num(PACKS) === null ? [] : this.packs;
+  }
+
+  /** A full pack is skipped by the firmware, so there is nothing to choose. */
+  private isFull(pack: number): boolean {
+    return (this.reader.packNum(pack, "soc") ?? 0) >= 100;
+  }
+
+  private chosenPacks(): number[] {
+    return this.choosablePacks().filter((n) => !this.isFull(n) && !this.skipped.has(n));
+  }
+
+  /** The mask to write: 0, all of them, unless a pack was unticked. */
+  private packMask(): number {
+    const open = this.choosablePacks().filter((n) => !this.isFull(n));
+    const chosen = this.chosenPacks();
+    if (chosen.length === open.length) return 0;
+    return chosen.reduce((mask, n) => mask | (1 << (n - 1)), 0);
+  }
+
+  /** The selection first, then the start: a refused selection starts nothing. */
+  private async startCalibration() {
+    if (this.reader.num(PACKS) !== null) {
+      await this.write(this.controls.setNumber(PACKS, this.packMask()));
+    }
+    await this.write(this.controls.setSwitch(CALIBRATION, true));
+  }
+
+  private packChoice() {
+    const packs = this.choosablePacks();
+    if (!packs.length) return nothing;
+    return html`
+      <div class="packs">
+        <div class="label">${this.t("customfw.packs_for_run")}</div>
+        ${packs.map((n) => {
+          const full = this.isFull(n);
+          const soc = this.reader.packNum(n, "soc");
+          return html`
+            <label class=${full ? "full" : ""}>
+              <input
+                type="checkbox"
+                .checked=${!full && !this.skipped.has(n)}
+                ?disabled=${full}
+                @change=${(e: Event) => {
+                  const next = new Set(this.skipped);
+                  if ((e.target as HTMLInputElement).checked) next.delete(n);
+                  else next.add(n);
+                  this.skipped = next;
+                }}
+              />
+              <span>${this.t("common.pack")} ${n}</span>
+              <span>${soc === null ? "" : `${this.fmt.num(soc, 0)} %`}</span>
+              ${full ? html`<span>${this.t("customfw.pack_skipped")}</span>` : nothing}
+            </label>
+          `;
+        })}
+        ${this.chosenPacks().length
+          ? nothing
+          : html`<div class="note">${this.t("customfw.no_pack_chosen")}</div>`}
+      </div>
+    `;
+  }
+
+  /** Which packs a run takes, while one runs or a selection waits for it. */
+  private packsRow(key: string) {
+    const mask = this.reader.num(key);
+    if (mask === null) return nothing;
+    const running = this.reader.rawState(CALIBRATION)?.state === "on";
+    if (!running && !mask) return nothing;
+    const list = this.packs.filter((n) => mask & (1 << (n - 1)));
+    return this.row(
+      this.t(running ? "customfw.packs_running" : "customfw.packs_selected"),
+      mask ? list.map((n) => `${this.t("common.pack")} ${n}`).join(", ") : this.t("customfw.all_packs"),
+      "",
+      { wrap: true },
+    );
+  }
+
   private question() {
     const asked = this.asking;
     const key = asked?.key ?? null;
     const on = asked?.on ?? true;
+    const choosing = key === CALIBRATION && this.choosablePacks().length > 0;
     return html`
       <mk-confirm
         ?open=${key !== null}
@@ -377,12 +490,19 @@ export class MkFwCard extends MkView {
             )
           : ""}
         cancelLabel=${this.t("control.cancel")}
+        .confirmDisabled=${choosing && !this.chosenPacks().length}
         .onConfirm=${() => {
           this.asking = null;
-          if (key) this.write(this.controls.setSwitch(key, on)).catch(() => undefined);
+          if (!key) return;
+          const action =
+            key === CALIBRATION && on
+              ? this.startCalibration()
+              : this.write(this.controls.setSwitch(key, on));
+          action.catch(() => undefined);
         }}
         .onCancel=${() => (this.asking = null)}
-      ></mk-confirm>
+        >${choosing ? this.packChoice() : nothing}</mk-confirm
+      >
     `;
   }
 
@@ -406,10 +526,21 @@ export class MkFwCard extends MkView {
         ${this.t(on ? "customfw.external_off" : "customfw.external_on")}
       </button>
       <div class="note">${this.t("customfw.external_hint")}</div>
+      ${this.gridWindow()
+        ? html`<div class="note">${this.t("customfw.external_grid_hint")}</div>`
+        : nothing}
       ${this.reader.num("custom_fw_external_charge_power") === null
         ? nothing
         : html`<div class="note">${this.t("customfw.external_power_hint")}</div>`}
     `;
+  }
+
+  /**
+   * The wider grid frequency window needs control 9027, which the pack
+   * selection shows, and inverter firmware 8022 ("802.2").
+   */
+  private gridWindow(): boolean {
+    return this.reader.num(PACKS) !== null && this.reader.rawState("vns_version")?.state === "802.2";
   }
 
   private clock(key: string) {
@@ -478,6 +609,7 @@ export class MkFwCard extends MkView {
     if (key === "custom_fw_device_clock") return this.clock(key);
     if (SELECTS.includes(key)) return this.segment(key);
     if (key === CALIBRATION) return this.calibrationButton(key);
+    if (key === PACKS) return this.packsRow(key);
     if (key === EXTERNAL) return this.externalCharge(key);
     if (SWITCHES.includes(key)) return this.toggle(key);
     if (NUMBERS.includes(key)) return this.slider(key);
