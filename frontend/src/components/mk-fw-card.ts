@@ -89,7 +89,7 @@ const CALIBRATION = "custom_fw_calibration";
 const PACKS = "custom_fw_calibration_packs";
 /** A calibration charge is recommended for a pack from either of these on. */
 const RECOMMEND_DAYS = 30;
-const RECOMMEND_DELTA_MV = 75;
+const RECOMMEND_DELTA_MV = 100;
 const CODES = [
   "custom_fw_error_mask",
   "custom_fw_warning_mask",
