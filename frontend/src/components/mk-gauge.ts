@@ -67,7 +67,7 @@ export class MkGauge extends LitElement {
       }
       .cap {
         fill: var(--mk-dim);
-        font-size: 11px;
+        font-size: 12.5px;
         letter-spacing: 3.5px;
       }
       .sub {

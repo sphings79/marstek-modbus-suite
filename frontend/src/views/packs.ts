@@ -90,7 +90,7 @@ export class MkViewPacks extends MkView {
         box-shadow: inset 2px 0 0 var(--mk-accent);
       }
       .balancing {
-        font-size: 10px;
+        font-size: 11.5px;
         color: var(--mk-accent);
         white-space: nowrap;
       }

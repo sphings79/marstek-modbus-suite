@@ -198,7 +198,7 @@ export class MkFwCard extends MkView {
       /* A refused write, set apart from the hints around it. */
       p.error {
         font-family: var(--mk-mono);
-        font-size: 11px;
+        font-size: 12.5px;
         line-height: 1.6;
         color: var(--mk-crit);
         border: 1px solid var(--mk-crit);
@@ -207,7 +207,7 @@ export class MkFwCard extends MkView {
       }
       .badge {
         font-family: var(--mk-mono);
-        font-size: 9.5px;
+        font-size: 11px;
         letter-spacing: 0.12em;
         text-transform: uppercase;
         white-space: nowrap;
@@ -219,7 +219,7 @@ export class MkFwCard extends MkView {
         display: block;
         margin: 14px 0 10px;
         font-family: var(--mk-mono);
-        font-size: 10.5px;
+        font-size: 12px;
         letter-spacing: 0.12em;
         text-transform: uppercase;
         padding: 9px 15px;
@@ -238,7 +238,7 @@ export class MkFwCard extends MkView {
       }
       .packs {
         font-family: var(--mk-mono);
-        font-size: 12px;
+        font-size: 13.5px;
         margin: 0 0 14px;
       }
       /* One template for the heading and every pack, so the figures line up. */
@@ -259,7 +259,7 @@ export class MkFwCard extends MkView {
         border-color: var(--mk-pick-blue);
       }
       .packs .cols {
-        font-size: 9.5px;
+        font-size: 11px;
         color: var(--mk-fg-2);
         grid-template-columns: 13px minmax(6ch, 1fr) 6.3ch 6.3ch 6.3ch 5.1ch;
         column-gap: 9px;

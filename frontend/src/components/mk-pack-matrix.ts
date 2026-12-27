@@ -54,7 +54,7 @@ export class MkPackMatrix extends LitElement {
       .ticks > span {
         position: absolute;
         font-family: var(--mk-mono);
-        font-size: 9.5px;
+        font-size: 11px;
         letter-spacing: 0.18em;
         text-transform: uppercase;
         color: var(--mk-dim);
@@ -125,7 +125,7 @@ export class MkPackMatrix extends LitElement {
       }
       .name {
         font-family: var(--mk-mono);
-        font-size: 12.5px;
+        font-size: 14px;
         font-weight: 600;
       }
       .right {
@@ -133,12 +133,12 @@ export class MkPackMatrix extends LitElement {
       }
       .balancing {
         font-family: var(--mk-mono);
-        font-size: 10px;
+        font-size: 11.5px;
         color: var(--mk-accent);
       }
       .delta {
         font-family: var(--mk-mono);
-        font-size: 12.5px;
+        font-size: 14px;
         font-weight: 600;
         font-variant-numeric: tabular-nums;
       }
@@ -152,7 +152,7 @@ export class MkPackMatrix extends LitElement {
       .span {
         display: none;
         font-family: var(--mk-mono);
-        font-size: 11.5px;
+        font-size: 13px;
         font-variant-numeric: tabular-nums;
         color: var(--mk-fg-2);
       }

@@ -101,7 +101,7 @@ export class MkViewEnergy extends MkView {
       }
       .pill {
         font-family: var(--mk-mono);
-        font-size: 9.5px;
+        font-size: 11px;
         letter-spacing: 0.12em;
         padding: 2px 7px;
         border: 1px solid var(--mk-line);
@@ -245,7 +245,7 @@ export class MkViewEnergy extends MkView {
                 <div class="meter">
                   <div class="meter-head">
                     <span class="label">${label}</span>
-                    <span class="value ${tone}" style="font-size:13px">
+                    <span class="value ${tone}" style="font-size:14.5px">
                       ${f.num(value, 1)} %
                     </span>
                   </div>

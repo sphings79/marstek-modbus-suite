@@ -19,8 +19,8 @@ export const themeStyles = css`
     --mk-line: #1b2b3d;
     --mk-line-soft: #152435;
     --mk-fg: #dff2f6;
-    --mk-fg-2: #9fb8c6;
-    --mk-dim: #5d7d92;
+    --mk-fg-2: #bcd2dc;
+    --mk-dim: #98b2bf;
     --mk-accent: #2ae6dc;
     --mk-accent-deep: #1b8fd6;
     --mk-accent-wash: #0e2b30;
@@ -97,7 +97,7 @@ export const baseStyles = css`
 
   .label {
     font-family: var(--mk-mono);
-    font-size: 9.5px;
+    font-size: 11px;
     letter-spacing: 0.18em;
     text-transform: uppercase;
     color: var(--mk-dim);
@@ -156,13 +156,13 @@ export const baseStyles = css`
   }
   .kv > span {
     font-family: var(--mk-mono);
-    font-size: 11px;
+    font-size: 12.5px;
     color: var(--mk-dim);
     letter-spacing: 0.03em;
   }
   .kv > b {
     font-family: var(--mk-mono);
-    font-size: 12.5px;
+    font-size: 14px;
     font-weight: 600;
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
@@ -188,10 +188,25 @@ export const baseStyles = css`
   .head .label:first-child {
     flex: 1 1 auto;
   }
+  /* A card's heading stands on a band of its own, apart from what is in it. */
+  .panel > .head {
+    align-items: center;
+    margin: -15px -17px 14px;
+    padding: 10px 17px;
+    background: var(--mk-surface-2);
+    border-bottom: 1px solid var(--mk-line);
+    box-shadow: inset 3px 0 0 var(--mk-accent);
+  }
+  .panel > .head > .label:first-child {
+    font-size: 13.5px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--mk-fg);
+  }
 
   .note {
     font-family: var(--mk-mono);
-    font-size: 10.5px;
+    font-size: 12px;
     color: var(--mk-dim);
     margin-top: 12px;
     line-height: 1.7;
@@ -206,13 +221,13 @@ export const baseStyles = css`
     text-align: left;
     padding: 7px 10px;
     font-family: var(--mk-mono);
-    font-size: 11.5px;
+    font-size: 13px;
     border-bottom: 1px solid var(--mk-line-soft);
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
   }
   th {
-    font-size: 9.5px;
+    font-size: 11px;
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--mk-dim);
@@ -242,7 +257,7 @@ export const baseStyles = css`
     padding: 0 4px;
     border: 1px solid var(--mk-line);
     font-family: var(--mk-mono);
-    font-size: 8.5px;
+    font-size: 10px;
     font-weight: 400;
     letter-spacing: 0.1em;
     line-height: 1.5;

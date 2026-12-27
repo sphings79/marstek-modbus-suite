@@ -59,6 +59,9 @@ not yet been tried on a device.
 - The charge limit is named "Maximum SoC", and a new number "Minimum SoC" (100 minus the depth of
   discharge, same register 48002) sits next to it in a "SoC limits" card on Control. The days and
   cycles since the last full charge stay on Packs.
+- Panel: small text is 1.5 px larger.
+- Panel: card headings on a band of their own, lighter secondary text in the dark colour schemes, and
+  the EEPROM and RAM badges show their explanation on mouseover, click and tap.
 - Panel: a notice while a calibration charge runs, with what the
   device refuses greyed out.
 

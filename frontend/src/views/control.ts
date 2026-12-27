@@ -117,7 +117,7 @@ export class MkViewControl extends MkView {
         background: var(--mk-surface-2);
         margin-bottom: var(--mk-gap);
         font-family: var(--mk-mono);
-        font-size: 11px;
+        font-size: 12.5px;
         line-height: 1.6;
         color: var(--mk-fg-2);
       }
@@ -136,7 +136,7 @@ export class MkViewControl extends MkView {
       }
       button.action {
         font-family: var(--mk-mono);
-        font-size: 10.5px;
+        font-size: 12px;
         letter-spacing: 0.12em;
         text-transform: uppercase;
         padding: 9px 15px;

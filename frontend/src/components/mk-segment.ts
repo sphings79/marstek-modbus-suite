@@ -40,7 +40,7 @@ export class MkSegment extends LitElement {
       .hint {
         display: block;
         font-family: var(--mk-mono);
-        font-size: 9.5px;
+        font-size: 11px;
         color: var(--mk-dim);
         line-height: 1.5;
         margin: -3px 0 7px;
@@ -63,7 +63,7 @@ export class MkSegment extends LitElement {
         /* Without this a flex item refuses to shrink below its text. */
         min-width: 0;
         font-family: var(--mk-mono);
-        font-size: 10.5px;
+        font-size: 12px;
         letter-spacing: 0.1em;
         text-transform: uppercase;
         padding: 9px 6px;

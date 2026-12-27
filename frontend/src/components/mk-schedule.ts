@@ -108,7 +108,7 @@ export class MkSchedule extends LitElement {
       }
       .name {
         font-family: var(--mk-mono);
-        font-size: 11.5px;
+        font-size: 13px;
         font-weight: 600;
       }
       .times {
@@ -122,7 +122,7 @@ export class MkSchedule extends LitElement {
       input[type="text"],
       input[type="number"] {
         font-family: var(--mk-mono);
-        font-size: 11px;
+        font-size: 12.5px;
         color: var(--mk-fg);
         background: var(--mk-inset);
         border: 1px solid var(--mk-line);
@@ -146,7 +146,7 @@ export class MkSchedule extends LitElement {
       .day {
         flex: 1;
         font-family: var(--mk-mono);
-        font-size: 10.5px;
+        font-size: 12px;
         color: var(--mk-dim);
         background: var(--mk-inset);
         border: 1px solid var(--mk-line);
@@ -177,7 +177,7 @@ export class MkSchedule extends LitElement {
       }
       .unit {
         font-family: var(--mk-mono);
-        font-size: 10px;
+        font-size: 11.5px;
         color: var(--mk-dim);
       }
       mk-toggle {

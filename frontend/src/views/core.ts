@@ -52,20 +52,20 @@ export class MkViewCore extends MkView {
         margin-top: 3px;
       }
       .split .of {
-        font-size: 13px;
+        font-size: 14.5px;
         color: var(--mk-dim);
         font-weight: 400;
         margin-left: 5px;
       }
       .split .unit {
-        font-size: 11px;
+        font-size: 12.5px;
         color: var(--mk-dim);
         margin-left: 4px;
         font-weight: 400;
       }
       .split .steps {
         margin-top: 4px;
-        font-size: 11px;
+        font-size: 12.5px;
         color: var(--mk-dim);
         line-height: 1.5;
       }
@@ -121,7 +121,7 @@ export class MkViewCore extends MkView {
     return html`
       <div class="top">
         <div class="panel">
-          <div class="label" style="margin-bottom:12px">${t("core.electrical")}</div>
+          <div class="head"><div class="label">${t("core.electrical")}</div></div>
           ${this.kv("ac_power", 0)} ${this.kv("battery_power", 0)}
           ${this.packElectrical()}
           ${this.kv("ac_voltage", 1)} ${this.kv("ac_frequency", 1)}
@@ -178,7 +178,7 @@ export class MkViewCore extends MkView {
         </div>
 
         <div class="panel">
-          <div class="label" style="margin-bottom:12px">${t("core.reserve")}</div>
+          <div class="head"><div class="label">${t("core.reserve")}</div></div>
           ${this.kv("usable_energy", 2)} ${this.kv("energy_to_full", 2)}
           ${this.kv("backup_reserve_energy", 2)}
           ${this.kv("battery_cycle_count_calc", 2)}

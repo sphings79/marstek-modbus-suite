@@ -41,7 +41,7 @@ export class MkStat extends LitElement {
         letter-spacing: -0.01em;
       }
       .unit {
-        font-size: 11px;
+        font-size: 12.5px;
         color: var(--mk-dim);
         margin-left: 4px;
         font-weight: 400;
@@ -61,7 +61,7 @@ export class MkStat extends LitElement {
       }
       .foot {
         font-family: var(--mk-mono);
-        font-size: 10.5px;
+        font-size: 12px;
         color: var(--mk-dim);
         margin-top: 7px;
         line-height: 1.6;

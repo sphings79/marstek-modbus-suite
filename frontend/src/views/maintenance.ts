@@ -85,7 +85,7 @@ export class MkMaintenance extends MkView {
         cursor: pointer;
         padding: 12px 17px;
         font-family: var(--mk-mono);
-        font-size: 10.5px;
+        font-size: 12px;
         letter-spacing: 0.16em;
         text-transform: uppercase;
         color: var(--mk-crit);
@@ -100,7 +100,7 @@ export class MkMaintenance extends MkView {
       }
       .warning {
         font-family: var(--mk-mono);
-        font-size: 11px;
+        font-size: 12.5px;
         line-height: 1.6;
         color: var(--mk-fg-2);
         border-left: 2px solid var(--mk-crit);
@@ -128,7 +128,7 @@ export class MkMaintenance extends MkView {
       }
       .btn-row > span {
         font-family: var(--mk-mono);
-        font-size: 11px;
+        font-size: 12.5px;
         color: var(--mk-fg-2);
       }
       .sub {
@@ -137,7 +137,7 @@ export class MkMaintenance extends MkView {
       button.action {
         flex: none;
         font-family: var(--mk-mono);
-        font-size: 10.5px;
+        font-size: 12px;
         letter-spacing: 0.12em;
         text-transform: uppercase;
         padding: 7px 13px;
@@ -163,7 +163,7 @@ export class MkMaintenance extends MkView {
         padding: 8px 12px;
         border: 1px solid var(--mk-line);
         font-family: var(--mk-mono);
-        font-size: 11px;
+        font-size: 12.5px;
         line-height: 1.6;
         background: var(--mk-surface-2);
       }
@@ -184,7 +184,7 @@ export class MkMaintenance extends MkView {
       input {
         width: 100%;
         font-family: var(--mk-mono);
-        font-size: 12px;
+        font-size: 13.5px;
         color: var(--mk-fg);
         background: var(--mk-inset);
         border: 1px solid var(--mk-line);

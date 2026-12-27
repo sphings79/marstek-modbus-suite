@@ -61,7 +61,7 @@ export class MkSlider extends LitElement {
         font-size: 17px;
       }
       .val .unit {
-        font-size: 10px;
+        font-size: 11.5px;
         color: var(--mk-dim);
         margin-left: 3px;
         font-weight: 400;

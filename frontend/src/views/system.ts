@@ -140,7 +140,7 @@ export class MkViewSystem extends MkView {
         background: var(--mk-surface-2);
         margin-bottom: var(--mk-gap);
         font-family: var(--mk-mono);
-        font-size: 12px;
+        font-size: 13.5px;
       }
       .banner.ok {
         border-color: var(--mk-ok);

@@ -3,6 +3,10 @@ import { property } from "lit/decorators.js";
 import { baseStyles } from "../styles";
 import type { DeviceReader } from "../entities";
 import type { Formatter } from "../format";
+import "../components/mk-hint";
+
+/** Set once or not a setting at all: a wear warning says nothing there. */
+const NO_STORAGE_BADGE = ["reset_device", "custom_fw_ct_profile"];
 
 export type Translate = (
   key: string,
@@ -25,11 +29,10 @@ export abstract class MkView extends LitElement {
 
   /** The "EEPROM" or "RAM" badge of a control, as far as the firmware is known. */
   protected storageTag(key: string): TemplateResult | typeof nothing {
+    if (NO_STORAGE_BADGE.includes(key)) return nothing;
     const storage = this.reader.attr<string>(key, "write_storage", "");
     if (storage !== "eeprom" && storage !== "ram") return nothing;
-    return html`<span class="storage ${storage}" title=${this.t(`storage.${storage}`)}
-      >${storage.toUpperCase()}</span
-    >`;
+    return html`<mk-hint kind=${storage} text=${this.t(`storage.${storage}`)}></mk-hint>`;
   }
 
   /**

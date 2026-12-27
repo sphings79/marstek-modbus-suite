@@ -83,7 +83,7 @@ export class MkViewOverview extends LitElement {
         flex: 1 1 auto;
         min-width: 0;
         font-family: var(--mk-mono);
-        font-size: 13px;
+        font-size: 14.5px;
         font-weight: 600;
         letter-spacing: 0.04em;
         overflow: hidden;
@@ -92,7 +92,7 @@ export class MkViewOverview extends LitElement {
       }
       .model {
         font-family: var(--mk-mono);
-        font-size: 10px;
+        font-size: 11.5px;
         color: var(--mk-dim);
         letter-spacing: 0.08em;
       }
@@ -148,7 +148,7 @@ export class MkViewOverview extends LitElement {
       .state {
         margin-bottom: 8px;
         font-family: var(--mk-mono);
-        font-size: 11px;
+        font-size: 12.5px;
         color: var(--mk-fg-2);
       }
     `,

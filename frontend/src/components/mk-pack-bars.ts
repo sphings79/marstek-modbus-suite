@@ -74,7 +74,7 @@ export class MkPackBars extends LitElement {
         margin-bottom: 7px;
       }
       .soc .pct {
-        font-size: 10px;
+        font-size: 11.5px;
         color: var(--mk-dim);
         margin-left: 2px;
       }
@@ -116,10 +116,10 @@ export class MkPackBars extends LitElement {
         font-family: var(--mk-mono);
         font-variant-numeric: tabular-nums;
         font-weight: 600;
-        font-size: 12px;
+        font-size: 13.5px;
       }
       .readings .kwh .unit {
-        font-size: 9px;
+        font-size: 10.5px;
         font-weight: 400;
         margin-left: 2px;
         opacity: 0.75;
@@ -127,7 +127,7 @@ export class MkPackBars extends LitElement {
       .readings .pct-line {
         font-family: var(--mk-mono);
         font-variant-numeric: tabular-nums;
-        font-size: 10px;
+        font-size: 11.5px;
         opacity: 0.82;
       }
       .readings.inside {
@@ -164,7 +164,7 @@ export class MkPackBars extends LitElement {
       }
       .name {
         font-family: var(--mk-mono);
-        font-size: 12px;
+        font-size: 13.5px;
         font-weight: 600;
         text-align: center;
         margin-top: 8px;

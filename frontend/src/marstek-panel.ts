@@ -193,7 +193,7 @@ export class MarstekPanel extends LitElement {
         flex: none;
         white-space: nowrap;
         font-family: var(--mk-mono);
-        font-size: 11.5px;
+        font-size: 13px;
         letter-spacing: 0.15em;
         padding: 9px 15px 13px;
         color: var(--mk-dim);
@@ -224,7 +224,7 @@ export class MarstekPanel extends LitElement {
         align-items: center;
         padding-bottom: 14px;
         font-family: var(--mk-mono);
-        font-size: 11px;
+        font-size: 12.5px;
         color: var(--mk-dim);
         white-space: nowrap;
       }
@@ -249,7 +249,7 @@ export class MarstekPanel extends LitElement {
 
       select {
         font-family: var(--mk-mono);
-        font-size: 11px;
+        font-size: 12.5px;
         color: var(--mk-fg);
         background: var(--mk-surface);
         border: 1px solid var(--mk-line);
@@ -323,7 +323,7 @@ export class MarstekPanel extends LitElement {
         background: var(--mk-surface-2);
         margin-bottom: var(--mk-gap);
         font-family: var(--mk-mono);
-        font-size: 11px;
+        font-size: 12.5px;
         line-height: 1.6;
         color: var(--mk-fg-2);
       }
@@ -338,12 +338,12 @@ export class MarstekPanel extends LitElement {
         border: 1px solid var(--mk-accent);
         background: var(--mk-accent-wash);
         font-family: var(--mk-mono);
-        font-size: 11.5px;
+        font-size: 13px;
         color: var(--mk-fg);
       }
       .update button {
         font-family: var(--mk-mono);
-        font-size: 10.5px;
+        font-size: 12px;
         letter-spacing: 0.12em;
         text-transform: uppercase;
         padding: 6px 12px;
@@ -378,7 +378,7 @@ export class MarstekPanel extends LitElement {
         margin-top: 40px;
         text-align: center;
         font-family: var(--mk-mono);
-        font-size: 12px;
+        font-size: 13.5px;
         color: var(--mk-dim);
         letter-spacing: 0.1em;
       }

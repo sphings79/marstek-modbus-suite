@@ -58,14 +58,14 @@ export class MkViewSolar extends MkView {
         font-size: 32px;
       }
       .chan-unit {
-        font-size: 13px;
+        font-size: 14.5px;
         color: var(--mk-dim);
         margin-left: 5px;
         font-weight: 400;
       }
       .pill {
         font-family: var(--mk-mono);
-        font-size: 9.5px;
+        font-size: 11px;
         letter-spacing: 0.12em;
         padding: 2px 7px;
         border: 1px solid var(--mk-line);

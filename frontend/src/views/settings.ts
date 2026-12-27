@@ -149,7 +149,7 @@ export class MkViewSettings extends LitElement {
         align-items: baseline;
         gap: 8px;
         font-family: var(--mk-mono);
-        font-size: 11px;
+        font-size: 12.5px;
         padding: 7px 10px;
         border-top: 1px solid var(--mk-line);
         color: var(--mk-fg-2);
@@ -160,7 +160,7 @@ export class MkViewSettings extends LitElement {
         background: var(--mk-accent-wash);
       }
       .scheme-name small {
-        font-size: 9.5px;
+        font-size: 11px;
         letter-spacing: 0.1em;
         text-transform: uppercase;
         color: var(--mk-dim);
@@ -186,7 +186,7 @@ export class MkViewSettings extends LitElement {
       .choices button {
         flex: 1 1 auto;
         font-family: var(--mk-mono);
-        font-size: 10.5px;
+        font-size: 12px;
         letter-spacing: 0.08em;
         padding: 8px 11px;
         color: var(--mk-fg-2);
@@ -263,7 +263,7 @@ export class MkViewSettings extends LitElement {
         min-width: 9ch;
         text-align: right;
         font-family: var(--mk-mono);
-        font-size: 11px;
+        font-size: 12.5px;
         color: var(--mk-fg);
       }
       .choices button:disabled {
@@ -287,7 +287,7 @@ export class MkViewSettings extends LitElement {
       }
       .tab-row label {
         font-family: var(--mk-mono);
-        font-size: 11.5px;
+        font-size: 13px;
         cursor: pointer;
       }
       .tab-row.gone label {
@@ -296,7 +296,7 @@ export class MkViewSettings extends LitElement {
       .tab-row .why {
         margin-left: auto;
         font-family: var(--mk-mono);
-        font-size: 10px;
+        font-size: 11.5px;
         color: var(--mk-dim);
         text-align: right;
       }
@@ -314,7 +314,7 @@ export class MkViewSettings extends LitElement {
       select {
         width: 100%;
         font-family: var(--mk-mono);
-        font-size: 11.5px;
+        font-size: 13px;
         padding: 8px 10px;
         color: var(--mk-fg);
         background: var(--mk-inset);
@@ -333,7 +333,7 @@ export class MkViewSettings extends LitElement {
         min-height: 150px;
         resize: vertical;
         font-family: var(--mk-mono);
-        font-size: 11px;
+        font-size: 12.5px;
         line-height: 1.6;
         color: var(--mk-fg);
         background: var(--mk-inset);
@@ -356,12 +356,12 @@ export class MkViewSettings extends LitElement {
       }
       .bad-note {
         font-family: var(--mk-mono);
-        font-size: 10.5px;
+        font-size: 12px;
         color: var(--mk-crit);
       }
       button.action {
         font-family: var(--mk-mono);
-        font-size: 10.5px;
+        font-size: 12px;
         letter-spacing: 0.12em;
         text-transform: uppercase;
         padding: 9px 15px;

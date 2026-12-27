@@ -76,7 +76,7 @@ export class MkConfirm extends LitElement {
       }
       h2 {
         font-family: var(--mk-mono);
-        font-size: 12px;
+        font-size: 13.5px;
         font-weight: 600;
         letter-spacing: 0.12em;
         text-transform: uppercase;
@@ -85,7 +85,7 @@ export class MkConfirm extends LitElement {
       }
       p {
         font-family: var(--mk-mono);
-        font-size: 11px;
+        font-size: 12.5px;
         line-height: 1.6;
         color: var(--mk-fg-2);
         margin: 0 0 18px;
@@ -95,9 +95,13 @@ export class MkConfirm extends LitElement {
         gap: 10px;
         flex-wrap: wrap;
       }
+      /* Several answers stand below each other, all the same size. */
+      .buttons.stacked {
+        flex-direction: column;
+      }
       button {
         font-family: var(--mk-mono);
-        font-size: 10.5px;
+        font-size: 12px;
         letter-spacing: 0.12em;
         text-transform: uppercase;
         padding: 9px 15px;
@@ -188,7 +192,7 @@ export class MkConfirm extends LitElement {
           <p>${this.message}</p>
           <slot></slot>
           ${this.note ? html`<p class="note" role="timer">${this.note}</p>` : ""}
-          <div class="buttons">
+          <div class="buttons ${this.choices ? "stacked" : ""}">
             <!-- Cancel first, so the dialog opens with the harmless answer
                  focused and Enter does nothing anyone has to undo. -->
             <button data-tone=${this.choices ? "red" : nothing} @click=${this.cancel}>${this.cancelLabel}</button>

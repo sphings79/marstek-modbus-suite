@@ -50,12 +50,12 @@ export class MkToggle extends LitElement {
       }
       .name {
         font-family: var(--mk-mono);
-        font-size: 11px;
+        font-size: 12.5px;
         color: var(--mk-fg);
       }
       .hint {
         font-family: var(--mk-mono);
-        font-size: 9.5px;
+        font-size: 11px;
         color: var(--mk-dim);
         margin-top: 2px;
         line-height: 1.5;
