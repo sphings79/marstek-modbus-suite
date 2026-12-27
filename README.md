@@ -500,6 +500,7 @@ original registers are being read.
 | 9025 (releases from 903) | 48022 | grid-independent charge source: nothing is fed into the grid plug while on; can only be switched off while no grid is present |
 | 9026 (releases from 903) | 48023 | charge power of the grid-independent charge source, 0–2500 W, whatever the work mode; 0 after a restart. While the source is on, the forced charge power and a calibration start are refused |
 | 9027 (releases from 903) | 48024 | packs of the next calibration charge as a bit mask (bit 0 = pack 1, 0 = all), lowest first; full packs are skipped; 0 again after the run or a restart |
+| 9027 with BMS 7025 (releases 903 with 703) | 48025 | balancing of empty, resting packs, 0 off (default) / 1 on; kept in the EEPROM, written only when switched; refused during a calibration |
 
 With control 9027 and inverter firmware 8022 the inverter accepts a 50 Hz grid up to 53 Hz (connecting up to 52.5 Hz) while the grid-independent charge source is on.
 

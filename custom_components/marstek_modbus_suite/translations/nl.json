@@ -1665,6 +1665,9 @@
       }
     },
     "switch": {
+      "custom_fw_low_balancing": {
+        "name": "Balanceren van lege pakketten"
+      },
       "backup_function": {
         "name": "Back-up functie"
       },

@@ -509,6 +509,7 @@ von `scripts/generate_mirror_map.py`. Nach einem Schreibvorgang, der die Leistun
 | 9025 (Releases ab 903) | 48022 | netzunabhängige Ladequelle: eingeschaltet wird nichts über den Netzstecker eingespeist; ausschalten geht nur, wenn kein Netz vorhanden ist |
 | 9026 (Releases ab 903) | 48023 | Ladeleistung der netzunabhängigen Ladequelle, 0–2500 W, unabhängig vom Modus; nach einem Neustart 0. Solange die Quelle an ist, werden die erzwungene Ladeleistung und ein Kalibrierungsstart abgelehnt |
 | 9027 (Releases ab 903) | 48024 | Packs der nächsten Kalibrierungsladung als Bitmaske (Bit 0 = Pack 1, 0 = alle), das kleinste zuerst; volle Packs werden übersprungen; nach dem Lauf oder Neustart wieder 0 |
+| 9027 mit BMS 7025 (Releases 903 mit 703) | 48025 | Balancing bei leerem, ruhendem Pack, 0 aus (Vorgabe) / 1 ein; im EEPROM, geschrieben nur beim Umschalten; während einer Kalibrierung abgelehnt |
 
 Mit Control 9027 und Wechselrichter-Firmware 8022 nimmt der Wechselrichter bei eingeschalteter netzunabhängiger Ladequelle am 50-Hz-Netz bis 53 Hz an (Zuschalten bis 52,5 Hz).
 

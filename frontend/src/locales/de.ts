@@ -431,6 +431,7 @@ export const de: Record<string, string> = {
   "customfw.all_packs": "Alle Packs",
   "customfw.calibration_blocked": "Keine Kalibrierung, solange die netzunabhängige Ladequelle an ist.",
   "customfw.external_grid_hint": "Eingeschaltet nimmt der Wechselrichter am 50-Hz-Netz bis 53 Hz an (Zuschalten bis 52,5 Hz), zum Beispiel von einem Generator.",
+  "customfw.low_balancing_hint": "Eingeschaltet gleicht jedes Pack, das leer ruht (kleinste Zelle 2,75 bis 3,0 V, Abstand ab 30 mV, 30 Minuten ohne Laden und Entladen), seine höheren Zellen nach unten an. Das verbraucht etwas Ladung und läuft höchstens 6 Stunden je Leerphase. Laden beendet es.",
   "customfw.external_power_hint": "Die Ladeleistung oben gilt nur, solange die Ladequelle an ist, und dann unabhängig vom Modus. 0 = keine eigene Leistung. Nach einem Neustart des Geräts steht sie wieder auf 0.",
   "control.external_locked": "Gesperrt, solange die netzunabhängige Ladequelle an ist. Dann gilt nur deren Ladeleistung.",
   "customfw.calibration_ask": "Die Kalibrierungsladung lädt den Akku voll, auch aus dem Netz. Ab Control 9023 nimmt das Gerät währenddessen kaum andere Änderungen an.",

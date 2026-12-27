@@ -1665,6 +1665,9 @@
       }
     },
     "switch": {
+      "custom_fw_low_balancing": {
+        "name": "Balancing bei leerem Pack"
+      },
       "backup_function": {
         "name": "Backup-Funktion"
       },

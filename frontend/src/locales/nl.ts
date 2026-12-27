@@ -434,6 +434,7 @@ export const nl: Record<string, string> = {
   "customfw.all_packs": "Alle pakketten",
   "customfw.calibration_blocked": "Geen kalibratie zolang de netonafhankelijke laadbron aan staat.",
   "customfw.external_grid_hint": "Ingeschakeld accepteert de omvormer op een 50 Hz-net tot 53 Hz (inschakelen tot 52,5 Hz), bijvoorbeeld van een generator.",
+  "customfw.low_balancing_hint": "Ingeschakeld brengt elk pakket dat leeg rust (laagste cel 2,75 tot 3,0 V, verschil vanaf 30 mV, 30 minuten zonder laden en ontladen) zijn hogere cellen omlaag. Dat verbruikt wat lading en duurt hoogstens 6 uur per leegperiode. Laden beëindigt het.",
   "customfw.external_power_hint": "Het laadvermogen hierboven geldt alleen zolang de bron aan is, en dan ongeacht de modus. 0 = geen eigen vermogen. Na een herstart van het apparaat staat het weer op 0.",
   "control.external_locked": "Vergrendeld zolang de netonafhankelijke laadbron aan is. Dan geldt alleen het laadvermogen daarvan.",
   "customfw.calibration_ask": "De kalibratielading laadt de accu vol, ook uit het net. Vanaf control 9023 accepteert het apparaat intussen nauwelijks andere wijzigingen.",

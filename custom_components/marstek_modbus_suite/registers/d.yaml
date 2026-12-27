@@ -5140,6 +5140,35 @@ CUSTOM_FW_SWITCH_DEFINITIONS:
     affects:
       - custom_fw_calibration_status
       - custom_fw_calibration_packs
+  # 48025, from control firmware 9027 with BMS 7025 on every pack: a pack that
+  # rests empty brings its higher cells down. Kept in the EEPROM, so it is
+  # written only when someone switches it, and only if the value differs.
+  custom_fw_low_balancing:
+    register: 48025
+    storage: eeprom
+    data_type: uint16
+    command_on: 1
+    command_off: 0
+    write_on_change: true
+    read_before_write: true
+    min_firmware: 9027
+    min_release: 903
+    min_bms: 7025
+    min_bms_release: 703
+    dependency_keys:
+      pack_count: bms_pack_count
+      bms_1: battery_1_bms_version
+      bms_2: battery_2_bms_version
+      bms_3: battery_3_bms_version
+      bms_4: battery_4_bms_version
+      bms_5: battery_5_bms_version
+      bms_6: battery_6_bms_version
+      bms_7: battery_7_bms_version
+    category: config
+    icon: mdi:scale-balance
+    enabled_by_default: true
+    scan_interval: ultra
+
   # 48022, from firmware 9025: while on, nothing is fed into the grid plug.
   # Charging and the backup socket stay as they are. Kept in the EEPROM. The
   # firmware refuses "off" (exception 6) as long as it measures a grid.

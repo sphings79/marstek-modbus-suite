@@ -50,6 +50,7 @@ const FW_CARDS: FwCard[] = [
       "custom_fw_eps_reserve_enabled",
       "custom_fw_eps_reserve_active",
       "custom_fw_bms_force_charge",
+      "custom_fw_low_balancing",
     ],
   },
   {

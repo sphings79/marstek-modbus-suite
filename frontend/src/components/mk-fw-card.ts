@@ -42,6 +42,7 @@ const BUILD_GATED = [
   "custom_fw_external_charge",
   "custom_fw_external_charge_power",
   "custom_fw_calibration_packs",
+  "custom_fw_low_balancing",
 ];
 /** 0 is off, anything else starts here. */
 const ZERO_OR_MIN: Record<string, number> = { custom_fw_calibration_hold_power: 50 };
@@ -65,7 +66,11 @@ const SELECTS = [
   "custom_fw_ct_profile",
   "custom_fw_parallel_mode",
 ];
-const SWITCHES = ["custom_fw_led", "custom_fw_ble_advertising"];
+const SWITCHES = ["custom_fw_led", "custom_fw_ble_advertising", "custom_fw_low_balancing"];
+/** What a switch does, where its name does not say enough. */
+const SWITCH_HINTS: Record<string, string> = {
+  custom_fw_low_balancing: "customfw.low_balancing_hint",
+};
 /** A switch entity, but a run one starts: a button says that better. */
 const EXTERNAL = "custom_fw_external_charge";
 /** Switching these on is asked for first: the text of the question. */
@@ -352,6 +357,9 @@ export class MkFwCard extends MkView {
           this.write(this.controls.setSwitch(key, on)).catch(() => undefined);
         }}
       ></mk-toggle>
+      ${SWITCH_HINTS[key] && raw?.state !== "unavailable"
+        ? html`<div class="note">${this.t(SWITCH_HINTS[key])}</div>`
+        : nothing}
     `;
   }
 

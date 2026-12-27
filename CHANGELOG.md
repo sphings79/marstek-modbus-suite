@@ -25,6 +25,8 @@ Entries before 3.0.0-beta.12 are in the
 - Control 9027, register 48024: choose the packs of a calibration charge when starting it, or with the
   number entity "Calibration pack selection" (bit mask, 0 = all). With inverter firmware 8022 the panel
   notes the wider grid frequency window of the grid-independent charge source.
+- Control 9027 with BMS 7025, register 48025: switch "Balancing of empty packs". Stored in the EEPROM,
+  so it is written only when switched and only if the value differs.
 - Panel, Cells: the current limits of the BMS also in watts, at the present battery voltage.
 - Custom firmware: the BMS flags of register 48007 are named, in the panel and in the attribute
   `active_faults`: forced charge requested, pack data not ready yet, calibration charge. The entity

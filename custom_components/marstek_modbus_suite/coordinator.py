@@ -2239,7 +2239,12 @@ class MarstekCoordinator(DataUpdateCoordinator):
                 )
                 return False
             definition = next(
-                (d for d in self.NUMBER_DEFINITIONS if d.get("key") == key), {}
+                (
+                    d
+                    for d in (*self.NUMBER_DEFINITIONS, *self.SWITCH_DEFINITIONS)
+                    if d.get("key") == key
+                ),
+                {},
             )
             if not self.definition_available(definition):
                 _LOGGER.warning(
@@ -2250,6 +2255,11 @@ class MarstekCoordinator(DataUpdateCoordinator):
             # Kept in the device's EEPROM: only a real change is written.
             if definition.get("write_on_change"):
                 current = await self.async_read_value(definition, key, track_failure=False)
+                if current is None and definition.get("read_before_write"):
+                    _LOGGER.warning(
+                        "Not writing %s '%s': its present value cannot be read", entity_type, key
+                    )
+                    return False
                 if current == value:
                     if isinstance(self.data, dict):
                         self.data[key] = current

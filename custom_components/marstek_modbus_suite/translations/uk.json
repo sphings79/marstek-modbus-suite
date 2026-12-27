@@ -1665,6 +1665,9 @@
       }
     },
     "switch": {
+      "custom_fw_low_balancing": {
+        "name": "Балансування порожніх блоків"
+      },
       "backup_function": {
         "name": "Функція backup"
       },

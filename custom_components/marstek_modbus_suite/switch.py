@@ -144,6 +144,11 @@ class MarstekSwitch(CoordinatorEntity, SwitchEntity):
             await async_write_slot(self.coordinator, slot[0], {slot[1]: value})
             return
 
+        # A value kept in EEPROM is compared first and shown only once written.
+        if self.definition.get("write_on_change"):
+            await self._async_write_stored(value)
+            return
+
         # Optimistically update the coordinator data so HA shows the new state immediately
         with self.coordinator.undo_on_refusal(self._key):
             self.coordinator.data[self._key] = value
@@ -175,6 +180,11 @@ class MarstekSwitch(CoordinatorEntity, SwitchEntity):
             await async_write_slot(self.coordinator, slot[0], {slot[1]: value})
             return
 
+        # A value kept in EEPROM is compared first and shown only once written.
+        if self.definition.get("write_on_change"):
+            await self._async_write_stored(value)
+            return
+
         # Optimistically update the coordinator data so HA shows the new state immediately
         with self.coordinator.undo_on_refusal(self._key):
             self.coordinator.data[self._key] = value
@@ -188,6 +198,24 @@ class MarstekSwitch(CoordinatorEntity, SwitchEntity):
                 scale=self.definition.get("scale", 1),
                 unit=self.definition.get("unit"),
                 entity_type=self.entity_type,
+            )
+
+    async def _async_write_stored(self, value: int) -> None:
+        """One write on the user's request; the state is the device's."""
+        success = await self.coordinator.async_write_value(
+            register=self._register,
+            value=value,
+            key=self._key,
+            scale=self.definition.get("scale", 1),
+            unit=self.definition.get("unit"),
+            entity_type=self.entity_type,
+        )
+        if success:
+            self.coordinator.data[self._key] = value
+            self.async_write_ha_state()
+        else:
+            await self.coordinator.async_read_value(
+                self.definition, self._key, track_failure=False
             )
 
     @property
