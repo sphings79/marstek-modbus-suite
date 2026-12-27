@@ -1,4 +1,4 @@
-import { LitElement, html, css } from "lit";
+import { LitElement, html, css, nothing } from "lit";
 import { property, query } from "lit/decorators.js";
 import { customElement } from "../define";
 import { baseStyles } from "../styles";
@@ -17,6 +17,7 @@ const BACKDROP_GUARD_MS = 300;
 export interface Choice {
   label: string;
   disabled: boolean;
+  tone: "green" | "blue" | "violet";
   run: () => void;
 }
 
@@ -122,6 +123,31 @@ export class MkConfirm extends LitElement {
         opacity: 0.4;
         cursor: not-allowed;
       }
+      /* Where there are several answers, each has a colour of its own and
+         cancel is the red one. */
+      button[data-tone],
+      button[data-tone]:hover {
+        border-color: var(--tone);
+        color: var(--tone);
+      }
+      button[data-tone]:hover:enabled {
+        background: var(--mk-surface-2);
+      }
+      button[data-tone="red"] {
+        --tone: var(--mk-pick-red);
+      }
+      button[data-tone="green"] {
+        --tone: var(--mk-pick-green);
+      }
+      button[data-tone="blue"] {
+        --tone: var(--mk-pick-blue);
+      }
+      button[data-tone="violet"] {
+        --tone: var(--mk-pick-violet);
+      }
+      button[data-tone]:focus-visible {
+        outline-color: var(--tone);
+      }
       p.note {
         color: var(--mk-warn);
         margin-top: -8px;
@@ -165,11 +191,12 @@ export class MkConfirm extends LitElement {
           <div class="buttons">
             <!-- Cancel first, so the dialog opens with the harmless answer
                  focused and Enter does nothing anyone has to undo. -->
-            <button @click=${this.cancel}>${this.cancelLabel}</button>
+            <button data-tone=${this.choices ? "red" : nothing} @click=${this.cancel}>${this.cancelLabel}</button>
             ${this.choices
               ? this.choices.map(
                   (c) => html`<button
                     class="confirm"
+                    data-tone=${c.tone}
                     ?disabled=${c.disabled}
                     @click=${() => this.choose(c)}
                   >

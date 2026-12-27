@@ -256,7 +256,7 @@ export class MkFwCard extends MkView {
         margin-bottom: 2px;
       }
       .packs label.recommended {
-        border-color: var(--mk-accent);
+        border-color: var(--mk-pick-blue);
       }
       .packs .cols {
         font-size: 9.5px;
@@ -283,7 +283,7 @@ export class MkFwCard extends MkView {
         cursor: default;
       }
       .packs input {
-        accent-color: var(--mk-accent);
+        accent-color: var(--mk-pick-green);
         margin: 0;
       }
       .since {
@@ -481,8 +481,9 @@ export class MkFwCard extends MkView {
 
   /** One start button for each way of picking the packs. */
   private startChoices(): Choice[] {
-    const choice = (key: string, packs: number[]): Choice => ({
+    const choice = (key: string, tone: Choice["tone"], packs: number[]): Choice => ({
       label: this.t(key),
+      tone,
       disabled: !packs.length,
       run: () => {
         this.asking = null;
@@ -490,9 +491,9 @@ export class MkFwCard extends MkView {
       },
     });
     return [
-      choice("customfw.start_recommended", this.openPacks().filter((n) => this.isRecommended(n))),
-      choice("customfw.start_chosen", this.chosenPacks()),
-      choice("customfw.start_all", this.openPacks()),
+      choice("customfw.start_recommended", "blue", this.openPacks().filter((n) => this.isRecommended(n))),
+      choice("customfw.start_chosen", "green", this.chosenPacks()),
+      choice("customfw.start_all", "violet", this.openPacks()),
     ];
   }
 

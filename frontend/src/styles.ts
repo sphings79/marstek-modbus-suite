@@ -31,6 +31,12 @@ export const themeStyles = css`
     --mk-crit: #ff4d5e;
     --mk-track: #132434;
     --mk-on-accent: #04141a;
+    /* Answers that have to be told apart at a glance. No colour scheme
+       overrides these, so green, blue and violet stay what they say. */
+    --mk-pick-red: #ff4d5e;
+    --mk-pick-green: #35d67a;
+    --mk-pick-blue: #4d9dff;
+    --mk-pick-violet: #c084fc;
   }
 
   :host([light]) {
@@ -56,6 +62,10 @@ export const themeStyles = css`
     --mk-crit: #b52436;
     --mk-track: #dae3ea;
     --mk-on-accent: #ffffff;
+    --mk-pick-red: #b52436;
+    --mk-pick-green: #0f7a44;
+    --mk-pick-blue: #1457c4;
+    --mk-pick-violet: #7a27c9;
   }
 `;
 

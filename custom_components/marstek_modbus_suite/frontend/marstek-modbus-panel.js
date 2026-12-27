@@ -54,6 +54,12 @@
     --mk-crit: #ff4d5e;
     --mk-track: #132434;
     --mk-on-accent: #04141a;
+    /* Answers that have to be told apart at a glance. No colour scheme
+       overrides these, so green, blue and violet stay what they say. */
+    --mk-pick-red: #ff4d5e;
+    --mk-pick-green: #35d67a;
+    --mk-pick-blue: #4d9dff;
+    --mk-pick-violet: #c084fc;
   }
 
   :host([light]) {
@@ -79,6 +85,10 @@
     --mk-crit: #b52436;
     --mk-track: #dae3ea;
     --mk-on-accent: #ffffff;
+    --mk-pick-red: #b52436;
+    --mk-pick-green: #0f7a44;
+    --mk-pick-blue: #1457c4;
+    --mk-pick-violet: #7a27c9;
   }
 `,b=_`
   :host {
@@ -962,9 +972,10 @@
           <div class="buttons">
             <!-- Cancel first, so the dialog opens with the harmless answer
                  focused and Enter does nothing anyone has to undo. -->
-            <button @click=${this.cancel}>${this.cancelLabel}</button>
+            <button data-tone=${this.choices?"red":l} @click=${this.cancel}>${this.cancelLabel}</button>
             ${this.choices?this.choices.map(e=>o`<button
                     class="confirm"
+                    data-tone=${e.tone}
                     ?disabled=${e.disabled}
                     @click=${()=>this.choose(e)}
                   >
@@ -1040,6 +1051,31 @@
       button.confirm:disabled {
         opacity: 0.4;
         cursor: not-allowed;
+      }
+      /* Where there are several answers, each has a colour of its own and
+         cancel is the red one. */
+      button[data-tone],
+      button[data-tone]:hover {
+        border-color: var(--tone);
+        color: var(--tone);
+      }
+      button[data-tone]:hover:enabled {
+        background: var(--mk-surface-2);
+      }
+      button[data-tone="red"] {
+        --tone: var(--mk-pick-red);
+      }
+      button[data-tone="green"] {
+        --tone: var(--mk-pick-green);
+      }
+      button[data-tone="blue"] {
+        --tone: var(--mk-pick-blue);
+      }
+      button[data-tone="violet"] {
+        --tone: var(--mk-pick-violet);
+      }
+      button[data-tone]:focus-visible {
+        outline-color: var(--tone);
       }
       p.note {
         color: var(--mk-warn);
@@ -1389,7 +1425,7 @@
         ${this.t(a?"customfw.calibration_stop":"customfw.calibration_start")}
       </button>
       ${r?o`<div class="note">${this.t("customfw.calibration_blocked")}</div>`:l}
-    `}switchTo(e,t){if(this.skipped=new Set,(t?Ye:Ge)[e]){this.asking={key:e,on:t};return}this.write(this.controls.setSwitch(e,t)).catch(()=>{})}choosablePacks(){return this.reader.num(ft)===null?[]:this.packs}isFull(e){return(this.reader.packNum(e,"soc")??0)>=100}chosenPacks(){return this.choosablePacks().filter(e=>!this.isFull(e)&&!this.skipped.has(e))}isRecommended(e){if(this.isFull(e))return!1;const t=this.reader.num(`custom_fw_pack_${e}_days_since_full`),s=this.reader.packNum(e,"min_cell_voltage"),a=this.reader.packNum(e,"max_cell_voltage");return t!==null&&t>=Xe||s!==null&&a!==null&&Math.round((a-s)*1e3)>=Ze}openPacks(){return this.choosablePacks().filter(e=>!this.isFull(e))}packMask(e){const t=this.openPacks();return e.length===t.length?0:e.reduce((s,a)=>s|1<<a-1,0)}async startCalibration(e){this.reader.num(ft)!==null&&await this.write(this.controls.setNumber(ft,this.packMask(e))),await this.write(this.controls.setSwitch(st,!0))}startChoices(){const e=(t,s)=>({label:this.t(t),disabled:!s.length,run:()=>{this.asking=null,this.startCalibration(s).catch(()=>{})}});return[e("customfw.start_recommended",this.openPacks().filter(t=>this.isRecommended(t))),e("customfw.start_chosen",this.chosenPacks()),e("customfw.start_all",this.openPacks())]}packChoice(){const e=this.choosablePacks();return e.length?o`
+    `}switchTo(e,t){if(this.skipped=new Set,(t?Ye:Ge)[e]){this.asking={key:e,on:t};return}this.write(this.controls.setSwitch(e,t)).catch(()=>{})}choosablePacks(){return this.reader.num(ft)===null?[]:this.packs}isFull(e){return(this.reader.packNum(e,"soc")??0)>=100}chosenPacks(){return this.choosablePacks().filter(e=>!this.isFull(e)&&!this.skipped.has(e))}isRecommended(e){if(this.isFull(e))return!1;const t=this.reader.num(`custom_fw_pack_${e}_days_since_full`),s=this.reader.packNum(e,"min_cell_voltage"),a=this.reader.packNum(e,"max_cell_voltage");return t!==null&&t>=Xe||s!==null&&a!==null&&Math.round((a-s)*1e3)>=Ze}openPacks(){return this.choosablePacks().filter(e=>!this.isFull(e))}packMask(e){const t=this.openPacks();return e.length===t.length?0:e.reduce((s,a)=>s|1<<a-1,0)}async startCalibration(e){this.reader.num(ft)!==null&&await this.write(this.controls.setNumber(ft,this.packMask(e))),await this.write(this.controls.setSwitch(st,!0))}startChoices(){const e=(t,s,a)=>({label:this.t(t),tone:s,disabled:!a.length,run:()=>{this.asking=null,this.startCalibration(a).catch(()=>{})}});return[e("customfw.start_recommended","blue",this.openPacks().filter(t=>this.isRecommended(t))),e("customfw.start_chosen","green",this.chosenPacks()),e("customfw.start_all","violet",this.openPacks())]}packChoice(){const e=this.choosablePacks();return e.length?o`
       <div class="packs">
         <div class="label">${this.t("customfw.packs_for_run")}</div>
         <div class="cols" aria-hidden="true">
@@ -1520,7 +1556,7 @@
         margin-bottom: 2px;
       }
       .packs label.recommended {
-        border-color: var(--mk-accent);
+        border-color: var(--mk-pick-blue);
       }
       .packs .cols {
         font-size: 9.5px;
@@ -1547,7 +1583,7 @@
         cursor: default;
       }
       .packs input {
-        accent-color: var(--mk-accent);
+        accent-color: var(--mk-pick-green);
         margin: 0;
       }
       .since {
