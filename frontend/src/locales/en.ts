@@ -308,6 +308,12 @@ export const en: Record<string, string> = {
   "settings.mode.light": "Light",
   "settings.mode_ha":
     "This scheme takes its colours from your Home Assistant theme, which already decides light or dark.",
+  "settings.font": "Typeface",
+  "settings.font.technical": "Technical",
+  "settings.font.standard": "Standard",
+  "settings.font.system": "System",
+  "settings.font.rounded": "Rounded",
+  "settings.font.verdana": "Verdana",
   "settings.digits": "Decimal places",
   "settings.digits.normal": "Normal",
   "settings.digits.more": "One more",

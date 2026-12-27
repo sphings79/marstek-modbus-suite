@@ -1,4 +1,5 @@
 import { LitElement, html, css, nothing } from "lit";
+import { FONTS } from "./fonts";
 import { property, state } from "lit/decorators.js";
 import {
   customElement,
@@ -452,12 +453,13 @@ export class MarstekPanel extends LitElement {
     const light =
       mode === "auto" ? !this.hass.themes?.darkMode : mode === "light";
 
-    const signature = `${this.settings.scheme}/${light}`;
+    const signature = `${this.settings.scheme}/${light}/${this.settings.font}`;
     if (signature === this.appearanceFor) return;
     this.appearanceFor = signature;
 
     this.toggleAttribute("light", light);
     applyScheme(this, this.settings.scheme, light);
+    this.style.setProperty("--mk-font", FONTS[this.settings.font]);
   }
 
   /**

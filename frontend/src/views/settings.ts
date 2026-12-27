@@ -1,4 +1,5 @@
 import { LitElement, html, css, nothing } from "lit";
+import { FONTS, FONT_IDS } from "../fonts";
 import { property, state } from "lit/decorators.js";
 import { customElement } from "../define";
 import { baseStyles } from "../styles";
@@ -420,6 +421,22 @@ export class MkViewSettings extends LitElement {
             ${haTheme
               ? html`<div class="note">${t("settings.mode_ha")}</div>`
               : nothing}
+          </div>
+
+          <div class="field">
+            <span class="label">${t("settings.font")}</span>
+            <div class="choices">
+              ${FONT_IDS.map(
+                (id) => html`<button
+                  type="button"
+                  style="font-family: ${FONTS[id]}"
+                  aria-pressed=${s.font === id}
+                  @click=${() => this.onChange({ font: id })}
+                >
+                  ${t(`settings.font.${id}`)}
+                </button>`,
+              )}
+            </div>
           </div>
 
           <div class="field">

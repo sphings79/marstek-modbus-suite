@@ -306,6 +306,12 @@ export const uk: Record<string, string> = {
   "settings.mode.light": "Світла",
   "settings.mode_ha":
     "Ця схема бере кольори з вашої теми Home Assistant, яка вже визначає світлий або темний режим.",
+  "settings.font": "Шрифт",
+  "settings.font.technical": "Технічний",
+  "settings.font.standard": "Стандартний",
+  "settings.font.system": "Системний",
+  "settings.font.rounded": "Округлий",
+  "settings.font.verdana": "Verdana",
   "settings.digits": "Знаки після коми",
   "settings.digits.normal": "Звичайно",
   "settings.digits.more": "На один більше",

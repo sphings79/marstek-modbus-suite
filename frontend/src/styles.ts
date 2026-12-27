@@ -73,10 +73,10 @@ export const themeStyles = css`
 export const baseStyles = css`
   :host {
     --mk-gap: 12px;
-    --mk-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
-      "Liberation Mono", monospace;
-    --mk-sans: var(--paper-font-body1_-_font-family, "Roboto", system-ui,
-      -apple-system, sans-serif);
+    --mk-mono: var(--mk-font, ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+      "Liberation Mono", monospace);
+    --mk-sans: var(--mk-font, var(--paper-font-body1_-_font-family, "Roboto", system-ui,
+      -apple-system, sans-serif));
 
     display: block;
     color: var(--mk-fg);

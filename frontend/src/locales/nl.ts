@@ -303,6 +303,12 @@ export const nl: Record<string, string> = {
   "settings.mode.light": "Licht",
   "settings.mode_ha":
     "Dit schema neemt zijn kleuren over van je Home Assistant-thema, dat zelf al licht of donker bepaalt.",
+  "settings.font": "Lettertype",
+  "settings.font.technical": "Technisch",
+  "settings.font.standard": "Standaard",
+  "settings.font.system": "Systeem",
+  "settings.font.rounded": "Rond",
+  "settings.font.verdana": "Verdana",
   "settings.digits": "Decimalen",
   "settings.digits.normal": "Normaal",
   "settings.digits.more": "Eén meer",

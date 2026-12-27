@@ -300,6 +300,12 @@ export const de: Record<string, string> = {
   "settings.mode.light": "Hell",
   "settings.mode_ha":
     "Dieses Schema übernimmt die Farben deines Home-Assistant-Themes, und das entscheidet hell oder dunkel bereits selbst.",
+  "settings.font": "Schriftart",
+  "settings.font.technical": "Technisch",
+  "settings.font.standard": "Standard",
+  "settings.font.system": "System",
+  "settings.font.rounded": "Rund",
+  "settings.font.verdana": "Verdana",
   "settings.digits": "Nachkommastellen",
   "settings.digits.normal": "Normal",
   "settings.digits.more": "Eine mehr",

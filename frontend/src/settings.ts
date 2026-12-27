@@ -13,6 +13,7 @@
  * are left out of the export box for the same reason.
  */
 
+import { DEFAULT_FONT, FONT_IDS, type FontId } from "./fonts";
 import { DEFAULT_SCHEME, schemeById } from "./palettes";
 import {
   SPREAD_CRIT_PP,
@@ -29,6 +30,8 @@ export interface PanelSettings {
   scheme: string;
   /** Whether to follow Home Assistant's light/dark or override it. */
   mode: ThemeMode;
+  /** Typeface of the whole panel, an id from `fonts.ts`. */
+  font: FontId;
   /** Tab to open on, or "last" to resume where the panel was left. */
   startTab: string;
   /** Tabs the user has hidden. Tabs the battery cannot fill hide themselves. */
@@ -84,6 +87,7 @@ export const DEFAULT_LOCAL: LocalSettings = {
 export const DEFAULT_SETTINGS: PanelSettings = {
   scheme: DEFAULT_SCHEME,
   mode: "auto",
+  font: DEFAULT_FONT,
   startTab: "last",
   hiddenTabs: [],
   extraDigits: false,
@@ -137,6 +141,7 @@ export function parseSettings(stored: unknown): PanelSettings {
       raw.mode === "dark" || raw.mode === "light" || raw.mode === "auto"
         ? raw.mode
         : DEFAULT_SETTINGS.mode,
+    font: FONT_IDS.find((id) => id === raw.font) ?? DEFAULT_SETTINGS.font,
     startTab: typeof raw.startTab === "string" ? raw.startTab : DEFAULT_SETTINGS.startTab,
     hiddenTabs: Array.isArray(raw.hiddenTabs)
       ? raw.hiddenTabs.filter((id): id is string => typeof id === "string")
