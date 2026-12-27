@@ -154,6 +154,11 @@ Datentypen, Wertebereiche und Bedeutung je Register gelten wie in
 - **Ausschalten sicherheitsrelevanter Funktionen** sperrt die Firmware selbst, nicht nur die
   Oberfläche.
 - **32-Bit-Werte:** höchstes Wort zuerst.
+- **Länge in Fehlerantworten (Modbus TCP):** Das MBAP-Längenfeld jeder Exception-Antwort stimmt
+  (3). Stock meldet 4.
+- **Lange Leseanfragen:** FC03 beantwortet bis zu 125 Register je Anfrage, darüber Exception 3.
+  Venus-D-Stock hängt bei 123–125 Registern über Modbus TCP. Die Suite liest unabhängig davon
+  höchstens 122 Register, weil sie auch mit Stock-Firmware läuft.
 
 ## 8. EEPROM (Muss)
 
