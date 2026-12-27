@@ -1799,6 +1799,9 @@
       "schedule_6_power": {
         "name": "Schedule 6 Power"
       },
+      "custom_fw_min_soc": {
+        "name": "Minimum SoC"
+      },
       "custom_fw_depth_of_discharge": {
         "name": "Depth of discharge"
       },
@@ -1830,10 +1833,10 @@
         "name": "Calibration pack selection"
       },
       "custom_fw_charge_limit": {
-        "name": "Charge limit per pack"
+        "name": "Maximum SoC"
       },
       "custom_fw_charge_limit_offset": {
-        "name": "Charge limit restart offset"
+        "name": "Charging resumes below the maximum"
       }
     },
     "button": {

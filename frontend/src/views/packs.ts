@@ -20,10 +20,8 @@ import {
 
 const FW_CARDS: FwCard[] = [
   {
-    title: "customfw.limit",
+    title: "customfw.since_full",
     keys: [
-      "custom_fw_charge_limit",
-      "custom_fw_charge_limit_offset",
       ...[1, 2, 3, 4, 5, 6, 7].flatMap((n) => [
         `custom_fw_pack_${n}_days_since_full`,
         `custom_fw_pack_${n}_cycles_since_full`,

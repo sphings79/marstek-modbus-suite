@@ -1799,6 +1799,9 @@
       "schedule_6_power": {
         "name": "Zeitplan 6 Leistung"
       },
+      "custom_fw_min_soc": {
+        "name": "Minimaler SoC"
+      },
       "custom_fw_depth_of_discharge": {
         "name": "Entladetiefe"
       },
@@ -1830,10 +1833,10 @@
         "name": "Kalibrierung Pack-Auswahl"
       },
       "custom_fw_charge_limit": {
-        "name": "Ladegrenze je Pack"
+        "name": "Maximaler SoC"
       },
       "custom_fw_charge_limit_offset": {
-        "name": "Ladegrenze Wiedereinstieg"
+        "name": "Freigabe des Ladens unter dem Maximum"
       }
     },
     "button": {

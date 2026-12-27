@@ -531,6 +531,10 @@ anderen Firmware wird nichts gelesen oder geschrieben.
 
 Solange sie an ist, gilt als Entladegrenze der Energiefenster-Sensoren (Nutzbare Energie und alles darauf Aufbauende)
 100 minus die vom Gerät gelesene Entladetiefe. Die Grenze aus den Optionen wird dann ignoriert.
+
+Die Ladegrenze heißt „Maximaler SoC“. „Minimaler SoC“ (5-70 %) ist eine zweite Zahl auf Register
+48002, angezeigt als 100 minus Entladetiefe: Wer eines ändert, ändert das andere mit. Im Panel stehen
+beide in der Karte „SoC-Grenzen“ unter Steuerung.
 Bluetooth-Advertising und Geräteklasse werden deaktiviert angelegt: Bluetooth ist
 der einzige Weg zum drahtlosen Flashen, und ein Wechsel auf 800 W begrenzt alle Zeitplan-Slots
 dauerhaft. Zähler-Quelltyp und MPPT-Betriebsmodus sind Rohwerte und ebenfalls deaktiviert, genauso der aktive

@@ -1799,6 +1799,9 @@
       "schedule_6_power": {
         "name": "Розклад 6 · потужність"
       },
+      "custom_fw_min_soc": {
+        "name": "Мінімальний SoC"
+      },
       "custom_fw_depth_of_discharge": {
         "name": "Глибина розряду"
       },
@@ -1830,10 +1833,10 @@
         "name": "Вибір блоків для калібрування"
       },
       "custom_fw_charge_limit": {
-        "name": "Межа заряду на пак"
+        "name": "Максимальний SoC"
       },
       "custom_fw_charge_limit_offset": {
-        "name": "Відступ для відновлення заряду"
+        "name": "Відновлення заряду нижче максимуму"
       }
     },
     "button": {

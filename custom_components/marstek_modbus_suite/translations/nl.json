@@ -1799,6 +1799,9 @@
       "schedule_6_power": {
         "name": "Schema 6 Vermogen"
       },
+      "custom_fw_min_soc": {
+        "name": "Minimale SoC"
+      },
       "custom_fw_depth_of_discharge": {
         "name": "Ontlaaddiepte"
       },
@@ -1830,10 +1833,10 @@
         "name": "Kalibratie pakketkeuze"
       },
       "custom_fw_charge_limit": {
-        "name": "Laadgrens per pack"
+        "name": "Maximale SoC"
       },
       "custom_fw_charge_limit_offset": {
-        "name": "Laadgrens herstartmarge"
+        "name": "Weer laden onder het maximum"
       }
     },
     "button": {

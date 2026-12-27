@@ -4917,6 +4917,8 @@ CUSTOM_FW_NUMBER_DEFINITIONS:
   # Writing 0 resets to the firmware default, see the button below.
   custom_fw_depth_of_discharge:
     register: 48002
+    # A second number entity on the same register, shown as 100 - value.
+    complement: custom_fw_min_soc
     storage: eeprom
     data_type: uint16
     min: 30

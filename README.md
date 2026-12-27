@@ -514,6 +514,10 @@ ends it.
 The charge limit and its offset are kept in the device's EEPROM, so they are only written when the
 value changes. Do not set them from a repeating automation for any other reason either.
 
+The charge limit is called "Maximum SoC". "Minimum SoC" (5-70 %) is a second number on register
+48002, shown as 100 minus the depth of discharge: changing one changes the other. In the panel both
+stand in the "SoC limits" card on Control.
+
 From 9006 the user work mode select shows the mode the firmware really runs (register 20043). Passive
 mode and RS485 control are shown while they are active, but cannot be selected. It still writes
 register 43000.

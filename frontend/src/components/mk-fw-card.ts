@@ -25,7 +25,7 @@ const FLAGS = [
 ];
 const NUMBERS = [
   "custom_fw_external_charge_power",
-  "custom_fw_depth_of_discharge",
+  "custom_fw_min_soc",
   "custom_fw_discharge_release_offset",
   "custom_fw_pv_power_limit",
   "custom_fw_power_offset",
@@ -285,10 +285,6 @@ export class MkFwCard extends MkView {
       .packs input {
         accent-color: var(--mk-pick-green);
         margin: 0;
-      }
-      .since {
-        display: block;
-        margin-top: 14px;
       }
     `,
   ];
@@ -670,17 +666,14 @@ export class MkFwCard extends MkView {
 
   /** What belongs under the limit card's sliders. */
   private limitNotes() {
-    const keys = this.card.keys;
-    if (!keys.includes("custom_fw_charge_limit")) return nothing;
-    const counters = keys.some((k) => SINCE_FULL.test(k) && shows(this.reader, k));
-    return html`
-      ${counters && !shows(this.reader, "custom_fw_charge_limit")
-        ? html`<div class="note">${this.t("customfw.limit_needs_bms")}</div>`
-        : nothing}
-      ${counters
-        ? html`<div class="label since">${this.t("customfw.since_full")}</div>`
-        : nothing}
-    `;
+    if (!this.card.keys.includes("custom_fw_charge_limit")) return nothing;
+    if (shows(this.reader, "custom_fw_charge_limit")) {
+      return html`<div class="note">${this.t("customfw.limit_per_pack")}</div>`;
+    }
+    // The counters come with the same control firmware, whatever the BMS.
+    return shows(this.reader, "custom_fw_pack_1_days_since_full")
+      ? html`<div class="note">${this.t("customfw.limit_needs_bms")}</div>`
+      : nothing;
   }
 
   /**

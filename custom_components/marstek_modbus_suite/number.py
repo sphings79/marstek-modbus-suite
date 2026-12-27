@@ -42,7 +42,12 @@ async def async_setup_entry(
     # Retrieve the coordinator instance from hass data and add entities
     coordinator = hass.data[DOMAIN][entry.entry_id]
     entities = [MarstekNumber(coordinator, definition) for definition in coordinator.NUMBER_DEFINITIONS]
-    async_add_entities(entities)   
+    entities += [
+        MarstekComplementNumber(coordinator, definition)
+        for definition in coordinator.NUMBER_DEFINITIONS
+        if "complement" in definition
+    ]
+    async_add_entities(entities)
 
 
 class MarstekNumber(CoordinatorEntity, NumberEntity):
@@ -185,6 +190,9 @@ class MarstekNumber(CoordinatorEntity, NumberEntity):
         if success and self.definition.get("write_on_change"):
             self.coordinator.data[self._key] = raw_value
             self.async_write_ha_state()
+        # The complement entity shows the same register.
+        if success and "complement" in self.definition:
+            self.coordinator.async_update_listeners()
         
         # Only refresh if write failed to get actual device state
         if not success:
@@ -208,3 +216,48 @@ class MarstekNumber(CoordinatorEntity, NumberEntity):
             "model": MODEL,
             "entry_type": "service",
         }
+
+
+class MarstekComplementNumber(MarstekNumber):
+    """
+    A percentage register seen from the other end: 100 - value.
+
+    It holds no value of its own. Reading and writing go to the register of the
+    source definition, so both entities always agree.
+    """
+
+    def __init__(self, coordinator: MarstekCoordinator, definition: dict):
+        super().__init__(coordinator, definition)
+        self._source = self._key
+        self._key = definition["complement"]
+        self.coordinator._entity_types[self._key] = self.entity_type
+        self._attr_unique_id = f"{coordinator.config_entry.entry_id}_{self._key}"
+        self._attr_translation_key = self._key
+        self._attr_native_min_value = 100 - definition["max"]
+        self._attr_native_max_value = 100 - definition["min"]
+
+    @property
+    def native_value(self) -> float | None:
+        data = self.coordinator.data
+        raw_value = data.get(self._source) if data else None
+        return 100 - raw_value if raw_value is not None else None
+
+    async def async_set_native_value(self, value: float) -> None:
+        raw_value = 100 - int(value)
+        if not isinstance(self.coordinator.data, dict):
+            self.coordinator.data = {}
+        with self.coordinator.undo_on_refusal(self._source):
+            self.coordinator.data[self._source] = raw_value
+            self.coordinator.async_update_listeners()
+            success = await self.coordinator.async_write_value(
+                register=self._register,
+                value=raw_value,
+                key=self._source,
+                scale=self._scale,
+                unit=self._unit,
+                entity_type=self.entity_type,
+            )
+        if not success:
+            _LOGGER.debug("Write failed for %s, refreshing to get actual state", self._key)
+            await self.coordinator.async_read_value(self.definition, self._source, track_failure=False)
+            self.coordinator.async_update_listeners()

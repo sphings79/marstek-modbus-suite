@@ -43,12 +43,19 @@ const FW_CARDS: FwCard[] = [
     ],
   },
   {
-    title: "customfw.battery",
+    title: "customfw.limit",
     keys: [
-      "custom_fw_depth_of_discharge",
+      "custom_fw_charge_limit",
+      "custom_fw_charge_limit_offset",
+      "custom_fw_min_soc",
       "custom_fw_discharge_release_offset",
       "custom_fw_eps_reserve_enabled",
       "custom_fw_eps_reserve_active",
+    ],
+  },
+  {
+    title: "customfw.battery",
+    keys: [
       "custom_fw_bms_force_charge",
       "custom_fw_low_balancing",
     ],

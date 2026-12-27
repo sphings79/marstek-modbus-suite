@@ -2522,6 +2522,13 @@ class MarstekCoordinator(DataUpdateCoordinator):
                 continue
             dependency_keys_set.update(dep_keys)
 
+        # A complement number reads the register of its source definition.
+        for defn in self.NUMBER_DEFINITIONS:
+            if "complement" in defn and not self._is_entity_disabled(
+                entity_registry, defn["complement"], "number"
+            ):
+                dependency_keys_set.add(defn["key"])
+
         # Debug logging
         for dep_key in dependency_keys_set:
             _LOGGER.debug("Dependency key '%s'", dep_key)

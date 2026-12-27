@@ -56,7 +56,10 @@ not yet been tried on a device.
   offered with BMS 7024 (release 703) on every pack and only written when the value changes.
 - Venus D custom firmware, control 9024: days and charge cycles since each pack was last full
   (20046-20059), for the installed packs.
-- Panel: a "Charge limit" card on Packs, and a notice while a calibration charge runs, with what the
+- The charge limit is named "Maximum SoC", and a new number "Minimum SoC" (100 minus the depth of
+  discharge, same register 48002) sits next to it in a "SoC limits" card on Control. The days and
+  cycles since the last full charge stay on Packs.
+- Panel: a notice while a calibration charge runs, with what the
   device refuses greyed out.
 
 ### Changed
