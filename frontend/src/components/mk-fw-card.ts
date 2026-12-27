@@ -4,6 +4,7 @@ import { customElement } from "../define";
 import { MkView } from "../views/view-base";
 import { baseStyles } from "../styles";
 import "./mk-confirm";
+import { cellDeltaFlag } from "../thresholds";
 import type { DeviceControls } from "../controls";
 import type { DeviceReader } from "../entities";
 import type { Formatter } from "../format";
@@ -236,12 +237,37 @@ export class MkFwCard extends MkView {
         font-size: 12px;
         margin: 0 0 14px;
       }
-      .packs label {
-        display: flex;
-        gap: 10px;
+      /* One template for the heading and every pack, so the figures line up. */
+      .packs label,
+      .packs .cols {
+        display: grid;
+        grid-template-columns: 13px minmax(6ch, 1fr) 5ch 5ch 5ch 4ch;
+        column-gap: 9px;
         align-items: center;
         padding: 4px 0;
+      }
+      .packs label {
         cursor: pointer;
+      }
+      .packs .cols {
+        font-size: 9.5px;
+        color: var(--mk-fg-2);
+        grid-template-columns: 13px minmax(6ch, 1fr) 6.3ch 6.3ch 6.3ch 5.1ch;
+        column-gap: 9px;
+      }
+      .packs span:nth-of-type(n + 2) {
+        text-align: right;
+        white-space: nowrap;
+      }
+      .packs .skipped {
+        grid-column: 2 / -1;
+        text-align: left;
+      }
+      .packs .warn {
+        color: var(--mk-warn);
+      }
+      .packs .crit {
+        color: var(--mk-crit);
       }
       .packs label.full {
         opacity: 0.55;
@@ -434,9 +460,15 @@ export class MkFwCard extends MkView {
     return html`
       <div class="packs">
         <div class="label">${this.t("customfw.packs_for_run")}</div>
+        <div class="cols" aria-hidden="true">
+          <span></span><span></span><span>SoC</span><span>Min V</span><span>Max V</span><span>Δ mV</span>
+        </div>
         ${packs.map((n) => {
           const full = this.isFull(n);
           const soc = this.reader.packNum(n, "soc");
+          const min = this.reader.packNum(n, "min_cell_voltage");
+          const max = this.reader.packNum(n, "max_cell_voltage");
+          const delta = min !== null && max !== null ? max - min : null;
           return html`
             <label class=${full ? "full" : ""}>
               <input
@@ -452,7 +484,12 @@ export class MkFwCard extends MkView {
               />
               <span>${this.t("common.pack")} ${n}</span>
               <span>${soc === null ? "" : `${this.fmt.num(soc, 0)} %`}</span>
-              ${full ? html`<span>${this.t("customfw.pack_skipped")}</span>` : nothing}
+              <span>${this.fmt.num(min, 3)}</span>
+              <span>${this.fmt.num(max, 3)}</span>
+              <span class=${cellDeltaFlag(delta)}>${this.fmt.millivolts(delta)}</span>
+              ${full
+                ? html`<span class="skipped">${this.t("customfw.pack_skipped")}</span>`
+                : nothing}
             </label>
           `;
         })}
