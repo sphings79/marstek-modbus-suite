@@ -435,8 +435,10 @@ export const en: Record<string, string> = {
   "customfw.pack_skipped": "(skipped)",
   "customfw.recommended_hint":
     "Framed packs are recommended: {days} days without a full charge, or cells {delta} mV apart or more.",
-  "customfw.only_recommended": "Recommended packs only",
-  "customfw.no_pack_chosen": "No pack to charge: tick one that is not full yet.",
+  "customfw.start_recommended": "Start recommended",
+  "customfw.start_chosen": "Start ticked",
+  "customfw.start_all": "Start all",
+  "customfw.no_pack_chosen": "No pack to charge: all are full.",
   "customfw.packs_running": "Being calibrated",
   "customfw.packs_selected": "Selected for the next run",
   "customfw.all_packs": "All packs",

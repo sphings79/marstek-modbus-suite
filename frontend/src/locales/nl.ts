@@ -430,8 +430,10 @@ export const nl: Record<string, string> = {
   "customfw.pack_skipped": "(wordt overgeslagen)",
   "customfw.recommended_hint":
     "Omkaderde packs worden aanbevolen: {days} dagen niet vol geladen of een celverschil vanaf {delta} mV.",
-  "customfw.only_recommended": "Alleen aanbevolen packs",
-  "customfw.no_pack_chosen": "Geen pakket om te laden: kies er een dat nog niet vol is.",
+  "customfw.start_recommended": "Aanbevolen starten",
+  "customfw.start_chosen": "Aangevinkte starten",
+  "customfw.start_all": "Alle starten",
+  "customfw.no_pack_chosen": "Geen pakket om te laden: alle zijn vol.",
   "customfw.packs_running": "Wordt gekalibreerd",
   "customfw.packs_selected": "Gekozen voor de volgende run",
   "customfw.all_packs": "Alle pakketten",

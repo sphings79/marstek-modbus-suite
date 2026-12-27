@@ -433,8 +433,10 @@ export const uk: Record<string, string> = {
   "customfw.pack_skipped": "(буде пропущено)",
   "customfw.recommended_hint":
     "Рамкою виділено рекомендовані паки: {days} днів без повного заряду або різниця комірок від {delta} мВ.",
-  "customfw.only_recommended": "Лише рекомендовані паки",
-  "customfw.no_pack_chosen": "Немає блока для заряджання: виберіть ще не повний.",
+  "customfw.start_recommended": "Запустити рекомендовані",
+  "customfw.start_chosen": "Запустити вибрані",
+  "customfw.start_all": "Запустити всі",
+  "customfw.no_pack_chosen": "Немає блока для заряджання: усі повні.",
   "customfw.packs_running": "Калібруються",
   "customfw.packs_selected": "Вибрано для наступного запуску",
   "customfw.all_packs": "Усі блоки",

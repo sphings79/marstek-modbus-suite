@@ -13,6 +13,13 @@ import { baseStyles } from "../styles";
  */
 const BACKDROP_GUARD_MS = 300;
 
+/** One of several ways to say yes, where a single one would not do. */
+export interface Choice {
+  label: string;
+  disabled: boolean;
+  run: () => void;
+}
+
 /**
  * A question asked before something that cannot be taken back.
  *
@@ -40,6 +47,8 @@ export class MkConfirm extends LitElement {
   @property({ type: String }) note = "";
   /** Grey out the confirming answer, once the window it belonged to closed. */
   @property({ type: Boolean }) confirmDisabled = false;
+  /** Confirming answers that stand in for the single one. */
+  @property({ attribute: false }) choices?: Choice[];
   @property({ attribute: false }) onConfirm?: () => void;
   @property({ attribute: false }) onCancel?: () => void;
 
@@ -157,9 +166,19 @@ export class MkConfirm extends LitElement {
             <!-- Cancel first, so the dialog opens with the harmless answer
                  focused and Enter does nothing anyone has to undo. -->
             <button @click=${this.cancel}>${this.cancelLabel}</button>
-            <button class="confirm" ?disabled=${this.confirmDisabled} @click=${this.confirm}>
-              ${this.confirmLabel}
-            </button>
+            ${this.choices
+              ? this.choices.map(
+                  (c) => html`<button
+                    class="confirm"
+                    ?disabled=${c.disabled}
+                    @click=${() => this.choose(c)}
+                  >
+                    ${c.label}
+                  </button>`,
+                )
+              : html`<button class="confirm" ?disabled=${this.confirmDisabled} @click=${this.confirm}>
+                  ${this.confirmLabel}
+                </button>`}
           </div>
         </div>
       </dialog>
@@ -177,6 +196,12 @@ export class MkConfirm extends LitElement {
     if (this.confirmDisabled) return;
     this.dialog.close();
     this.onConfirm?.();
+  }
+
+  private choose(choice: Choice) {
+    if (choice.disabled) return;
+    this.dialog.close();
+    choice.run();
   }
 
   private cancel() {

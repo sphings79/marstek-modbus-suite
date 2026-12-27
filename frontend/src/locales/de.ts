@@ -427,8 +427,10 @@ export const de: Record<string, string> = {
   "customfw.pack_skipped": "(wird übersprungen)",
   "customfw.recommended_hint":
     "Umrahmt sind die empfohlenen Packs: {days} Tage ohne Volladung oder ab {delta} mV Zelldifferenz.",
-  "customfw.only_recommended": "Nur empfohlene Packs",
-  "customfw.no_pack_chosen": "Kein Pack zum Laden: Wähle eines, das noch nicht voll ist.",
+  "customfw.start_recommended": "Empfohlene starten",
+  "customfw.start_chosen": "Ausgewählte starten",
+  "customfw.start_all": "Alle starten",
+  "customfw.no_pack_chosen": "Kein Pack zum Laden: Alle sind voll.",
   "customfw.packs_running": "Kalibriert werden",
   "customfw.packs_selected": "Ausgewählt für den nächsten Lauf",
   "customfw.all_packs": "Alle Packs",

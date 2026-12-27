@@ -4,6 +4,7 @@ import { customElement } from "../define";
 import { MkView } from "../views/view-base";
 import { baseStyles } from "../styles";
 import "./mk-confirm";
+import type { Choice } from "./mk-confirm";
 import { cellDeltaFlag } from "../thresholds";
 import type { DeviceControls } from "../controls";
 import type { DeviceReader } from "../entities";
@@ -257,9 +258,6 @@ export class MkFwCard extends MkView {
       .packs label.recommended {
         border-color: var(--mk-accent);
       }
-      .packs button.action {
-        margin: 10px 0 0;
-      }
       .packs .cols {
         font-size: 9.5px;
         color: var(--mk-fg-2);
@@ -461,26 +459,46 @@ export class MkFwCard extends MkView {
     );
   }
 
-  /** The mask to write: 0, all of them, unless a pack was unticked. */
-  private packMask(): number {
-    const open = this.choosablePacks().filter((n) => !this.isFull(n));
-    const chosen = this.chosenPacks();
+  /** The packs a run can take at all. */
+  private openPacks(): number[] {
+    return this.choosablePacks().filter((n) => !this.isFull(n));
+  }
+
+  /** The mask to write for these packs: 0 where they are all there are. */
+  private packMask(chosen: number[]): number {
+    const open = this.openPacks();
     if (chosen.length === open.length) return 0;
     return chosen.reduce((mask, n) => mask | (1 << (n - 1)), 0);
   }
 
   /** The selection first, then the start: a refused selection starts nothing. */
-  private async startCalibration() {
+  private async startCalibration(packs: number[]) {
     if (this.reader.num(PACKS) !== null) {
-      await this.write(this.controls.setNumber(PACKS, this.packMask()));
+      await this.write(this.controls.setNumber(PACKS, this.packMask(packs)));
     }
     await this.write(this.controls.setSwitch(CALIBRATION, true));
+  }
+
+  /** One start button for each way of picking the packs. */
+  private startChoices(): Choice[] {
+    const choice = (key: string, packs: number[]): Choice => ({
+      label: this.t(key),
+      disabled: !packs.length,
+      run: () => {
+        this.asking = null;
+        this.startCalibration(packs).catch(() => undefined);
+      },
+    });
+    return [
+      choice("customfw.start_recommended", this.openPacks().filter((n) => this.isRecommended(n))),
+      choice("customfw.start_chosen", this.chosenPacks()),
+      choice("customfw.start_all", this.openPacks()),
+    ];
   }
 
   private packChoice() {
     const packs = this.choosablePacks();
     if (!packs.length) return nothing;
-    const recommended = packs.filter((n) => this.isRecommended(n));
     return html`
       <div class="packs">
         <div class="label">${this.t("customfw.packs_for_run")}</div>
@@ -523,18 +541,7 @@ export class MkFwCard extends MkView {
             delta: String(RECOMMEND_DELTA_MV),
           })}
         </div>
-        ${recommended.length
-          ? html`<button
-              type="button"
-              class="action"
-              @click=${() => {
-                this.skipped = new Set(packs.filter((n) => !recommended.includes(n)));
-              }}
-            >
-              ${this.t("customfw.only_recommended")}
-            </button>`
-          : nothing}
-        ${this.chosenPacks().length
+        ${this.openPacks().length
           ? nothing
           : html`<div class="note">${this.t("customfw.no_pack_chosen")}</div>`}
       </div>
@@ -576,13 +583,13 @@ export class MkFwCard extends MkView {
             )
           : ""}
         cancelLabel=${this.t("control.cancel")}
-        .confirmDisabled=${choosing && !this.chosenPacks().length}
+        .choices=${choosing ? this.startChoices() : undefined}
         .onConfirm=${() => {
           this.asking = null;
           if (!key) return;
           const action =
             key === CALIBRATION && on
-              ? this.startCalibration()
+              ? this.startCalibration([])
               : this.write(this.controls.setSwitch(key, on));
           action.catch(() => undefined);
         }}

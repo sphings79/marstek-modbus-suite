@@ -27,7 +27,7 @@ Entries before 3.0.0-beta.12 are in the
   notes the wider grid frequency window of the grid-independent charge source.
 - The pack selection of a calibration start shows each pack's smallest and largest cell voltage
   and the difference, coloured above 50 and 100 mV. Packs 30 days or more without a full charge, or
-  with cells 75 mV or more apart, are framed, and a button ticks only those.
+  with cells 75 mV or more apart, are framed, and the dialog starts the recommended, the ticked or all packs, one button each.
 - Control 9027 with BMS 7025, register 48025: switch "Balancing of empty packs". Stored in the EEPROM,
   so it is written only when switched and only if the value differs.
 - Panel, Cells: the current limits of the BMS also in watts, at the present battery voltage.
