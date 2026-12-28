@@ -19,22 +19,45 @@ language.
 from __future__ import annotations
 
 import logging
+from pathlib import Path
 from typing import Any
 
 import voluptuous as vol
+import yaml
 from homeassistant.components import websocket_api
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
+from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.entity_platform import async_get_platforms
 from homeassistant.helpers.translation import async_get_translations
 
 from .button import MarstekButton
-from .const import BUTTON_CONFIRM_WINDOW, DOMAIN
+from .const import (
+    BUTTON_CONFIRM_WINDOW,
+    CUSTOM_FW_VERSION_REGISTER,
+    DOMAIN,
+)
+from .helpers.custom_fw_info import (
+    BLOCK_START,
+    BLOCK_WORDS,
+    BMS_REGISTER,
+    BMS_STEP,
+    MICRO_REGISTER,
+    MODEL_CODES,
+    MPPT_REGISTER,
+    check_versions,
+    decode_block,
+    find_build,
+)
 
 _LOGGER = logging.getLogger(__name__)
 
 WS_PRESS_BUTTON = f"{DOMAIN}/press_button"
+
+WS_CUSTOM_FW_INFO = f"{DOMAIN}/custom_fw/info"
+
+PROJECTS_FILE = Path(__file__).with_name("custom_fw_projects.yaml")
 
 ERR_CONFIRM_EXPIRED = "confirm_expired"
 
@@ -43,6 +66,7 @@ ERR_CONFIRM_EXPIRED = "confirm_expired"
 def async_register_websocket_commands(hass: HomeAssistant) -> None:
     """Register the commands; called once per run from async_setup."""
     websocket_api.async_register_command(hass, websocket_press_button)
+    websocket_api.async_register_command(hass, websocket_custom_fw_info)
 
 
 def _send_translated_error(
@@ -186,3 +210,89 @@ async def websocket_press_button(
         )
         return
     connection.send_result(msg_id, {"needs_confirm": False, "written": True})
+
+
+def _load_projects() -> dict:
+    return yaml.safe_load(PROJECTS_FILE.read_text(encoding="utf-8"))["projects"]
+
+
+def _coordinator_of(hass: HomeAssistant, device_id: str):
+    """The coordinator of the config entry behind a device of this integration."""
+    device = dr.async_get(hass).async_get(device_id)
+    for entry_id in device.config_entries if device else ():
+        coordinator = hass.data.get(DOMAIN, {}).get(entry_id)
+        if coordinator is not None:
+            return coordinator
+    return None
+
+
+async def _read_words(coordinator, register: int, count: int) -> list[int] | None:
+    """One attempt: a refusal is the expected answer of a stock firmware."""
+    try:
+        return await coordinator.client.async_read_holding_registers(
+            register, count, sensor_key="custom_fw_info", max_retries=1
+        )
+    except Exception as err:  # noqa: BLE001 - no answer only means no information
+        _LOGGER.debug("Custom firmware info: register %s: %s", register, err)
+        return None
+
+
+async def _read_word(coordinator, register: int) -> int | None:
+    words = await _read_words(coordinator, register, 1)
+    return words[0] if words else None
+
+
+@websocket_api.websocket_command(
+    {vol.Required("type"): WS_CUSTOM_FW_INFO, vol.Required("device_id"): str}
+)
+@websocket_api.async_response
+async def websocket_custom_fw_info(
+    hass: HomeAssistant,
+    connection: websocket_api.ActiveConnection,
+    msg: dict[str, Any],
+) -> None:
+    """What custom firmware a battery runs. Reads only."""
+    coordinator = _coordinator_of(hass, msg["device_id"])
+    if coordinator is None:
+        connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, "no such device")
+        return
+    if coordinator.polling_paused:
+        connection.send_result(msg["id"], {"paused": True})
+        return
+
+    model = str(coordinator.config_entry.data.get("device_version", "")).strip().lower()
+    control = await _read_word(coordinator, CUSTOM_FW_VERSION_REGISTER)
+    block = decode_block(await _read_words(coordinator, BLOCK_START, BLOCK_WORDS))
+    result: dict[str, Any] = {
+        "paused": False,
+        "control": control,
+        "block": block,
+        "registers_enabled": coordinator.custom_fw_enabled,
+    }
+
+    if block is not None:
+        projects = await hass.async_add_executor_job(_load_projects)
+        project, build = find_build(projects, block)
+        installed: dict[str, Any] = {
+            "control": control,
+            "micro": await _read_word(coordinator, MICRO_REGISTER),
+            "bms": [
+                await _read_word(coordinator, BMS_REGISTER + BMS_STEP * index)
+                for index in range(coordinator.active_pack_count)
+            ],
+        }
+        mppt = await _read_word(coordinator, MPPT_REGISTER)
+        if mppt is not None:
+            installed["mppt"] = mppt
+        # Packs that are not there do not count against the set.
+        installed["bms"] = [v for v in installed["bms"] if v]
+        result.update(
+            project=None
+            if project is None
+            else {"name": project["name"], "url": project["url"]},
+            listed=build is not None,
+            model_matches=MODEL_CODES.get(model) == block["model"],
+            versions=check_versions(build, installed),
+        )
+
+    connection.send_result(msg["id"], result)

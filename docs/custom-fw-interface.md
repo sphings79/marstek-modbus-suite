@@ -1,0 +1,205 @@
+# Modbus interface for custom firmware (version 1)
+
+[Deutsch](custom-fw-interface.de.md) · [List of custom firmware](custom-firmware.md)
+
+As of 28.12.2026. First implementation: Venus D control 9028.
+
+Goal: the Marstek Modbus Suite recognises custom firmware of different projects for different Venus
+models and shows and writes only what that firmware can actually do.
+
+**Must** = required for the Suite to support a firmware. **Should** = recommended.
+
+## 1. Principles
+
+1. The firmware reports what it can do. The Suite does not derive functions from the version numbers
+   of other projects.
+2. Same function, same register, same meaning on every model.
+3. Without action by the user the battery behaves as with stock firmware.
+4. Stock registers keep their meaning. Every deviation is documented. It gets a feature bit of its
+   own only if the Suite has to show or respect it.
+
+## 2. Address ranges
+
+| Range | Access | Use |
+|---|---|---|
+| 20000–20099 | read | diagnostics and status, shared (used up to 20059) |
+| 20100–20671 | read | mirror block (fast bulk read) |
+| 20672–20699 | – | reserve |
+| 20700–20899 | read | free per project |
+| 20900–20915 | read | **identification block** |
+| 20916–21123 | – | reserve |
+| 48000–48099 | read/write | shared functions (used up to 48025) |
+| 48100–48499 | read/write | tool builds (flash dump), not for releases |
+| 48500–48999 | read/write | free per project |
+
+The mirror window of the Venus D firmware spans 20100 to **21123** (1024 registers), although data
+only reaches 20671. Reserve, project range and identification block therefore lie inside that window
+and have to be served before or beside the mirror code.
+
+Shared registers are assigned only through the Suite's repository (issue or pull request). Inside the
+project ranges every project is free; the same address may mean different things in two projects.
+
+## 3. Identification block (must)
+
+16 registers from 20900, readable in one request (FC03). Writing answers exception 2. All values are
+fixed at build time.
+
+| Register | Content | Values |
+|---|---|---|
+| 20900 | magic | fixed `0x4D43` |
+| 20901 | version of this specification | 1 |
+| 20902 | project ID | see section 4 |
+| 20903 | build number | assigned by whoever provides the firmware, unique and ascending per project and model; for sphings79 the control version as in 30200 |
+| 20904 | model it was built for | 1 = Venus D, 2 = Venus A, 3 = Venus E v3, 4 = Venus E v1/v2 |
+| 20905 | stock version the build is based on | e.g. 149 |
+| 20906–20909 | feature bits, 64 bit, high word first | see section 6 |
+| 20910–20915 | reserve | 0 |
+
+If the model in 20904 does not match the configured device, the Suite writes nothing based on the
+block.
+
+A 0, an exception or any value other than the magic in 20900 means "no block". Venus D builds up to
+9027 answer 0 there.
+
+Register 30200 keeps reporting a version of 900 or higher, so a custom build can be told apart even
+without this block. A firmware of another project **must** bring the block.
+
+## 4. Project ID
+
+A list in the Suite's repository maps every ID to a name and a link. Entries come by pull request.
+
+| ID | Project |
+|---|---|
+| 0 | invalid |
+| 1 | sphings79 |
+| 65535 | private/test |
+
+The ID is no security check: any firmware can report any ID.
+
+## 5. Versions that belong together (must)
+
+Whoever provides a firmware defines per build which versions have to be **flashed together**. The
+entry lives in `custom_components/marstek_modbus_suite/custom_fw_projects.yaml`.
+
+| Part | Version readable in |
+|---|---|
+| Control | 30200 |
+| Micro (inverter) | 30202 |
+| BMS | 34010, +100 per further pack |
+| MPPT (models with PV only) | 30205 |
+
+- A minimum version is given per part, or "any stock".
+- **Version numbers:** releases have three digits (BMS 702), development builds four (7025). Three
+  digit values are multiplied by 10 before comparing: 702 = 7020, which is below 7021. Every project
+  has to number its versions this way.
+- If a single feature needs more than the base set, that is stated with the feature.
+- The Suite compares with the versions it reads and warns on a mismatch. For the BMS every installed
+  pack counts.
+- If a build has no entry, the Suite only says so and blocks nothing.
+
+**Submitting:** whoever adds a build confirms in the pull request that exactly this set has been
+tested extensively on real hardware of the stated model. Without that confirmation the entry is not
+accepted.
+
+The entry also comes with:
+
+- **Required:** a register dump from the real device with the identification block (20900–20915) and
+  the versions from the table above. It must not contain serial numbers, MAC or IP addresses or any
+  WiFi data.
+- **Optional:** a log from MarsEmu.
+
+## 6. Feature bits
+
+A set bit means: **the control firmware can do it** and every register of the row exists. Whether the
+other parts fit is checked by the Suite according to section 5. The bits are fixed at build time. Bit
+0 is the least significant bit of register 20909.
+
+| Bit | Feature | Registers | Additionally needed (sphings79) |
+|---|---|---|---|
+| 0 | read and set the clock (local time) | 48000/48001 | |
+| 1 | depth of discharge | 48002 | |
+| 2 | release margin of the discharge lock | 48016 | |
+| 3 | surplus feed-in | 48003 | |
+| 4 | power class | 48004 | |
+| 5 | LED on/off and brightness | 48005, 48009 | |
+| 6 | Bluetooth visibility | 48006 | |
+| 7 | BMS forced charge flag (read only) | 48007 | |
+| 8 | maximum PV power | 48008 | |
+| 9 | self-consumption offset | 48010 | |
+| 10 | CT profile | 48012 | |
+| 11 | capacity factor | 48013 | |
+| 12 | parallel operation | 48015 | |
+| 13 | calibration charge | 48017, 48018 | custom BMS |
+| 14 | hold phase of the calibration | 48019 | custom BMS |
+| 15 | pack selection for the calibration | 48024 | custom BMS |
+| 16 | charge limit per pack, time since last full charge | 48020, 48021, 20046–20059 | |
+| 17 | off-grid charge source including its power | 48022, 48023 | |
+| 18 | balancing with an empty pack | 48025 | BMS 702.5 or later |
+| 19 | diagnostics block | 20000–20044 | |
+| 20 | balancing mask per pack | 20045 | BMS 702.1 or later |
+| 21 | schedules survive a restart | 43100–43129 | |
+| 22 | mirror block | 20100–20167, 20200–20418, 20600–20671 | |
+| 23 | RS485 mode survives a restart | 42000 | |
+| 24–63 | free, assigned through the repository | | |
+
+Venus D control 9028 sets bits 0–23: 20906–20909 = `0x0000 0x0000 0x00FF 0xFFFF`.
+
+Data types, value ranges and meaning of each register are as in
+[modbus-registers.md](modbus-registers.md) and the register map of the Venus D firmware.
+
+## 7. Behaviour (must)
+
+- **Every unassigned register** in 20000–21123 and 48000–48999 answers exception 2, never 0 or random
+  values, including the gaps of the mirror block. How stock answers other addresses stays unchanged.
+- **Exception 2:** the register does not exist or is read only.
+- **Exception 3:** value out of range. The firmware checks itself; the check in the Suite is only a
+  convenience.
+- **Exception 6:** the state of the device currently forbids the write (e.g. during calibration).
+- **Switching off safety relevant functions** is blocked by the firmware itself, not only by the user
+  interface.
+- **32-bit values:** high word first.
+- **Length of error replies (Modbus TCP):** the MBAP length field of every exception reply is correct
+  (3). Stock reports 4.
+- **Long read requests:** FC03 answers up to 125 registers per request, beyond that exception 3.
+  Venus D stock hangs on 123–125 registers over Modbus TCP. The Suite reads at most 122 registers
+  regardless, because it also runs with stock firmware.
+
+## 8. EEPROM (must)
+
+- Write only when the value changes.
+- Store own cells with a check value; invalid content yields the stock default.
+- Document the addresses used per project and model.
+- State for every register whether the value lives in EEPROM or RAM. The Suite marks that.
+- Setpoints written cyclically belong in RAM.
+
+## 9. What the Suite does today
+
+Available:
+
+- The Suite reads the identification block and shows it on the "Custom FW" tab: project, build,
+  model, stock base, features and versions.
+- Projects and their version sets are listed in `custom_fw_projects.yaml`. Nothing is downloaded at
+  run time.
+
+Not yet available:
+
+- Controls are not yet derived from the feature bits. Custom firmware registers exist for the Venus D
+  only, released by the version in 30200.
+- Project specific registers per project ID.
+
+So another firmware is recognised and displayed, while its functions still need a contribution to the
+Suite.
+
+## 10. Deviations of the Venus D firmware 9028
+
+- 48000 written with FC06 answers exception 3 instead of 2.
+- A request containing an unassigned address fails as a whole with exception 2.
+- Documented only, without a bit of their own: discharge stop by the highest pack SoC, write lock
+  during calibration (part of bit 13), correction of registers 32101–32103.
+
+## 11. Open points
+
+1. The ranges are unused in the Suite's register maps for D, A, E v3 and E v1/v2. This has not been
+   checked against the A and E firmware.
+2. Value ranges differ per model (e.g. 1500 W on the Venus A). Proposal: the Suite keeps them per
+   model; alternatively the firmware reports them in a further block.

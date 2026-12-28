@@ -1,0 +1,19 @@
+# Custom-Firmware
+
+[English](custom-firmware.md) · [Eigene Firmware einbinden](custom-fw-interface.de.md)
+
+Custom-Firmware stammt nicht von Marstek. Du flashst sie auf eigenes Risiko.
+
+| ID | Projekt | Modell | Build | Zusammen flashen |
+|---|---|---|---|---|
+| 1 | [sphings79](https://github.com/sphings79/marstek-venus-d-custom-firmware) | Venus D | 9028 | Control 9028, Micro ab 8022, BMS ab 7025, MPPT Stock beliebig |
+
+## Eigene Firmware eintragen
+
+1. Die [Schnittstelle](custom-fw-interface.de.md) umsetzen, mindestens den Erkennungsblock.
+2. Einen Pull Request gegen dieses Repository öffnen, der Projekt und Build in
+   `custom_components/marstek_modbus_suite/custom_fw_projects.yaml` und in dieser Tabelle ergänzt.
+3. Im Pull Request bestätigen, dass genau diese Zusammenstellung ausgiebig auf echter Hardware
+   getestet wurde.
+4. Einen Register-Auszug mit Erkennungsblock und Versionen beifügen, ohne Seriennummern, MAC- oder
+   IP-Adressen und WLAN-Daten. Ein MarsEmu-Log ist freiwillig.

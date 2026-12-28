@@ -1,6 +1,8 @@
-# Modbus-Schnittstelle für Custom-Firmware (Entwurf 2)
+# Modbus-Schnittstelle für Custom-Firmware (Version 1)
 
-Stand 27.12.2026. Entwurf, noch nicht beschlossen und in keiner Firmware umgesetzt.
+[English](custom-fw-interface.md) · [Liste der Custom-Firmware](custom-firmware.de.md)
+
+Stand 28.12.2026. Erste Umsetzung: Venus-D-Control 9028.
 
 Ziel: Die Marstek Modbus Suite soll Custom-Firmware verschiedener Projekte für verschiedene
 Venus-Modelle erkennen und nur das anzeigen und schreiben, was die jeweilige Firmware wirklich kann.
@@ -91,8 +93,8 @@ müssen. Die Angabe steht in der Projektbeschreibung im Repository der Suite.
   Verglichen wird erst, nachdem dreistellige Werte mit 10 multipliziert sind: 702 = 7020 und liegt
   damit unter 7021. Jedes Projekt muss seine Versionen so vergeben.
 - Braucht ein einzelnes Merkmal mehr als die Grundkombination, steht das beim Merkmal.
-- Die Suite vergleicht mit den gelesenen Versionen, warnt bei Abweichung und blendet Merkmale aus,
-  denen eine Version fehlt. Beim BMS zählt jedes vorhandene Pack.
+- Die Suite vergleicht mit den gelesenen Versionen und warnt bei Abweichung. Beim BMS zählt jedes
+  vorhandene Pack.
 - Fehlt der Eintrag zu einem Build, weist die Suite nur darauf hin und sperrt nichts.
 
 **Einreichen:** Wer einen Build in das Repository einträgt, bestätigt im Pull Request, dass genau
@@ -140,7 +142,7 @@ Bit 0 ist das niederwertigste Bit in Register 20909.
 | 23 | RS485-Modus bleibt nach Neustart erhalten | 42000 | |
 | 24–63 | frei, Vergabe über das Repository | | |
 
-Venus-D-Control 9027 entspricht den Bits 0–23: 20906–20909 = `0x0000 0x0000 0x00FF 0xFFFF`.
+Venus-D-Control 9028 setzt die Bits 0–23: 20906–20909 = `0x0000 0x0000 0x00FF 0xFFFF`.
 
 Datentypen, Wertebereiche und Bedeutung je Register gelten wie in
 [modbus-registers.md](modbus-registers.md) bzw. der Registerkarte der Venus-D-Firmware.
@@ -171,28 +173,31 @@ Datentypen, Wertebereiche und Bedeutung je Register gelten wie in
 - Je Register angeben, ob der Wert im EEPROM oder im RAM liegt. Die Suite kennzeichnet das.
 - Zyklisch beschriebene Sollwerte gehören ins RAM.
 
-## 9. Umsetzung in der Suite (Plan)
+## 9. Stand in der Suite
 
-- Je Merkmals-Bit eine Registerbeschreibung und eine Karte im Panel, sichtbar nur bei gesetztem Bit
-  und passenden Versionen.
-- Projekteigene Register und die zusammengehörigen Versionen als YAML-Datei je Projekt-ID im
-  Repository, geprüft per Pull Request. Zur Laufzeit wird kein fremder Code und keine fremde Datei
+Vorhanden:
+
+- Die Suite liest den Erkennungsblock und zeigt ihn im Reiter „Custom FW“: Projekt, Build, Modell,
+  Stock-Basis, Merkmale und Versionen.
+- Die Projekte und ihre zusammengehörigen Versionen stehen in
+  `custom_components/marstek_modbus_suite/custom_fw_projects.yaml`. Zur Laufzeit wird nichts
   nachgeladen.
-- Builds ohne Erkennungsblock: wie heute, nur Venus D, anhand von Register 30200.
 
-## 10. Abweichungen der Venus-D-Firmware 9027
+Noch nicht vorhanden:
 
-- Kein Erkennungsblock. Nach Prüfung passt er hinein (64 B bei 468 B freiem Platz am Stück).
-- Nicht belegte Register in 20100–21123 liefern 0 statt Exception 2. Der nächste Build soll das
-  ändern; der Platzbedarf dafür ist noch nicht geprüft.
+- Bedienelemente werden noch nicht aus den Merkmals-Bits abgeleitet. Die Register der Custom-Firmware
+  gibt es bisher nur für den Venus D, freigegeben anhand der Version in 30200.
+- Projekteigene Register je Projekt-ID.
+
+Fremde Firmware wird also erkannt und angezeigt, ihre Funktionen brauchen noch einen Beitrag zur
+Suite.
+
+## 10. Abweichungen der Venus-D-Firmware 9028
+
+- 48000 per FC06 liefert Exception 3 statt 2.
+- Eine Anfrage, die eine nicht belegte Adresse enthält, scheitert als Ganzes mit Exception 2.
 - Ohne eigenes Bit, nur dokumentiert: Entladestopp nach höchstem Pack-SoC, Schreibsperre während der
   Kalibrierung (gehört zu Bit 13), Korrektur der Register 32101–32103.
-
-Für den nächsten Build gemeldet (noch nicht am Gerät geprüft):
-
-- 48000 per FC06 liefert weiter Exception 3 statt 2 (so abgesprochen).
-- 48010: Ein Wert jenseits der eingestellten Entladegrenze wird mit einem Fehler abgelehnt statt
-  gekappt.
 
 ## 11. Offen
 
@@ -200,4 +205,3 @@ Für den nächsten Build gemeldet (noch nicht am Gerät geprüft):
    Firmware von A und E ist das nicht geprüft.
 2. Wertebereiche unterscheiden sich je Modell (z. B. 1500 W beim Venus A). Vorschlag: Die Suite führt
    sie je Modell; alternativ meldet die Firmware sie in einem weiteren Block.
-3. Die endgültige Fassung braucht eine englische Version.

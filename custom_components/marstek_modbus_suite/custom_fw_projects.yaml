@@ -1,0 +1,10 @@
+# Custom firmware projects the panel knows, see docs/custom-firmware.md.
+# builds: model code (register 20904) -> build number (register 20903) ->
+# minimum versions of the parts that belong together; null means any stock.
+projects:
+  1:
+    name: sphings79
+    url: https://github.com/sphings79/marstek-venus-d-custom-firmware
+    builds:
+      1:
+        9028: {control: 9028, micro: 8022, bms: 7025, mppt: null}
