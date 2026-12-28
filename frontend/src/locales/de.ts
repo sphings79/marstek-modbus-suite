@@ -24,6 +24,8 @@ export const de: Record<string, string> = {
   "fwinfo.too_old": "zu alt, mindestens {min}",
   "fwinfo.unlisted": "Dieser Build steht nicht in der Projektliste dieser Suite-Version, die Versionen werden deshalb nicht geprüft.",
   "fwinfo.features": "Enthaltene Funktionen",
+  "fwinfo.included": "Enthalten",
+  "fwinfo.missing": "Nicht enthalten",
   "fwinfo.links": "Mehr",
   "fwinfo.link_list": "Verfügbare Custom-Firmware",
   "fwinfo.link_guide": "Eigene Firmware einbinden",

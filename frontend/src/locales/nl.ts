@@ -29,6 +29,8 @@ export const nl: Record<string, string> = {
   "fwinfo.too_old": "te oud, minimaal {min}",
   "fwinfo.unlisted": "Deze build staat niet in de projectlijst van deze Suite-versie, de versies worden daarom niet gecontroleerd.",
   "fwinfo.features": "Inbegrepen functies",
+  "fwinfo.included": "Aanwezig",
+  "fwinfo.missing": "Niet aanwezig",
   "fwinfo.links": "Meer",
   "fwinfo.link_list": "Beschikbare custom firmware",
   "fwinfo.link_guide": "Eigen firmware toevoegen",

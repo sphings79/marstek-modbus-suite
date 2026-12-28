@@ -5,6 +5,63 @@ Entries before 3.0.0-beta.12 are in the
 
 ---
 
+## 4.3.0
+
+Everything since 4.1.0, including the 4.2.0 and 4.3.0 betas. The details are in their sections below.
+
+**Custom firmware users:** the custom registers are released by the identification block only. Builds
+up to 9027, 902 included, have no such block and lose their custom entities. Flash 903 (with Micro
+803, BMS 703, MPPT 104) to get them back.
+
+### Stock firmware
+
+#### New
+
+- All models: follow IP address changes (DHCP), off by default
+  ([#14](https://github.com/sphings79/marstek-modbus-suite/issues/14)).
+- All models: choose who sees the panel in the sidebar: everyone, administrators only or nobody
+  ([#21](https://github.com/sphings79/marstek-modbus-suite/issues/21)).
+- Panel tab "Custom FW": what a custom firmware is and where to find one; it can be hidden.
+- Panel (Venus D): "EEPROM" and "RAM" badges show where a write ends up, where that is verified.
+- Panel settings: a choice of typeface; Standard is the default now.
+- Panel, Cells: the current limits of the BMS also in watts.
+- Venus D: the set bits of "Protection 2" of every pack are named.
+
+#### Changed
+
+- "Charge to SoC" is now "Target SoC (charges/discharges)".
+- Panel: fault and error fields that are zero read "None", a refused write is shown in a red box.
+- Panel: larger small text, clearer card headings, lighter secondary text in the dark colour schemes.
+
+#### Fixed
+
+- Options → Connection settings: saving failed with "cannot connect" on a connected Venus E 3.0.
+- Panel: the user work mode select named passive mode and RS485 control by their internal keys.
+
+### Custom firmware
+
+#### New
+
+- Venus D builds 9021 to 903: balancing per pack, balancing hold and pack selection of the
+  calibration charge, charge limit per pack, days and cycles since a full charge, "Minimum SoC",
+  grid-independent charge source with its charge power, balancing of empty packs, named fault and
+  BMS flags.
+- The "Custom FW" tab shows project, build, matching versions and every known function, marked as
+  contained or not. Cloud freedom is one of them.
+- Other projects can plug in through the
+  [interface](docs/custom-fw-interface.md), each with its own folder under `registers/custom_fw/`.
+
+#### Changed
+
+- Custom registers are released by the identification block (project, model, feature bits), no
+  longer by the version in register 30200.
+- The option "Custom FW registers" is gone: the entities appear by themselves.
+- EEPROM/RAM marks and minimum versions follow the project and build number.
+- The calibration charge card is on Control and starts with a button that asks first.
+- The button to hide the "Custom FW" tab only shows without custom firmware.
+
+---
+
 ## 4.3.0-beta.7
 
 ### Stock firmware

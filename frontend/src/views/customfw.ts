@@ -5,9 +5,7 @@ import { MkView } from "./view-base";
 import { baseStyles } from "../styles";
 import type { HomeAssistant } from "../types";
 
-// Points at this release until the documents are on the default branch; set back
-// to "main" with the stable release.
-const REPO = "https://github.com/sphings79/marstek-modbus-suite/blob/4.3.0-beta.7/docs";
+const REPO = "https://github.com/sphings79/marstek-modbus-suite/blob/main/docs";
 
 /** Where a feature bit is operated in the panel. Bits without a place have none. */
 const FEATURE_TABS: Record<number, string> = {
@@ -99,6 +97,23 @@ export class MkViewCustomFw extends MkView {
         font-size: 12.5px;
         padding: 2px 8px;
       }
+      /* A wrapped name stays clear of its mark. */
+      .feature {
+        padding-left: 1.6em;
+        text-indent: -1.6em;
+      }
+      .mark {
+        text-indent: 0;
+        display: inline-block;
+        width: 1.6em;
+        font-weight: 700;
+      }
+      .mark.yes {
+        color: var(--mk-ok);
+      }
+      .mark.no {
+        color: var(--mk-crit);
+      }
       .row {
         display: flex;
         justify-content: space-between;
@@ -169,17 +184,31 @@ export class MkViewCustomFw extends MkView {
     </div>`;
   }
 
-  private line(label: string, value: unknown, warn = false) {
+  private line(label: unknown, value: unknown, warn = false) {
     return html`<div class="row">
-      <span>${label}</span><span class="v ${warn ? "warn" : ""}">${value}</span>
+      ${typeof label === "string" ? html`<span>${label}</span>` : label}<span class="v ${warn ? "warn" : ""}">${value}</span>
     </div>`;
   }
 
   render() {
     return html`${this.body()}
-      <button class="hide" type="button" @click=${() => this.onHide()}>
-        ${this.t("fwinfo.hide")}
-      </button>`;
+      ${this.isStock()
+        ? html`<button class="hide" type="button" @click=${() => this.onHide()}>
+            ${this.t("fwinfo.hide")}
+          </button>`
+        : nothing}`;
+  }
+
+  /** Known to run no custom firmware; while unknown, the tab offers no hiding. */
+  private isStock(): boolean {
+    const info = this.info;
+    if (!info || info.paused || info.block) return false;
+    return !this.isOlderBuild(info.control ?? 0);
+  }
+
+  /** 9xx and 9xxx are custom builds from before the identification block. */
+  private isOlderBuild(control: number): boolean {
+    return (control >= 900 && control <= 999) || (control >= 9000 && control <= 9998);
   }
 
   private body(): TemplateResult {
@@ -196,9 +225,7 @@ export class MkViewCustomFw extends MkView {
     const block = info.block;
     if (!block) {
       const control = info.control ?? 0;
-      // 9xx and 9xxx are custom builds from before the identification block.
-      const older =
-        (control >= 900 && control <= 999) || (control >= 9000 && control <= 9998);
+      const older = this.isOlderBuild(control);
       return alone(
         this.card(
           title,
@@ -273,14 +300,27 @@ export class MkViewCustomFw extends MkView {
     return rows;
   }
 
+  /** Every known feature, marked as contained or not; unknown bits follow. */
   private features(bits: number[]): TemplateResult[] {
-    return [...bits].sort((a, b) => Number(b === CLOUD_FREE) - Number(a === CLOUD_FREE)).map((bit) => {
+    const known = [...Array(KNOWN_FEATURES).keys()];
+    const all = [...known, ...bits.filter((bit) => bit >= KNOWN_FEATURES)].sort(
+      (a, b) => Number(b === CLOUD_FREE) - Number(a === CLOUD_FREE),
+    );
+    return all.map((bit) => {
+      const has = bits.includes(bit);
       const tab = FEATURE_TABS[bit];
-      return this.line(
+      const name =
         bit < KNOWN_FEATURES
           ? this.t(`fwinfo.feature.${bit}`)
-          : this.t("fwinfo.feature.other", { bit }),
-        tab && this.tabs.includes(tab)
+          : this.t("fwinfo.feature.other", { bit });
+      const state = this.t(has ? "fwinfo.included" : "fwinfo.missing");
+      return this.line(
+        html`<span class="feature"
+          ><span class="mark ${has ? "yes" : "no"}" role="img" aria-label=${state} title=${state}
+            >${has ? "✓" : "✗"}</span
+          >${name}</span
+        >`,
+        has && tab && this.tabs.includes(tab)
           ? html`<button type="button" @click=${() => this.onOpen(tab)}>
               ${this.t(`tab.${tab}`)}
             </button>`

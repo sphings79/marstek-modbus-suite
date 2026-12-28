@@ -32,6 +32,8 @@ export const en: Record<string, string> = {
   "fwinfo.too_old": "too old, at least {min}",
   "fwinfo.unlisted": "This build is not in the project list of this Suite version, so the versions are not checked.",
   "fwinfo.features": "Included functions",
+  "fwinfo.included": "Included",
+  "fwinfo.missing": "Not included",
   "fwinfo.links": "More",
   "fwinfo.link_list": "Available custom firmware",
   "fwinfo.link_guide": "How to add your own firmware",

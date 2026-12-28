@@ -32,6 +32,8 @@ export const uk: Record<string, string> = {
   "fwinfo.too_old": "застаріла, потрібно щонайменше {min}",
   "fwinfo.unlisted": "Цієї збірки немає у списку проєктів цієї версії Suite, тому версії не перевіряються.",
   "fwinfo.features": "Функції у складі",
+  "fwinfo.included": "Є",
+  "fwinfo.missing": "Немає",
   "fwinfo.links": "Докладніше",
   "fwinfo.link_list": "Доступні власні прошивки",
   "fwinfo.link_guide": "Як додати власну прошивку",
