@@ -17,13 +17,23 @@ the [custom firmware interface](docs/custom-fw-interface.md)
 ## Adding your firmware
 
 1. Implement the interface, at least the identification block.
-2. Add your project and build to `custom_components/marstek_modbus_suite/custom_fw_projects.yaml`,
-   to [docs/custom-firmware.md](docs/custom-firmware.md) and to its
+2. Add a folder `custom_components/marstek_modbus_suite/registers/custom_fw/<id>_<name>/` with a
+   `project.yaml`, and add your build to [docs/custom-firmware.md](docs/custom-firmware.md) and to its
    [German page](docs/custom-firmware.de.md).
 3. State in the pull request which versions of control, micro inverter, BMS and MPPT belong together,
    and confirm that exactly this set has been tested extensively on real hardware.
 4. Attach a register dump with the identification block and the versions, without serial numbers,
    MAC or IP addresses or WiFi data. A MarsEmu log is optional.
+
+## Registers of your own
+
+- Use a function that already exists in `registers/custom_fw/shared/` where you can: set its feature
+  bit and nothing has to be added.
+- Registers only your firmware has go into `d.yaml`, `a.yaml` or `e_v3.yaml` in your folder.
+- Entity names: `custom_fw_<project id>_<name>`.
+- Their texts go into `translations/{en,de,nl,uk}.json` in your folder. Run
+  `python3 scripts/build_translations.py` afterwards.
+- Without the identification block nothing is read or written.
 
 ## Changes to the integration
 

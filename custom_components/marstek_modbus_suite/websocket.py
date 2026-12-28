@@ -42,12 +42,14 @@ from .helpers.custom_fw_info import (
     BLOCK_WORDS,
     BMS_REGISTER,
     BMS_STEP,
+    build_features,
     MICRO_REGISTER,
     MODEL_CODES,
     MPPT_REGISTER,
     check_versions,
     decode_block,
     find_build,
+    locked_reason,
 )
 
 _LOGGER = logging.getLogger(__name__)
@@ -267,8 +269,7 @@ async def websocket_custom_fw_info(
     if block is not None:
         projects = await hass.async_add_executor_job(load_projects)
         project, build = find_build(projects, block)
-        extra = (build or {}).get("extra_features", [])
-        block["features"] = sorted({*block["features"], *extra})
+        block["features"] = sorted(build_features(projects, block))
         installed: dict[str, Any] = {
             "control": control,
             "micro": await _read_word(coordinator, MICRO_REGISTER),
@@ -287,6 +288,7 @@ async def websocket_custom_fw_info(
             if project is None
             else {"name": project["name"], "url": project["url"]},
             listed=build is not None,
+            released=locked_reason(projects, block, model) is None,
             model_matches=MODEL_CODES.get(model) == block["model"],
             versions=check_versions(build, installed),
         )

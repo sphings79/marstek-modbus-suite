@@ -12,7 +12,7 @@ Custom-Firmware stammt nicht von Marstek. Du flashst sie auf eigenes Risiko.
 
 1. Die [Schnittstelle](custom-fw-interface.de.md) umsetzen, mindestens den Erkennungsblock.
 2. Einen Pull Request gegen dieses Repository öffnen, der Projekt und Build in
-   `custom_components/marstek_modbus_suite/custom_fw_projects.yaml` und in dieser Tabelle ergänzt.
+   `custom_components/marstek_modbus_suite/registers/custom_fw/<id>_<name>/project.yaml` und in dieser Tabelle ergänzt.
 3. Im Pull Request bestätigen, dass genau diese Zusammenstellung ausgiebig auf echter Hardware
    getestet wurde.
 4. Einen Register-Auszug mit Erkennungsblock und Versionen beifügen, ohne Seriennummern, MAC- oder

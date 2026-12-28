@@ -273,12 +273,24 @@ PANEL_VISIBILITY_OPTIONS = [
 CONF_CUSTOM_FW_REGISTERS = "custom_fw_registers"
 DEFAULT_CUSTOM_FW_REGISTERS = False
 CUSTOM_FW_VERSION_REGISTER = 30200
+# Models some firmware under registers/custom_fw/ has definitions for
+# (tests/test_custom_fw_gate.py keeps this in step with the files).
 CUSTOM_FW_DEVICE_VERSIONS = {"d"}
+# Entry data: project ID of the identification block, kept from the last check.
+CONF_CUSTOM_FW_PROJECT = "custom_fw_project"
+# Register map of each model, also the file name inside a custom firmware folder.
+REGISTER_FILES = {
+    "e v1/v2": "e_v12.yaml",
+    "e v3": "e_v3.yaml",
+    "d": "d.yaml",
+    "a": "a.yaml",
+}
 
 
 def is_custom_fw_version(version) -> bool:
-    """Whether register 30200 reads a custom build (9xx or 9xxx).
+    """Whether register 30200 reads a custom build of sphings79 (9xx or 9xxx).
 
+    It releases nothing: that is the identification block's job.
     The register map describes the latest build; a single definition is only held
     back by build if it names `min_firmware` (helpers/firmware.py).
     9999 is a tool build without the registers.

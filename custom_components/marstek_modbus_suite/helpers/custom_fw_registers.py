@@ -39,12 +39,19 @@ def load_projects() -> dict[int, dict]:
     }
 
 
+def has_own_definitions(name: str, project: int | None) -> bool:
+    """Whether a project brings registers of its own for one model. Blocking."""
+    folder = project_folders().get(project)
+    return folder is not None and (folder / name).exists()
+
+
 def load_custom_definitions(name: str, project: int | None) -> dict:
     """The CUSTOM_FW_* sections of one model: shared plus the project's own.
 
     `name` is the file name of the model's register map, such as "d.yaml".
 
-    A project's own definition replaces a shared one of the same key.
+    A project's own definition replaces a shared one of the same key and is
+    marked with its `project`.
     Blocking.
     """
     files = [SHARED / name]
@@ -55,6 +62,10 @@ def load_custom_definitions(name: str, project: int | None) -> dict:
     for path in files:
         if not path.exists():
             continue
+        own = path.parent != SHARED
         for section, body in _load(path).items():
-            merged.setdefault(section, {}).update(body or {})
+            entries = body or {}
+            if own:
+                entries = {k: {**v, "project": project} for k, v in entries.items()}
+            merged.setdefault(section, {}).update(entries)
     return merged

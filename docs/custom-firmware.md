@@ -12,7 +12,7 @@ Custom firmware is not from Marstek. You flash it at your own risk.
 
 1. Implement the [interface](custom-fw-interface.md), at least the identification block.
 2. Open a pull request against this repository that adds your project and build to
-   `custom_components/marstek_modbus_suite/custom_fw_projects.yaml` and to this table.
+   `custom_components/marstek_modbus_suite/registers/custom_fw/<id>_<name>/project.yaml` and to this table.
 3. Confirm in the pull request that exactly this set of versions has been tested extensively on real
    hardware.
 4. Attach a register dump with the identification block and the versions, without serial numbers,

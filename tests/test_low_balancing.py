@@ -49,6 +49,8 @@ def _write(current, value):
         async_verify_custom_fw=verified,
         NUMBER_DEFINITIONS=[],
         SWITCH_DEFINITIONS=[{**SWITCH, "key": KEY}],
+        SELECT_DEFINITIONS=[],
+        BUTTON_DEFINITIONS=[],
         definition_available=lambda definition: True,
         async_read_value=read,
         data={},

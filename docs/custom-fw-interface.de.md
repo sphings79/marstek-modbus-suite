@@ -50,7 +50,7 @@ stehen beim Bau fest.
 | 20900 | Kennwert | fest `0x4D43` |
 | 20901 | Version dieser Vorgabe | 1 |
 | 20902 | Projekt-ID | siehe Abschnitt 4 |
-| 20903 | Build-Nummer | vergibt der Anbieter der Firmware, je Projekt und Modell eindeutig und aufsteigend; bei sphings79 die Control-Version wie in 30200 |
+| 20903 | Build-Nummer | vergibt der Anbieter der Firmware, je Projekt und Modell eindeutig und aufsteigend (verglichen wie die Versionen: dreistellig mal 10); bei sphings79 die Control-Version wie in 30200 |
 | 20904 | Modell, für das gebaut wurde | 1 = Venus D, 2 = Venus A, 3 = Venus E v3, 4 = Venus E v1/v2 |
 | 20905 | Stock-Version, auf der der Build beruht | z. B. 149 |
 | 20906–20909 | Merkmals-Bits, 64 Bit, höchstes Wort zuerst | siehe Abschnitt 6 |
@@ -189,22 +189,34 @@ Datentypen, Wertebereiche und Bedeutung je Register gelten wie in
 
 ## 9. Stand in der Suite
 
-Vorhanden:
+**Freigabe.** Register der Custom-Firmware werden nur gelesen und geschrieben, wenn alles zutrifft:
 
-- Die Suite liest den Erkennungsblock und zeigt ihn im Reiter „Custom FW“: Projekt, Build, Modell,
-  Stock-Basis, Merkmale und Versionen.
-- Die Projekte und ihre zusammengehörigen Versionen stehen in
-  `custom_components/marstek_modbus_suite/custom_fw_projects.yaml`. Zur Laufzeit wird nichts
-  nachgeladen.
+- Der Erkennungsblock ist vorhanden, seine Version der Vorgabe ist bekannt.
+- Das Projekt aus 20902 hat einen Ordner in der Integration.
+- Das Modell in 20904 entspricht dem eingerichteten Gerät und steht in der `project.yaml`.
 
-Noch nicht vorhanden:
+Ohne Block, auch bei Version 9xx in 30200, bleibt alles gesperrt. Eine ausbleibende Antwort gilt
+nicht als „kein Block“; die Suite fragt später erneut. Vor jedem Schreiben wird neu geprüft.
+Freigegeben ist außerdem nur, wessen Merkmals-Bit gesetzt ist. Mindestversionen und die Angabe
+EEPROM/RAM der gemeinsamen Register gelten nur für Projekt 1.
 
-- Bedienelemente werden noch nicht aus den Merkmals-Bits abgeleitet. Die Register der Custom-Firmware
-  gibt es bisher nur für den Venus D, freigegeben anhand der Version in 30200.
-- Projekteigene Register je Projekt-ID.
+**Ablage** unter `custom_components/marstek_modbus_suite/registers/custom_fw/`:
 
-Fremde Firmware wird also erkannt und angezeigt, ihre Funktionen brauchen noch einen Beitrag zur
-Suite.
+| Ordner | Inhalt |
+|---|---|
+| `shared/` | gemeinsame Register (`d.yaml`, je mit `feature:`), Spiegelblock (`d_mirror.yaml`), `translations/` |
+| `<id>_<name>/` | `project.yaml`; eigene Register (`d.yaml`, `a.yaml`, `e_v3.yaml`) und `translations/`, falls vorhanden |
+
+- **Spiegelblock:** Wer Bit 22 setzt, muss genau den Aufbau aus `shared/d_mirror.yaml` liefern.
+- **Eigene Register** stehen in den Abschnitten `CUSTOM_FW_*_DEFINITIONS`, `feature:` ist freiwillig.
+- **Namen:** gemeinsame Funktionen `custom_fw_<name>`, eigene `custom_fw_<projekt-id>_<name>`. Die
+  Namen von Projekt 1 bleiben wie sie sind.
+- **Übersetzungen** (`de`, `en`, `nl`, `uk`) pflegt jeder Ordner selbst;
+  `python3 scripts/build_translations.py` übernimmt sie in die Kataloge.
+- Liefert ein Projekt ein weiteres Modell, kommt es zusätzlich in `CUSTOM_FW_DEVICE_VERSIONS`
+  (`const.py`).
+
+Eigene Register erscheinen als Entitäten; im Panel haben sie noch keinen Platz.
 
 ## 10. Abweichungen der Venus-D-Firmware 9028
 

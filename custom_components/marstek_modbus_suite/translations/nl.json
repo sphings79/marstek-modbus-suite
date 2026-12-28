@@ -156,7 +156,7 @@
       }
     },
     "error": {
-      "custom_fw_not_detected": "Het apparaat meldt geen aangepaste firmware (versie 9xx). Het moet bereikbaar zijn, polling mag niet gepauzeerd zijn en de aangepaste firmware van sphings79 (BMS, Control en Micro) moet geïnstalleerd zijn.",
+      "custom_fw_not_detected": "Het apparaat is niet vrijgegeven. Het moet bereikbaar zijn, polling mag niet gepauzeerd zijn en de custom firmware moet een identificatieblok hebben waarvan de integratie project en model kent. Venus D-builds tot 9027 hebben er geen.",
       "invalid_mac": "Dit is geen MAC-adres (bijvoorbeeld aa:bb:cc:dd:ee:ff)",
       "mac_not_found": "Home Assistant heeft voor dit IP-adres nog geen MAC-adres gezien. Voer het handmatig in of zet het volgen uit",
       "mac_in_use": "Een andere batterij wordt al via dit MAC-adres gevolgd"

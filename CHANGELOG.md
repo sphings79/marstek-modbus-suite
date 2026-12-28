@@ -19,6 +19,14 @@ Entries before 3.0.0-beta.12 are in the
 
 - The Custom FW tab lists that the firmware is cloud free (feature bit 24): no Marstek cloud and no
   MQTT, Bluetooth stays.
+- Other projects can plug in: each has its own folder under `registers/custom_fw/` with its project
+  file, registers and translations.
+
+#### Changed
+
+- **Custom registers are released by the identification block only** (project, model and feature
+  bits), no longer by the version in register 30200. Builds without the block, every Venus D build
+  up to 9027 included, lose the custom entities.
 
 ---
 

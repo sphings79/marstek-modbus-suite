@@ -156,7 +156,7 @@
       }
     },
     "error": {
-      "custom_fw_not_detected": "Das Gerät meldet keine Custom-Firmware (Version 9xx). Es muss erreichbar sein, das Polling darf nicht pausiert sein, und die Custom-Firmware von sphings79 (BMS, Control und Micro) muss installiert sein.",
+      "custom_fw_not_detected": "Das Gerät wurde nicht freigegeben. Es muss erreichbar sein, das Polling darf nicht pausiert sein, und die Custom-Firmware muss einen Erkennungsblock mitbringen, dessen Projekt und Modell die Integration kennt. Venus-D-Builds bis 9027 haben keinen.",
       "invalid_mac": "Das ist keine MAC-Adresse (zum Beispiel aa:bb:cc:dd:ee:ff)",
       "mac_not_found": "Home Assistant hat zu dieser IP noch keine MAC-Adresse gesehen. Bitte von Hand eintragen oder das Folgen ausschalten",
       "mac_in_use": "Unter dieser MAC-Adresse wird bereits ein anderer Speicher verfolgt"

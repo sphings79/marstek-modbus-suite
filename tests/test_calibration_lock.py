@@ -80,7 +80,12 @@ class CoordinatorTest(unittest.TestCase):
         async def read(*args, **kwargs):
             return status
 
+        async def verify(force=False):
+            return True
+
         return types.SimpleNamespace(
+            async_verify_custom_fw=verify,
+            custom_fw_features=frozenset({13}),
             data={"force_mode": 0},
             host="h",
             port=1,

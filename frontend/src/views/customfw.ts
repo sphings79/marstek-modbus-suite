@@ -45,6 +45,7 @@ interface Info {
   project?: { name: string; url: string } | null;
   listed?: boolean;
   model_matches?: boolean;
+  released?: boolean;
   versions?: VersionRow[];
 }
 
@@ -234,6 +235,9 @@ export class MkViewCustomFw extends MkView {
           ${info.model_matches
             ? nothing
             : html`<div class="note warn">${t("fwinfo.wrong_model")}</div>`}
+          ${info.released === false && info.model_matches
+            ? html`<div class="note warn">${t("fwinfo.locked")}</div>`
+            : nothing}
           ${info.registers_enabled
             ? nothing
             : html`<div class="note warn">${t("fwinfo.enable")}</div>`}

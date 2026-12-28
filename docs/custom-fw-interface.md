@@ -79,7 +79,7 @@ The ID is no security check: any firmware can report any ID.
 ## 5. Versions that belong together (must)
 
 Whoever provides a firmware defines per build which versions have to be **flashed together**. The
-entry lives in `custom_components/marstek_modbus_suite/custom_fw_projects.yaml`.
+entry lives in `registers/custom_fw/<id>_<name>/project.yaml`.
 
 | Part | Version readable in |
 |---|---|
@@ -186,23 +186,35 @@ Data types, value ranges and meaning of each register are as in
 - State for every register whether the value lives in EEPROM or RAM. The Suite marks that.
 - Setpoints written cyclically belong in RAM.
 
-## 9. What the Suite does today
+## 9. State in the Suite
 
-Available:
+**Release.** Custom registers are read and written only if all of this holds:
 
-- The Suite reads the identification block and shows it on the "Custom FW" tab: project, build,
-  model, stock base, features and versions.
-- Projects and their version sets are listed in `custom_fw_projects.yaml`. Nothing is downloaded at
-  run time.
+- The identification block is there and its version of the specification is known.
+- The project in 20902 has a folder in the integration.
+- The model in 20904 matches the configured device and is listed in `project.yaml`.
 
-Not yet available:
+Without a block, even with a version 9xx in 30200, everything stays locked. A missing answer does
+not count as "no block"; the Suite asks again later. Every write checks anew. A register is released
+only if its feature bit is set. Minimum versions and the EEPROM/RAM note of the shared registers
+apply to project 1 only.
 
-- Controls are not yet derived from the feature bits. Custom firmware registers exist for the Venus D
-  only, released by the version in 30200.
-- Project specific registers per project ID.
+**Layout** under `custom_components/marstek_modbus_suite/registers/custom_fw/`:
 
-So another firmware is recognised and displayed, while its functions still need a contribution to the
-Suite.
+| Folder | Contents |
+|---|---|
+| `shared/` | shared registers (`d.yaml`, each with `feature:`), mirror block (`d_mirror.yaml`), `translations/` |
+| `<id>_<name>/` | `project.yaml`; own registers (`d.yaml`, `a.yaml`, `e_v3.yaml`) and `translations/`, if any |
+
+- **Mirror block:** whoever sets bit 22 has to serve exactly the layout of `shared/d_mirror.yaml`.
+- **Own registers** go into the `CUSTOM_FW_*_DEFINITIONS` sections; `feature:` is optional.
+- **Names:** shared functions `custom_fw_<name>`, own ones `custom_fw_<project id>_<name>`. The names
+  of project 1 stay as they are.
+- **Translations** (`de`, `en`, `nl`, `uk`) live in each folder;
+  `python3 scripts/build_translations.py` copies them into the catalogues.
+- A project that brings another model also adds it to `CUSTOM_FW_DEVICE_VERSIONS` (`const.py`).
+
+Own registers show up as entities; the panel has no place for them yet.
 
 ## 10. Deviations of the Venus D firmware 9028
 

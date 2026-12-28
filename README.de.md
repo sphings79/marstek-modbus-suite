@@ -481,13 +481,14 @@ Register.
 ### Custom-FW-Register (Venus D)
 
 **Optionen → Custom-FW-Register** legt Entitäten für die Register der eigenen
-Venus-D-Control-Firmware an. Jeder Build, der in Register 30200 9xx oder 9xxx meldet, bekommt die
-Entitäten, und die Registerliste beschreibt den neuesten. Register ab 9021 werden nur bei einem Build gelesen und
+Venus-D-Control-Firmware an. Freigegeben werden sie vom Erkennungsblock (Register 20900–20915):
+ein Projekt, das in der Integration liegt, gebaut für dein Modell. Ohne Block, also bei jedem Build
+bis 9027, wird nichts freigegeben. Die Registerliste beschreibt den neuesten Build. Register ab 9021 werden nur bei einem Build gelesen und
 geschrieben, der sie bedient; sonst sind ihre Entitäten nicht verfügbar. Die Tabelle zeigt, welcher Build was mitbrachte:
 
 Ab Control-Firmware 902 (Beta 9012) liegen die gelesenen Register zusätzlich als Spiegelblock bei
 20100, 20200 und 20600. Die Integration liest dann jede Polling-Gruppe in einer Anfrage; Schreiben
-und die Custom-Register bleiben, wo sie sind. Das Layout steht in `registers/d_mirror.yaml`, erzeugt
+und die Custom-Register bleiben, wo sie sind. Das Layout steht in `registers/custom_fw/shared/d_mirror.yaml`, erzeugt
 von `scripts/generate_mirror_map.py`. Nach einem Schreibvorgang, der die Leistung ändert, werden `ac_power` und `battery_power` einige Sekunden verfolgt, bis sie stabil sind, statt auf den nächsten Poll zu warten. Der Diagnose-Sensor „Lesequelle“ zeigt, ob der Spiegel oder die Originalregister gelesen werden.
 
 | Ab Version | Register | Entitäten |
@@ -532,9 +533,9 @@ Control 9028 und lässt sich ausblenden. Firmware anderer Projekte bindet sich �
 [Schnittstelle für Custom-Firmware](docs/custom-fw-interface.de.md) ein; siehe auch die
 [Liste der Custom-Firmware](docs/custom-firmware.de.md).
 
-Die Option ist standardmäßig aus, lässt sich nur einschalten,
-solange Register 30200 einen Custom-Build meldet (9999, ein Werkzeug-Build, zählt nicht). Bei jeder
-anderen Firmware wird nichts gelesen oder geschrieben.
+Die Option ist standardmäßig aus und lässt sich nur einschalten, solange das Gerät einen
+freigegebenen Erkennungsblock meldet. Bei jeder anderen Firmware wird nichts gelesen oder
+geschrieben.
 
 Solange sie an ist, gilt als Entladegrenze der Energiefenster-Sensoren (Nutzbare Energie und alles darauf Aufbauende)
 100 minus die vom Gerät gelesene Entladetiefe. Die Grenze aus den Optionen wird dann ignoriert.

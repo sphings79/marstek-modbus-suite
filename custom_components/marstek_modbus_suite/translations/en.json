@@ -156,7 +156,7 @@
       }
     },
     "error": {
-      "custom_fw_not_detected": "The device does not report a custom firmware (version 9xx). It must be reachable, polling must not be paused, and the custom firmware by sphings79 (BMS, Control and Micro) must be installed.",
+      "custom_fw_not_detected": "The device was not released. It has to be reachable, polling must not be paused, and the custom firmware has to bring an identification block whose project and model the integration knows. Venus D builds up to 9027 have none.",
       "invalid_mac": "This is not a MAC address (for example aa:bb:cc:dd:ee:ff)",
       "mac_not_found": "Home Assistant has not seen a MAC address for this IP yet. Enter it by hand, or switch following off",
       "mac_in_use": "Another battery is already followed by this MAC address"
