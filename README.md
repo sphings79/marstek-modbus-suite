@@ -503,6 +503,7 @@ original registers are being read.
 | 9027 (releases from 903) | 48024 | packs of the next calibration charge as a bit mask (bit 0 = pack 1, 0 = all), lowest first; full packs are skipped; 0 again after the run or a restart |
 | 9027 with BMS 7025 (releases 903 with 703) | 48025 | balancing of empty, resting packs, 0 off (default) / 1 on; kept in the EEPROM, written only when switched; refused during a calibration |
 | 9028 (releases from 903) | 20900-20915 | identification block for the "Custom FW" tab; unassigned custom registers answer with exception 2 |
+| 903 | 20908 | release of 9028; reports feature bit 24 (cloud free) itself |
 
 With control 9027 and inverter firmware 8022 the inverter accepts a 50 Hz grid up to 53 Hz (connecting up to 52.5 Hz) while the grid-independent charge source is on.
 

@@ -19,6 +19,7 @@ Entries before 3.0.0-beta.12 are in the
 
 - The Custom FW tab lists that the firmware is cloud free (feature bit 24): no Marstek cloud and no
   MQTT, Bluetooth stays.
+- Control 903 is listed, to be flashed with Micro 803, BMS 703 and MPPT 104.
 - Other projects can plug in: each has its own folder under `registers/custom_fw/` with its project
   file, registers, translations and what differs per build (EEPROM or RAM, minimum versions).
 

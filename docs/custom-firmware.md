@@ -7,6 +7,7 @@ Custom firmware is not from Marstek. You flash it at your own risk.
 | ID | Project | Model | Build | Flash together |
 |---|---|---|---|---|
 | 1 | [sphings79](https://github.com/sphings79/marstek-venus-d-custom-firmware) | Venus D | 902.8 | Control 902.8, Micro 802.2 or later, BMS 702.5 or later, MPPT any stock |
+| 1 | [sphings79](https://github.com/sphings79/marstek-venus-d-custom-firmware) | Venus D | 903 | Control 903, Micro 803 or later, BMS 703 or later, MPPT 104 or later |
 
 ## Adding your firmware
 

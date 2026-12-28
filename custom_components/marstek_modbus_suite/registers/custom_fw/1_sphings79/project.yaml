@@ -8,3 +8,4 @@ url: https://github.com/sphings79/marstek-venus-d-custom-firmware
 builds:
   1:
     9028: {control: 9028, micro: 8022, bms: 7025, mppt: null, extra_features: [24]}
+    903: {control: 903, micro: 803, bms: 703, mppt: 104}
