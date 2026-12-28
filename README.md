@@ -501,6 +501,7 @@ original registers are being read.
 | 9026 (releases from 903) | 48023 | charge power of the grid-independent charge source, 0–2500 W, whatever the work mode; 0 after a restart. While the source is on, the forced charge power and a calibration start are refused |
 | 9027 (releases from 903) | 48024 | packs of the next calibration charge as a bit mask (bit 0 = pack 1, 0 = all), lowest first; full packs are skipped; 0 again after the run or a restart |
 | 9027 with BMS 7025 (releases 903 with 703) | 48025 | balancing of empty, resting packs, 0 off (default) / 1 on; kept in the EEPROM, written only when switched; refused during a calibration |
+| 9028 (releases from 903) | 20900-20915 | identification block for the "Custom FW" tab; unassigned custom registers answer with exception 2 |
 
 With control 9027 and inverter firmware 8022 the inverter accepts a 50 Hz grid up to 53 Hz (connecting up to 52.5 Hz) while the grid-independent charge source is on.
 
@@ -525,6 +526,12 @@ register 43000.
 In the sidebar panel these values stand on the tabs they belong to (Packs, Solar, Energy,
 Control, System), in cards marked "Custom FW". Without custom entities the cards do not appear, and
 a hidden or missing tab takes its cards with it.
+
+The panel's "Custom FW" tab shows what a battery runs: project, build, features and whether control,
+micro inverter, BMS and MPPT versions fit together. It reads the identification block of control
+9028 or newer and can be hidden. Firmware of other projects can plug in through the
+[custom firmware interface](docs/custom-fw-interface.md); see also the
+[list of custom firmware](docs/custom-firmware.md).
 
 The option is off by default, can only be switched on while
 register 30200 reads a custom build (9999, a tool build, does not count). On any other firmware

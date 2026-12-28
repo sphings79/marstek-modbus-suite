@@ -5,7 +5,9 @@ import { MkView } from "./view-base";
 import { baseStyles } from "../styles";
 import type { HomeAssistant } from "../types";
 
-const REPO = "https://github.com/sphings79/marstek-modbus-suite/blob/main/docs";
+// Points at this release until the documents are on the default branch; set back
+// to "main" with the stable release.
+const REPO = "https://github.com/sphings79/marstek-modbus-suite/blob/4.3.0-beta.6/docs";
 
 /** Where a feature bit is operated in the panel. Bits without a place have none. */
 const FEATURE_TABS: Record<number, string> = {
@@ -175,7 +177,7 @@ export class MkViewCustomFw extends MkView {
       return this.card(
         title,
         older
-          ? html`${this.line(t("fwinfo.version"), control)}
+          ? html`${this.line(t("fwinfo.version"), this.fmt.version(String(control)))}
               <div class="note">${t("fwinfo.older")}</div>`
           : html`<div class="note">${t("fwinfo.none")}</div>
               <div class="note">${t("fwinfo.risk")}</div>`,
@@ -194,7 +196,7 @@ export class MkViewCustomFw extends MkView {
                 >`
               : t("fwinfo.unknown_project", { id: block.project }),
           )}
-          ${this.line(t("fwinfo.build"), block.build)}
+          ${this.line(t("fwinfo.build"), this.fmt.version(String(block.build)))}
           ${this.line(
             t("fwinfo.model"),
             MODELS[block.model] ?? block.model,
@@ -217,10 +219,13 @@ export class MkViewCustomFw extends MkView {
   private versions(info: Info): TemplateResult[] {
     const t = this.t;
     const rows = (info.versions ?? []).map((row) => {
-      const shown = [...new Set(row.installed.map((v) => v ?? "?"))].join(", ") || "?";
+      const shown =
+        [...new Set(row.installed.map((v) => (v === null ? "?" : this.fmt.version(String(v)))))].join(
+          ", ",
+        ) || "?";
       const state =
         row.ok === false
-          ? t("fwinfo.too_old", { min: row.minimum ?? "" })
+          ? t("fwinfo.too_old", { min: this.fmt.version(String(row.minimum ?? "")) })
           : row.ok === null
             ? ""
             : "✓";

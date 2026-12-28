@@ -6,7 +6,7 @@ Custom-Firmware stammt nicht von Marstek. Du flashst sie auf eigenes Risiko.
 
 | ID | Projekt | Modell | Build | Zusammen flashen |
 |---|---|---|---|---|
-| 1 | [sphings79](https://github.com/sphings79/marstek-venus-d-custom-firmware) | Venus D | 9028 | Control 9028, Micro ab 8022, BMS ab 7025, MPPT Stock beliebig |
+| 1 | [sphings79](https://github.com/sphings79/marstek-venus-d-custom-firmware) | Venus D | 902.8 | Control 902.8, Micro ab 802.2, BMS ab 702.5, MPPT Stock beliebig |
 
 ## Eigene Firmware eintragen
 

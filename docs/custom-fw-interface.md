@@ -89,9 +89,19 @@ entry lives in `custom_components/marstek_modbus_suite/custom_fw_projects.yaml`.
 | MPPT (models with PV only) | 30205 |
 
 - A minimum version is given per part, or "any stock".
-- **Version numbers:** releases have three digits (BMS 702), development builds four (7025). Three
-  digit values are multiplied by 10 before comparing: 702 = 7020, which is below 7021. Every project
-  has to number its versions this way.
+- **Version numbers as in stock (must):** every component reports one integer. A release has three
+  digits, a beta four; the fourth digit counts the betas after the release and is shown after a
+  point.
+
+  | State | Register reads | Shown as |
+  |---|---|---|
+  | release | 902 | 902 |
+  | first beta after it | 9021 | 902.1 |
+  | eighth beta after it | 9028 | 902.8 |
+  | next release | 903 | 903 |
+
+  After the ninth beta the count simply goes on (9029, 9030 = 903.0). Three digit values are
+  multiplied by 10 before comparing: 902 < 902.1 < 902.8 < 903.
 - If a single feature needs more than the base set, that is stated with the feature.
 - The Suite compares with the versions it reads and warns on a mismatch. For the BMS every installed
   pack counts.

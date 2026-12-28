@@ -510,6 +510,7 @@ von `scripts/generate_mirror_map.py`. Nach einem Schreibvorgang, der die Leistun
 | 9026 (Releases ab 903) | 48023 | Ladeleistung der netzunabhängigen Ladequelle, 0–2500 W, unabhängig vom Modus; nach einem Neustart 0. Solange die Quelle an ist, werden die erzwungene Ladeleistung und ein Kalibrierungsstart abgelehnt |
 | 9027 (Releases ab 903) | 48024 | Packs der nächsten Kalibrierungsladung als Bitmaske (Bit 0 = Pack 1, 0 = alle), das kleinste zuerst; volle Packs werden übersprungen; nach dem Lauf oder Neustart wieder 0 |
 | 9027 mit BMS 7025 (Releases 903 mit 703) | 48025 | Balancing bei leerem, ruhendem Pack, 0 aus (Vorgabe) / 1 ein; im EEPROM, geschrieben nur beim Umschalten; während einer Kalibrierung abgelehnt |
+| 9028 (Releases ab 903) | 20900-20915 | Erkennungsblock für den Reiter „Custom FW“; nicht belegte Custom-Register antworten mit Exception 2 |
 
 Mit Control 9027 und Wechselrichter-Firmware 8022 nimmt der Wechselrichter bei eingeschalteter netzunabhängiger Ladequelle am 50-Hz-Netz bis 53 Hz an (Zuschalten bis 52,5 Hz).
 
@@ -524,6 +525,12 @@ Geschrieben wird weiterhin Register 43000.
 Im Seitenleisten-Panel stehen diese Werte in den Tabs, zu denen sie gehören (Packs, Solar,
 Energie, Steuerung, System), in Karten mit der Kennzeichnung „Custom FW“. Ohne Custom-Entitäten
 erscheinen die Karten nicht, und ein ausgeblendeter oder fehlender Tab nimmt seine Karten mit.
+
+Der Reiter „Custom FW“ im Panel zeigt, was auf einer Batterie läuft: Projekt, Build, Funktionen und
+ob die Versionen von Control, Micro, BMS und MPPT zusammenpassen. Er liest den Erkennungsblock ab
+Control 9028 und lässt sich ausblenden. Firmware anderer Projekte bindet sich über die
+[Schnittstelle für Custom-Firmware](docs/custom-fw-interface.de.md) ein; siehe auch die
+[Liste der Custom-Firmware](docs/custom-firmware.de.md).
 
 Die Option ist standardmäßig aus, lässt sich nur einschalten,
 solange Register 30200 einen Custom-Build meldet (9999, ein Werkzeug-Build, zählt nicht). Bei jeder

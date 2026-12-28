@@ -37,6 +37,20 @@ Entries before 3.0.0-beta.12 are in the
 - Panel (Venus D): controls carry an "EEPROM" or "RAM" badge that says where a write ends up, as far
   as the firmware analysis shows it. Without a badge it has not been verified. 42000 shows EEPROM on
   custom firmware 9010 or newer, the schedules from 9025. The entities expose the same as the attribute `write_storage`.
+- New tab "Custom FW": project, build, features and matching versions of a custom firmware, read from
+  its identification block (control 9028), or a short note and links if none is installed. Can be
+  hidden.
+- Interface for custom firmware of other projects, version 1, with a list of firmware:
+  `docs/custom-fw-interface.md`, `docs/custom-firmware.md`.
+- A second number "Minimum SoC" (100 minus the depth of discharge, same register 48002). It sits next
+  to the charge limit, now "Maximum SoC", in a "SoC limits" card on Control; the days and cycles since
+  the last full charge stay on Packs.
+- Self-consumption power offset: the range follows the configured maximum charge and discharge power.
+- Panel settings: a choice of typeface (Technical, Standard, System, Rounded, Verdana). Standard is
+  the default now; Technical is the monospace look used before.
+- Panel: small text is 1.5 px larger.
+- Panel: card headings on a band of their own, lighter secondary text in the dark colour schemes, and
+  the EEPROM and RAM badges show their explanation on mouseover, click and tap.
 
 ### Changed
 
@@ -56,19 +70,7 @@ not yet been tried on a device.
   offered with BMS 7024 (release 703) on every pack and only written when the value changes.
 - Venus D custom firmware, control 9024: days and charge cycles since each pack was last full
   (20046-20059), for the installed packs.
-- The charge limit is named "Maximum SoC", and a new number "Minimum SoC" (100 minus the depth of
-  discharge, same register 48002) sits next to it in a "SoC limits" card on Control. The days and
-  cycles since the last full charge stay on Packs.
-- New tab "Custom FW": build, contents and matching versions of a custom firmware, read from its
-  identification block, or a short note and links if none is installed. Can be hidden.
-- Interface for custom firmware of other projects: `docs/custom-fw-interface.md`.
-- Self-consumption power offset: the range follows the configured maximum charge and discharge power.
-- Panel settings: a choice of typeface (Technical, Standard, System, Rounded, Verdana). Standard is
-  the default now; Technical is the monospace look used before.
-- Panel: small text is 1.5 px larger.
-- Panel: card headings on a band of their own, lighter secondary text in the dark colour schemes, and
-  the EEPROM and RAM badges show their explanation on mouseover, click and tap.
-- Panel: a notice while a calibration charge runs, with what the
+- Panel: a "Charge limit" card on Packs, and a notice while a calibration charge runs, with what the
   device refuses greyed out.
 
 ### Changed

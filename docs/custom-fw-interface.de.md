@@ -89,9 +89,19 @@ müssen. Die Angabe steht in der Projektbeschreibung im Repository der Suite.
 | MPPT (nur Modelle mit PV) | 30205 |
 
 - Je Teil wird eine Mindestversion angegeben oder „Stock beliebig“.
-- **Versionsnummern:** Releases sind dreistellig (BMS 702), Entwicklungsstände vierstellig (7025).
-  Verglichen wird erst, nachdem dreistellige Werte mit 10 multipliziert sind: 702 = 7020 und liegt
-  damit unter 7021. Jedes Projekt muss seine Versionen so vergeben.
+- **Versionsnummern wie bei Stock (Muss):** Jede Komponente meldet eine ganze Zahl. Ein Release ist
+  dreistellig, eine Beta vierstellig; die vierte Stelle zählt die Betas nach dem Release und wird mit
+  Punkt angezeigt.
+
+  | Stand | Register liefert | Anzeige |
+  |---|---|---|
+  | Release | 902 | 902 |
+  | erste Beta danach | 9021 | 902.1 |
+  | achte Beta danach | 9028 | 902.8 |
+  | nächstes Release | 903 | 903 |
+
+  Nach der neunten Beta wird einfach weitergezählt (9029, 9030 = 903.0). Verglichen wird, nachdem
+  dreistellige Werte mit 10 multipliziert sind: 902 < 902.1 < 902.8 < 903.
 - Braucht ein einzelnes Merkmal mehr als die Grundkombination, steht das beim Merkmal.
 - Die Suite vergleicht mit den gelesenen Versionen und warnt bei Abweichung. Beim BMS zählt jedes
   vorhandene Pack.

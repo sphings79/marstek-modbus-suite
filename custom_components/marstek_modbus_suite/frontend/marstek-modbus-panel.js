@@ -2944,7 +2944,7 @@
         outline: 2px solid var(--mk-accent);
         outline-offset: 2px;
       }
-    `];ut([h({attribute:!1})],G.prototype,"controls",2);ut([g()],G.prototype,"wrote",2);ut([g()],G.prototype,"confirmReset",2);ut([g()],G.prototype,"scheduleError",2);ut([g()],G.prototype,"actionError",2);G=ut([w("mk-view-control")],G);var sr=Object.defineProperty,ar=Object.getOwnPropertyDescriptor,U=(e,t,s,a)=>{for(var i=a>1?void 0:a?ar(t,s):t,r=e.length-1,n;r>=0;r--)(n=e[r])&&(i=(a?n(t,s,i):n(i))||i);return a&&i&&sr(t,s,i),i};const ir="https://github.com/sphings79/marstek-modbus-suite/blob/main/docs",rr={0:"system",1:"control",2:"control",3:"solar",4:"system",5:"system",6:"system",7:"control",8:"solar",9:"control",10:"control",11:"control",12:"control",13:"control",14:"control",15:"control",16:"packs",17:"control",18:"control",19:"system",20:"packs",21:"control"},nr=24,or={1:"Venus D",2:"Venus A",3:"Venus E v3",4:"Venus E v1/v2"};let L=class extends S{constructor(){super(...arguments),this.language="en",this.tabs=[],this.info=null,this.failed=!1,this.loadedFor=""}updated(){this.hass&&this.deviceId&&this.loadedFor!==this.deviceId&&this.load()}async load(){const e=this.deviceId;this.loadedFor=e,this.info=null,this.failed=!1;try{const t=await this.hass.callWS({type:"marstek_modbus_suite/custom_fw/info",device_id:e});this.loadedFor===e&&(this.info=t)}catch{this.loadedFor===e&&(this.failed=!0)}}card(e,t){return o`<div class="panel">
+    `];ut([h({attribute:!1})],G.prototype,"controls",2);ut([g()],G.prototype,"wrote",2);ut([g()],G.prototype,"confirmReset",2);ut([g()],G.prototype,"scheduleError",2);ut([g()],G.prototype,"actionError",2);G=ut([w("mk-view-control")],G);var sr=Object.defineProperty,ar=Object.getOwnPropertyDescriptor,U=(e,t,s,a)=>{for(var i=a>1?void 0:a?ar(t,s):t,r=e.length-1,n;r>=0;r--)(n=e[r])&&(i=(a?n(t,s,i):n(i))||i);return a&&i&&sr(t,s,i),i};const ir="https://github.com/sphings79/marstek-modbus-suite/blob/4.3.0-beta.6/docs",rr={0:"system",1:"control",2:"control",3:"solar",4:"system",5:"system",6:"system",7:"control",8:"solar",9:"control",10:"control",11:"control",12:"control",13:"control",14:"control",15:"control",16:"packs",17:"control",18:"control",19:"system",20:"packs",21:"control"},nr=24,or={1:"Venus D",2:"Venus A",3:"Venus E v3",4:"Venus E v1/v2"};let L=class extends S{constructor(){super(...arguments),this.language="en",this.tabs=[],this.info=null,this.failed=!1,this.loadedFor=""}updated(){this.hass&&this.deviceId&&this.loadedFor!==this.deviceId&&this.load()}async load(){const e=this.deviceId;this.loadedFor=e,this.info=null,this.failed=!1;try{const t=await this.hass.callWS({type:"marstek_modbus_suite/custom_fw/info",device_id:e});this.loadedFor===e&&(this.info=t)}catch{this.loadedFor===e&&(this.failed=!0)}}card(e,t){return o`<div class="panel">
       <div class="head"><div class="label">${e}</div></div>
       ${t}
     </div>`}line(e,t,s=!1){return o`<div class="row">
@@ -2952,14 +2952,14 @@
     </div>`}render(){return o`${this.body()} ${this.links()}
       <button class="hide" type="button" @click=${()=>this.onHide()}>
         ${this.t("fwinfo.hide")}
-      </button>`}body(){const e=this.t,t=e("fwinfo.title"),s=r=>this.card(t,o`<div class="note">${e(r)}</div>`);if(this.failed)return s("fwinfo.failed");const a=this.info;if(!a)return s("fwinfo.loading");if(a.paused)return s("fwinfo.paused");const i=a.block;if(!i){const r=a.control??0,n=r>=900&&r<=999||r>=9e3&&r<=9998;return this.card(t,n?o`${this.line(e("fwinfo.version"),r)}
+      </button>`}body(){const e=this.t,t=e("fwinfo.title"),s=r=>this.card(t,o`<div class="note">${e(r)}</div>`);if(this.failed)return s("fwinfo.failed");const a=this.info;if(!a)return s("fwinfo.loading");if(a.paused)return s("fwinfo.paused");const i=a.block;if(!i){const r=a.control??0,n=r>=900&&r<=999||r>=9e3&&r<=9998;return this.card(t,n?o`${this.line(e("fwinfo.version"),this.fmt.version(String(r)))}
               <div class="note">${e("fwinfo.older")}</div>`:o`<div class="note">${e("fwinfo.none")}</div>
               <div class="note">${e("fwinfo.risk")}</div>`)}return o`
       ${this.card(t,o`
           ${this.line(e("fwinfo.project"),a.project?o`<a href=${a.project.url} target="_blank" rel="noopener noreferrer"
                   >${a.project.name}</a
                 >`:e("fwinfo.unknown_project",{id:i.project}))}
-          ${this.line(e("fwinfo.build"),i.build)}
+          ${this.line(e("fwinfo.build"),this.fmt.version(String(i.build)))}
           ${this.line(e("fwinfo.model"),or[i.model]??i.model,!a.model_matches)}
           ${this.line(e("fwinfo.stock_base"),i.stock_base)}
           ${a.model_matches?l:o`<div class="note warn">${e("fwinfo.wrong_model")}</div>`}
@@ -2967,7 +2967,7 @@
         `)}
       ${this.card(e("fwinfo.versions"),this.versions(a))}
       ${this.card(e("fwinfo.features"),this.features(i.features))}
-    `}versions(e){const t=this.t,s=(e.versions??[]).map(a=>{const i=[...new Set(a.installed.map(n=>n??"?"))].join(", ")||"?",r=a.ok===!1?t("fwinfo.too_old",{min:a.minimum??""}):a.ok===null?"":"✓";return this.line(a.part.toUpperCase(),`${i} ${r}`.trim(),a.ok===!1)});return e.listed||s.push(o`<div class="note">${t("fwinfo.unlisted")}</div>`),s}features(e){return e.map(t=>{const s=rr[t];return this.line(t<nr?this.t(`fwinfo.feature.${t}`):this.t("fwinfo.feature.other",{bit:t}),s&&this.tabs.includes(s)?o`<button type="button" @click=${()=>this.onOpen(s)}>
+    `}versions(e){const t=this.t,s=(e.versions??[]).map(a=>{const i=[...new Set(a.installed.map(n=>n===null?"?":this.fmt.version(String(n))))].join(", ")||"?",r=a.ok===!1?t("fwinfo.too_old",{min:this.fmt.version(String(a.minimum??""))}):a.ok===null?"":"✓";return this.line(a.part.toUpperCase(),`${i} ${r}`.trim(),a.ok===!1)});return e.listed||s.push(o`<div class="note">${t("fwinfo.unlisted")}</div>`),s}features(e){return e.map(t=>{const s=rr[t];return this.line(t<nr?this.t(`fwinfo.feature.${t}`):this.t("fwinfo.feature.other",{bit:t}),s&&this.tabs.includes(s)?o`<button type="button" @click=${()=>this.onOpen(s)}>
               ${this.t(`tab.${s}`)}
             </button>`:l)})}links(){const e=this.language.startsWith("de")?".de.md":".md",t=(s,a)=>o`<li>
         <a href="${ir}/${s}${e}" target="_blank" rel="noopener noreferrer"
