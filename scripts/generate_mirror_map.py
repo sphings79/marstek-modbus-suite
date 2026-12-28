@@ -27,7 +27,8 @@ REGISTERS = (
     / "marstek_modbus_suite"
     / "registers"
 )
-MAP_FILE = REGISTERS / "d_mirror.yaml"
+SHARED = REGISTERS / "custom_fw" / "shared"
+MAP_FILE = SHARED / "d_mirror.yaml"
 
 BLOCKS = {"FAST": "fast", "LOW": "low", "ULTRA": "ultra"}
 POLLED_SECTIONS = (
@@ -86,6 +87,7 @@ def check() -> int:
         for source, words in block["entries"]
     }
     maps = yaml.safe_load((REGISTERS / "d.yaml").read_text(encoding="utf-8"))
+    maps.update(yaml.safe_load((SHARED / "d.yaml").read_text(encoding="utf-8")))
     defined = {}
     for section in POLLED_SECTIONS:
         for key, definition in (maps.get(section) or {}).items():

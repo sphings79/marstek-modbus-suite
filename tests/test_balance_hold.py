@@ -8,13 +8,14 @@ import pathlib
 import unittest
 
 import yaml
+from register_map import load_d
 
 _ROOT = pathlib.Path(__file__).resolve().parents[1] / "custom_components/marstek_modbus_suite"
 _SPEC = importlib.util.spec_from_file_location("firmware", _ROOT / "helpers/firmware.py")
 firmware = importlib.util.module_from_spec(_SPEC)
 _SPEC.loader.exec_module(firmware)
 
-_MAP = yaml.safe_load((_ROOT / "registers/d.yaml").read_text(encoding="utf-8"))
+_MAP = load_d()
 HOLD = _MAP["CUSTOM_FW_NUMBER_DEFINITIONS"]["custom_fw_calibration_hold_power"]
 SWITCH = _MAP["CUSTOM_FW_SWITCH_DEFINITIONS"]["custom_fw_calibration"]
 STATUS = _MAP["CUSTOM_FW_SENSOR_DEFINITIONS"]["custom_fw_calibration_status"]

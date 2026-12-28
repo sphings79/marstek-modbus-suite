@@ -12,7 +12,7 @@ disabled entity is not read at all.
 | Default | 10 s | 60 s | 300 s |
 | Minimum | 3 s | 10 s | 60 s |
 
-**114 readings on the fast rate**, 97 of them on by default. 87 are on
+**117 readings on the fast rate**, 100 of them on by default. 88 are on
 the ultra-low rate and the remaining 243 on the slow one.
 
 An empty cell means that model does not have the reading.
@@ -141,6 +141,7 @@ An empty cell means that model does not have the reading.
 | `custom_fw_balancing_mask` |  | 20045 |  |  | off |
 | `custom_fw_bms_force_charge` |  | 48007 |  |  | on |
 | `custom_fw_calibration` |  | 48017 |  |  | on |
+| `custom_fw_calibration_packs` |  | 48024 |  |  | on |
 | `custom_fw_calibration_status` |  | 48017 |  |  | on |
 | `custom_fw_controller_error_1` |  | 20037 |  |  | on |
 | `custom_fw_controller_error_2` |  | 20039 |  |  | on |
@@ -150,6 +151,8 @@ An empty cell means that model does not have the reading.
 | `custom_fw_eps_reserve_active` |  | 20011 |  |  | on |
 | `custom_fw_eps_reserve_enabled` |  | 20010 |  |  | on |
 | `custom_fw_error_mask` |  | 20000 |  |  | on |
+| `custom_fw_external_charge` |  | 48022 |  |  | on |
+| `custom_fw_external_charge_power` |  | 48023 |  |  | on |
 | `custom_fw_meter_data_fresh` |  | 20005 |  |  | on |
 | `custom_fw_meter_data_valid` |  | 20004 |  |  | on |
 | `custom_fw_mppt_channel` |  | 20036 |  |  | off |
@@ -225,6 +228,7 @@ here. That is the whole cost of this group.
 | `custom_fw_calibration_power` |  | 48018 |  |  | on |
 | `custom_fw_charge_limit` |  | 48020 |  |  | on |
 | `custom_fw_charge_limit_offset` |  | 48021 |  |  | on |
+| `custom_fw_low_balancing` |  | 48025 |  |  | on |
 | `custom_fw_pack_1_cycles_since_full` |  | 20053 |  |  | on |
 | `custom_fw_pack_1_days_since_full` |  | 20046 |  |  | on |
 | `custom_fw_pack_2_cycles_since_full` |  | 20054 |  |  | on |

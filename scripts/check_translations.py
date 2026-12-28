@@ -117,7 +117,7 @@ def main() -> int:
         print("no translation catalogues found", file=sys.stderr)
         return 1
 
-    maps = sorted((COMPONENT / "registers").glob("*.yaml"))
+    maps = sorted((COMPONENT / "registers").rglob("*.yaml"))
     if not maps:
         print("no register maps found", file=sys.stderr)
         return 1

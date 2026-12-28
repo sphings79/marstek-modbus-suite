@@ -58,6 +58,9 @@ def load():
     keys = {}
     for short in MAPS:
         data = yaml.safe_load((REGISTERS / f"{short}.yaml").read_text())
+        shared = REGISTERS / "custom_fw" / "shared" / f"{short}.yaml"
+        if shared.exists():
+            data.update(yaml.safe_load(shared.read_text()))
         for section, body in (data or {}).items():
             if not isinstance(body, dict) or section.startswith("DEV"):
                 continue

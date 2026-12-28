@@ -12,8 +12,8 @@ eine andere Frage — eine ausgeschaltete Entität wird gar nicht gelesen.
 | Vorgabe | 10 s | 60 s | 300 s |
 | Minimum | 3 s | 10 s | 60 s |
 
-**114 Messwerte im schnellen Takt**, davon 97 standardmäßig eingeschaltet.
-87 liegen im Ultra-Low-Takt, die übrigen 243 im langsamen.
+**117 Messwerte im schnellen Takt**, davon 100 standardmäßig eingeschaltet.
+88 liegen im Ultra-Low-Takt, die übrigen 243 im langsamen.
 
 Ein leeres Feld heißt: dieses Modell kennt den Wert nicht.
 
@@ -141,6 +141,7 @@ Ein leeres Feld heißt: dieses Modell kennt den Wert nicht.
 | `custom_fw_balancing_mask` |  | 20045 |  |  | aus |
 | `custom_fw_bms_force_charge` |  | 48007 |  |  | an |
 | `custom_fw_calibration` |  | 48017 |  |  | an |
+| `custom_fw_calibration_packs` |  | 48024 |  |  | an |
 | `custom_fw_calibration_status` |  | 48017 |  |  | an |
 | `custom_fw_controller_error_1` |  | 20037 |  |  | an |
 | `custom_fw_controller_error_2` |  | 20039 |  |  | an |
@@ -150,6 +151,8 @@ Ein leeres Feld heißt: dieses Modell kennt den Wert nicht.
 | `custom_fw_eps_reserve_active` |  | 20011 |  |  | an |
 | `custom_fw_eps_reserve_enabled` |  | 20010 |  |  | an |
 | `custom_fw_error_mask` |  | 20000 |  |  | an |
+| `custom_fw_external_charge` |  | 48022 |  |  | an |
+| `custom_fw_external_charge_power` |  | 48023 |  |  | an |
 | `custom_fw_meter_data_fresh` |  | 20005 |  |  | an |
 | `custom_fw_meter_data_valid` |  | 20004 |  |  | an |
 | `custom_fw_mppt_channel` |  | 20036 |  |  | aus |
@@ -225,6 +228,7 @@ später hier. Das ist der ganze Preis dieser Gruppe.
 | `custom_fw_calibration_power` |  | 48018 |  |  | an |
 | `custom_fw_charge_limit` |  | 48020 |  |  | an |
 | `custom_fw_charge_limit_offset` |  | 48021 |  |  | an |
+| `custom_fw_low_balancing` |  | 48025 |  |  | an |
 | `custom_fw_pack_1_cycles_since_full` |  | 20053 |  |  | an |
 | `custom_fw_pack_1_days_since_full` |  | 20046 |  |  | an |
 | `custom_fw_pack_2_cycles_since_full` |  | 20054 |  |  | an |

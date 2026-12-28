@@ -9,13 +9,14 @@ from unittest.mock import AsyncMock, MagicMock
 import yaml
 
 from custom_components.marstek_modbus_suite.number import MarstekComplementNumber
+from register_map import load_d
 
 ROOT = Path(__file__).parents[1] / "custom_components/marstek_modbus_suite"
 DOD = "custom_fw_depth_of_discharge"
 
 
 def entity(data):
-    definitions = yaml.safe_load((ROOT / "registers/d.yaml").read_text(encoding="utf-8"))
+    definitions = load_d()
     definition = {**definitions["CUSTOM_FW_NUMBER_DEFINITIONS"][DOD], "key": DOD}
     coordinator = MagicMock()
     coordinator.data = data

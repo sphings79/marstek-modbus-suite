@@ -19,11 +19,9 @@ language.
 from __future__ import annotations
 
 import logging
-from pathlib import Path
 from typing import Any
 
 import voluptuous as vol
-import yaml
 from homeassistant.components import websocket_api
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
@@ -38,6 +36,7 @@ from .const import (
     CUSTOM_FW_VERSION_REGISTER,
     DOMAIN,
 )
+from .helpers.custom_fw_registers import load_projects
 from .helpers.custom_fw_info import (
     BLOCK_START,
     BLOCK_WORDS,
@@ -57,7 +56,6 @@ WS_PRESS_BUTTON = f"{DOMAIN}/press_button"
 
 WS_CUSTOM_FW_INFO = f"{DOMAIN}/custom_fw/info"
 
-PROJECTS_FILE = Path(__file__).with_name("custom_fw_projects.yaml")
 
 ERR_CONFIRM_EXPIRED = "confirm_expired"
 
@@ -212,10 +210,6 @@ async def websocket_press_button(
     connection.send_result(msg_id, {"needs_confirm": False, "written": True})
 
 
-def _load_projects() -> dict:
-    return yaml.safe_load(PROJECTS_FILE.read_text(encoding="utf-8"))["projects"]
-
-
 def _coordinator_of(hass: HomeAssistant, device_id: str):
     """The coordinator of the config entry behind a device of this integration."""
     device = dr.async_get(hass).async_get(device_id)
@@ -271,7 +265,7 @@ async def websocket_custom_fw_info(
     }
 
     if block is not None:
-        projects = await hass.async_add_executor_job(_load_projects)
+        projects = await hass.async_add_executor_job(load_projects)
         project, build = find_build(projects, block)
         extra = (build or {}).get("extra_features", [])
         block["features"] = sorted({*block["features"], *extra})

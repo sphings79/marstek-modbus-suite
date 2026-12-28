@@ -41,6 +41,7 @@ from .const import (CALIBRATION_RUNNING_STATES, CALIBRATION_STATUS_KEY,
                     DEFAULT_MAX_READ_GAP, CONF_BAD_GAPS, CONF_BAD_GAPS_FIRMWARE,
                     GAP_MEMORY_FIRMWARE_KEY, BALANCING_MASK_KEY, BALANCING_ACTIVE_KEY)
 
+from .helpers.custom_fw_registers import load_custom_definitions
 from .helpers.firmware import bms_serves, serves_definition, write_storage
 from .helpers.mirror import MirrorMap, is_mirror_version
 from .helpers.packs import pack_index_by_key, plan_pack_visibility
@@ -3079,7 +3080,7 @@ class MarstekCoordinator(DataUpdateCoordinator):
             _LOGGER.warning("Error closing Modbus client: %s", e)
 
 
-def get_registers(version: str):
+def get_registers(version: str, project: int | None = None):
     """
     Return a dict with entity/register definitions for the given device version.
 
@@ -3171,6 +3172,7 @@ def get_registers(version: str):
 
                 with open(yaml_path, "r", encoding="utf-8") as fh:
                     data = yaml.safe_load(fh) or {}
+                data.update(load_custom_definitions(yaml_filename, project))
 
                 return {
                     "SENSOR_DEFINITIONS": _normalize_section(data.get("SENSOR_DEFINITIONS")),

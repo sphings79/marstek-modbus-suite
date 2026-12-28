@@ -5,12 +5,12 @@ from pathlib import Path
 import yaml
 
 from custom_components.marstek_modbus_suite.helpers.firmware import serves_definition
+from register_map import load_d
 
-D = Path(__file__).parents[1] / "custom_components/marstek_modbus_suite/registers/d.yaml"
 
 
 def test_offered_from_9027_as_a_number():
-    definitions = yaml.safe_load(D.read_text(encoding="utf-8"))
+    definitions = load_d()
     number = definitions["CUSTOM_FW_NUMBER_DEFINITIONS"]["custom_fw_calibration_packs"]
     assert number["register"] == 48024 and number["storage"] == "ram"
     assert (number["min"], number["max"]) == (0, 127)
@@ -19,6 +19,6 @@ def test_offered_from_9027_as_a_number():
 
 
 def test_reread_after_a_start_or_stop():
-    definitions = yaml.safe_load(D.read_text(encoding="utf-8"))
+    definitions = load_d()
     switch = definitions["CUSTOM_FW_SWITCH_DEFINITIONS"]["custom_fw_calibration"]
     assert "custom_fw_calibration_packs" in switch["affects"]

@@ -8,13 +8,14 @@ import pathlib
 import unittest
 
 import yaml
+from register_map import load_d
 
 _ROOT = pathlib.Path(__file__).resolve().parents[1] / "custom_components/marstek_modbus_suite"
 _SPEC = importlib.util.spec_from_file_location("firmware", _ROOT / "helpers/firmware.py")
 firmware = importlib.util.module_from_spec(_SPEC)
 _SPEC.loader.exec_module(firmware)
 
-_MAP = yaml.safe_load((_ROOT / "registers/d.yaml").read_text(encoding="utf-8"))
+_MAP = load_d()
 SENSORS = _MAP["CUSTOM_FW_SENSOR_DEFINITIONS"]
 NUMBERS = _MAP["CUSTOM_FW_NUMBER_DEFINITIONS"]
 LIMIT = NUMBERS["custom_fw_charge_limit"]
@@ -53,7 +54,7 @@ class RegisterTest(unittest.TestCase):
         self.assertEqual((target["min"], target["max"]), (13, 100))
 
     def test_no_new_register_is_in_the_mirror_block(self):
-        mirror = yaml.safe_load((_ROOT / "registers/d_mirror.yaml").read_text(encoding="utf-8"))
+        mirror = yaml.safe_load((_ROOT / "registers/custom_fw/shared/d_mirror.yaml").read_text(encoding="utf-8"))
         sources = {source for block in mirror["blocks"].values() for source, _ in block["entries"]}
         self.assertFalse(sources & (set(range(20046, 20060)) | {48020, 48021}))
 

@@ -88,6 +88,9 @@ def load(model: str, scope: str) -> list[dict]:
     registers.
     """
     data = yaml.safe_load((REGISTERS / f"{model}.yaml").read_text()) or {}
+    shared = REGISTERS / "custom_fw" / "shared" / f"{model}.yaml"
+    if shared.exists():
+        data.update(yaml.safe_load(shared.read_text()))
     definitions: list[dict] = []
     dependencies: set[str] = set()
 

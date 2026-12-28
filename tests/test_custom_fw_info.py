@@ -20,8 +20,9 @@ WORDS = [0x4D43, 1, 1, 9028, 1, 149, 0, 0, 0x00FF, 0xFFFF, 0, 0, 0, 0, 0, 0]
 
 
 def projects():
-    text = (ROOT / "custom_fw_projects.yaml").read_text(encoding="utf-8")
-    return yaml.safe_load(text)["projects"]
+    text = (ROOT / "registers/custom_fw/1_sphings79/project.yaml").read_text(encoding="utf-8")
+    project = yaml.safe_load(text)
+    return {project["id"]: project}
 
 
 def test_block_of_9028():

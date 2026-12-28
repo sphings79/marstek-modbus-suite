@@ -11,10 +11,10 @@ from custom_components.marstek_modbus_suite.helpers.firmware import (
     bms_serves,
     serves_definition,
 )
+from register_map import load_d
 
-D = Path(__file__).parents[1] / "custom_components/marstek_modbus_suite/registers/d.yaml"
 KEY = "custom_fw_low_balancing"
-SWITCH = yaml.safe_load(D.read_text(encoding="utf-8"))["CUSTOM_FW_SWITCH_DEFINITIONS"][KEY]
+SWITCH = load_d()["CUSTOM_FW_SWITCH_DEFINITIONS"][KEY]
 
 
 def _packs(*versions):

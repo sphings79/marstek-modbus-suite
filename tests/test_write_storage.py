@@ -5,12 +5,13 @@ from pathlib import Path
 import yaml
 
 from custom_components.marstek_modbus_suite.helpers.firmware import write_storage
+from register_map import load_d
 
 REGISTERS = Path(__file__).parents[1] / "custom_components/marstek_modbus_suite/registers"
 
 
 def _writable():
-    data = yaml.safe_load((REGISTERS / "d.yaml").read_text(encoding="utf-8"))
+    data = load_d()
     for section, definitions in data.items():
         if isinstance(definitions, dict) and any(
             kind in section for kind in ("NUMBER", "SELECT", "SWITCH", "BUTTON")
