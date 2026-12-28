@@ -1,0 +1,310 @@
+{
+  "sensor": {
+    "custom_fw_device_clock": {
+      "name": "Geräteuhr"
+    },
+    "custom_fw_bms_force_charge": {
+      "name": "BMS-Ladeflags"
+    },
+    "custom_fw_error_mask": {
+      "name": "Fehlerbitmaske"
+    },
+    "custom_fw_warning_mask": {
+      "name": "Letzter Neustartgrund"
+    },
+    "custom_fw_meter_source_type": {
+      "name": "Zähler-Quelltyp"
+    },
+    "custom_fw_pv_inputs": {
+      "name": "PV-Eingänge"
+    },
+    "custom_fw_mppt_mode": {
+      "name": "MPPT-Betriebsmodus"
+    },
+    "custom_fw_ct_power_phase_1": {
+      "name": "CT-Leistung Phase 1"
+    },
+    "custom_fw_ct_power_phase_2": {
+      "name": "CT-Leistung Phase 2"
+    },
+    "custom_fw_ct_power_phase_3": {
+      "name": "CT-Leistung Phase 3"
+    },
+    "custom_fw_grid_buy_day": {
+      "name": "Netzbezug heute (CT)"
+    },
+    "custom_fw_grid_buy_month": {
+      "name": "Netzbezug diesen Monat (CT)"
+    },
+    "custom_fw_grid_buy_total": {
+      "name": "Netzbezug gesamt (CT)"
+    },
+    "custom_fw_grid_sell_day": {
+      "name": "Netzeinspeisung heute (CT)"
+    },
+    "custom_fw_grid_sell_month": {
+      "name": "Netzeinspeisung diesen Monat (CT)"
+    },
+    "custom_fw_grid_sell_total": {
+      "name": "Netzeinspeisung gesamt (CT)"
+    },
+    "custom_fw_pv_energy_day": {
+      "name": "PV-Energie heute"
+    },
+    "custom_fw_pv_energy_month": {
+      "name": "PV-Energie diesen Monat"
+    },
+    "custom_fw_mppt_error": {
+      "name": "MPPT-Fehlercode (Rohwert)"
+    },
+    "custom_fw_mppt_warning": {
+      "name": "MPPT-Warncode (Rohwert)"
+    },
+    "custom_fw_mppt_channel": {
+      "name": "Aktiver MPPT-Kanal"
+    },
+    "custom_fw_controller_error_1": {
+      "name": "Controller-Fehlercode 1"
+    },
+    "custom_fw_controller_error_2": {
+      "name": "Controller-Fehlercode 2"
+    },
+    "custom_fw_pack_1_error_1": {
+      "name": "Batteriepack 1 Fehlerwort 1"
+    },
+    "custom_fw_pack_1_error_2": {
+      "name": "Batteriepack 1 Fehlerwort 2"
+    },
+    "custom_fw_work_mode": {
+      "name": "Arbeitsmodus (tatsächlich)",
+      "state": {
+        "anti_feed": "Nulleinspeisung",
+        "manual": "Manuell",
+        "passive": "Passiv",
+        "ai": "KI",
+        "rs485": "RS485-Steuerung"
+      }
+    },
+    "custom_fw_remote_mode": {
+      "name": "Fernsteuer-Modus",
+      "state": {
+        "standby": "Standby",
+        "charge": "Laden",
+        "discharge": "Entladen",
+        "target_soc": "Ziel-SoC"
+      }
+    },
+    "custom_fw_calibration_status": {
+      "name": "Kalibrierungsladung Status",
+      "state": {
+        "idle": "Nicht gestartet",
+        "running": "Läuft",
+        "finished": "Fertig",
+        "stopped": "Gestoppt",
+        "pack_timeout": "Abbruch: Pack länger als 8 h",
+        "no_current": "Abbruch: kein Ladestrom",
+        "never_full": "Abbruch: Pack wird nicht voll",
+        "packs_changed": "Abbruch: Packs geändert oder BMS weg",
+        "mode_changed": "Abbruch: Modus oder Ladevorgabe geändert",
+        "device_error": "Abbruch: Gerätefehler",
+        "grid_lost": "Abbruch: Netz weg",
+        "balance_hold": "Läuft: Haltephase zum Balancieren",
+        "finished_hold_timeout": "Fertig: Pack nach 60 min beendet"
+      }
+    },
+    "custom_fw_read_source": {
+      "name": "Lesequelle",
+      "state": {
+        "mirror": "Spiegelblöcke",
+        "mirror_fallback": "Spiegel nicht erreichbar, Originalregister",
+        "stock": "Originalregister"
+      }
+    },
+    "custom_fw_balancing_mask": {
+      "name": "Balancing-Maske"
+    },
+    "custom_fw_pack_1_days_since_full": {
+      "name": "Pack 1 Tage seit Vollladung"
+    },
+    "custom_fw_pack_1_cycles_since_full": {
+      "name": "Pack 1 Zyklen seit Vollladung"
+    },
+    "custom_fw_pack_2_days_since_full": {
+      "name": "Pack 2 Tage seit Vollladung"
+    },
+    "custom_fw_pack_2_cycles_since_full": {
+      "name": "Pack 2 Zyklen seit Vollladung"
+    },
+    "custom_fw_pack_3_days_since_full": {
+      "name": "Pack 3 Tage seit Vollladung"
+    },
+    "custom_fw_pack_3_cycles_since_full": {
+      "name": "Pack 3 Zyklen seit Vollladung"
+    },
+    "custom_fw_pack_4_days_since_full": {
+      "name": "Pack 4 Tage seit Vollladung"
+    },
+    "custom_fw_pack_4_cycles_since_full": {
+      "name": "Pack 4 Zyklen seit Vollladung"
+    },
+    "custom_fw_pack_5_days_since_full": {
+      "name": "Pack 5 Tage seit Vollladung"
+    },
+    "custom_fw_pack_5_cycles_since_full": {
+      "name": "Pack 5 Zyklen seit Vollladung"
+    },
+    "custom_fw_pack_6_days_since_full": {
+      "name": "Pack 6 Tage seit Vollladung"
+    },
+    "custom_fw_pack_6_cycles_since_full": {
+      "name": "Pack 6 Zyklen seit Vollladung"
+    },
+    "custom_fw_pack_7_days_since_full": {
+      "name": "Pack 7 Tage seit Vollladung"
+    },
+    "custom_fw_pack_7_cycles_since_full": {
+      "name": "Pack 7 Zyklen seit Vollladung"
+    }
+  },
+  "binary_sensor": {
+    "custom_fw_meter_data_valid": {
+      "name": "Zählerdaten gültig"
+    },
+    "custom_fw_meter_data_fresh": {
+      "name": "Zählerdaten aktuell"
+    },
+    "custom_fw_surplus_active": {
+      "name": "Überschusseinspeisung aktiv"
+    },
+    "custom_fw_eps_reserve_enabled": {
+      "name": "EPS-Reserve eingeschaltet"
+    },
+    "custom_fw_eps_reserve_active": {
+      "name": "Entladesperre aktiv"
+    },
+    "custom_fw_balancing_pack_1": {
+      "name": "Pack 1 balanciert"
+    },
+    "custom_fw_balancing_pack_2": {
+      "name": "Pack 2 balanciert"
+    },
+    "custom_fw_balancing_pack_3": {
+      "name": "Pack 3 balanciert"
+    },
+    "custom_fw_balancing_pack_4": {
+      "name": "Pack 4 balanciert"
+    },
+    "custom_fw_balancing_pack_5": {
+      "name": "Pack 5 balanciert"
+    },
+    "custom_fw_balancing_pack_6": {
+      "name": "Pack 6 balanciert"
+    },
+    "custom_fw_balancing_pack_7": {
+      "name": "Pack 7 balanciert"
+    },
+    "custom_fw_balancing_active": {
+      "name": "Balancing aktiv"
+    }
+  },
+  "select": {
+    "custom_fw_device_class": {
+      "name": "Geräteklasse",
+      "state": {
+        "w800": "800 W",
+        "w2200": "2200 W",
+        "w2500": "2500 W"
+      }
+    },
+    "custom_fw_surplus_mode": {
+      "name": "Überschusseinspeisung",
+      "state": {
+        "off": "Aus",
+        "standard": "Standard",
+        "house_battery_grid": "Haus → Akku → Netz"
+      }
+    },
+    "custom_fw_ct_profile": {
+      "name": "CT-Profil",
+      "state": {
+        "0": "0",
+        "1": "1",
+        "2": "2"
+      }
+    },
+    "custom_fw_parallel_mode": {
+      "name": "Parallelbetrieb",
+      "state": {
+        "off": "Aus",
+        "ready": "Bereit",
+        "on": "Ein"
+      }
+    }
+  },
+  "switch": {
+    "custom_fw_low_balancing": {
+      "name": "Balancing bei leerem Pack"
+    },
+    "custom_fw_led": {
+      "name": "LED"
+    },
+    "custom_fw_ble_advertising": {
+      "name": "Bluetooth-Advertising"
+    },
+    "custom_fw_calibration": {
+      "name": "Kalibrierungsladung"
+    },
+    "custom_fw_external_charge": {
+      "name": "Netzunabhängige Ladequelle"
+    }
+  },
+  "number": {
+    "custom_fw_min_soc": {
+      "name": "Minimaler SoC"
+    },
+    "custom_fw_depth_of_discharge": {
+      "name": "Entladetiefe"
+    },
+    "custom_fw_pv_power_limit": {
+      "name": "PV-Leistungsgrenze"
+    },
+    "custom_fw_led_brightness": {
+      "name": "LED-Helligkeit (7 = hell)"
+    },
+    "custom_fw_power_offset": {
+      "name": "Eigenverbrauch Leistungsoffset"
+    },
+    "custom_fw_control_ratio": {
+      "name": "Regelanteil (Kapazitätsfaktor)"
+    },
+    "custom_fw_discharge_release_offset": {
+      "name": "Freigabe der Entladesperre über dem Floor"
+    },
+    "custom_fw_calibration_power": {
+      "name": "Kalibrierungsladung Ladeleistung"
+    },
+    "custom_fw_external_charge_power": {
+      "name": "Ladeleistung Netzunabhängige Ladequelle"
+    },
+    "custom_fw_calibration_hold_power": {
+      "name": "Kalibrierungsladung Balancing-Leistung"
+    },
+    "custom_fw_calibration_packs": {
+      "name": "Kalibrierung Pack-Auswahl"
+    },
+    "custom_fw_charge_limit": {
+      "name": "Maximaler SoC"
+    },
+    "custom_fw_charge_limit_offset": {
+      "name": "Freigabe des Ladens unter dem Maximum"
+    }
+  },
+  "button": {
+    "custom_fw_reset_dod": {
+      "name": "Entladetiefe zurücksetzen"
+    },
+    "custom_fw_set_clock": {
+      "name": "Geräteuhr stellen"
+    }
+  }
+}

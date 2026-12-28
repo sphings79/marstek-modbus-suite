@@ -1,0 +1,310 @@
+{
+  "sensor": {
+    "custom_fw_device_clock": {
+      "name": "Device clock"
+    },
+    "custom_fw_bms_force_charge": {
+      "name": "BMS charge flags"
+    },
+    "custom_fw_error_mask": {
+      "name": "Error bit mask"
+    },
+    "custom_fw_warning_mask": {
+      "name": "Last restart cause"
+    },
+    "custom_fw_meter_source_type": {
+      "name": "Meter source type"
+    },
+    "custom_fw_pv_inputs": {
+      "name": "PV inputs"
+    },
+    "custom_fw_mppt_mode": {
+      "name": "MPPT operation mode"
+    },
+    "custom_fw_ct_power_phase_1": {
+      "name": "CT power phase 1"
+    },
+    "custom_fw_ct_power_phase_2": {
+      "name": "CT power phase 2"
+    },
+    "custom_fw_ct_power_phase_3": {
+      "name": "CT power phase 3"
+    },
+    "custom_fw_grid_buy_day": {
+      "name": "Grid import today (CT)"
+    },
+    "custom_fw_grid_buy_month": {
+      "name": "Grid import this month (CT)"
+    },
+    "custom_fw_grid_buy_total": {
+      "name": "Grid import total (CT)"
+    },
+    "custom_fw_grid_sell_day": {
+      "name": "Grid export today (CT)"
+    },
+    "custom_fw_grid_sell_month": {
+      "name": "Grid export this month (CT)"
+    },
+    "custom_fw_grid_sell_total": {
+      "name": "Grid export total (CT)"
+    },
+    "custom_fw_pv_energy_day": {
+      "name": "PV energy today"
+    },
+    "custom_fw_pv_energy_month": {
+      "name": "PV energy this month"
+    },
+    "custom_fw_mppt_error": {
+      "name": "MPPT error code (raw)"
+    },
+    "custom_fw_mppt_warning": {
+      "name": "MPPT warning code (raw)"
+    },
+    "custom_fw_mppt_channel": {
+      "name": "Active MPPT channel"
+    },
+    "custom_fw_controller_error_1": {
+      "name": "Controller error code 1"
+    },
+    "custom_fw_controller_error_2": {
+      "name": "Controller error code 2"
+    },
+    "custom_fw_pack_1_error_1": {
+      "name": "Battery pack 1 error word 1"
+    },
+    "custom_fw_pack_1_error_2": {
+      "name": "Battery pack 1 error word 2"
+    },
+    "custom_fw_work_mode": {
+      "name": "Work mode (actual)",
+      "state": {
+        "anti_feed": "Anti-feed",
+        "manual": "Manual",
+        "passive": "Passive",
+        "ai": "AI",
+        "rs485": "RS485 control"
+      }
+    },
+    "custom_fw_remote_mode": {
+      "name": "Remote command mode",
+      "state": {
+        "standby": "Standby",
+        "charge": "Charge",
+        "discharge": "Discharge",
+        "target_soc": "Target SoC"
+      }
+    },
+    "custom_fw_calibration_status": {
+      "name": "Calibration charge status",
+      "state": {
+        "idle": "Not started",
+        "running": "Running",
+        "finished": "Finished",
+        "stopped": "Stopped",
+        "pack_timeout": "Aborted: pack took more than 8 h",
+        "no_current": "Aborted: no charge current",
+        "never_full": "Aborted: pack does not get full",
+        "packs_changed": "Aborted: packs changed or BMS lost",
+        "mode_changed": "Aborted: mode or charge setting changed",
+        "device_error": "Aborted: device error",
+        "grid_lost": "Aborted: grid lost",
+        "balance_hold": "Running: balancing hold",
+        "finished_hold_timeout": "Finished: pack ended after 60 min"
+      }
+    },
+    "custom_fw_read_source": {
+      "name": "Read source",
+      "state": {
+        "mirror": "Mirror blocks",
+        "mirror_fallback": "Mirror unavailable, original registers",
+        "stock": "Original registers"
+      }
+    },
+    "custom_fw_balancing_mask": {
+      "name": "Balancing mask"
+    },
+    "custom_fw_pack_1_days_since_full": {
+      "name": "Pack 1 days since full charge"
+    },
+    "custom_fw_pack_1_cycles_since_full": {
+      "name": "Pack 1 cycles since full charge"
+    },
+    "custom_fw_pack_2_days_since_full": {
+      "name": "Pack 2 days since full charge"
+    },
+    "custom_fw_pack_2_cycles_since_full": {
+      "name": "Pack 2 cycles since full charge"
+    },
+    "custom_fw_pack_3_days_since_full": {
+      "name": "Pack 3 days since full charge"
+    },
+    "custom_fw_pack_3_cycles_since_full": {
+      "name": "Pack 3 cycles since full charge"
+    },
+    "custom_fw_pack_4_days_since_full": {
+      "name": "Pack 4 days since full charge"
+    },
+    "custom_fw_pack_4_cycles_since_full": {
+      "name": "Pack 4 cycles since full charge"
+    },
+    "custom_fw_pack_5_days_since_full": {
+      "name": "Pack 5 days since full charge"
+    },
+    "custom_fw_pack_5_cycles_since_full": {
+      "name": "Pack 5 cycles since full charge"
+    },
+    "custom_fw_pack_6_days_since_full": {
+      "name": "Pack 6 days since full charge"
+    },
+    "custom_fw_pack_6_cycles_since_full": {
+      "name": "Pack 6 cycles since full charge"
+    },
+    "custom_fw_pack_7_days_since_full": {
+      "name": "Pack 7 days since full charge"
+    },
+    "custom_fw_pack_7_cycles_since_full": {
+      "name": "Pack 7 cycles since full charge"
+    }
+  },
+  "binary_sensor": {
+    "custom_fw_meter_data_valid": {
+      "name": "Meter data valid"
+    },
+    "custom_fw_meter_data_fresh": {
+      "name": "Meter data fresh"
+    },
+    "custom_fw_surplus_active": {
+      "name": "Surplus feed-in active"
+    },
+    "custom_fw_eps_reserve_enabled": {
+      "name": "EPS reserve enabled"
+    },
+    "custom_fw_eps_reserve_active": {
+      "name": "Discharge lock active"
+    },
+    "custom_fw_balancing_pack_1": {
+      "name": "Pack 1 balancing"
+    },
+    "custom_fw_balancing_pack_2": {
+      "name": "Pack 2 balancing"
+    },
+    "custom_fw_balancing_pack_3": {
+      "name": "Pack 3 balancing"
+    },
+    "custom_fw_balancing_pack_4": {
+      "name": "Pack 4 balancing"
+    },
+    "custom_fw_balancing_pack_5": {
+      "name": "Pack 5 balancing"
+    },
+    "custom_fw_balancing_pack_6": {
+      "name": "Pack 6 balancing"
+    },
+    "custom_fw_balancing_pack_7": {
+      "name": "Pack 7 balancing"
+    },
+    "custom_fw_balancing_active": {
+      "name": "Balancing active"
+    }
+  },
+  "select": {
+    "custom_fw_device_class": {
+      "name": "Device power class",
+      "state": {
+        "w800": "800 W",
+        "w2200": "2200 W",
+        "w2500": "2500 W"
+      }
+    },
+    "custom_fw_surplus_mode": {
+      "name": "Surplus feed-in",
+      "state": {
+        "off": "Off",
+        "standard": "Standard",
+        "house_battery_grid": "House → battery → grid"
+      }
+    },
+    "custom_fw_ct_profile": {
+      "name": "CT profile",
+      "state": {
+        "0": "0",
+        "1": "1",
+        "2": "2"
+      }
+    },
+    "custom_fw_parallel_mode": {
+      "name": "Parallel operation",
+      "state": {
+        "off": "Off",
+        "ready": "Ready",
+        "on": "On"
+      }
+    }
+  },
+  "switch": {
+    "custom_fw_low_balancing": {
+      "name": "Balancing of empty packs"
+    },
+    "custom_fw_led": {
+      "name": "LED"
+    },
+    "custom_fw_ble_advertising": {
+      "name": "Bluetooth advertising"
+    },
+    "custom_fw_calibration": {
+      "name": "Calibration charge"
+    },
+    "custom_fw_external_charge": {
+      "name": "Grid-independent charge source"
+    }
+  },
+  "number": {
+    "custom_fw_min_soc": {
+      "name": "Minimum SoC"
+    },
+    "custom_fw_depth_of_discharge": {
+      "name": "Depth of discharge"
+    },
+    "custom_fw_pv_power_limit": {
+      "name": "PV power limit"
+    },
+    "custom_fw_led_brightness": {
+      "name": "LED brightness (7 = brightest)"
+    },
+    "custom_fw_power_offset": {
+      "name": "Self-consumption power offset"
+    },
+    "custom_fw_control_ratio": {
+      "name": "Control ratio (capacity factor)"
+    },
+    "custom_fw_discharge_release_offset": {
+      "name": "Discharge lock release above floor"
+    },
+    "custom_fw_calibration_power": {
+      "name": "Calibration charge power"
+    },
+    "custom_fw_external_charge_power": {
+      "name": "Grid-independent charge source power"
+    },
+    "custom_fw_calibration_hold_power": {
+      "name": "Calibration charge balancing power"
+    },
+    "custom_fw_calibration_packs": {
+      "name": "Calibration pack selection"
+    },
+    "custom_fw_charge_limit": {
+      "name": "Maximum SoC"
+    },
+    "custom_fw_charge_limit_offset": {
+      "name": "Charging resumes below the maximum"
+    }
+  },
+  "button": {
+    "custom_fw_reset_dod": {
+      "name": "Reset depth of discharge"
+    },
+    "custom_fw_set_clock": {
+      "name": "Set device clock"
+    }
+  }
+}

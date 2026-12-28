@@ -1,0 +1,310 @@
+{
+  "sensor": {
+    "custom_fw_device_clock": {
+      "name": "Годинник пристрою"
+    },
+    "custom_fw_bms_force_charge": {
+      "name": "Прапорці заряду BMS"
+    },
+    "custom_fw_error_mask": {
+      "name": "Бітова маска помилок"
+    },
+    "custom_fw_warning_mask": {
+      "name": "Причина останнього перезапуску"
+    },
+    "custom_fw_meter_source_type": {
+      "name": "Тип джерела лічильника"
+    },
+    "custom_fw_pv_inputs": {
+      "name": "Входи PV"
+    },
+    "custom_fw_mppt_mode": {
+      "name": "Режим роботи MPPT"
+    },
+    "custom_fw_ct_power_phase_1": {
+      "name": "Потужність CT, фаза 1"
+    },
+    "custom_fw_ct_power_phase_2": {
+      "name": "Потужність CT, фаза 2"
+    },
+    "custom_fw_ct_power_phase_3": {
+      "name": "Потужність CT, фаза 3"
+    },
+    "custom_fw_grid_buy_day": {
+      "name": "Споживання з мережі сьогодні (CT)"
+    },
+    "custom_fw_grid_buy_month": {
+      "name": "Споживання з мережі за місяць (CT)"
+    },
+    "custom_fw_grid_buy_total": {
+      "name": "Споживання з мережі загалом (CT)"
+    },
+    "custom_fw_grid_sell_day": {
+      "name": "Віддача в мережу сьогодні (CT)"
+    },
+    "custom_fw_grid_sell_month": {
+      "name": "Віддача в мережу за місяць (CT)"
+    },
+    "custom_fw_grid_sell_total": {
+      "name": "Віддача в мережу загалом (CT)"
+    },
+    "custom_fw_pv_energy_day": {
+      "name": "Енергія PV сьогодні"
+    },
+    "custom_fw_pv_energy_month": {
+      "name": "Енергія PV за місяць"
+    },
+    "custom_fw_mppt_error": {
+      "name": "Код помилки MPPT (сирий)"
+    },
+    "custom_fw_mppt_warning": {
+      "name": "Код попередження MPPT (сирий)"
+    },
+    "custom_fw_mppt_channel": {
+      "name": "Активний канал MPPT"
+    },
+    "custom_fw_controller_error_1": {
+      "name": "Код помилки контролера 1"
+    },
+    "custom_fw_controller_error_2": {
+      "name": "Код помилки контролера 2"
+    },
+    "custom_fw_pack_1_error_1": {
+      "name": "Блок 1 · слово помилок 1"
+    },
+    "custom_fw_pack_1_error_2": {
+      "name": "Блок 1 · слово помилок 2"
+    },
+    "custom_fw_work_mode": {
+      "name": "Режим роботи (фактичний)",
+      "state": {
+        "anti_feed": "Нульовий експорт",
+        "manual": "Ручний",
+        "passive": "Пасивний",
+        "ai": "ШІ",
+        "rs485": "Керування RS485"
+      }
+    },
+    "custom_fw_remote_mode": {
+      "name": "Режим віддалених команд",
+      "state": {
+        "standby": "Очікування",
+        "charge": "Заряджання",
+        "discharge": "Розряджання",
+        "target_soc": "Цільовий SoC"
+      }
+    },
+    "custom_fw_calibration_status": {
+      "name": "Стан калібрувального заряду",
+      "state": {
+        "idle": "Не запущено",
+        "running": "Виконується",
+        "finished": "Завершено",
+        "stopped": "Зупинено",
+        "pack_timeout": "Перервано: блок заряджався понад 8 год",
+        "no_current": "Перервано: немає струму заряду",
+        "never_full": "Перервано: блок не заряджається повністю",
+        "packs_changed": "Перервано: блоки змінилися або втрачено BMS",
+        "mode_changed": "Перервано: змінено режим або параметр заряду",
+        "device_error": "Перервано: помилка пристрою",
+        "grid_lost": "Перервано: зникла мережа",
+        "balance_hold": "Триває: фаза утримання для балансування",
+        "finished_hold_timeout": "Завершено: пак зупинено через 60 хв"
+      }
+    },
+    "custom_fw_read_source": {
+      "name": "Джерело читання",
+      "state": {
+        "mirror": "Дзеркальні блоки",
+        "mirror_fallback": "Дзеркало недоступне, оригінальні регістри",
+        "stock": "Оригінальні регістри"
+      }
+    },
+    "custom_fw_balancing_mask": {
+      "name": "Маска балансування"
+    },
+    "custom_fw_pack_1_days_since_full": {
+      "name": "Пак 1: днів від повного заряду"
+    },
+    "custom_fw_pack_1_cycles_since_full": {
+      "name": "Пак 1: циклів від повного заряду"
+    },
+    "custom_fw_pack_2_days_since_full": {
+      "name": "Пак 2: днів від повного заряду"
+    },
+    "custom_fw_pack_2_cycles_since_full": {
+      "name": "Пак 2: циклів від повного заряду"
+    },
+    "custom_fw_pack_3_days_since_full": {
+      "name": "Пак 3: днів від повного заряду"
+    },
+    "custom_fw_pack_3_cycles_since_full": {
+      "name": "Пак 3: циклів від повного заряду"
+    },
+    "custom_fw_pack_4_days_since_full": {
+      "name": "Пак 4: днів від повного заряду"
+    },
+    "custom_fw_pack_4_cycles_since_full": {
+      "name": "Пак 4: циклів від повного заряду"
+    },
+    "custom_fw_pack_5_days_since_full": {
+      "name": "Пак 5: днів від повного заряду"
+    },
+    "custom_fw_pack_5_cycles_since_full": {
+      "name": "Пак 5: циклів від повного заряду"
+    },
+    "custom_fw_pack_6_days_since_full": {
+      "name": "Пак 6: днів від повного заряду"
+    },
+    "custom_fw_pack_6_cycles_since_full": {
+      "name": "Пак 6: циклів від повного заряду"
+    },
+    "custom_fw_pack_7_days_since_full": {
+      "name": "Пак 7: днів від повного заряду"
+    },
+    "custom_fw_pack_7_cycles_since_full": {
+      "name": "Пак 7: циклів від повного заряду"
+    }
+  },
+  "binary_sensor": {
+    "custom_fw_meter_data_valid": {
+      "name": "Дані лічильника дійсні"
+    },
+    "custom_fw_meter_data_fresh": {
+      "name": "Дані лічильника актуальні"
+    },
+    "custom_fw_surplus_active": {
+      "name": "Віддача надлишку активна"
+    },
+    "custom_fw_eps_reserve_enabled": {
+      "name": "Резерв EPS увімкнено"
+    },
+    "custom_fw_eps_reserve_active": {
+      "name": "Блокування розряду активне"
+    },
+    "custom_fw_balancing_pack_1": {
+      "name": "Блок 1 балансує"
+    },
+    "custom_fw_balancing_pack_2": {
+      "name": "Блок 2 балансує"
+    },
+    "custom_fw_balancing_pack_3": {
+      "name": "Блок 3 балансує"
+    },
+    "custom_fw_balancing_pack_4": {
+      "name": "Блок 4 балансує"
+    },
+    "custom_fw_balancing_pack_5": {
+      "name": "Блок 5 балансує"
+    },
+    "custom_fw_balancing_pack_6": {
+      "name": "Блок 6 балансує"
+    },
+    "custom_fw_balancing_pack_7": {
+      "name": "Блок 7 балансує"
+    },
+    "custom_fw_balancing_active": {
+      "name": "Балансування активне"
+    }
+  },
+  "select": {
+    "custom_fw_device_class": {
+      "name": "Клас потужності пристрою",
+      "state": {
+        "w800": "800 Вт",
+        "w2200": "2200 Вт",
+        "w2500": "2500 Вт"
+      }
+    },
+    "custom_fw_surplus_mode": {
+      "name": "Віддача надлишку",
+      "state": {
+        "off": "Вимк.",
+        "standard": "Стандартний",
+        "house_battery_grid": "Будинок → батарея → мережа"
+      }
+    },
+    "custom_fw_ct_profile": {
+      "name": "Профіль CT",
+      "state": {
+        "0": "0",
+        "1": "1",
+        "2": "2"
+      }
+    },
+    "custom_fw_parallel_mode": {
+      "name": "Паралельна робота",
+      "state": {
+        "off": "Вимк.",
+        "ready": "Готово",
+        "on": "Увімк."
+      }
+    }
+  },
+  "switch": {
+    "custom_fw_low_balancing": {
+      "name": "Балансування порожніх блоків"
+    },
+    "custom_fw_led": {
+      "name": "LED"
+    },
+    "custom_fw_ble_advertising": {
+      "name": "Bluetooth-оголошення"
+    },
+    "custom_fw_calibration": {
+      "name": "Калібрувальний заряд"
+    },
+    "custom_fw_external_charge": {
+      "name": "Незалежне від мережі джерело заряду"
+    }
+  },
+  "number": {
+    "custom_fw_min_soc": {
+      "name": "Мінімальний SoC"
+    },
+    "custom_fw_depth_of_discharge": {
+      "name": "Глибина розряду"
+    },
+    "custom_fw_pv_power_limit": {
+      "name": "Ліміт потужності PV"
+    },
+    "custom_fw_led_brightness": {
+      "name": "Яскравість LED (7 = найяскравіше)"
+    },
+    "custom_fw_power_offset": {
+      "name": "Зсув потужності власного споживання"
+    },
+    "custom_fw_control_ratio": {
+      "name": "Коефіцієнт керування (фактор ємності)"
+    },
+    "custom_fw_discharge_release_offset": {
+      "name": "Зняття блокування розряду вище нижньої межі"
+    },
+    "custom_fw_calibration_power": {
+      "name": "Потужність калібрувального заряду"
+    },
+    "custom_fw_external_charge_power": {
+      "name": "Потужність незалежного від мережі джерела заряду"
+    },
+    "custom_fw_calibration_hold_power": {
+      "name": "Потужність балансування калібрувального заряду"
+    },
+    "custom_fw_calibration_packs": {
+      "name": "Вибір блоків для калібрування"
+    },
+    "custom_fw_charge_limit": {
+      "name": "Максимальний SoC"
+    },
+    "custom_fw_charge_limit_offset": {
+      "name": "Відновлення заряду нижче максимуму"
+    }
+  },
+  "button": {
+    "custom_fw_reset_dod": {
+      "name": "Скинути глибину розряду"
+    },
+    "custom_fw_set_clock": {
+      "name": "Встановити годинник пристрою"
+    }
+  }
+}
