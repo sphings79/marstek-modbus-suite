@@ -87,6 +87,9 @@ müssen. Die Angabe steht in der Projektbeschreibung im Repository der Suite.
 | MPPT (nur Modelle mit PV) | 30205 |
 
 - Je Teil wird eine Mindestversion angegeben oder „Stock beliebig“.
+- **Versionsnummern:** Releases sind dreistellig (BMS 702), Entwicklungsstände vierstellig (7025).
+  Verglichen wird erst, nachdem dreistellige Werte mit 10 multipliziert sind: 702 = 7020 und liegt
+  damit unter 7021. Jedes Projekt muss seine Versionen so vergeben.
 - Braucht ein einzelnes Merkmal mehr als die Grundkombination, steht das beim Merkmal.
 - Die Suite vergleicht mit den gelesenen Versionen, warnt bei Abweichung und blendet Merkmale aus,
   denen eine Version fehlt. Beim BMS zählt jedes vorhandene Pack.
@@ -133,7 +136,7 @@ Bit 0 ist das niederwertigste Bit in Register 20909.
 | 19 | Diagnoseblock | 20000–20044 | |
 | 20 | Balancing-Maske je Pack | 20045 | BMS ab 702.1 |
 | 21 | Zeitpläne bleiben nach Neustart erhalten | 43100–43129 | |
-| 22 | Spiegelblock | 20100–20671 | |
+| 22 | Spiegelblock | 20100–20167, 20200–20418, 20600–20671 | |
 | 23 | RS485-Modus bleibt nach Neustart erhalten | 42000 | |
 | 24–63 | frei, Vergabe über das Repository | | |
 
@@ -184,6 +187,12 @@ Datentypen, Wertebereiche und Bedeutung je Register gelten wie in
   ändern; der Platzbedarf dafür ist noch nicht geprüft.
 - Ohne eigenes Bit, nur dokumentiert: Entladestopp nach höchstem Pack-SoC, Schreibsperre während der
   Kalibrierung (gehört zu Bit 13), Korrektur der Register 32101–32103.
+
+Für den nächsten Build gemeldet (noch nicht am Gerät geprüft):
+
+- 48000 per FC06 liefert weiter Exception 3 statt 2 (so abgesprochen).
+- 48010: Ein Wert jenseits der eingestellten Entladegrenze wird mit einem Fehler abgelehnt statt
+  gekappt.
 
 ## 11. Offen
 
