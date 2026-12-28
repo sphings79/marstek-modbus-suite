@@ -150,9 +150,13 @@ Bit 0 ist das niederwertigste Bit in Register 20909.
 | 21 | Zeitpläne bleiben nach Neustart erhalten | 43100–43129 | |
 | 22 | Spiegelblock | 20100–20167, 20200–20418, 20600–20671 | |
 | 23 | RS485-Modus bleibt nach Neustart erhalten | 42000 | |
-| 24–63 | frei, Vergabe über das Repository | | |
+| 24 | Cloud-frei: keine Verbindung zur Hersteller-Cloud, kein MQTT; Bluetooth bleibt | – | |
+| 25–63 | frei, Vergabe über das Repository | | |
 
 Venus-D-Control 9028 setzt die Bits 0–23: 20906–20909 = `0x0000 0x0000 0x00FF 0xFFFF`.
+
+Venus-D-Control 9028 ist cloudfrei, meldet Bit 24 aber noch nicht selbst; die Suite ergänzt es aus der
+Projektliste (`extra_features`). Spätere Builds müssen es selbst setzen.
 
 Datentypen, Wertebereiche und Bedeutung je Register gelten wie in
 [modbus-registers.md](modbus-registers.md) bzw. der Registerkarte der Venus-D-Firmware.

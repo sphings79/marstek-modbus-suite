@@ -5,6 +5,23 @@ Entries before 3.0.0-beta.12 are in the
 
 ---
 
+## 4.3.0-beta.7
+
+### Stock firmware
+
+#### Changed
+
+- Panel: the Custom FW tab is laid out in columns on wide screens.
+
+### Custom firmware
+
+#### New
+
+- The Custom FW tab lists that the firmware is cloud free (feature bit 24): no Marstek cloud and no
+  MQTT, Bluetooth stays.
+
+---
+
 ## 4.3.0-beta.6
 
 ### New

@@ -19,7 +19,10 @@ const FEATURE_TABS: Record<number, string> = {
 };
 
 /** Bits the panel has a name for; others show their number. */
-const KNOWN_FEATURES = 24;
+const KNOWN_FEATURES = 25;
+
+/** Shown first: it changes how the battery as a whole behaves. */
+const CLOUD_FREE = 24;
 
 interface VersionRow {
   part: "control" | "micro" | "bms" | "mppt";
@@ -271,7 +274,7 @@ export class MkViewCustomFw extends MkView {
   }
 
   private features(bits: number[]): TemplateResult[] {
-    return bits.map((bit) => {
+    return [...bits].sort((a, b) => Number(b === CLOUD_FREE) - Number(a === CLOUD_FREE)).map((bit) => {
       const tab = FEATURE_TABS[bit];
       return this.line(
         bit < KNOWN_FEATURES

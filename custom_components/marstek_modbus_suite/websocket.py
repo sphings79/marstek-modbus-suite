@@ -273,6 +273,8 @@ async def websocket_custom_fw_info(
     if block is not None:
         projects = await hass.async_add_executor_job(_load_projects)
         project, build = find_build(projects, block)
+        extra = (build or {}).get("extra_features", [])
+        block["features"] = sorted({*block["features"], *extra})
         installed: dict[str, Any] = {
             "control": control,
             "micro": await _read_word(coordinator, MICRO_REGISTER),

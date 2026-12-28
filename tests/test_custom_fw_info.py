@@ -93,6 +93,8 @@ def test_answer_for_9028():
     result = answer(registers)
     assert result["project"]["name"] == "sphings79"
     assert result["listed"] and result["model_matches"]
+    # Cloud free comes from the project list, as 9028 does not report it.
+    assert result["block"]["features"] == list(range(25))
     ok = {row["part"]: row["ok"] for row in result["versions"]}
     assert ok == {"control": True, "micro": True, "bms": False, "mppt": True}
 

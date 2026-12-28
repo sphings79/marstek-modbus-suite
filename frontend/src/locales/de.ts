@@ -52,6 +52,7 @@ export const de: Record<string, string> = {
   "fwinfo.feature.21": "Zeitpläne überstehen einen Neustart",
   "fwinfo.feature.22": "Schnelles Block-Lesen",
   "fwinfo.feature.23": "RS485-Modus übersteht einen Neustart",
+  "fwinfo.feature.24": "Cloud-frei: keine Marstek-Cloud und kein MQTT, Bluetooth bleibt",
   "fwinfo.feature.other": "Merkmal {bit}",
   "tab.system": "SYSTEM",
 

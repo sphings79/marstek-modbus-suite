@@ -150,9 +150,13 @@ other parts fit is checked by the Suite according to section 5. The bits are fix
 | 21 | schedules survive a restart | 43100–43129 | |
 | 22 | mirror block | 20100–20167, 20200–20418, 20600–20671 | |
 | 23 | RS485 mode survives a restart | 42000 | |
-| 24–63 | free, assigned through the repository | | |
+| 24 | cloud free: no connection to the vendor cloud, no MQTT; Bluetooth stays | – | |
+| 25–63 | free, assigned through the repository | | |
 
 Venus D control 9028 sets bits 0–23: 20906–20909 = `0x0000 0x0000 0x00FF 0xFFFF`.
+
+Venus D control 9028 is cloud free but does not report bit 24 itself yet; the Suite adds it from the
+project list (`extra_features`). Later builds have to set it themselves.
 
 Data types, value ranges and meaning of each register are as in
 [modbus-registers.md](modbus-registers.md) and the register map of the Venus D firmware.

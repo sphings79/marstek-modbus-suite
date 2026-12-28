@@ -57,6 +57,7 @@ export const nl: Record<string, string> = {
   "fwinfo.feature.21": "Schema's blijven na herstart",
   "fwinfo.feature.22": "Snel blok lezen",
   "fwinfo.feature.23": "RS485-modus blijft na herstart",
+  "fwinfo.feature.24": "Cloudvrij: geen Marstek-cloud en geen MQTT, Bluetooth blijft",
   "fwinfo.feature.other": "Functie {bit}",
   "tab.system": "SYSTEEM",
 

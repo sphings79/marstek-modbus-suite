@@ -60,6 +60,7 @@ export const uk: Record<string, string> = {
   "fwinfo.feature.21": "Розклади зберігаються після перезапуску",
   "fwinfo.feature.22": "Швидке блокове читання",
   "fwinfo.feature.23": "Режим RS485 зберігається після перезапуску",
+  "fwinfo.feature.24": "Без хмари: ні хмари Marstek, ні MQTT, Bluetooth лишається",
   "fwinfo.feature.other": "Функція {bit}",
   "tab.system": "СИСТЕМА",
 
