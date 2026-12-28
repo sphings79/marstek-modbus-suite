@@ -7,7 +7,7 @@ import type { HomeAssistant } from "../types";
 
 // Points at this release until the documents are on the default branch; set back
 // to "main" with the stable release.
-const REPO = "https://github.com/sphings79/marstek-modbus-suite/blob/4.3.0-beta.6/docs";
+const REPO = "https://github.com/sphings79/marstek-modbus-suite/blob/4.3.0-beta.7/docs";
 
 /** Where a feature bit is operated in the panel. Bits without a place have none. */
 const FEATURE_TABS: Record<number, string> = {
