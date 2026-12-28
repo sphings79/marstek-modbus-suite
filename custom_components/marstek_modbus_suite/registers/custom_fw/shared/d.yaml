@@ -855,6 +855,29 @@ CUSTOM_FW_SWITCH_DEFINITIONS:
     enabled_by_default: true
     scan_interval: ultra
 
+  # 48026, from control firmware 9031 with BMS 703 on every pack: all packs
+  # charge to 95 % first, then to 100 % or the charge limit. RAM only: off
+  # again after every restart of the control.
+  custom_fw_intermediate_stage:
+    feature: 25
+    register: 48026
+    data_type: uint16
+    command_on: 1
+    command_off: 0
+    dependency_keys:
+      pack_count: bms_pack_count
+      bms_1: battery_1_bms_version
+      bms_2: battery_2_bms_version
+      bms_3: battery_3_bms_version
+      bms_4: battery_4_bms_version
+      bms_5: battery_5_bms_version
+      bms_6: battery_6_bms_version
+      bms_7: battery_7_bms_version
+    category: config
+    icon: mdi:stairs-up
+    enabled_by_default: true
+    scan_interval: high
+
   # 48022, from firmware 9025: while on, nothing is fed into the grid plug.
   # Charging and the backup socket stay as they are. Kept in the EEPROM. The
   # firmware refuses "off" (exception 6) as long as it measures a grid.

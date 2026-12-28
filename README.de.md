@@ -513,6 +513,7 @@ von `scripts/generate_mirror_map.py`. Nach einem Schreibvorgang, der die Leistun
 | 9027 mit BMS 7025 (Releases 903 mit 703) | 48025 | Balancing bei leerem, ruhendem Pack, 0 aus (Vorgabe) / 1 ein; im EEPROM, geschrieben nur beim Umschalten; während einer Kalibrierung abgelehnt |
 | 9028 (Releases ab 903) | 20900-20915 | Erkennungsblock für den Reiter „Custom FW“; nicht belegte Custom-Register antworten mit Exception 2 |
 | 903 | 20908 | Release der 9028; meldet Merkmals-Bit 24 (cloudfrei) selbst |
+| 9031 (Beta 903.1) mit BMS 703 | 48026 | Schalter „Zwischenstufe 95 %“, 0 aus / 1 ein: erst alle Packs bis 95 %, dann bis 100 % oder zur Ladegrenze; RAM, nach Neustart der Control aus; während einer Kalibrierung abgelehnt |
 
 Mit Control 9027 und Wechselrichter-Firmware 8022 nimmt der Wechselrichter bei eingeschalteter netzunabhängiger Ladequelle am 50-Hz-Netz bis 53 Hz an (Zuschalten bis 52,5 Hz).
 

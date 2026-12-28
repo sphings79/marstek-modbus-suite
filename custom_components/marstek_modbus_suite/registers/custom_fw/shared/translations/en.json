@@ -242,6 +242,9 @@
     }
   },
   "switch": {
+    "custom_fw_intermediate_stage": {
+      "name": "95 % intermediate stage"
+    },
     "custom_fw_low_balancing": {
       "name": "Balancing of empty packs"
     },

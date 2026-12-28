@@ -55,6 +55,7 @@ export const de: Record<string, string> = {
   "fwinfo.feature.22": "Schnelles Block-Lesen",
   "fwinfo.feature.23": "RS485-Modus übersteht einen Neustart",
   "fwinfo.feature.24": "Cloud-frei: keine Marstek-Cloud und kein MQTT, Bluetooth bleibt",
+  "fwinfo.feature.25": "Zwischenstufe 95 % beim Laden",
   "fwinfo.feature.other": "Merkmal {bit}",
   "tab.system": "SYSTEM",
 
@@ -495,6 +496,7 @@ export const de: Record<string, string> = {
   "customfw.calibration_blocked": "Keine Kalibrierung, solange die netzunabhängige Ladequelle an ist.",
   "customfw.external_grid_hint": "Eingeschaltet nimmt der Wechselrichter am 50-Hz-Netz bis 53 Hz an (Zuschalten bis 52,5 Hz), zum Beispiel von einem Generator.",
   "customfw.low_balancing_hint": "Eingeschaltet gleicht jedes Pack, das leer ruht (kleinste Zelle 2,75 bis 3,0 V, Abstand ab 30 mV, 30 Minuten ohne Laden und Entladen), seine höheren Zellen nach unten an. Das verbraucht etwas Ladung und läuft höchstens 6 Stunden je Leerphase. Laden beendet es.",
+  "customfw.intermediate_stage_hint": "Eingeschaltet werden erst alle Packs bis 95 % geladen und danach bis 100 % (oder bis zur Ladegrenze). Fällt ein Pack unter 90 %, beginnt ein neuer Durchgang. Ohne Wirkung bei einer Ladegrenze bis 95 %. Nach einem Neustart der Control wieder aus.",
   "customfw.external_power_hint": "Die Ladeleistung oben gilt nur, solange die Ladequelle an ist, und dann unabhängig vom Modus. 0 = keine eigene Leistung. Nach einem Neustart des Geräts steht sie wieder auf 0.",
   "control.external_locked": "Gesperrt, solange die netzunabhängige Ladequelle an ist. Dann gilt nur deren Ladeleistung.",
   "customfw.calibration_ask": "Die Kalibrierungsladung lädt den Akku voll, auch aus dem Netz. Ab Control 9023 nimmt das Gerät währenddessen kaum andere Änderungen an.",

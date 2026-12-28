@@ -60,6 +60,7 @@ export const nl: Record<string, string> = {
   "fwinfo.feature.22": "Snel blok lezen",
   "fwinfo.feature.23": "RS485-modus blijft na herstart",
   "fwinfo.feature.24": "Cloudvrij: geen Marstek-cloud en geen MQTT, Bluetooth blijft",
+  "fwinfo.feature.25": "Tussenstap 95 % bij het laden",
   "fwinfo.feature.other": "Functie {bit}",
   "tab.system": "SYSTEEM",
 
@@ -498,6 +499,7 @@ export const nl: Record<string, string> = {
   "customfw.calibration_blocked": "Geen kalibratie zolang de netonafhankelijke laadbron aan staat.",
   "customfw.external_grid_hint": "Ingeschakeld accepteert de omvormer op een 50 Hz-net tot 53 Hz (inschakelen tot 52,5 Hz), bijvoorbeeld van een generator.",
   "customfw.low_balancing_hint": "Ingeschakeld brengt elk pakket dat leeg rust (laagste cel 2,75 tot 3,0 V, verschil vanaf 30 mV, 30 minuten zonder laden en ontladen) zijn hogere cellen omlaag. Dat verbruikt wat lading en duurt hoogstens 6 uur per leegperiode. Laden beëindigt het.",
+  "customfw.intermediate_stage_hint": "Ingeschakeld worden eerst alle pakketten tot 95 % geladen en daarna tot 100 % (of tot de laadgrens). Zakt een pakket onder 90 %, dan begint een nieuwe ronde. Zonder effect bij een laadgrens tot 95 %. Na een herstart van de control weer uit.",
   "customfw.external_power_hint": "Het laadvermogen hierboven geldt alleen zolang de bron aan is, en dan ongeacht de modus. 0 = geen eigen vermogen. Na een herstart van het apparaat staat het weer op 0.",
   "control.external_locked": "Vergrendeld zolang de netonafhankelijke laadbron aan is. Dan geldt alleen het laadvermogen daarvan.",
   "customfw.calibration_ask": "De kalibratielading laadt de accu vol, ook uit het net. Vanaf control 9023 accepteert het apparaat intussen nauwelijks andere wijzigingen.",

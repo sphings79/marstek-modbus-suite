@@ -78,6 +78,7 @@ custom_fw_charge_limit: {storage: eeprom, min_build: 9024, min_bms: 7024, min_bm
 custom_fw_charge_limit_offset: {storage: eeprom, min_build: 9024, min_bms: 7024, min_bms_release: 703}
 custom_fw_calibration: {storage: ram}
 custom_fw_low_balancing: {storage: eeprom, min_build: 9027, min_bms: 7025, min_bms_release: 703}
+custom_fw_intermediate_stage: {storage: ram, min_build: 9031, min_bms: 7031, min_bms_release: 703}
 custom_fw_external_charge: {storage: eeprom, min_build: 9025}
 custom_fw_led: {storage: ram}
 custom_fw_ble_advertising: {storage: eeprom}

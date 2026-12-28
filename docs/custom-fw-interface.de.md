@@ -28,7 +28,7 @@ Venus-Modelle erkennen und nur das anzeigen und schreiben, was die jeweilige Fir
 | 20700–20899 | lesen | frei je Projekt |
 | 20900–20915 | lesen | **Erkennungsblock** |
 | 20916–21123 | – | Reserve |
-| 48000–48099 | lesen/schreiben | gemeinsame Funktionen (belegt bis 48025) |
+| 48000–48099 | lesen/schreiben | gemeinsame Funktionen (belegt bis 48026) |
 | 48100–48499 | lesen/schreiben | Werkzeug-Builds (Flash auslesen), nicht für Releases |
 | 48500–48999 | lesen/schreiben | frei je Projekt |
 
@@ -151,7 +151,8 @@ Bit 0 ist das niederwertigste Bit in Register 20909.
 | 22 | Spiegelblock | 20100–20167, 20200–20418, 20600–20671 | |
 | 23 | RS485-Modus bleibt nach Neustart erhalten | 42000 | |
 | 24 | Cloud-frei: keine Verbindung zur Hersteller-Cloud, kein MQTT; Bluetooth bleibt | – | |
-| 25–63 | frei, Vergabe über das Repository | | |
+| 25 | Zwischenstufe 95 % beim Laden | 48026 | BMS ab 703 |
+| 26–63 | frei, Vergabe über das Repository | | |
 
 Venus-D-Control 9028 setzt die Bits 0–23: 20906–20909 = `0x0000 0x0000 0x00FF 0xFFFF`.
 

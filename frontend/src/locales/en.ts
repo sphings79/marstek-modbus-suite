@@ -63,6 +63,7 @@ export const en: Record<string, string> = {
   "fwinfo.feature.22": "Fast block read",
   "fwinfo.feature.23": "RS485 mode survives a restart",
   "fwinfo.feature.24": "Cloud free: no Marstek cloud and no MQTT, Bluetooth stays",
+  "fwinfo.feature.25": "95 % intermediate stage when charging",
   "fwinfo.feature.other": "Feature {bit}",
   "tab.system": "SYSTEM",
 
@@ -503,6 +504,7 @@ export const en: Record<string, string> = {
   "customfw.calibration_blocked": "No calibration while the grid-independent charge source is on.",
   "customfw.external_grid_hint": "While on, the inverter accepts a grid of 50 Hz up to 53 Hz (connecting up to 52.5 Hz), for example from a generator.",
   "customfw.low_balancing_hint": "While on, every pack that rests empty (lowest cell 2.75 to 3.0 V, spread of 30 mV or more, 30 minutes without charging or discharging) brings its higher cells down. This uses some charge and runs for at most 6 hours per empty spell. Charging ends it.",
+  "customfw.intermediate_stage_hint": "While on, all packs are charged to 95 % first and then to 100 % (or to the charge limit). If a pack falls below 90 %, a new round begins. No effect with a charge limit of 95 % or less. Off again after a restart of the control.",
   "customfw.external_power_hint": "The charge power above applies only while the source is on, and then whatever the mode. 0 = no power of its own. After a restart of the device it is 0 again.",
   "control.external_locked": "Locked while the grid-independent charge source is on. Only its charge power applies then.",
   "customfw.calibration_ask": "The calibration charge fills the battery, from the grid too. From control 9023 the device takes hardly any other changes meanwhile.",

@@ -5,6 +5,16 @@ Entries before 3.0.0-beta.12 are in the
 
 ---
 
+## 4.4.0
+
+### Custom firmware
+
+#### New
+
+- Venus D, control 9031 (beta 903.1) with BMS 703, register 48026: switch "95 % intermediate stage"
+  (feature bit 25). All packs are charged to 95 % first, then to 100 % or the charge limit. Kept in
+  RAM, so off again after every restart of the control.
+
 ## 4.3.1
 
 ### Custom firmware

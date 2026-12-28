@@ -28,7 +28,7 @@ models and shows and writes only what that firmware can actually do.
 | 20700–20899 | read | free per project |
 | 20900–20915 | read | **identification block** |
 | 20916–21123 | – | reserve |
-| 48000–48099 | read/write | shared functions (used up to 48025) |
+| 48000–48099 | read/write | shared functions (used up to 48026) |
 | 48100–48499 | read/write | tool builds (flash dump), not for releases |
 | 48500–48999 | read/write | free per project |
 
@@ -151,7 +151,8 @@ other parts fit is checked by the Suite according to section 5. The bits are fix
 | 22 | mirror block | 20100–20167, 20200–20418, 20600–20671 | |
 | 23 | RS485 mode survives a restart | 42000 | |
 | 24 | cloud free: no connection to the vendor cloud, no MQTT; Bluetooth stays | – | |
-| 25–63 | free, assigned through the repository | | |
+| 25 | 95 % intermediate stage when charging | 48026 | BMS 703 or later |
+| 26–63 | free, assigned through the repository | | |
 
 Venus D control 9028 sets bits 0–23: 20906–20909 = `0x0000 0x0000 0x00FF 0xFFFF`.
 

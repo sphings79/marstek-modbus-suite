@@ -12,7 +12,7 @@ eine andere Frage — eine ausgeschaltete Entität wird gar nicht gelesen.
 | Vorgabe | 10 s | 60 s | 300 s |
 | Minimum | 3 s | 10 s | 60 s |
 
-**117 Messwerte im schnellen Takt**, davon 100 standardmäßig eingeschaltet.
+**118 Messwerte im schnellen Takt**, davon 101 standardmäßig eingeschaltet.
 88 liegen im Ultra-Low-Takt, die übrigen 243 im langsamen.
 
 Ein leeres Feld heißt: dieses Modell kennt den Wert nicht.
@@ -153,6 +153,7 @@ Ein leeres Feld heißt: dieses Modell kennt den Wert nicht.
 | `custom_fw_error_mask` |  | 20000 |  |  | an |
 | `custom_fw_external_charge` |  | 48022 |  |  | an |
 | `custom_fw_external_charge_power` |  | 48023 |  |  | an |
+| `custom_fw_intermediate_stage` |  | 48026 |  |  | an |
 | `custom_fw_meter_data_fresh` |  | 20005 |  |  | an |
 | `custom_fw_meter_data_valid` |  | 20004 |  |  | an |
 | `custom_fw_mppt_channel` |  | 20036 |  |  | aus |

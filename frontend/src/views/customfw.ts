@@ -17,7 +17,7 @@ const FEATURE_TABS: Record<number, string> = {
 };
 
 /** Bits the panel has a name for; others show their number. */
-const KNOWN_FEATURES = 25;
+const KNOWN_FEATURES = 26;
 
 /** Shown first: it changes how the battery as a whole behaves. */
 const CLOUD_FREE = 24;

@@ -58,6 +58,7 @@ const FW_CARDS: FwCard[] = [
     keys: [
       "custom_fw_bms_force_charge",
       "custom_fw_low_balancing",
+      "custom_fw_intermediate_stage",
     ],
   },
   {

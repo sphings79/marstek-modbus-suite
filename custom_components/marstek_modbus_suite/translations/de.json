@@ -1694,6 +1694,9 @@
       },
       "custom_fw_external_charge": {
         "name": "Netzunabhängige Ladequelle"
+      },
+      "custom_fw_intermediate_stage": {
+        "name": "Zwischenstufe 95 %"
       }
     },
     "number": {

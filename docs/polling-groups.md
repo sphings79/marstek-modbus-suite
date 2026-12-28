@@ -12,7 +12,7 @@ disabled entity is not read at all.
 | Default | 10 s | 60 s | 300 s |
 | Minimum | 3 s | 10 s | 60 s |
 
-**117 readings on the fast rate**, 100 of them on by default. 88 are on
+**118 readings on the fast rate**, 101 of them on by default. 88 are on
 the ultra-low rate and the remaining 243 on the slow one.
 
 An empty cell means that model does not have the reading.
@@ -153,6 +153,7 @@ An empty cell means that model does not have the reading.
 | `custom_fw_error_mask` |  | 20000 |  |  | on |
 | `custom_fw_external_charge` |  | 48022 |  |  | on |
 | `custom_fw_external_charge_power` |  | 48023 |  |  | on |
+| `custom_fw_intermediate_stage` |  | 48026 |  |  | on |
 | `custom_fw_meter_data_fresh` |  | 20005 |  |  | on |
 | `custom_fw_meter_data_valid` |  | 20004 |  |  | on |
 | `custom_fw_mppt_channel` |  | 20036 |  |  | off |

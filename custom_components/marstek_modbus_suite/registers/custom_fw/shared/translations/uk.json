@@ -242,6 +242,9 @@
     }
   },
   "switch": {
+    "custom_fw_intermediate_stage": {
+      "name": "Проміжний етап 95 %"
+    },
     "custom_fw_low_balancing": {
       "name": "Балансування порожніх блоків"
     },

@@ -242,6 +242,9 @@
     }
   },
   "switch": {
+    "custom_fw_intermediate_stage": {
+      "name": "Tussenstap 95 %"
+    },
     "custom_fw_low_balancing": {
       "name": "Balanceren van lege pakketten"
     },
