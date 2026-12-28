@@ -2949,24 +2949,26 @@
       ${t}
     </div>`}line(e,t,s=!1){return o`<div class="row">
       <span>${e}</span><span class="v ${s?"warn":""}">${t}</span>
-    </div>`}render(){return o`${this.body()} ${this.links()}
+    </div>`}render(){return o`${this.body()}
       <button class="hide" type="button" @click=${()=>this.onHide()}>
         ${this.t("fwinfo.hide")}
-      </button>`}body(){const e=this.t,t=e("fwinfo.title"),s=r=>this.card(t,o`<div class="note">${e(r)}</div>`);if(this.failed)return s("fwinfo.failed");const a=this.info;if(!a)return s("fwinfo.loading");if(a.paused)return s("fwinfo.paused");const i=a.block;if(!i){const r=a.control??0,n=r>=900&&r<=999||r>=9e3&&r<=9998;return this.card(t,n?o`${this.line(e("fwinfo.version"),this.fmt.version(String(r)))}
-              <div class="note">${e("fwinfo.older")}</div>`:o`<div class="note">${e("fwinfo.none")}</div>
-              <div class="note">${e("fwinfo.risk")}</div>`)}return o`
+      </button>`}body(){const e=this.t,t=e("fwinfo.title"),s=n=>o`<div class="cards">${n} ${this.links()}</div>`,a=n=>s(this.card(t,o`<div class="note">${e(n)}</div>`));if(this.failed)return a("fwinfo.failed");const i=this.info;if(!i)return a("fwinfo.loading");if(i.paused)return a("fwinfo.paused");const r=i.block;if(!r){const n=i.control??0,c=n>=900&&n<=999||n>=9e3&&n<=9998;return s(this.card(t,c?o`${this.line(e("fwinfo.version"),this.fmt.version(String(n)))}
+                <div class="note">${e("fwinfo.older")}</div>`:o`<div class="note">${e("fwinfo.none")}</div>
+                <div class="note">${e("fwinfo.risk")}</div>`))}return o`
+      <div class="cards">
       ${this.card(t,o`
-          ${this.line(e("fwinfo.project"),a.project?o`<a href=${a.project.url} target="_blank" rel="noopener noreferrer"
-                  >${a.project.name}</a
-                >`:e("fwinfo.unknown_project",{id:i.project}))}
-          ${this.line(e("fwinfo.build"),this.fmt.version(String(i.build)))}
-          ${this.line(e("fwinfo.model"),or[i.model]??i.model,!a.model_matches)}
-          ${this.line(e("fwinfo.stock_base"),i.stock_base)}
-          ${a.model_matches?l:o`<div class="note warn">${e("fwinfo.wrong_model")}</div>`}
-          ${a.registers_enabled?l:o`<div class="note warn">${e("fwinfo.enable")}</div>`}
+          ${this.line(e("fwinfo.project"),i.project?o`<a href=${i.project.url} target="_blank" rel="noopener noreferrer"
+                  >${i.project.name}</a
+                >`:e("fwinfo.unknown_project",{id:r.project}))}
+          ${this.line(e("fwinfo.build"),this.fmt.version(String(r.build)))}
+          ${this.line(e("fwinfo.model"),or[r.model]??r.model,!i.model_matches)}
+          ${this.line(e("fwinfo.stock_base"),r.stock_base)}
+          ${i.model_matches?l:o`<div class="note warn">${e("fwinfo.wrong_model")}</div>`}
+          ${i.registers_enabled?l:o`<div class="note warn">${e("fwinfo.enable")}</div>`}
         `)}
-      ${this.card(e("fwinfo.versions"),this.versions(a))}
-      ${this.card(e("fwinfo.features"),this.features(i.features))}
+      ${this.card(e("fwinfo.versions"),this.versions(i))} ${this.links()}
+      </div>
+      ${this.card(e("fwinfo.features"),o`<div class="features">${this.features(r.features)}</div>`)}
     `}versions(e){const t=this.t,s=(e.versions??[]).map(a=>{const i=[...new Set(a.installed.map(n=>n===null?"?":this.fmt.version(String(n))))].join(", ")||"?",r=a.ok===!1?t("fwinfo.too_old",{min:this.fmt.version(String(a.minimum??""))}):a.ok===null?"":"✓";return this.line(a.part.toUpperCase(),`${i} ${r}`.trim(),a.ok===!1)});return e.listed||s.push(o`<div class="note">${t("fwinfo.unlisted")}</div>`),s}features(e){return e.map(t=>{const s=rr[t];return this.line(t<nr?this.t(`fwinfo.feature.${t}`):this.t("fwinfo.feature.other",{bit:t}),s&&this.tabs.includes(s)?o`<button type="button" @click=${()=>this.onOpen(s)}>
               ${this.t(`tab.${s}`)}
             </button>`:l)})}links(){const e=this.language.startsWith("de")?".de.md":".md",t=(s,a)=>o`<li>
@@ -2981,6 +2983,27 @@
         display: flex;
         flex-direction: column;
         gap: var(--mk-gap);
+      }
+      /* Project, versions and links side by side where there is room. */
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+        gap: var(--mk-gap);
+        align-items: stretch;
+      }
+      .features {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(min(330px, 100%), 1fr));
+        column-gap: 28px;
+      }
+      .features .row {
+        flex-wrap: nowrap;
+        align-items: center;
+        min-height: 34px;
+      }
+      .features button {
+        font-size: 12.5px;
+        padding: 2px 8px;
       }
       .row {
         display: flex;

@@ -75,6 +75,27 @@ export class MkViewCustomFw extends MkView {
         flex-direction: column;
         gap: var(--mk-gap);
       }
+      /* Project, versions and links side by side where there is room. */
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+        gap: var(--mk-gap);
+        align-items: stretch;
+      }
+      .features {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(min(330px, 100%), 1fr));
+        column-gap: 28px;
+      }
+      .features .row {
+        flex-wrap: nowrap;
+        align-items: center;
+        min-height: 34px;
+      }
+      .features button {
+        font-size: 12.5px;
+        padding: 2px 8px;
+      }
       .row {
         display: flex;
         justify-content: space-between;
@@ -152,7 +173,7 @@ export class MkViewCustomFw extends MkView {
   }
 
   render() {
-    return html`${this.body()} ${this.links()}
+    return html`${this.body()}
       <button class="hide" type="button" @click=${() => this.onHide()}>
         ${this.t("fwinfo.hide")}
       </button>`;
@@ -161,8 +182,9 @@ export class MkViewCustomFw extends MkView {
   private body(): TemplateResult {
     const t = this.t;
     const title = t("fwinfo.title");
+    const alone = (card: TemplateResult) => html`<div class="cards">${card} ${this.links()}</div>`;
     const note = (key: string) =>
-      this.card(title, html`<div class="note">${t(key)}</div>`);
+      alone(this.card(title, html`<div class="note">${t(key)}</div>`));
     if (this.failed) return note("fwinfo.failed");
     const info = this.info;
     if (!info) return note("fwinfo.loading");
@@ -174,17 +196,20 @@ export class MkViewCustomFw extends MkView {
       // 9xx and 9xxx are custom builds from before the identification block.
       const older =
         (control >= 900 && control <= 999) || (control >= 9000 && control <= 9998);
-      return this.card(
-        title,
-        older
-          ? html`${this.line(t("fwinfo.version"), this.fmt.version(String(control)))}
-              <div class="note">${t("fwinfo.older")}</div>`
-          : html`<div class="note">${t("fwinfo.none")}</div>
-              <div class="note">${t("fwinfo.risk")}</div>`,
+      return alone(
+        this.card(
+          title,
+          older
+            ? html`${this.line(t("fwinfo.version"), this.fmt.version(String(control)))}
+                <div class="note">${t("fwinfo.older")}</div>`
+            : html`<div class="note">${t("fwinfo.none")}</div>
+                <div class="note">${t("fwinfo.risk")}</div>`,
+        ),
       );
     }
 
     return html`
+      <div class="cards">
       ${this.card(
         title,
         html`
@@ -211,8 +236,12 @@ export class MkViewCustomFw extends MkView {
             : html`<div class="note warn">${t("fwinfo.enable")}</div>`}
         `,
       )}
-      ${this.card(t("fwinfo.versions"), this.versions(info))}
-      ${this.card(t("fwinfo.features"), this.features(block.features))}
+      ${this.card(t("fwinfo.versions"), this.versions(info))} ${this.links()}
+      </div>
+      ${this.card(
+        t("fwinfo.features"),
+        html`<div class="features">${this.features(block.features)}</div>`,
+      )}
     `;
   }
 
