@@ -59,6 +59,7 @@ not yet been tried on a device.
 - The charge limit is named "Maximum SoC", and a new number "Minimum SoC" (100 minus the depth of
   discharge, same register 48002) sits next to it in a "SoC limits" card on Control. The days and
   cycles since the last full charge stay on Packs.
+- Self-consumption power offset: the range follows the configured maximum charge and discharge power.
 - Panel settings: a choice of typeface (Technical, Standard, System, Rounded, Verdana). Standard is
   the default now; Technical is the monospace look used before.
 - Panel: small text is 1.5 px larger.

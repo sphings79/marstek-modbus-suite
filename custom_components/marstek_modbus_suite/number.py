@@ -104,6 +104,24 @@ class MarstekNumber(CoordinatorEntity, NumberEntity):
             self._attr_entity_registry_enabled_default = False
 
     @property
+    def native_min_value(self) -> float:
+        limit = self._limit("min")
+        static = self._attr_native_min_value
+        return static if limit is None else max(static, -limit)
+
+    @property
+    def native_max_value(self) -> float:
+        limit = self._limit("max")
+        static = self._attr_native_max_value
+        return static if limit is None else min(static, limit)
+
+    def _limit(self, bound: str) -> int | None:
+        """The power another register currently allows, if this one follows it."""
+        key = self.definition.get("limit_keys", {}).get(bound)
+        data = self.coordinator.data
+        return data.get(key) if key and data else None
+
+    @property
     def entity_type(self) -> str:
         """
         Return the type of this entity for logging purposes.

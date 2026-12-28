@@ -4956,14 +4956,17 @@ CUSTOM_FW_NUMBER_DEFINITIONS:
     icon: mdi:brightness-6
     enabled_by_default: true
     scan_interval: low
-  # Offset of the self-consumption control. The firmware clamps it to the
-  # configured charge and discharge power limits.
+  # Offset of the self-consumption control, limited to the configured charge and
+  # discharge power: older builds clamp a value beyond them, newer ones refuse it.
   custom_fw_power_offset:
     register: 48010
     storage: eeprom
     data_type: int16
     min: -2500
     max: 2500
+    limit_keys:
+      min: max_discharge_power
+      max: max_charge_power
     step: 1
     unit: "W"
     category: config

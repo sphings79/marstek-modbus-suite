@@ -2529,6 +2529,13 @@ class MarstekCoordinator(DataUpdateCoordinator):
             ):
                 dependency_keys_set.add(defn["key"])
 
+        # A number bounded by other registers needs them read.
+        for defn in self.NUMBER_DEFINITIONS:
+            if "limit_keys" in defn and not self._is_entity_disabled(
+                entity_registry, defn["key"], "number"
+            ):
+                dependency_keys_set.update(defn["limit_keys"].values())
+
         # Debug logging
         for dep_key in dependency_keys_set:
             _LOGGER.debug("Dependency key '%s'", dep_key)
