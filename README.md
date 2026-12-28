@@ -487,7 +487,7 @@ original registers are being read.
 | 900 | 48000-48007 | device clock (with a button that sets it), depth of discharge (with a reset button), surplus feed-in, LED, Bluetooth advertising, device power class, BMS charge flags |
 | 9002 | 48003 = 2 | surplus feed-in mode "house, battery, grid" |
 | 9003 | 20000-20009 | error and warning bit mask, meter data valid and fresh, meter source type, surplus feed-in active, PV inputs, MPPT operation mode |
-| 9004 | 48008 | PV power limit, 100-4000 W |
+| 9004 | 48008 | PV power limit, 100-2800 W (limit of the suite; the firmware takes up to 4000 W, untested above 2800 W) |
 | 9005 | 20010-20042 | EPS reserve enabled, discharge lock active, CT power per phase, grid import, grid export and PV energy counters, MPPT error, warning and active channel, controller error codes, pack 1 error words |
 | 9005 | 48009, 48010, 48012, 48013, 48015 | LED brightness (0 = dimmest, 7 = brightest), self-consumption power offset, CT profile, control ratio, parallel operation |
 | 9006 | 20043, 20044 | actual work mode and remote command mode |

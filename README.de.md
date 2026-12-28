@@ -496,7 +496,7 @@ von `scripts/generate_mirror_map.py`. Nach einem Schreibvorgang, der die Leistun
 | 900 | 48000-48007 | Geräteuhr (mit Taste zum Stellen), Entladetiefe (mit Reset-Taste), Überschusseinspeisung, LED, Bluetooth-Advertising, Geräteklasse, BMS-Ladeflags |
 | 9002 | 48003 = 2 | Überschusseinspeisung "Haus → Akku → Netz" |
 | 9003 | 20000-20009 | Fehler- und Warnbitmaske, Zählerdaten gültig und aktuell, Zähler-Quelltyp, Überschusseinspeisung aktiv, PV-Eingänge, MPPT-Betriebsmodus |
-| 9004 | 48008 | PV-Leistungsgrenze, 100-4000 W |
+| 9004 | 48008 | PV-Leistungsgrenze, 100-2800 W (Grenze der Suite; die Firmware nimmt bis 4000 W, oberhalb 2800 W ungetestet) |
 | 9005 | 20010-20042 | EPS-Reserve eingeschaltet, Entladesperre aktiv, CT-Leistung je Phase, Energiezähler für Netzbezug, Netzeinspeisung und PV, MPPT-Fehler, -Warnung und aktiver Kanal, Controller-Fehlercodes, Fehlerwörter von Pack 1 |
 | 9005 | 48009, 48010, 48012, 48013, 48015 | LED-Helligkeit (0 = dunkel, 7 = hell), Leistungsoffset im Eigenverbrauch, CT-Profil, Regelanteil, Parallelbetrieb |
 | 9006 | 20043, 20044 | tatsächlicher Arbeitsmodus und Fernsteuer-Modus |

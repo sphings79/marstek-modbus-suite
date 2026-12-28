@@ -626,13 +626,16 @@ CUSTOM_FW_NUMBER_DEFINITIONS:
     enabled_by_default: true
     scan_interval: low
 
-  # Limit for all four PV inputs together, kept across restarts. 4000 = no limit.
+  # Limit for all four PV inputs together, kept across restarts. 2800 is the
+  # suite's limit, not the firmware's: it takes up to 4000, but operation above
+  # 2800 is untested (about 75 A with surplus feed-in and 4000 W of PV, possible
+  # fire risk). Do not raise it without a test on hardware.
   custom_fw_pv_power_limit:
     feature: 8
     register: 48008
     data_type: uint16
     min: 100
-    max: 4000
+    max: 2800
     step: 10
     unit: "W"
     category: config

@@ -5,6 +5,17 @@ Entries before 3.0.0-beta.12 are in the
 
 ---
 
+## 4.3.1
+
+### Custom firmware
+
+#### Changed
+
+- Venus D: the PV power limit (48008) can be set to at most 2800 W, down from 4000 W. The firmware
+  still takes up to 4000 W, but operation above 2800 W is untested (about 75 A with surplus feed-in
+  and 4000 W of PV, possible fire risk). A higher value already stored on the device is shown as it
+  is and is not overwritten.
+
 ## 4.3.0
 
 Everything since 4.1.0, including the 4.2.0 and 4.3.0 betas. The details are in their sections below.
