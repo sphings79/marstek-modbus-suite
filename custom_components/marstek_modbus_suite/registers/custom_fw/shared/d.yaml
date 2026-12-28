@@ -1,8 +1,8 @@
 # Custom firmware registers of the Venus D that every project can use.
 # Each definition names its feature bit (docs/custom-fw-interface.md, section 6):
 # it is read and written only on a firmware that sets this bit.
-# `min_firmware`, `min_bms` and the `eeprom_from_*` keys refer to the builds of
-# project 1 (sphings79) only.
+# What depends on the build (EEPROM or RAM, minimum versions) is each project's
+# own business: <id>_<name>/d_builds.yaml.
 CUSTOM_FW_SENSOR_DEFINITIONS:
   # 48000 high word, 48001 low word: seconds since 1970-01-01 as the device
   # clock reads it (local time, not UTC).
@@ -367,8 +367,6 @@ CUSTOM_FW_SENSOR_DEFINITIONS:
     enabled_by_default: false
     scan_interval: high
     min_interval: 2
-    min_firmware: 9021
-    min_release: 903
 
   # Calibration charge: every pack to 100 %, one after the other (BMS 7003).
   # Reading 48017 gives the status; the switch below starts and stops it.
@@ -411,8 +409,6 @@ CUSTOM_FW_SENSOR_DEFINITIONS:
     unit: "d"
     icon: mdi:calendar-clock
     category: diagnostic
-    min_firmware: 9024
-    min_release: 903
     enabled_by_default: true
     scan_interval: ultra
   custom_fw_pack_2_days_since_full:
@@ -426,8 +422,6 @@ CUSTOM_FW_SENSOR_DEFINITIONS:
     unit: "d"
     icon: mdi:calendar-clock
     category: diagnostic
-    min_firmware: 9024
-    min_release: 903
     enabled_by_default: true
     scan_interval: ultra
   custom_fw_pack_3_days_since_full:
@@ -441,8 +435,6 @@ CUSTOM_FW_SENSOR_DEFINITIONS:
     unit: "d"
     icon: mdi:calendar-clock
     category: diagnostic
-    min_firmware: 9024
-    min_release: 903
     enabled_by_default: true
     scan_interval: ultra
   custom_fw_pack_4_days_since_full:
@@ -456,8 +448,6 @@ CUSTOM_FW_SENSOR_DEFINITIONS:
     unit: "d"
     icon: mdi:calendar-clock
     category: diagnostic
-    min_firmware: 9024
-    min_release: 903
     enabled_by_default: true
     scan_interval: ultra
   custom_fw_pack_5_days_since_full:
@@ -471,8 +461,6 @@ CUSTOM_FW_SENSOR_DEFINITIONS:
     unit: "d"
     icon: mdi:calendar-clock
     category: diagnostic
-    min_firmware: 9024
-    min_release: 903
     enabled_by_default: true
     scan_interval: ultra
   custom_fw_pack_6_days_since_full:
@@ -486,8 +474,6 @@ CUSTOM_FW_SENSOR_DEFINITIONS:
     unit: "d"
     icon: mdi:calendar-clock
     category: diagnostic
-    min_firmware: 9024
-    min_release: 903
     enabled_by_default: true
     scan_interval: ultra
   custom_fw_pack_7_days_since_full:
@@ -501,8 +487,6 @@ CUSTOM_FW_SENSOR_DEFINITIONS:
     unit: "d"
     icon: mdi:calendar-clock
     category: diagnostic
-    min_firmware: 9024
-    min_release: 903
     enabled_by_default: true
     scan_interval: ultra
   custom_fw_pack_1_cycles_since_full:
@@ -514,8 +498,6 @@ CUSTOM_FW_SENSOR_DEFINITIONS:
     state_class: measurement
     icon: mdi:counter
     category: diagnostic
-    min_firmware: 9024
-    min_release: 903
     enabled_by_default: true
     scan_interval: ultra
   custom_fw_pack_2_cycles_since_full:
@@ -527,8 +509,6 @@ CUSTOM_FW_SENSOR_DEFINITIONS:
     state_class: measurement
     icon: mdi:counter
     category: diagnostic
-    min_firmware: 9024
-    min_release: 903
     enabled_by_default: true
     scan_interval: ultra
   custom_fw_pack_3_cycles_since_full:
@@ -540,8 +520,6 @@ CUSTOM_FW_SENSOR_DEFINITIONS:
     state_class: measurement
     icon: mdi:counter
     category: diagnostic
-    min_firmware: 9024
-    min_release: 903
     enabled_by_default: true
     scan_interval: ultra
   custom_fw_pack_4_cycles_since_full:
@@ -553,8 +531,6 @@ CUSTOM_FW_SENSOR_DEFINITIONS:
     state_class: measurement
     icon: mdi:counter
     category: diagnostic
-    min_firmware: 9024
-    min_release: 903
     enabled_by_default: true
     scan_interval: ultra
   custom_fw_pack_5_cycles_since_full:
@@ -566,8 +542,6 @@ CUSTOM_FW_SENSOR_DEFINITIONS:
     state_class: measurement
     icon: mdi:counter
     category: diagnostic
-    min_firmware: 9024
-    min_release: 903
     enabled_by_default: true
     scan_interval: ultra
   custom_fw_pack_6_cycles_since_full:
@@ -579,8 +553,6 @@ CUSTOM_FW_SENSOR_DEFINITIONS:
     state_class: measurement
     icon: mdi:counter
     category: diagnostic
-    min_firmware: 9024
-    min_release: 903
     enabled_by_default: true
     scan_interval: ultra
   custom_fw_pack_7_cycles_since_full:
@@ -592,8 +564,6 @@ CUSTOM_FW_SENSOR_DEFINITIONS:
     state_class: measurement
     icon: mdi:counter
     category: diagnostic
-    min_firmware: 9024
-    min_release: 903
     enabled_by_default: true
     scan_interval: ultra
 
@@ -646,7 +616,6 @@ CUSTOM_FW_NUMBER_DEFINITIONS:
     register: 48002
     # A second number entity on the same register, shown as 100 - value.
     complement: custom_fw_min_soc
-    storage: eeprom
     data_type: uint16
     min: 30
     max: 95
@@ -661,7 +630,6 @@ CUSTOM_FW_NUMBER_DEFINITIONS:
   custom_fw_pv_power_limit:
     feature: 8
     register: 48008
-    storage: eeprom
     data_type: uint16
     min: 100
     max: 4000
@@ -676,7 +644,6 @@ CUSTOM_FW_NUMBER_DEFINITIONS:
   custom_fw_led_brightness:
     feature: 5
     register: 48009
-    storage: eeprom
     data_type: uint16
     min: 0
     max: 7
@@ -690,7 +657,6 @@ CUSTOM_FW_NUMBER_DEFINITIONS:
   custom_fw_power_offset:
     feature: 9
     register: 48010
-    storage: eeprom
     data_type: int16
     min: -2500
     max: 2500
@@ -708,7 +674,6 @@ CUSTOM_FW_NUMBER_DEFINITIONS:
   custom_fw_control_ratio:
     feature: 11
     register: 48013
-    storage: eeprom
     data_type: uint16
     min: 30
     max: 100
@@ -724,7 +689,6 @@ CUSTOM_FW_NUMBER_DEFINITIONS:
   custom_fw_discharge_release_offset:
     feature: 2
     register: 48016
-    storage: eeprom
     data_type: uint16
     min: 2
     max: 20
@@ -739,7 +703,6 @@ CUSTOM_FW_NUMBER_DEFINITIONS:
   custom_fw_calibration_power:
     feature: 13
     register: 48018
-    storage: eeprom
     data_type: uint16
     min: 800
     max: 2500
@@ -757,13 +720,10 @@ CUSTOM_FW_NUMBER_DEFINITIONS:
   custom_fw_external_charge_power:
     feature: 17
     register: 48023
-    storage: ram
     data_type: uint16
     min: 0
     max: 2500
     step: 50
-    min_firmware: 9026
-    min_release: 903
     unit: "W"
     icon: mdi:car-electric
     enabled_by_default: true
@@ -776,15 +736,12 @@ CUSTOM_FW_NUMBER_DEFINITIONS:
   custom_fw_calibration_hold_power:
     feature: 14
     register: 48019
-    storage: eeprom
     data_type: uint16
     min: 0
     max: 200
     step: 5
     zero_or_min: 50
     # First beta (four digits) and first release (three) that serve it.
-    min_firmware: 9023
-    min_release: 903
     unit: "W"
     category: config
     icon: mdi:scale-balance
@@ -797,13 +754,10 @@ CUSTOM_FW_NUMBER_DEFINITIONS:
   custom_fw_calibration_packs:
     feature: 15
     register: 48024
-    storage: ram
     data_type: uint16
     min: 0
     max: 127
     step: 1
-    min_firmware: 9027
-    min_release: 903
     category: config
     icon: mdi:battery-check
     enabled_by_default: true
@@ -814,7 +768,6 @@ CUSTOM_FW_NUMBER_DEFINITIONS:
   custom_fw_charge_limit:
     feature: 16
     register: 48020
-    storage: eeprom
     data_type: uint16
     min: 50
     max: 100
@@ -823,10 +776,6 @@ CUSTOM_FW_NUMBER_DEFINITIONS:
     category: config
     icon: mdi:battery-lock
     write_on_change: true
-    min_firmware: 9024
-    min_release: 903
-    min_bms: 7024
-    min_bms_release: 703
     dependency_keys:
       pack_count: bms_pack_count
       bms_1: battery_1_bms_version
@@ -843,7 +792,6 @@ CUSTOM_FW_NUMBER_DEFINITIONS:
   custom_fw_charge_limit_offset:
     feature: 16
     register: 48021
-    storage: eeprom
     data_type: uint16
     min: 2
     max: 20
@@ -852,10 +800,6 @@ CUSTOM_FW_NUMBER_DEFINITIONS:
     category: config
     icon: mdi:battery-sync-outline
     write_on_change: true
-    min_firmware: 9024
-    min_release: 903
-    min_bms: 7024
-    min_bms_release: 703
     dependency_keys:
       pack_count: bms_pack_count
       bms_1: battery_1_bms_version
@@ -873,7 +817,6 @@ CUSTOM_FW_SWITCH_DEFINITIONS:
   custom_fw_calibration:
     feature: 13
     register: 48017
-    storage: ram
     data_type: uint16
     command_on: 1
     on_values: [1, 11]
@@ -890,16 +833,11 @@ CUSTOM_FW_SWITCH_DEFINITIONS:
   custom_fw_low_balancing:
     feature: 18
     register: 48025
-    storage: eeprom
     data_type: uint16
     command_on: 1
     command_off: 0
     write_on_change: true
     read_before_write: true
-    min_firmware: 9027
-    min_release: 903
-    min_bms: 7025
-    min_bms_release: 703
     dependency_keys:
       pack_count: bms_pack_count
       bms_1: battery_1_bms_version
@@ -920,12 +858,9 @@ CUSTOM_FW_SWITCH_DEFINITIONS:
   custom_fw_external_charge:
     feature: 17
     register: 48022
-    storage: eeprom
     data_type: uint16
     command_on: 1
     command_off: 0
-    min_firmware: 9025
-    min_release: 903
     icon: mdi:transmission-tower-off
     enabled_by_default: true
     scan_interval: high
@@ -933,7 +868,6 @@ CUSTOM_FW_SWITCH_DEFINITIONS:
   custom_fw_led:
     feature: 5
     register: 48005
-    storage: ram
     data_type: uint16
     command_on: 1
     command_off: 0
@@ -945,7 +879,6 @@ CUSTOM_FW_SWITCH_DEFINITIONS:
   custom_fw_ble_advertising:
     feature: 6
     register: 48006
-    storage: eeprom
     data_type: uint16
     command_on: 1
     command_off: 0
@@ -960,7 +893,6 @@ CUSTOM_FW_SELECT_DEFINITIONS:
   custom_fw_surplus_mode:
     feature: 3
     register: 48003
-    storage: eeprom
     data_type: uint16
     category: config
     icon: mdi:transmission-tower-export
@@ -974,7 +906,6 @@ CUSTOM_FW_SELECT_DEFINITIONS:
   custom_fw_device_class:
     feature: 4
     register: 48004
-    storage: eeprom
     data_type: uint16
     category: config
     icon: mdi:speedometer
@@ -990,7 +921,6 @@ CUSTOM_FW_SELECT_DEFINITIONS:
   custom_fw_ct_profile:
     feature: 10
     register: 48012
-    storage: eeprom
     data_type: uint16
     category: config
     icon: mdi:meter-electric-outline
@@ -1005,7 +935,6 @@ CUSTOM_FW_SELECT_DEFINITIONS:
   custom_fw_parallel_mode:
     feature: 12
     register: 48015
-    storage: eeprom
     data_type: uint16
     category: config
     icon: mdi:set-split
@@ -1020,7 +949,6 @@ CUSTOM_FW_BUTTON_DEFINITIONS:
   custom_fw_reset_dod:
     feature: 1
     register: 48002
-    storage: eeprom
     command: 0
     category: config
     icon: mdi:battery-sync-outline
@@ -1031,7 +959,6 @@ CUSTOM_FW_BUTTON_DEFINITIONS:
   custom_fw_set_clock:
     feature: 0
     register: 48000
-    storage: ram
     set_device_clock: true
     category: config
     icon: mdi:clock-check-outline

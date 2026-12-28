@@ -1,0 +1,89 @@
+# What differs per build of project 1, Venus D. Per entity:
+#   storage            where a write ends up: eeprom or ram
+#   eeprom_from_build  from this build on it is stored in the EEPROM
+#   min_build          the register exists from this build on
+#   min_bms(_release)  version every pack's BMS has to report
+#   writable_while_calibrating_from_build
+# Builds are register 20903, compared with three digits times ten.
+user_work_mode: {storage: eeprom}
+force_mode: {storage: ram}
+schedule_1_days: {storage: ram, eeprom_from_build: 9025}
+schedule_2_days: {storage: ram, eeprom_from_build: 9025}
+schedule_3_days: {storage: ram, eeprom_from_build: 9025}
+schedule_4_days: {storage: ram, eeprom_from_build: 9025}
+schedule_5_days: {storage: ram, eeprom_from_build: 9025}
+schedule_6_days: {storage: ram, eeprom_from_build: 9025}
+backup_function: {storage: eeprom, writable_while_calibrating_from_build: 9024}
+rs485_control_mode: {storage: ram, eeprom_from_build: 9010}
+schedule_1_enabled: {storage: ram, eeprom_from_build: 9025}
+schedule_2_enabled: {storage: ram, eeprom_from_build: 9025}
+schedule_3_enabled: {storage: ram, eeprom_from_build: 9025}
+schedule_4_enabled: {storage: ram, eeprom_from_build: 9025}
+schedule_5_enabled: {storage: ram, eeprom_from_build: 9025}
+schedule_6_enabled: {storage: ram, eeprom_from_build: 9025}
+set_charge_power: {storage: ram}
+set_discharge_power: {storage: ram}
+max_charge_power: {storage: eeprom}
+max_discharge_power: {storage: eeprom}
+charge_to_soc: {storage: ram}
+schedule_1_start: {storage: ram, eeprom_from_build: 9025}
+schedule_2_start: {storage: ram, eeprom_from_build: 9025}
+schedule_3_start: {storage: ram, eeprom_from_build: 9025}
+schedule_4_start: {storage: ram, eeprom_from_build: 9025}
+schedule_5_start: {storage: ram, eeprom_from_build: 9025}
+schedule_6_start: {storage: ram, eeprom_from_build: 9025}
+schedule_1_end: {storage: ram, eeprom_from_build: 9025}
+schedule_2_end: {storage: ram, eeprom_from_build: 9025}
+schedule_3_end: {storage: ram, eeprom_from_build: 9025}
+schedule_4_end: {storage: ram, eeprom_from_build: 9025}
+schedule_5_end: {storage: ram, eeprom_from_build: 9025}
+schedule_6_end: {storage: ram, eeprom_from_build: 9025}
+schedule_1_power: {storage: ram, eeprom_from_build: 9025}
+schedule_2_power: {storage: ram, eeprom_from_build: 9025}
+schedule_3_power: {storage: ram, eeprom_from_build: 9025}
+schedule_4_power: {storage: ram, eeprom_from_build: 9025}
+schedule_5_power: {storage: ram, eeprom_from_build: 9025}
+schedule_6_power: {storage: ram, eeprom_from_build: 9025}
+reset_device: {storage: eeprom}
+factory_reset: {storage: eeprom}
+led_test: {storage: ram}
+read_inverter_input_pb1: {storage: ram}
+inverter_eeprom_test: {storage: eeprom}
+custom_fw_balancing_mask: {min_build: 9021}
+custom_fw_pack_1_days_since_full: {min_build: 9024}
+custom_fw_pack_2_days_since_full: {min_build: 9024}
+custom_fw_pack_3_days_since_full: {min_build: 9024}
+custom_fw_pack_4_days_since_full: {min_build: 9024}
+custom_fw_pack_5_days_since_full: {min_build: 9024}
+custom_fw_pack_6_days_since_full: {min_build: 9024}
+custom_fw_pack_7_days_since_full: {min_build: 9024}
+custom_fw_pack_1_cycles_since_full: {min_build: 9024}
+custom_fw_pack_2_cycles_since_full: {min_build: 9024}
+custom_fw_pack_3_cycles_since_full: {min_build: 9024}
+custom_fw_pack_4_cycles_since_full: {min_build: 9024}
+custom_fw_pack_5_cycles_since_full: {min_build: 9024}
+custom_fw_pack_6_cycles_since_full: {min_build: 9024}
+custom_fw_pack_7_cycles_since_full: {min_build: 9024}
+custom_fw_depth_of_discharge: {storage: eeprom}
+custom_fw_pv_power_limit: {storage: eeprom}
+custom_fw_led_brightness: {storage: eeprom}
+custom_fw_power_offset: {storage: eeprom}
+custom_fw_control_ratio: {storage: eeprom}
+custom_fw_discharge_release_offset: {storage: eeprom}
+custom_fw_calibration_power: {storage: eeprom}
+custom_fw_external_charge_power: {storage: ram, min_build: 9026}
+custom_fw_calibration_hold_power: {storage: eeprom, min_build: 9023}
+custom_fw_calibration_packs: {storage: ram, min_build: 9027}
+custom_fw_charge_limit: {storage: eeprom, min_build: 9024, min_bms: 7024, min_bms_release: 703}
+custom_fw_charge_limit_offset: {storage: eeprom, min_build: 9024, min_bms: 7024, min_bms_release: 703}
+custom_fw_calibration: {storage: ram}
+custom_fw_low_balancing: {storage: eeprom, min_build: 9027, min_bms: 7025, min_bms_release: 703}
+custom_fw_external_charge: {storage: eeprom, min_build: 9025}
+custom_fw_led: {storage: ram}
+custom_fw_ble_advertising: {storage: eeprom}
+custom_fw_surplus_mode: {storage: eeprom}
+custom_fw_device_class: {storage: eeprom}
+custom_fw_ct_profile: {storage: eeprom}
+custom_fw_parallel_mode: {storage: eeprom}
+custom_fw_reset_dod: {storage: eeprom}
+custom_fw_set_clock: {storage: ram}

@@ -1,8 +1,8 @@
 """Where the custom firmware definitions live, free of Home Assistant.
 
 registers/custom_fw/shared/<model>.yaml    registers any project can use
-registers/custom_fw/<id>_<name>/           project.yaml and, if the project has
-                                           registers of its own, <model>.yaml
+registers/custom_fw/<id>_<name>/           project.yaml, <model>_builds.yaml and,
+                                           for registers of its own, <model>.yaml
 """
 
 from __future__ import annotations
@@ -39,10 +39,17 @@ def load_projects() -> dict[int, dict]:
     }
 
 
-def has_own_definitions(name: str, project: int | None) -> bool:
-    """Whether a project brings registers of its own for one model. Blocking."""
-    folder = project_folders().get(project)
-    return folder is not None and (folder / name).exists()
+def load_build_rules(name: str) -> dict[int, dict]:
+    """Project ID -> what differs per build, for one model. Blocking.
+
+    Read from `<model>_builds.yaml` in the project's folder.
+    """
+    file = name.replace(".yaml", "_builds.yaml")
+    return {
+        number: _load(folder / file)
+        for number, folder in project_folders().items()
+        if (folder / file).exists()
+    }
 
 
 def load_custom_definitions(name: str, project: int | None) -> dict:

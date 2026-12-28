@@ -1469,5 +1469,6 @@ class MarstekReadSourceSensor(CoordinatorEntity, SensorEntity):
         mirror = getattr(self.coordinator, "_mirror", None)
         return {
             "custom_fw_version": self.coordinator.custom_fw_version,
+            "unlocked_while_calibrating": self.coordinator.unlocked_while_calibrating,
             "mirrored_registers": len(mirror.entries) if mirror is not None else 0,
         }

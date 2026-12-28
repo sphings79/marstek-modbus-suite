@@ -34,7 +34,6 @@ interface VersionRow {
 interface Info {
   paused: boolean;
   control?: number | null;
-  registers_enabled?: boolean;
   block?: {
     project: number;
     build: number;
@@ -238,9 +237,6 @@ export class MkViewCustomFw extends MkView {
           ${info.released === false && info.model_matches
             ? html`<div class="note warn">${t("fwinfo.locked")}</div>`
             : nothing}
-          ${info.registers_enabled
-            ? nothing
-            : html`<div class="note warn">${t("fwinfo.enable")}</div>`}
         `,
       )}
       ${this.card(t("fwinfo.versions"), this.versions(info))} ${this.links()}

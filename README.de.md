@@ -480,8 +480,8 @@ Register.
 
 ### Custom-FW-Register (Venus D)
 
-**Optionen → Custom-FW-Register** legt Entitäten für die Register der eigenen
-Venus-D-Control-Firmware an. Freigegeben werden sie vom Erkennungsblock (Register 20900–20915):
+Die Entitäten für die Register der eigenen Venus-D-Control-Firmware legt die Integration selbst an,
+einzuschalten ist nichts. Freigegeben werden sie vom Erkennungsblock (Register 20900–20915):
 ein Projekt, das in der Integration liegt, gebaut für dein Modell. Ohne Block, also bei jedem Build
 bis 9027, wird nichts freigegeben. Die Registerliste beschreibt den neuesten Build. Register ab 9021 werden nur bei einem Build gelesen und
 geschrieben, der sie bedient; sonst sind ihre Entitäten nicht verfügbar. Die Tabelle zeigt, welcher Build was mitbrachte:
@@ -533,11 +533,12 @@ Control 9028 und lässt sich ausblenden. Firmware anderer Projekte bindet sich �
 [Schnittstelle für Custom-Firmware](docs/custom-fw-interface.de.md) ein; siehe auch die
 [Liste der Custom-Firmware](docs/custom-firmware.de.md).
 
-Die Option ist standardmäßig aus und lässt sich nur einschalten, solange das Gerät einen
-freigegebenen Erkennungsblock meldet. Bei jeder anderen Firmware wird nichts gelesen oder
-geschrieben.
+Wird eine freigegebene Firmware zum ersten Mal erkannt, lädt sich der Eintrag einmal neu und die
+Entitäten erscheinen. Nach dem Zurückflashen auf Stock bleiben sie stehen und sind nicht verfügbar;
+wer sie nicht mehr braucht, löscht sie in Home Assistant. Bei jeder anderen Firmware wird kein
+Custom-Register gelesen oder geschrieben, die einzige Anfrage gilt dem Erkennungsblock.
 
-Solange sie an ist, gilt als Entladegrenze der Energiefenster-Sensoren (Nutzbare Energie und alles darauf Aufbauende)
+Bei freigegebener Firmware gilt als Entladegrenze der Energiefenster-Sensoren (Nutzbare Energie und alles darauf Aufbauende)
 100 minus die vom Gerät gelesene Entladetiefe. Die Grenze aus den Optionen wird dann ignoriert.
 
 Die Ladegrenze heißt „Maximaler SoC“. „Minimaler SoC“ (5-70 %) ist eine zweite Zahl auf Register

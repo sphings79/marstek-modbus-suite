@@ -65,7 +65,6 @@ def answer(registers, model="d", paused=False):
     hass = MagicMock()
     coordinator = MagicMock()
     coordinator.polling_paused = paused
-    coordinator.custom_fw_enabled = True
     coordinator.active_pack_count = 2
     coordinator.config_entry.data = {"device_version": model}
 

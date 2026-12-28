@@ -2,18 +2,15 @@
 
 Needs no Home Assistant, only PyYAML: python -m unittest discover -s tests
 """
-import importlib.util
 import json
 import pathlib
 import unittest
 
 import yaml
+from custom_components.marstek_modbus_suite.helpers import firmware
 from register_map import load_d
 
 _ROOT = pathlib.Path(__file__).resolve().parents[1] / "custom_components/marstek_modbus_suite"
-_SPEC = importlib.util.spec_from_file_location("firmware", _ROOT / "helpers/firmware.py")
-firmware = importlib.util.module_from_spec(_SPEC)
-_SPEC.loader.exec_module(firmware)
 
 _MAP = load_d()
 HOLD = _MAP["CUSTOM_FW_NUMBER_DEFINITIONS"]["custom_fw_calibration_hold_power"]

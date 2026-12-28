@@ -83,7 +83,6 @@
           "limits": "Energiefenster",
           "packs": "Batteriepacks",
           "dev": "Entwickleroptionen",
-          "custom_fw": "Custom-FW-Register",
           "panel": "Seitenleisten-Panel"
         }
       },
@@ -140,13 +139,6 @@
           "pack_count": "Anzahl Packs (0 = automatisch erkennen)"
         }
       },
-      "custom_fw": {
-        "title": "Custom-FW-Register",
-        "description": "Legt Entitäten für die zusätzlichen Modbus-Register der Custom-Firmware an. Dafür muss die Custom-Firmware von sphings79 (BMS, Control und Micro) installiert sein.\n\n**Warnung:** Nur aktivieren, wenn die Batterie nachweislich diese Firmware läuft. Die Original-Firmware kennt die Register nicht. Die Option lässt sich nur einschalten, solange das Gerät die Custom-Firmware meldet; sonst wird nichts gelesen oder geschrieben.\n\n- Bluetooth-Advertising ausschalten bleibt dauerhaft gespeichert. Bluetooth ist der einzige Weg, das Gerät drahtlos zu flashen.\n- Ein Wechsel der Geräteklasse auf 800 W begrenzt alle Zeitplan-Slots dauerhaft auf 800 W.\n- Die Entladetiefe nicht zyklisch per Automation schreiben.\n\nNach einer Änderung wird die Integration neu geladen.",
-        "data": {
-          "custom_fw_registers": "Custom-FW-Register aktivieren"
-        }
-      },
       "panel": {
         "title": "Seitenleisten-Panel",
         "description": "Legt fest, wer die Marstek-Modbus-Seite in der Seitenleiste sieht. Es gibt eine für alle Speicher, die Einstellung gilt daher für alle. Sie betrifft nur die Seite: Die Entitäten bleiben für jeden Benutzer bedienbar.",
@@ -156,7 +148,6 @@
       }
     },
     "error": {
-      "custom_fw_not_detected": "Das Gerät wurde nicht freigegeben. Es muss erreichbar sein, das Polling darf nicht pausiert sein, und die Custom-Firmware muss einen Erkennungsblock mitbringen, dessen Projekt und Modell die Integration kennt. Venus-D-Builds bis 9027 haben keinen.",
       "invalid_mac": "Das ist keine MAC-Adresse (zum Beispiel aa:bb:cc:dd:ee:ff)",
       "mac_not_found": "Home Assistant hat zu dieser IP noch keine MAC-Adresse gesehen. Bitte von Hand eintragen oder das Folgen ausschalten",
       "mac_in_use": "Unter dieser MAC-Adresse wird bereits ein anderer Speicher verfolgt"

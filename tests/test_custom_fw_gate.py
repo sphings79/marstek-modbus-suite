@@ -68,6 +68,8 @@ def _coordinator(client, device="d"):
         custom_fw_version=None,
         custom_fw_project=None,
         custom_fw_features=frozenset(),
+        custom_fw_build=None,
+        _custom_fw_block_seen=False,
         remembered=None,
         _custom_fw_checked=None,
         _custom_fw_locked=None,
@@ -127,6 +129,10 @@ def test_no_answer_is_not_no_block_and_is_asked_again():
     assert asyncio.run(MarstekCoordinator.async_verify_custom_fw(fake))
 
 
+def test_release_does_not_need_register_30200():
+    assert _verify(_coordinator(Client(_block(), version=None)))
+
+
 def test_the_reason_is_logged_once(caplog):
     fake = _coordinator(Client(_block(project=7)))
     _verify(fake)
@@ -141,17 +147,31 @@ def test_a_project_without_the_model_is_locked():
     assert locked_reason(projects, {**block, "model": 3}, "e v3") is None
 
 
-def _available(definition, **state):
+def _coordinator_with(**state):
     fake = types.SimpleNamespace(
         custom_fw_verified=True,
         custom_fw_project=1,
         custom_fw_features=frozenset({1, 20}),
-        custom_fw_version=9028,
+        custom_fw_build=9028,
+        _custom_fw_block_seen=True,
+        _build_rules={},
         active_pack_count=1,
         data={},
     )
     fake.__dict__.update(state)
-    return MarstekCoordinator.definition_available(fake, {"custom_fw": True, **definition})
+    for name in ("_rules_of", "_storage_of"):
+        setattr(fake, name, types.MethodType(getattr(MarstekCoordinator, name), fake))
+    return fake
+
+
+def _available(definition, **state):
+    return MarstekCoordinator.definition_available(
+        _coordinator_with(**state), {"custom_fw": True, **definition}
+    )
+
+
+def _storage(definition, **state):
+    return _coordinator_with(**state)._storage_of(definition)
 
 
 def test_a_definition_needs_its_feature_bit():
@@ -159,15 +179,43 @@ def test_a_definition_needs_its_feature_bit():
     assert not _available({"feature": 2})
 
 
-def test_build_numbers_of_sphings79_do_not_bind_others():
-    definition = {"feature": 1, "min_firmware": 9999, "min_bms": 7999}
-    assert not _available(definition)
-    assert _available(definition, custom_fw_project=2, custom_fw_version=1)
+RULES = {1: {"slot": {"storage": "ram", "eeprom_from_build": 9025, "min_build": 9999}}}
+
+
+def test_the_rules_of_one_project_do_not_bind_another():
+    definition = {"key": "slot", "feature": 1}
+    assert not _available(definition, _build_rules=RULES)
+    assert _available(definition, _build_rules=RULES, custom_fw_project=2)
 
 
 def test_a_definition_of_another_project_is_not_available():
     assert not _available({"project": 2}, custom_fw_project=1)
     assert _available({"project": 2}, custom_fw_project=2)
+
+
+SLOT = {"key": "slot", "storage": "ram"}
+
+
+def test_storage_follows_the_build_from_register_20903():
+    assert _storage(SLOT, _build_rules=RULES, custom_fw_build=9024) == "ram"
+    assert _storage(SLOT, _build_rules=RULES, custom_fw_build=9025) == "eeprom"
+    # A release has three digits and is newer than the betas before it.
+    assert _storage(SLOT, _build_rules=RULES, custom_fw_build=903) == "eeprom"
+
+
+def test_another_firmware_is_marked_only_as_its_project_says():
+    assert _storage(SLOT, _build_rules=RULES, custom_fw_project=2) is None
+    locked = {"custom_fw_verified": False, "_build_rules": RULES}
+    assert _storage(SLOT, **locked) is None
+
+
+def test_without_a_block_stock_keeps_its_marking():
+    state = {"custom_fw_verified": False, "_custom_fw_block_seen": False, "_build_rules": RULES}
+    assert _storage(SLOT, **state, data={"ems_version": 150}) == "ram"
+    # An older custom build: what some build stores differently stays unmarked.
+    assert _storage(SLOT, **state, data={"ems_version": 9025}) is None
+    other = {"key": "force_mode", "storage": "ram"}
+    assert _storage(other, **state, data={"ems_version": 9025}) == "ram"
 
 
 def test_the_model_list_matches_the_files():

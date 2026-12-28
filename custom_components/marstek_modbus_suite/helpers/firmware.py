@@ -1,22 +1,22 @@
 """Rules of single custom firmware registers, free of Home Assistant."""
 
+from .custom_fw_info import normalize_version
 
-def serves_definition(version, definition: dict) -> bool:
-    """Whether the build in register 30200 serves a definition.
+# A tool build (flash dump) that carries none of the registers.
+TOOL_BUILD = 9999
 
-    Only definitions with `min_firmware` are told apart. Betas carry four digits
-    (9022 is 902.2), releases three (903), so both floors are given. 9999 is a
-    tool build without the registers.
+
+def serves_definition(build, rules: dict) -> bool:
+    """Whether a build (register 20903) serves what has these rules.
+
+    Only rules with `min_build` tell builds apart.
     """
-    minimum = definition.get("min_firmware")
+    minimum = rules.get("min_build")
     if minimum is None:
         return True
-    if version is None:
+    if build is None or build == TOOL_BUILD:
         return False
-    release = definition.get("min_release")
-    if release is not None and release <= version <= 999:
-        return True
-    return minimum <= version <= 9998
+    return normalize_version(build) >= minimum
 
 
 def in_zero_gap(value, definition: dict) -> bool:
@@ -52,19 +52,18 @@ def bms_serves(definition: dict, data: dict, pack_count: int) -> bool:
     return True
 
 
-def write_storage(definition: dict, version) -> str | None:
-    """Where a write of this definition ends up: "eeprom", "ram" or unknown.
+def write_storage(rules: dict, build) -> str | None:
+    """Where a write ends up: "eeprom", "ram" or unknown.
 
-    Only what the firmware analysis shows is marked. A definition a custom build
-    turns into a stored one needs the build (register 30200) to answer.
+    Only what a firmware analysis shows is marked. Something a build turns into
+    a stored value needs the build (register 20903) to answer.
     """
-    storage = definition.get("storage")
-    minimum = definition.get("eeprom_from_firmware")
+    storage = rules.get("storage")
+    minimum = rules.get("eeprom_from_build")
     if minimum is None:
         return storage
-    if not isinstance(version, int):
+    if build is None:
         return None
-    release = definition.get("eeprom_from_release")
-    if release is not None and release <= version <= 999:
-        return "eeprom"
-    return "eeprom" if minimum <= version <= 9998 else storage
+    if build == TOOL_BUILD:
+        return storage
+    return "eeprom" if normalize_version(build) >= minimum else storage

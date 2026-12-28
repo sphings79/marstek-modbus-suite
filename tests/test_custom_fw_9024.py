@@ -2,18 +2,15 @@
 
 Needs no Home Assistant, only PyYAML: python -m unittest discover -s tests
 """
-import importlib.util
 import json
 import pathlib
 import unittest
 
 import yaml
+from custom_components.marstek_modbus_suite.helpers import firmware
 from register_map import load_d
 
 _ROOT = pathlib.Path(__file__).resolve().parents[1] / "custom_components/marstek_modbus_suite"
-_SPEC = importlib.util.spec_from_file_location("firmware", _ROOT / "helpers/firmware.py")
-firmware = importlib.util.module_from_spec(_SPEC)
-_SPEC.loader.exec_module(firmware)
 
 _MAP = load_d()
 SENSORS = _MAP["CUSTOM_FW_SENSOR_DEFINITIONS"]
@@ -41,7 +38,7 @@ class RegisterTest(unittest.TestCase):
                 self.assertEqual(definition["register"], base + pack - 1)
                 self.assertEqual(definition["pack_index"], pack)
                 self.assertEqual(definition["unknown_value"], 65535)
-                self.assertEqual(definition["min_firmware"], 9024)
+                self.assertEqual(definition["min_build"], 9024)
 
     def test_intervals(self):
         self.assertEqual(SENSORS["custom_fw_balancing_mask"]["scan_interval"], "high")

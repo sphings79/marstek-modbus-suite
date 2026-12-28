@@ -469,8 +469,8 @@ writing them can stop the output, bypass the protections or disable Modbus for g
 
 ### Custom FW registers (Venus D)
 
-**Options → Custom FW registers** adds entities for the registers of the custom Venus D control
-firmware. They are released by the identification block (registers 20900–20915): a project that is
+The integration adds entities for the registers of the custom Venus D control firmware by itself:
+there is nothing to switch on. They are released by the identification block (registers 20900–20915): a project that is
 part of the integration, built for your model. Without the block, as with every build up to 9027,
 nothing is released. The register map describes the latest build. Registers from 9021 on are only read and written on a build that serves them; their
 entities are unavailable otherwise. The table shows which build introduced what:
@@ -534,10 +534,12 @@ micro inverter, BMS and MPPT versions fit together. It reads the identification 
 [custom firmware interface](docs/custom-fw-interface.md); see also the
 [list of custom firmware](docs/custom-firmware.md).
 
-The option is off by default and can only be switched on while the device reports a released
-identification block. On any other firmware nothing is read or written.
+When a released firmware is seen for the first time, the entry reloads once and the entities
+appear. After a flash back to stock they stay and are unavailable; delete them in Home Assistant if
+you no longer want them. On any other firmware no custom register is read or written; the only
+request is the one for the identification block.
 
-While it is on, the discharge floor of the energy window sensors (usable energy and the ones built on it)
+On a released firmware, the discharge floor of the energy window sensors (usable energy and the ones built on it)
 is 100 minus the depth of discharge read from the device. The floor in the options is ignored then.
 Bluetooth advertising and the power class are created disabled: Bluetooth is the only way to flash
 over the air, and a change to 800 W limits every schedule slot permanently. Meter source type and

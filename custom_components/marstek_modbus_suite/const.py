@@ -268,10 +268,7 @@ PANEL_VISIBILITY_OPTIONS = [
     PANEL_VISIBILITY_OFF,
 ]
 
-# Option step "Custom FW registers": the Modbus registers that only the custom
-# Venus D control firmware serves (48000-48008 and 20000-20009). The firmware is identified by register 30200.
-CONF_CUSTOM_FW_REGISTERS = "custom_fw_registers"
-DEFAULT_CUSTOM_FW_REGISTERS = False
+# Custom firmware, see registers/custom_fw/ and docs/custom-fw-interface.md.
 CUSTOM_FW_VERSION_REGISTER = 30200
 # Models some firmware under registers/custom_fw/ has definitions for
 # (tests/test_custom_fw_gate.py keeps this in step with the files).
@@ -290,9 +287,11 @@ REGISTER_FILES = {
 def is_custom_fw_version(version) -> bool:
     """Whether register 30200 reads a custom build of sphings79 (9xx or 9xxx).
 
+    Only used to leave stock markings off builds from before the block.
+
     It releases nothing: that is the identification block's job.
     The register map describes the latest build; a single definition is only held
-    back by build if it names `min_firmware` (helpers/firmware.py).
+    back by build if the project names `min_build` for it (d_builds.yaml).
     9999 is a tool build without the registers.
     """
     return version is not None and (900 <= version <= 999 or 9000 <= version <= 9998)

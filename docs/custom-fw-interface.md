@@ -49,7 +49,7 @@ fixed at build time.
 | 20900 | magic | fixed `0x4D43` |
 | 20901 | version of this specification | 1 |
 | 20902 | project ID | see section 4 |
-| 20903 | build number | assigned by whoever provides the firmware, unique and ascending per project and model; for sphings79 the control version as in 30200 |
+| 20903 | build number | assigned by whoever provides the firmware, unique and ascending per project and model; for sphings79 the control version as in 30200. The Suite reads from it what holds for the build (section 9) |
 | 20904 | model it was built for | 1 = Venus D, 2 = Venus A, 3 = Venus E v3, 4 = Venus E v1/v2 |
 | 20905 | stock version the build is based on | e.g. 149 |
 | 20906–20909 | feature bits, 64 bit, high word first | see section 6 |
@@ -183,7 +183,9 @@ Data types, value ranges and meaning of each register are as in
 - Write only when the value changes.
 - Store own cells with a check value; invalid content yields the stock default.
 - Document the addresses used per project and model.
-- State for every register whether the value lives in EEPROM or RAM. The Suite marks that.
+- State per register whether the value is kept in EEPROM or RAM, and from which build if that
+  changed, in `<model>_builds.yaml` in the project folder (section 9). The Suite marks only what is
+  stated there.
 - Setpoints written cyclically belong in RAM.
 
 ## 9. State in the Suite
@@ -196,16 +198,31 @@ Data types, value ranges and meaning of each register are as in
 
 Without a block, even with a version 9xx in 30200, everything stays locked. A missing answer does
 not count as "no block"; the Suite asks again later. Every write checks anew. A register is released
-only if its feature bit is set. Minimum versions and the EEPROM/RAM note of the shared registers
-apply to project 1 only.
+only if its feature bit is set. 30200 is shown only.
+
+**Detection.** There is no setting for it: on models some project has files for, the Suite reads the
+block by itself. On the first released project it reloads the entry and creates the entities.
 
 **Layout** under `custom_components/marstek_modbus_suite/registers/custom_fw/`:
 
 | Folder | Contents |
 |---|---|
 | `shared/` | shared registers (`d.yaml`, each with `feature:`), mirror block (`d_mirror.yaml`), `translations/` |
-| `<id>_<name>/` | `project.yaml`; own registers (`d.yaml`, `a.yaml`, `e_v3.yaml`) and `translations/`, if any |
+| `<id>_<name>/` | `project.yaml`; `<model>_builds.yaml`; own registers (`d.yaml`, `a.yaml`, `e_v3.yaml`) and `translations/`, if any |
 
+- **`<model>_builds.yaml`** (`d_builds.yaml`, `a_builds.yaml`, `e_v3_builds.yaml`) says per entity
+  what holds for this project's builds, stock entities included:
+
+  ```yaml
+  custom_fw_led: {storage: ram}
+  schedule_1_days: {storage: ram, eeprom_from_build: 9025}
+  custom_fw_charge_limit: {storage: eeprom, min_build: 9024, min_bms: 7024, min_bms_release: 703}
+  ```
+
+  `storage` is where a write ends up, from `eeprom_from_build` on it is the EEPROM, `min_build` is the
+  first build with the register. The build number from 20903 is compared, three digits times ten.
+  `min_bms` is still checked against the BMS version registers. **What is not stated there is not
+  marked**, stock registers included. Own registers carry the same keys in their definition.
 - **Mirror block:** whoever sets bit 22 has to serve exactly the layout of `shared/d_mirror.yaml`.
 - **Own registers** go into the `CUSTOM_FW_*_DEFINITIONS` sections; `feature:` is optional.
 - **Names:** shared functions `custom_fw_<name>`, own ones `custom_fw_<project id>_<name>`. The names

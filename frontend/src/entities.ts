@@ -336,9 +336,8 @@ export class DeviceReader {
    */
   locked(key: string): boolean {
     if (!this.calibrating() || UNLOCKED_KEYS.includes(key)) return false;
-    if (key !== "backup_function") return true;
-    const build = Number(this.attr("custom_fw_read_source", "custom_fw_version", 0));
-    return !((build >= 903 && build <= 999) || (build >= 9024 && build <= 9998));
+    const open = this.attr<string[]>("custom_fw_read_source", "unlocked_while_calibrating", []);
+    return !(open ?? []).includes(key);
   }
 
   /** True while the firmware reports cell balancing running on this pack. */

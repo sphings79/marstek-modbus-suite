@@ -263,7 +263,6 @@ async def websocket_custom_fw_info(
         "paused": False,
         "control": control,
         "block": block,
-        "registers_enabled": coordinator.custom_fw_enabled,
     }
 
     if block is not None:

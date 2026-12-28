@@ -25,7 +25,6 @@ export const nl: Record<string, string> = {
   "fwinfo.stock_base": "Stock-basis",
   "fwinfo.wrong_model": "Deze firmware meldt een ander model dan hier is ingesteld.",
   "fwinfo.locked": "De registers van deze firmware blijven vergrendeld: het project is voor dit model nog niet in de integratie opgenomen.",
-  "fwinfo.enable": "De registers van de custom firmware staan uit. Zet ze aan onder Instellingen → Apparaten en diensten → Marstek → Configureren.",
   "fwinfo.versions": "Versies die bij elkaar horen",
   "fwinfo.too_old": "te oud, minimaal {min}",
   "fwinfo.unlisted": "Deze build staat niet in de projectlijst van deze Suite-versie, de versies worden daarom niet gecontroleerd.",

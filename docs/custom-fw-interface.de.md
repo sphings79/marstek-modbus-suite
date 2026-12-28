@@ -50,7 +50,7 @@ stehen beim Bau fest.
 | 20900 | Kennwert | fest `0x4D43` |
 | 20901 | Version dieser Vorgabe | 1 |
 | 20902 | Projekt-ID | siehe Abschnitt 4 |
-| 20903 | Build-Nummer | vergibt der Anbieter der Firmware, je Projekt und Modell eindeutig und aufsteigend (verglichen wie die Versionen: dreistellig mal 10); bei sphings79 die Control-Version wie in 30200 |
+| 20903 | Build-Nummer | vergibt der Anbieter der Firmware, je Projekt und Modell eindeutig und aufsteigend (verglichen wie die Versionen: dreistellig mal 10); bei sphings79 die Control-Version wie in 30200. Aus ihr liest die Suite ab, was für den Build gilt (Abschnitt 9) |
 | 20904 | Modell, für das gebaut wurde | 1 = Venus D, 2 = Venus A, 3 = Venus E v3, 4 = Venus E v1/v2 |
 | 20905 | Stock-Version, auf der der Build beruht | z. B. 149 |
 | 20906–20909 | Merkmals-Bits, 64 Bit, höchstes Wort zuerst | siehe Abschnitt 6 |
@@ -184,7 +184,8 @@ Datentypen, Wertebereiche und Bedeutung je Register gelten wie in
 - Nur schreiben, wenn sich der Wert ändert.
 - Eigene Zellen mit Prüfwert ablegen; ungültiger Inhalt ergibt den Stock-Standard.
 - Belegte Adressen je Projekt und Modell dokumentieren.
-- Je Register angeben, ob der Wert im EEPROM oder im RAM liegt. Die Suite kennzeichnet das.
+- Je Register angeben, ob der Wert im EEPROM oder im RAM liegt, bei Bedarf ab welchem Build, in
+  `<modell>_builds.yaml` im Projektordner (Abschnitt 9). Die Suite kennzeichnet nur, was dort steht.
 - Zyklisch beschriebene Sollwerte gehören ins RAM.
 
 ## 9. Stand in der Suite
@@ -197,16 +198,33 @@ Datentypen, Wertebereiche und Bedeutung je Register gelten wie in
 
 Ohne Block, auch bei Version 9xx in 30200, bleibt alles gesperrt. Eine ausbleibende Antwort gilt
 nicht als „kein Block“; die Suite fragt später erneut. Vor jedem Schreiben wird neu geprüft.
-Freigegeben ist außerdem nur, wessen Merkmals-Bit gesetzt ist. Mindestversionen und die Angabe
-EEPROM/RAM der gemeinsamen Register gelten nur für Projekt 1.
+Freigegeben ist außerdem nur, wessen Merkmals-Bit gesetzt ist. 30200 wird nur angezeigt.
+
+**Erkennung.** Eine Einstellung dafür gibt es nicht: Bei Modellen, für die ein Projekt Dateien hat,
+liest die Suite den Block selbst. Beim ersten freigegebenen Projekt lädt sie den Eintrag neu und
+legt die Entitäten an.
 
 **Ablage** unter `custom_components/marstek_modbus_suite/registers/custom_fw/`:
 
 | Ordner | Inhalt |
 |---|---|
 | `shared/` | gemeinsame Register (`d.yaml`, je mit `feature:`), Spiegelblock (`d_mirror.yaml`), `translations/` |
-| `<id>_<name>/` | `project.yaml`; eigene Register (`d.yaml`, `a.yaml`, `e_v3.yaml`) und `translations/`, falls vorhanden |
+| `<id>_<name>/` | `project.yaml`; `<modell>_builds.yaml`; eigene Register (`d.yaml`, `a.yaml`, `e_v3.yaml`) und `translations/`, falls vorhanden |
 
+- **`<modell>_builds.yaml`** (`d_builds.yaml`, `a_builds.yaml`, `e_v3_builds.yaml`) sagt je
+  Entität, was für die Builds dieses Projekts gilt, auch für Stock-Entitäten:
+
+  ```yaml
+  custom_fw_led: {storage: ram}
+  schedule_1_days: {storage: ram, eeprom_from_build: 9025}
+  custom_fw_charge_limit: {storage: eeprom, min_build: 9024, min_bms: 7024, min_bms_release: 703}
+  ```
+
+  `storage` ist das Speicherziel, ab `eeprom_from_build` gilt EEPROM, `min_build` ist der erste
+  Build mit dem Register. Verglichen wird die Build-Nummer aus 20903, dreistellig mal 10.
+  `min_bms` wird weiter gegen die BMS-Versionsregister geprüft. **Was nicht dort steht, wird nicht
+  gekennzeichnet**, auch nicht bei Stock-Registern. Eigene Register tragen dieselben Angaben direkt
+  in ihrer Definition.
 - **Spiegelblock:** Wer Bit 22 setzt, muss genau den Aufbau aus `shared/d_mirror.yaml` liefern.
 - **Eigene Register** stehen in den Abschnitten `CUSTOM_FW_*_DEFINITIONS`, `feature:` ist freiwillig.
 - **Namen:** gemeinsame Funktionen `custom_fw_<name>`, eigene `custom_fw_<projekt-id>_<name>`. Die

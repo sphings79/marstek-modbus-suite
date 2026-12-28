@@ -83,7 +83,6 @@
           "limits": "Energy window",
           "packs": "Battery packs",
           "dev": "Developer options",
-          "custom_fw": "Custom FW registers",
           "panel": "Sidebar panel"
         }
       },
@@ -140,13 +139,6 @@
           "pack_count": "Number of packs (0 = detect automatically)"
         }
       },
-      "custom_fw": {
-        "title": "Custom FW registers",
-        "description": "Creates entities for the additional Modbus registers of the custom firmware. It needs the custom firmware by sphings79 (BMS, Control and Micro) to be installed.\n\n**Warning:** enable this only if the battery really runs that firmware. Stock firmware does not serve these registers. The option can only be switched on while the device reports the custom firmware, and nothing is read or written otherwise.\n\n- Switching BLE advertising off is persistent. Bluetooth is the only way to flash the device over the air.\n- Changing the device class to 800 W limits every schedule slot to 800 W permanently.\n- Do not write the depth of discharge cyclically from automations.\n\nThe integration reloads after a change.",
-        "data": {
-          "custom_fw_registers": "Enable custom FW registers"
-        }
-      },
       "panel": {
         "title": "Sidebar panel",
         "description": "Choose who sees the Marstek Modbus page in the sidebar. There is one for all batteries, so this applies to all of them. It only affects the page: the entities stay usable for every user.",
@@ -156,7 +148,6 @@
       }
     },
     "error": {
-      "custom_fw_not_detected": "The device was not released. It has to be reachable, polling must not be paused, and the custom firmware has to bring an identification block whose project and model the integration knows. Venus D builds up to 9027 have none.",
       "invalid_mac": "This is not a MAC address (for example aa:bb:cc:dd:ee:ff)",
       "mac_not_found": "Home Assistant has not seen a MAC address for this IP yet. Enter it by hand, or switch following off",
       "mac_in_use": "Another battery is already followed by this MAC address"

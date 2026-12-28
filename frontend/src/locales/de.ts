@@ -20,7 +20,6 @@ export const de: Record<string, string> = {
   "fwinfo.stock_base": "Stock-Basis",
   "fwinfo.wrong_model": "Diese Firmware meldet ein anderes Modell als das hier eingerichtete.",
   "fwinfo.locked": "Die Register dieser Firmware bleiben gesperrt: Ihr Projekt ist für dieses Modell noch nicht in die Integration aufgenommen.",
-  "fwinfo.enable": "Die Register der Custom-Firmware sind ausgeschaltet. Du schaltest sie unter Einstellungen → Geräte & Dienste → Marstek → Konfigurieren ein.",
   "fwinfo.versions": "Zusammengehörige Versionen",
   "fwinfo.too_old": "zu alt, mindestens {min}",
   "fwinfo.unlisted": "Dieser Build steht nicht in der Projektliste dieser Suite-Version, die Versionen werden deshalb nicht geprüft.",

@@ -31,6 +31,10 @@ the [custom firmware interface](docs/custom-fw-interface.md)
   bit and nothing has to be added.
 - Registers only your firmware has go into `d.yaml`, `a.yaml` or `e_v3.yaml` in your folder.
 - Entity names: `custom_fw_<project id>_<name>`.
+- `d_builds.yaml` (or `a_builds.yaml`, `e_v3_builds.yaml`) in your folder says per entity where a
+  write is stored (`storage`, `eeprom_from_build`) and from which build a register exists
+  (`min_build`), stock entities included. What you leave out is not marked in the panel. See
+  `1_sphings79/d_builds.yaml` and section 9 of the interface.
 - Their texts go into `translations/{en,de,nl,uk}.json` in your folder. Run
   `python3 scripts/build_translations.py` afterwards.
 - Without the identification block nothing is read or written.

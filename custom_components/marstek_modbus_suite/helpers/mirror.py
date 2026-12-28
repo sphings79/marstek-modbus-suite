@@ -14,19 +14,20 @@ from pathlib import Path
 
 import yaml
 
+from .custom_fw_info import normalize_version
+
 from ..const import MAX_READ_WORDS
 
 MIRROR_MAP_FILE = Path(__file__).resolve().parent.parent / "registers/custom_fw/shared/d_mirror.yaml"
 
 
-def is_mirror_version(version) -> bool:
-    """Whether register 30200 reads a build that serves the mirror block.
+def is_mirror_version(build) -> bool:
+    """Whether a build of project 1 (register 20903) serves the mirror block.
 
-    Betas carry four digits (9012 is 901.2), releases three (902), so a
-    release is newer than any beta of a lower base. Releases from 902 serve
-    the block.
+    Betas carry four digits (9012 is 901.2), releases three (902), so a release
+    is compared times ten. Served from 901.2 on.
     """
-    return version is not None and (902 <= version <= 999 or 9012 <= version <= 9998)
+    return build is not None and normalize_version(build) >= 9012
 
 
 class MirrorMap:

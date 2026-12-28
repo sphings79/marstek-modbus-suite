@@ -24,7 +24,6 @@ from .const import (CALIBRATION_RUNNING_STATES, CALIBRATION_STATUS_KEY,
                     LEGACY_DEVICE_VERSIONS,
                     DEFAULT_TIMEOUT, DEFAULT_MESSAGE_WAIT_MS, CONF_MESSAGE_WAIT_MS,
                     CONF_NO_SINGLE_FALLBACK,
-                    CONF_CUSTOM_FW_REGISTERS, DEFAULT_CUSTOM_FW_REGISTERS,
                     CUSTOM_FW_VERSION_REGISTER, is_custom_fw_version,
                     CONF_CUSTOM_FW_PROJECT, REGISTER_FILES,
                     CUSTOM_FW_DEVICE_VERSIONS, CUSTOM_FW_RECHECK_SECONDS,
@@ -48,9 +47,10 @@ from .helpers.custom_fw_info import (
     build_features,
     decode_block,
     locked_reason,
+    normalize_version,
 )
 from .helpers.custom_fw_registers import (
-    has_own_definitions,
+    load_build_rules,
     load_custom_definitions,
     load_projects,
 )
@@ -124,21 +124,23 @@ class MarstekCoordinator(DataUpdateCoordinator):
 
         # Also honours the obsolete keys of an entry that has not been migrated yet.
 
-        # Custom FW registers (48000-48007): off by default, and only ever used
-        # while the device identifies itself as that firmware.
-        self.custom_fw_enabled = bool(
-            _opts.get(CONF_CUSTOM_FW_REGISTERS, DEFAULT_CUSTOM_FW_REGISTERS)
-        )
+        # Custom firmware registers: used only while the identification block
+        # releases them (async_verify_custom_fw).
         self.custom_fw_verified = False
         # From the identification block, while verified.
         self.custom_fw_project: int | None = None
         self.custom_fw_features: frozenset[int] = frozenset()
+        self.custom_fw_build: int | None = None
+        # A block answered, released or not: stock badges no longer apply.
+        self._custom_fw_block_seen = False
+        # Project ID -> what differs per build (<model>_builds.yaml).
+        self._build_rules: dict[int, dict] = {}
         self._custom_fw_wanted = False
         self._custom_fw_locked: str | None = None
         self._loaded_project: int | None = None
         # Whether the running calibration has been reported as locking writes.
         self._calibration_lock_logged = False
-        # Register 30200 as last read, and the mirror block of the custom
+        # Register 30200 as last read (shown only), and the mirror block of the custom
         # firmware: its map, and the connection on which the device refused it.
         self.custom_fw_version: int | None = None
         self._mirror: MirrorMap | None = None
@@ -1559,11 +1561,15 @@ class MarstekCoordinator(DataUpdateCoordinator):
             self._custom_fw_keys = set()
             self.BALANCING_BINARY_SENSOR_DEFINITIONS = []
             self._mirror = None
-            self._custom_fw_wanted = bool(
-                self.custom_fw_enabled
-                and str(used_version).strip().lower() in CUSTOM_FW_DEVICE_VERSIONS
-            )
+            model = str(used_version).strip().lower()
+            self._custom_fw_wanted = model in CUSTOM_FW_DEVICE_VERSIONS
             if self._custom_fw_wanted:
+                self._build_rules = await self.hass.async_add_executor_job(
+                    load_build_rules, REGISTER_FILES[model]
+                )
+            # Entities exist once a released project has been seen; they stay
+            # for later starts and after a flash back to stock.
+            if self._custom_fw_wanted and self._loaded_project is not None:
                 self._append_custom_fw_definitions(data)
                 try:
                     self._mirror = await self.hass.async_add_executor_job(MirrorMap.load)
@@ -1698,33 +1704,61 @@ class MarstekCoordinator(DataUpdateCoordinator):
         feature = definition.get("feature")
         if feature is not None and feature not in self.custom_fw_features:
             return False
-        # Minimum versions count builds of one project: of sphings79 for the
-        # shared definitions, of the project itself for its own.
-        versioned = own is not None or self.custom_fw_project == 1
-        if versioned and not serves_definition(self.custom_fw_version, definition):
+        rules = self._rules_of(definition)
+        if not serves_definition(self.custom_fw_build, rules):
             return False
         pack = definition.get("pack_index")
         if pack is not None and pack > self.active_pack_count:
             return False
-        if not versioned or "min_bms" not in definition:
+        if "min_bms" not in rules:
             return True
         data = self.data if isinstance(self.data, dict) else {}
-        return bms_serves(definition, data, self.active_pack_count)
+        return bms_serves(rules, data, self.active_pack_count)
+
+    def _rules_of(self, definition: dict) -> dict:
+        """What differs per build for one definition, as its project states it.
+
+        A project's own definition carries it itself, everything else is looked
+        up in the project's <model>_builds.yaml.
+        """
+        if definition.get("project") is not None:
+            return definition
+        table = self._build_rules.get(self.custom_fw_project, {})
+        return table.get(definition.get("key"), {})
 
     def storage_attributes(self, definition: dict) -> dict:
         """The `write_storage` attribute the panel marks its controls with."""
-        version = self.custom_fw_version
-        if version is None and isinstance(self.data, dict):
-            version = self.data.get("ems_version")
-        # Where a custom build keeps a value is only known for sphings79's.
-        if definition.get("custom_fw") and self.custom_fw_verified:
-            if self.custom_fw_project != 1 and definition.get("project") is None:
-                return {}
-        if self.custom_fw_enabled and is_custom_fw_version(version):
-            if not (self.custom_fw_verified and self.custom_fw_project == 1):
-                version = None
-        storage = write_storage(definition, version)
+        storage = self._storage_of(definition)
         return {"write_storage": storage} if storage else {}
+
+    def _storage_of(self, definition: dict) -> str | None:
+        """EEPROM, RAM or unknown. Nothing is guessed for a custom firmware."""
+        if self.custom_fw_verified:
+            return write_storage(self._rules_of(definition), self.custom_fw_build)
+        if definition.get("custom_fw") or self._custom_fw_block_seen:
+            return None
+        # Builds from before the block still answer with 9xx in 30200. What
+        # some build stores differently from stock is left unmarked there.
+        data = self.data if isinstance(self.data, dict) else {}
+        key = definition.get("key")
+        if is_custom_fw_version(data.get("ems_version")) and any(
+            "eeprom_from_build" in table.get(key, {})
+            for table in self._build_rules.values()
+        ):
+            return None
+        return definition.get("storage")
+
+    @property
+    def unlocked_while_calibrating(self) -> list[str]:
+        """Entities a running calibration charge does not lock, beyond its own."""
+        if not self.custom_fw_verified or self.custom_fw_build is None:
+            return []
+        build = normalize_version(self.custom_fw_build)
+        return [
+            key
+            for key, rules in self._build_rules.get(self.custom_fw_project, {}).items()
+            if build >= rules.get("writable_while_calibrating_from_build", build + 1)
+        ]
 
     @property
     def calibration_running(self) -> bool:
@@ -1818,7 +1852,7 @@ class MarstekCoordinator(DataUpdateCoordinator):
 
         Decided by the identification block (20900-20915): a project that is
         part of the integration, built for the model this entry is set up as.
-        Register 30200 only tells which build answers. The result is cached for
+        Register 30200 is only kept for display. The result is cached for
         the current connection; `force` asks again, as every write and the
         options dialog do. No answer counts as not verified and is asked again
         next time.
@@ -1844,11 +1878,12 @@ class MarstekCoordinator(DataUpdateCoordinator):
             model = str((self.config_entry.data or {}).get("device_version") or "")
             model = model.strip().lower()
             reason = locked_reason(projects, block, LEGACY_DEVICE_VERSIONS.get(model, model))
-        # A released build still has to say which one it is.
-        answered = answered and (reason is not None or version is not None)
         verified = answered and reason is None
 
         self.custom_fw_version = version
+        if answered:
+            self._custom_fw_block_seen = block is not None
+        self.custom_fw_build = block["build"] if verified else None
         self.custom_fw_project = block["project"] if verified else None
         self.custom_fw_features = (
             build_features(projects, block) if verified else frozenset()
@@ -1857,7 +1892,9 @@ class MarstekCoordinator(DataUpdateCoordinator):
             self._custom_fw_checked = None
         else:
             if reason is not None and reason != self._custom_fw_locked:
-                _LOGGER.warning(
+                # No block is the normal case on stock firmware.
+                _LOGGER.log(
+                    logging.DEBUG if block is None else logging.WARNING,
                     "Custom FW registers: %s:%s stays locked, %s. They are "
                     "neither read nor written",
                     self.host,
@@ -1876,7 +1913,7 @@ class MarstekCoordinator(DataUpdateCoordinator):
         return verified
 
     async def _async_identify_custom_fw(self) -> tuple[bool, dict | None, int | None]:
-        """(answered, identification block, register 30200).
+        """(answered, identification block, register 30200 for display).
 
         A refusal is an answer: the firmware has no block. A timeout is not.
         """
@@ -1892,8 +1929,16 @@ class MarstekCoordinator(DataUpdateCoordinator):
             if words is None and not self.client.last_read_refused:
                 return False, None, None
             block = decode_block(words)
-            if block is None:
-                return True, None, None
+        except asyncio.TimeoutError:
+            await self._async_recover_half_open("custom firmware check")
+            return False, None, None
+        except Exception as err:  # noqa: BLE001 - an unanswered check is a "no"
+            _LOGGER.debug("Custom firmware check failed: %s", err)
+            return False, None, None
+        if block is None:
+            return True, None, None
+        # Shown in the tab and on the "Read source" sensor, decides nothing.
+        try:
             version = await asyncio.wait_for(
                 self.client.async_read_register(
                     register=CUSTOM_FW_VERSION_REGISTER,
@@ -1904,31 +1949,29 @@ class MarstekCoordinator(DataUpdateCoordinator):
                 timeout=timeout,
             )
         except asyncio.TimeoutError:
-            await self._async_recover_half_open("custom firmware check")
-            return False, None, None
-        except Exception as err:  # noqa: BLE001 - an unanswered check is a "no"
-            _LOGGER.debug("Custom firmware check failed: %s", err)
-            return False, None, None
+            await self._async_recover_half_open("custom firmware version")
+            version = None
+        except Exception as err:  # noqa: BLE001 - only information
+            _LOGGER.debug("Custom firmware version: %s", err)
+            version = None
         return True, block, version
 
     async def _async_remember_project(self, project: int) -> None:
-        """Keep the project in the entry: its own registers are loaded at setup."""
+        """Keep the project in the entry and load its entities.
+
+        The registers are set up with the entry, so a project seen for the first
+        time (or another one) reloads it.
+        """
         entry = self.config_entry
         if (entry.data or {}).get(CONF_CUSTOM_FW_PROJECT) == project:
             return
         self.hass.config_entries.async_update_entry(
             entry, data={**entry.data, CONF_CUSTOM_FW_PROJECT: project}
         )
-        name = REGISTER_FILES.get(str(entry.data.get("device_version")).strip().lower())
-        loaded = self._loaded_project
-        if project == loaded or name is None or not self._custom_fw_wanted:
-            return
-        for candidate in (project, loaded):
-            if await self.hass.async_add_executor_job(has_own_definitions, name, candidate):
-                self.hass.async_create_task(
-                    self.hass.config_entries.async_reload(entry.entry_id)
-                )
-                return
+        if self._custom_fw_wanted and project != self._loaded_project:
+            self.hass.async_create_task(
+                self.hass.config_entries.async_reload(entry.entry_id)
+            )
 
     async def async_set_device_clock(self, key: str) -> bool:
         """Set the device clock (48000/48001) to the local time of Home Assistant.
@@ -2217,7 +2260,7 @@ class MarstekCoordinator(DataUpdateCoordinator):
         """Whether the verified firmware offers the mirror block (feature bit 22)."""
         if not self.custom_fw_verified or 22 not in self.custom_fw_features:
             return False
-        return self.custom_fw_project != 1 or is_mirror_version(self.custom_fw_version)
+        return self.custom_fw_project != 1 or is_mirror_version(self.custom_fw_build)
 
     @property
     def mirror_active(self) -> bool:
