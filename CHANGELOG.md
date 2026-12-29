@@ -5,7 +5,7 @@ Entries before 3.0.0-beta.12 are in the
 
 ---
 
-## 4.4.0
+## 4.3.2
 
 ### Stock firmware
 
