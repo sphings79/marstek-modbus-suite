@@ -7,6 +7,13 @@ Entries before 3.0.0-beta.12 are in the
 
 ## 4.4.0
 
+### Stock firmware
+
+#### Fixed
+
+- All models: Home Assistant 2026.8 and later no longer warn about `DeviceEntry.config_entries`,
+  which stops working in 2027.10.
+
 ### Custom firmware
 
 #### New

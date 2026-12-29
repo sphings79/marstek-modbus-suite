@@ -215,7 +215,12 @@ async def websocket_press_button(
 def _coordinator_of(hass: HomeAssistant, device_id: str):
     """The coordinator of the config entry behind a device of this integration."""
     device = dr.async_get(hass).async_get(device_id)
-    for entry_id in device.config_entries if device else ():
+    if device is None:
+        return None
+    # One config entry per device since Home Assistant 2026.8; older releases,
+    # still supported here, only know the set.
+    owner = getattr(device, "config_entry_id", None)
+    for entry_id in (owner,) if owner else device.config_entries:
         coordinator = hass.data.get(DOMAIN, {}).get(entry_id)
         if coordinator is not None:
             return coordinator
