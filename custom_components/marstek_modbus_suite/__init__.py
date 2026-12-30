@@ -41,6 +41,7 @@ PLATFORMS = [
     "button",
     "number",
     "binary_sensor",
+    "text",
 ] 
 
 

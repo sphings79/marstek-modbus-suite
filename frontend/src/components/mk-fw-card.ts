@@ -13,6 +13,7 @@ import type { Translate } from "../views/view-base";
 import "./mk-slider";
 import "./mk-segment";
 import "./mk-toggle";
+import { METER_KEYS } from "./mk-meter";
 
 const FLAGS = [
   "custom_fw_surplus_active",
@@ -126,6 +127,7 @@ const shows = (reader: DeviceReader, key: string) => {
   if (!present(reader, key)) return false;
   const gated =
     BUILD_GATED.includes(key) ||
+    METER_KEYS.includes(key) ||
     SINCE_FULL.test(key) ||
     key.startsWith("custom_fw_balancing_");
   return !gated || reader.rawState(key)?.state !== "unavailable";
@@ -359,6 +361,28 @@ export class MkFwCard extends MkView {
         .onCommit=${(value: number) => this.write(this.controls.setNumber(key, value))}
       ></mk-slider>
     `;
+  }
+
+  private input(key: string) {
+    return html`<mk-input
+      .entity=${key}
+      .reader=${this.reader}
+      .fmt=${this.fmt}
+      .t=${this.t}
+      .controls=${this.controls}
+      .onWrite=${(action: Promise<unknown>) => this.write(action)}
+    ></mk-input>`;
+  }
+
+  private meter() {
+    if (this.card.title !== "customfw.meter") return nothing;
+    return html`<mk-meter
+      .reader=${this.reader}
+      .fmt=${this.fmt}
+      .t=${this.t}
+      .controls=${this.controls}
+      .onWrite=${(action: Promise<unknown>) => this.write(action)}
+    ></mk-meter>`;
   }
 
   private segment(key: string) {
@@ -698,6 +722,12 @@ export class MkFwCard extends MkView {
   }
 
   private field(key: string) {
+    // Drawn together by the meter section.
+    if (METER_KEYS.includes(key)) return nothing;
+    // The whole int16 range: typed, not dragged.
+    if (key === "custom_fw_power_offset" && this.reader.attr(key, "max", 0) >= 32767) {
+      return this.input(key);
+    }
     if (SINCE_FULL.test(key)) return shows(this.reader, key) ? this.sinceFull(key) : nothing;
     if (CODES.includes(key)) return this.flags(key) ?? this.codeRow(key);
     if (key === "custom_fw_device_clock") return this.clock(key);
@@ -724,7 +754,7 @@ export class MkFwCard extends MkView {
         ${this.card.keys
           .filter((key) => present(this.reader, key) && !SINCE_FULL.test(key))
           .map((key) => this.field(key))}
-        ${this.limitNotes()}
+        ${this.meter()} ${this.limitNotes()}
         ${this.card.keys
           .filter((key) => SINCE_FULL.test(key))
           .map((key) => this.field(key))}

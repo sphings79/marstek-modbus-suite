@@ -74,10 +74,62 @@ CUSTOM_FW_SENSOR_DEFINITIONS:
     feature: 19
     register: 20006
     data_type: uint16
+    states:
+      0: none
+      1: shelly_3em
+      2: p1
+      3: ct_hme4
+      4: ct_hme3
+      5: shelly_em1_2222
+      6: shelly_em1_2223
+      7: ecotracker
+      8: ct_smr0
+      9: ct_smr1
+      10: ct_smr2
+      11: ct_tpm2
+      12: stormone
     category: diagnostic
     icon: mdi:meter-electric-outline
     enabled_by_default: false
     scan_interval: low
+  # The meter that answered last, 0.0.0.0 = none.
+  custom_fw_meter_ip:
+    feature: 28
+    register: 48505
+    data_type: ipv4
+    category: diagnostic
+    icon: mdi:ip-network-outline
+    enabled_by_default: true
+    scan_interval: low
+  custom_fw_meter_search_state:
+    feature: 31
+    register: 48520
+    data_type: uint16
+    category: diagnostic
+    icon: mdi:magnify
+    states:
+      0: "off"
+      1: running
+      2: done
+    enabled_by_default: true
+    scan_interval: high
+  # Addresses asked so far, 0-254.
+  custom_fw_meter_search_progress:
+    feature: 31
+    register: 48521
+    data_type: uint16
+    category: diagnostic
+    icon: mdi:progress-clock
+    enabled_by_default: true
+    scan_interval: high
+  custom_fw_meter_search_hits:
+    feature: 31
+    register: 48522
+    data_type: uint16
+    category: diagnostic
+    icon: mdi:meter-electric
+    enabled_by_default: true
+    scan_interval: high
   custom_fw_pv_inputs:
     feature: 19
     register: 20008
@@ -657,6 +709,7 @@ CUSTOM_FW_NUMBER_DEFINITIONS:
     scan_interval: low
   # Offset of the self-consumption control, limited to the configured charge and
   # discharge power: older builds clamp a value beyond them, newer ones refuse it.
+  # With feature bit 26 the whole int16 range is accepted.
   custom_fw_power_offset:
     feature: 9
     register: 48010
@@ -666,6 +719,8 @@ CUSTOM_FW_NUMBER_DEFINITIONS:
     limit_keys:
       min: max_discharge_power
       max: max_charge_power
+    unlimited_feature: 26
+    write_on_change: true
     step: 1
     unit: "W"
     category: config
@@ -673,6 +728,36 @@ CUSTOM_FW_NUMBER_DEFINITIONS:
     affects:
       - custom_fw_power_offset
     enabled_by_default: false
+    scan_interval: low
+  # Peak shaving: the meter power from which the battery charges, + import,
+  # - feed-in. EEPROM.
+  custom_fw_charge_threshold:
+    feature: 27
+    register: 48501
+    data_type: int16
+    min: -32768
+    max: 32767
+    step: 1
+    unit: "W"
+    write_on_change: true
+    category: config
+    icon: mdi:battery-arrow-up-outline
+    enabled_by_default: true
+    scan_interval: low
+  # Peak shaving: the meter power from which the battery discharges, + import,
+  # - feed-in. EEPROM.
+  custom_fw_discharge_threshold:
+    feature: 27
+    register: 48502
+    data_type: int16
+    min: -32768
+    max: 32767
+    step: 1
+    unit: "W"
+    write_on_change: true
+    category: config
+    icon: mdi:battery-arrow-down-outline
+    enabled_by_default: true
     scan_interval: low
   custom_fw_control_ratio:
     feature: 11
@@ -956,6 +1041,42 @@ CUSTOM_FW_SELECT_DEFINITIONS:
       "2": 2
     enabled_by_default: false
     scan_interval: low
+  # What the self-consumption control aims for at the meter (48500). EEPROM.
+  custom_fw_meter_target:
+    feature: 27
+    register: 48500
+    data_type: uint16
+    write_on_change: true
+    category: config
+    icon: mdi:target
+    options:
+      zero: 0
+      offset: 1
+      peak_shaving: 2
+    enabled_by_default: true
+    scan_interval: low
+  # The configured meter. 2 (P1), 7 (EcoTracker) and 12 (StormOne) need HTTP,
+  # which no version of this firmware has; it refuses them (exception 3). EEPROM.
+  custom_fw_meter_type:
+    feature: 29
+    register: 48507
+    data_type: uint16
+    write_on_change: true
+    category: config
+    icon: mdi:meter-electric-outline
+    options:
+      none: 0
+      shelly_3em: 1
+      shelly_em1_2222: 5
+      shelly_em1_2223: 6
+      ct_hme4: 3
+      ct_hme3: 4
+      ct_smr0: 8
+      ct_smr1: 9
+      ct_smr2: 10
+      ct_tpm2: 11
+    enabled_by_default: true
+    scan_interval: low
   # Names from the firmware log. The app only switches off or on from "ready";
   # a Modbus write has no such check.
   custom_fw_parallel_mode:
@@ -971,7 +1092,49 @@ CUSTOM_FW_SELECT_DEFINITIONS:
     enabled_by_default: false
     scan_interval: low
 
+CUSTOM_FW_TEXT_DEFINITIONS:
+  # Fixed address of the Shelly, 0.0.0.0 = search by itself. EEPROM.
+  custom_fw_shelly_ip:
+    feature: 28
+    register: 48503
+    data_type: ipv4
+    category: config
+    icon: mdi:ip-network-outline
+    enabled_by_default: true
+    scan_interval: low
+  # 12 characters naming the CT, two per register; empty deletes it. EEPROM.
+  custom_fw_ct_id:
+    feature: 30
+    register: 48508
+    data_type: char
+    count: 6
+    category: config
+    icon: mdi:identifier
+    enabled_by_default: true
+    scan_interval: low
+
 CUSTOM_FW_BUTTON_DEFINITIONS:
+  # Searches the configured meter type in the own /24. Takes minutes, and the
+  # control gets no meter values meanwhile.
+  custom_fw_meter_search_start:
+    feature: 31
+    register: 48520
+    command: 1
+    confirm: true
+    category: config
+    icon: mdi:magnify
+    enabled_by_default: true
+    affects:
+      - custom_fw_meter_search_state
+  custom_fw_meter_search_cancel:
+    feature: 31
+    register: 48520
+    command: 0
+    category: config
+    icon: mdi:magnify-close
+    enabled_by_default: true
+    affects:
+      - custom_fw_meter_search_state
   custom_fw_reset_dod:
     feature: 1
     register: 48002

@@ -30,7 +30,8 @@ models and shows and writes only what that firmware can actually do.
 | 20916–21123 | – | reserve |
 | 48000–48099 | read/write | shared functions (used up to 48026) |
 | 48100–48499 | read/write | tool builds (flash dump), not for releases |
-| 48500–48999 | read/write | free per project |
+| 48500–48599 | read/write | shared: meter and peak shaving (bits 27–31) |
+| 48600–48999 | read/write | free per project |
 
 The mirror window of the Venus D firmware spans 20100 to **21123** (1024 registers), although data
 only reaches 20671. Reserve, project range and identification block therefore lie inside that window
@@ -152,7 +153,13 @@ other parts fit is checked by the Suite according to section 5. The bits are fix
 | 23 | RS485 mode survives a restart | 42000 | |
 | 24 | cloud free: no connection to the vendor cloud, no MQTT; Bluetooth stays | – | |
 | 25 | 95 % intermediate stage when charging | 48026 | BMS 703 or later |
-| 26–63 | free, assigned through the repository | | |
+| 26 | self-consumption offset over the whole int16 range | 48010 | together with bit 9 |
+| 27 | target at the meter, peak shaving | 48500–48502 | |
+| 28 | fixed Shelly IP, meter IP | 48503–48506 | |
+| 29 | meter type | 48507 | |
+| 30 | CT ID | 48508–48513 | |
+| 31 | meter search | 48520–48593 | |
+| 32–63 | free, assigned through the repository | | |
 
 Venus D control 9028 sets bits 0–23: 20906–20909 = `0x0000 0x0000 0x00FF 0xFFFF`.
 
@@ -161,6 +168,23 @@ project list (`extra_features`). Later builds have to set it themselves.
 
 Data types, value ranges and meaning of each register are as in
 [modbus-registers.md](modbus-registers.md) and the register map of the Venus D firmware.
+
+### Meter and peak shaving (48500–48599)
+
+| Register | Content | Storage |
+|---|---|---|
+| 48500 | target: 0 = off (0 W), 1 = offset (48010, default), 2 = peak shaving | EEPROM |
+| 48501, 48502 | charge and discharge threshold, int16 W at the meter (+ import, - feed-in) | EEPROM |
+| 48503, 48504 | fixed Shelly IP (192.168.1.20 = `0xC0A8 0x0114`), 0.0.0.0 = search; write 48504 first, then 48503 | EEPROM |
+| 48505, 48506 | IP of the meter that answered last (read only, 0 = none) | – |
+| 48507 | meter type as in 20006; 2, 7 and 12 are refused with exception 3 | EEPROM |
+| 48508–48513 | CT ID, 12 characters, 2 per register (first in the high byte); taken over on writing 48513, six zeros = delete | EEPROM |
+| 48520 | meter search: 1 start, 0 cancel; reads 0 off, 1 running, 2 done | RAM |
+| 48521, 48522 | addresses asked (0–254), hits (0–8), read only | – |
+| 48523 | take over hit n | |
+| 48530 + 8·k | hit k (0–7): 2 registers IP, 6 registers ID | – |
+
+During a calibration these registers are read only (exception 6).
 
 ## 7. Behaviour (must)
 

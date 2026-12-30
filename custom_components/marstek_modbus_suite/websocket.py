@@ -67,6 +67,8 @@ def async_register_websocket_commands(hass: HomeAssistant) -> None:
     """Register the commands; called once per run from async_setup."""
     websocket_api.async_register_command(hass, websocket_press_button)
     websocket_api.async_register_command(hass, websocket_custom_fw_info)
+    websocket_api.async_register_command(hass, websocket_meter_hits)
+    websocket_api.async_register_command(hass, websocket_meter_take)
 
 
 def _send_translated_error(
@@ -298,3 +300,56 @@ async def websocket_custom_fw_info(
         )
 
     connection.send_result(msg["id"], result)
+
+
+@websocket_api.websocket_command(
+    {
+        vol.Required("type"): f"{DOMAIN}/meter_search/hits",
+        vol.Required("device_id"): str,
+    }
+)
+@websocket_api.async_response
+async def websocket_meter_hits(
+    hass: HomeAssistant,
+    connection: websocket_api.ActiveConnection,
+    msg: dict[str, Any],
+) -> None:
+    """The hits of the meter search. Reads only."""
+    coordinator = _coordinator_of(hass, msg["device_id"])
+    if coordinator is None or coordinator.polling_paused:
+        connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, "no such device")
+        return
+    try:
+        hits = await coordinator.async_meter_hits()
+    except HomeAssistantError:
+        hits = None
+    connection.send_result(msg["id"], {"hits": hits})
+
+
+@websocket_api.websocket_command(
+    {
+        vol.Required("type"): f"{DOMAIN}/meter_search/take",
+        vol.Required("device_id"): str,
+        vol.Required("number"): vol.All(int, vol.Range(min=1, max=8)),
+    }
+)
+@websocket_api.require_admin
+@websocket_api.async_response
+async def websocket_meter_take(
+    hass: HomeAssistant,
+    connection: websocket_api.ActiveConnection,
+    msg: dict[str, Any],
+) -> None:
+    """Take one hit of the meter search over."""
+    coordinator = _coordinator_of(hass, msg["device_id"])
+    if coordinator is None or coordinator.polling_paused:
+        connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, "no such device")
+        return
+    try:
+        await coordinator.async_take_meter_hit(msg["number"])
+    except HomeAssistantError as err:
+        connection.send_error(
+            msg["id"], websocket_api.ERR_HOME_ASSISTANT_ERROR, str(err.translation_key)
+        )
+        return
+    connection.send_result(msg["id"], {"written": True})

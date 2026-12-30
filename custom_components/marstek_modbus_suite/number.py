@@ -103,14 +103,23 @@ class MarstekNumber(CoordinatorEntity, NumberEntity):
         if definition.get("enabled_by_default") is False:
             self._attr_entity_registry_enabled_default = False
 
+    def _unlimited(self) -> bool:
+        """Whether the firmware takes the whole int16 range for this number."""
+        bit = self.definition.get("unlimited_feature")
+        return bit is not None and bit in self.coordinator.custom_fw_features
+
     @property
     def native_min_value(self) -> float:
+        if self._unlimited():
+            return -32768
         limit = self._limit("min")
         static = self._attr_native_min_value
         return static if limit is None else max(static, -limit)
 
     @property
     def native_max_value(self) -> float:
+        if self._unlimited():
+            return 32767
         limit = self._limit("max")
         static = self._attr_native_max_value
         return static if limit is None else min(static, limit)

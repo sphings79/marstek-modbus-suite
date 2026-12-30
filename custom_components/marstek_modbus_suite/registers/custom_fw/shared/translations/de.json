@@ -13,7 +13,22 @@
       "name": "Letzter Neustartgrund"
     },
     "custom_fw_meter_source_type": {
-      "name": "Zähler-Quelltyp"
+      "name": "Zähler-Quelltyp",
+      "state": {
+        "none": "kein Zähler",
+        "shelly_3em": "Shelly dreiphasig · UDP 1010",
+        "shelly_em1_2222": "Shelly ein Kanal · UDP 2222",
+        "shelly_em1_2223": "Shelly ein Kanal · UDP 2223",
+        "ct_hme4": "Marstek-CT HME-4 · UDP 12345",
+        "ct_hme3": "Marstek-CT HME-3 · UDP 12345",
+        "ct_smr0": "Marstek-CT SMR-0 · UDP 12345",
+        "ct_smr1": "Marstek-CT SMR-1 · UDP 12345",
+        "ct_smr2": "Marstek-CT SMR-2 · UDP 12345",
+        "ct_tpm2": "Marstek-CT TPM2-0 · UDP 12345",
+        "p1": "P1 (nicht unterstützt)",
+        "ecotracker": "EcoTracker (nicht unterstützt)",
+        "stormone": "StormOne (nicht unterstützt)"
+      }
     },
     "custom_fw_pv_inputs": {
       "name": "PV-Eingänge"
@@ -164,6 +179,23 @@
     },
     "custom_fw_pack_7_cycles_since_full": {
       "name": "Pack 7 Zyklen seit Vollladung"
+    },
+    "custom_fw_meter_ip": {
+      "name": "IP des Zählers"
+    },
+    "custom_fw_meter_search_state": {
+      "name": "Zählersuche",
+      "state": {
+        "off": "Aus",
+        "running": "Läuft",
+        "done": "Fertig"
+      }
+    },
+    "custom_fw_meter_search_progress": {
+      "name": "Zählersuche: abgefragte Adressen"
+    },
+    "custom_fw_meter_search_hits": {
+      "name": "Zählersuche: Treffer"
     }
   },
   "binary_sensor": {
@@ -239,6 +271,29 @@
         "ready": "Bereit",
         "on": "Ein"
       }
+    },
+    "custom_fw_meter_type": {
+      "name": "Zählertyp",
+      "state": {
+        "none": "kein Zähler",
+        "shelly_3em": "Shelly dreiphasig · UDP 1010",
+        "shelly_em1_2222": "Shelly ein Kanal · UDP 2222",
+        "shelly_em1_2223": "Shelly ein Kanal · UDP 2223",
+        "ct_hme4": "Marstek-CT HME-4 · UDP 12345",
+        "ct_hme3": "Marstek-CT HME-3 · UDP 12345",
+        "ct_smr0": "Marstek-CT SMR-0 · UDP 12345",
+        "ct_smr1": "Marstek-CT SMR-1 · UDP 12345",
+        "ct_smr2": "Marstek-CT SMR-2 · UDP 12345",
+        "ct_tpm2": "Marstek-CT TPM2-0 · UDP 12345"
+      }
+    },
+    "custom_fw_meter_target": {
+      "name": "Zielvorgabe am Zähler",
+      "state": {
+        "zero": "Aus (0 W)",
+        "offset": "Offset",
+        "peak_shaving": "Peak Shaving"
+      }
     }
   },
   "switch": {
@@ -300,6 +355,12 @@
     },
     "custom_fw_charge_limit_offset": {
       "name": "Freigabe des Ladens unter dem Maximum"
+    },
+    "custom_fw_charge_threshold": {
+      "name": "Ladeschwelle am Zähler"
+    },
+    "custom_fw_discharge_threshold": {
+      "name": "Entladeschwelle am Zähler"
     }
   },
   "button": {
@@ -308,6 +369,20 @@
     },
     "custom_fw_set_clock": {
       "name": "Geräteuhr stellen"
+    },
+    "custom_fw_meter_search_start": {
+      "name": "Zählersuche starten"
+    },
+    "custom_fw_meter_search_cancel": {
+      "name": "Zählersuche abbrechen"
+    }
+  },
+  "text": {
+    "custom_fw_shelly_ip": {
+      "name": "Feste IP des Shelly"
+    },
+    "custom_fw_ct_id": {
+      "name": "CT-Kennung"
     }
   }
 }

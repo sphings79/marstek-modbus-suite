@@ -514,6 +514,12 @@ von `scripts/generate_mirror_map.py`. Nach einem Schreibvorgang, der die Leistun
 | 9028 (Releases ab 903) | 20900-20915 | Erkennungsblock für den Reiter „Custom FW“; nicht belegte Custom-Register antworten mit Exception 2 |
 | 903 | 20908 | Release der 9028; meldet Merkmals-Bit 24 (cloudfrei) selbst |
 | 9031 (Beta 903.1) mit BMS 703 | 48026 | Schalter „Zwischenstufe 95 %“, 0 aus / 1 ein: erst alle Packs bis 95 %, dann bis 100 % oder zur Ladegrenze; RAM, nach Neustart der Control aus; während einer Kalibrierung abgelehnt |
+| 9031 (Beta 903.1) | 48010 | Offset im ganzen int16-Bereich |
+| 9031 (Beta 903.1) | 48500-48502 | Zielvorgabe am Zähler (aus, Offset, Peak Shaving) mit Lade- und Entladeschwelle; EEPROM |
+| 9031 (Beta 903.1) | 48503-48513 | feste Shelly-IP, IP des Zählers, Zählertyp, CT-Kennung; EEPROM |
+| 9031 (Beta 903.1) | 48520-48593 | Zählersuche im eigenen /24 mit Übernahme eines Treffers; während der Suche bekommt der Regler keine Zählerwerte |
+
+**Nicht unterstützt:** die HTTP-Zähler P1, EcoTracker und StormOne. Sie funktionieren in keiner Version der Custom-Firmware von sphings79 (900 bis 9031), weil ihre Tasks zusammen mit der Cloud entfernt wurden; 48507 lehnt sie mit Exception 3 ab.
 
 Mit Control 9027 und Wechselrichter-Firmware 8022 nimmt der Wechselrichter bei eingeschalteter netzunabhängiger Ladequelle am 50-Hz-Netz bis 53 Hz an (Zuschalten bis 52,5 Hz).
 

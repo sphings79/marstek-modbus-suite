@@ -64,8 +64,16 @@ const FW_CARDS: FwCard[] = [
   {
     title: "customfw.meter",
     keys: [
-      "custom_fw_ct_profile",
+      "custom_fw_meter_type",
       "custom_fw_meter_source_type",
+      "custom_fw_meter_target",
+      "custom_fw_charge_threshold",
+      "custom_fw_discharge_threshold",
+      "custom_fw_shelly_ip",
+      "custom_fw_meter_ip",
+      "custom_fw_ct_id",
+      "custom_fw_meter_search_state",
+      "custom_fw_ct_profile",
       "custom_fw_meter_data_valid",
       "custom_fw_meter_data_fresh",
       "custom_fw_ct_power_phase_1",

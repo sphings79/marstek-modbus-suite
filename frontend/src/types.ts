@@ -65,6 +65,14 @@ export interface HassCallError {
  * comes with the warning (translation key and placeholders, plus the text in
  * the server's language), a one-time token and the window in seconds.
  */
+/** One hit of the meter search. */
+export interface MeterHit {
+  /** As register 48523 takes it. */
+  number: number;
+  ip: string;
+  ct_id: string;
+}
+
 export interface PressResult {
   needs_confirm: boolean;
   written?: boolean;

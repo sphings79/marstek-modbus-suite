@@ -6,7 +6,7 @@
  * register key becomes an entity id.
  */
 
-import type { HassCallError, HomeAssistant, LocalizeFunc, PressResult } from "./types";
+import type { HassCallError, HomeAssistant, LocalizeFunc, MeterHit, PressResult } from "./types";
 import type { DeviceReader } from "./entities";
 import { PLATFORM } from "./entities";
 
@@ -68,6 +68,27 @@ export class DeviceControls {
     const entity_id = this.reader.entityId(key);
     if (!entity_id) return Promise.resolve();
     return this.hass.callWS({ type: "marstek_modbus_suite/schedule/set", entity_id, ...data });
+  }
+
+  setText(key: string, value: string) {
+    return this.call("text", "set_value", key, { value }, true);
+  }
+
+  /** The hits of the meter search; empty while they cannot be read. */
+  async meterHits(): Promise<MeterHit[]> {
+    const result = await this.hass.callWS<{ hits: MeterHit[] | null }>({
+      type: `${PLATFORM}/meter_search/hits`,
+      device_id: this.reader.deviceId,
+    });
+    return result.hits ?? [];
+  }
+
+  takeMeterHit(number: number) {
+    return this.hass.callWS({
+      type: `${PLATFORM}/meter_search/take`,
+      device_id: this.reader.deviceId,
+      number,
+    });
   }
 
   setSwitch(key: string, on: boolean) {

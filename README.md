@@ -505,6 +505,12 @@ original registers are being read.
 | 9028 (releases from 903) | 20900-20915 | identification block for the "Custom FW" tab; unassigned custom registers answer with exception 2 |
 | 903 | 20908 | release of 9028; reports feature bit 24 (cloud free) itself |
 | 9031 (beta 903.1) with BMS 703 | 48026 | switch "95 % intermediate stage", 0 off / 1 on: all packs to 95 % first, then to 100 % or the charge limit; RAM, off after a restart of the control; refused during a calibration |
+| 9031 (beta 903.1) | 48010 | offset over the whole int16 range |
+| 9031 (beta 903.1) | 48500-48502 | target at the meter (off, offset, peak shaving) with charge and discharge threshold; EEPROM |
+| 9031 (beta 903.1) | 48503-48513 | fixed Shelly IP, meter IP, meter type, CT ID; EEPROM |
+| 9031 (beta 903.1) | 48520-48593 | meter search in the own /24 with taking over a hit; the control gets no meter values meanwhile |
+
+**Not supported:** the HTTP meters P1, EcoTracker and StormOne. They work in no version of the sphings79 custom firmware (900 to 9031), because their tasks were removed together with the cloud; 48507 refuses them with exception 3.
 
 With control 9027 and inverter firmware 8022 the inverter accepts a 50 Hz grid up to 53 Hz (connecting up to 52.5 Hz) while the grid-independent charge source is on.
 

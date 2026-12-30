@@ -64,6 +64,14 @@ from .helpers.settle import (
     TIMEOUT as SETTLE_TIMEOUT,
     SettleTracker,
 )
+from .helpers.meter import (
+    HITS_REGISTER,
+    MAX_HITS,
+    RESULT_WORDS,
+    RESULTS_REGISTER,
+    TAKE_REGISTER,
+    decode_hits,
+)
 from .helpers.modbus_client import DeviceBusyError, MarstekModbusClient
 from pathlib import Path
 
@@ -174,6 +182,7 @@ class MarstekCoordinator(DataUpdateCoordinator):
         self.SWITCH_DEFINITIONS = []
         self.NUMBER_DEFINITIONS = []
         self.BUTTON_DEFINITIONS = []
+        self.TEXT_DEFINITIONS = []
         self.EFFICIENCY_SENSOR_DEFINITIONS = []
         self.SOLAR_POWER_SENSOR_DEFINITIONS = []
         self.VERSION_SENSOR_DEFINITIONS = []
@@ -426,7 +435,7 @@ class MarstekCoordinator(DataUpdateCoordinator):
         if definition.get("count") is not None:
             return int(definition["count"])
         data_type = definition.get("data_type", "uint16")
-        if data_type in {"int32", "uint32"}:
+        if data_type in {"int32", "uint32", "ipv4"}:
             return 2
         if data_type == "schedule":
             return 5
@@ -1085,6 +1094,7 @@ class MarstekCoordinator(DataUpdateCoordinator):
             self.SELECT_DEFINITIONS,
             self.SWITCH_DEFINITIONS,
             self.BUTTON_DEFINITIONS,
+            self.TEXT_DEFINITIONS,
             # The clock button refreshes the clock sensor.
             [d for d in self.SENSOR_DEFINITIONS if d.get("custom_fw")],
         ):
@@ -1524,6 +1534,7 @@ class MarstekCoordinator(DataUpdateCoordinator):
             self.SWITCH_DEFINITIONS = data.get("SWITCH_DEFINITIONS", [])
             self.NUMBER_DEFINITIONS = data.get("NUMBER_DEFINITIONS", [])
             self.BUTTON_DEFINITIONS = data.get("BUTTON_DEFINITIONS", [])
+            self.TEXT_DEFINITIONS = data.get("TEXT_DEFINITIONS", [])
             self.EFFICIENCY_SENSOR_DEFINITIONS = data.get("EFFICIENCY_SENSOR_DEFINITIONS", [])
             self.SOLAR_POWER_SENSOR_DEFINITIONS = data.get("SOLAR_POWER_SENSOR_DEFINITIONS", [])
             self.VERSION_SENSOR_DEFINITIONS = data.get("VERSION_SENSOR_DEFINITIONS", [])
@@ -1585,6 +1596,7 @@ class MarstekCoordinator(DataUpdateCoordinator):
                 + self.SELECT_DEFINITIONS
                 + self.NUMBER_DEFINITIONS
                 + self.SWITCH_DEFINITIONS
+                + self.TEXT_DEFINITIONS
             )
             _LOGGER.debug("Loaded register definitions for version '%s' (%d entries)", used_version, len(self._all_definitions))
         except Exception as e:
@@ -1605,6 +1617,7 @@ class MarstekCoordinator(DataUpdateCoordinator):
             "SWITCH_DEFINITIONS",
             "SELECT_DEFINITIONS",
             "BUTTON_DEFINITIONS",
+            "TEXT_DEFINITIONS",
         ):
             extra = [
                 {**definition, "custom_fw": True}
@@ -2480,6 +2493,10 @@ class MarstekCoordinator(DataUpdateCoordinator):
                 )
             except DeviceBusyError:
                 await self._async_refuse_if_calibrating()
+                if key == "custom_fw_meter_search_start":
+                    raise ServiceValidationError(
+                        translation_domain=DOMAIN, translation_key="meter_search_refused"
+                    )
                 if key == "custom_fw_external_charge" and not value_to_send:
                     raise ServiceValidationError(
                         translation_domain=DOMAIN, translation_key="grid_present"
@@ -2566,6 +2583,88 @@ class MarstekCoordinator(DataUpdateCoordinator):
                 e
             )
             return False
+
+    async def _async_send_word(self, register: int, value: int) -> None:
+        """One register of a meter setting; raises what to tell the user."""
+        try:
+            success = await asyncio.wait_for(
+                self.client.async_write_register(
+                    register=register, value=value, raise_busy=self._can_calibrate
+                ),
+                timeout=self._call_guard_timeout(retry_delay=0.2),
+            )
+        except DeviceBusyError as err:
+            await self._async_refuse_if_calibrating()
+            raise ServiceValidationError(
+                translation_domain=DOMAIN, translation_key="meter_write_failed"
+            ) from err
+        except asyncio.TimeoutError:
+            await self._async_recover_half_open(f"write at register {register}")
+            success = False
+        if not success:
+            raise HomeAssistantError(
+                translation_domain=DOMAIN, translation_key="meter_write_failed"
+            )
+
+    async def _async_meter_definition(self, key: str) -> dict:
+        """The definition behind a meter write, if the firmware confirms it."""
+        definition = self._get_definition_for_key(key)
+        if (
+            not await self.async_verify_custom_fw(force=True)
+            or definition is None
+            or not self.definition_available(definition)
+        ):
+            raise ServiceValidationError(
+                translation_domain=DOMAIN, translation_key="meter_write_failed"
+            )
+        return definition
+
+    async def async_write_words(
+        self, key: str, words: list[int], order: tuple[int, ...], value: str
+    ) -> None:
+        """Write a value that spans registers, one by one in the order given.
+
+        Kept in the EEPROM, so nothing is written when the device already holds it.
+        """
+        register = (await self._async_meter_definition(key))["register"]
+        current = await self.client.async_read_holding_registers(
+            register, len(words), sensor_key=key, max_retries=1
+        )
+        if current is None:
+            raise HomeAssistantError(
+                translation_domain=DOMAIN, translation_key="meter_write_failed"
+            )
+        if list(current) != words:
+            for offset in order:
+                await self._async_send_word(register + offset, words[offset])
+        if isinstance(self.data, dict):
+            self.data[key] = value
+        self.async_update_listeners()
+
+    async def async_meter_hits(self) -> list[dict] | None:
+        """What the meter search has found, None if it cannot be read."""
+        await self._async_meter_definition("custom_fw_meter_search_start")
+        count = await self.client.async_read_holding_registers(
+            HITS_REGISTER, 1, sensor_key="meter_search", max_retries=1
+        )
+        if not count:
+            return None
+        if not count[0]:
+            return []
+        words = await self.client.async_read_holding_registers(
+            RESULTS_REGISTER,
+            min(count[0], MAX_HITS) * RESULT_WORDS,
+            sensor_key="meter_search",
+            max_retries=1,
+        )
+        return None if words is None else decode_hits(list(words), count[0])
+
+    async def async_take_meter_hit(self, number: int) -> None:
+        """Take a hit over: the Shelly's address or the CT's ID."""
+        await self._async_meter_definition("custom_fw_meter_search_start")
+        await self._async_send_word(TAKE_REGISTER, number)
+        for key in ("custom_fw_shelly_ip", "custom_fw_ct_id"):
+            self._schedule_post_write_refresh(key, True)
 
     async def _async_update_data(self):
         """Update all sensors asynchronously with per-sensor interval skipping.

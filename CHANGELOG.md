@@ -21,6 +21,19 @@ Entries before 3.0.0-beta.12 are in the
 - Venus D, control 9031 (beta 903.1) with BMS 703, register 48026: switch "95 % intermediate stage"
   (feature bit 25). All packs are charged to 95 % first, then to 100 % or the charge limit. Kept in
   RAM, so off again after every restart of the control.
+- Venus D, control 9031 (beta 903.1), each released by its own feature bit:
+  - self-consumption offset over the whole int16 range (bit 26);
+  - target at the meter with peak shaving and its two thresholds, 48500-48502 (bit 27);
+  - fixed Shelly IP and meter IP, 48503-48506 (bit 28);
+  - meter type with the UDP port it needs, 48507 (bit 29);
+  - CT ID, 48508-48513 (bit 30);
+  - meter search with taking over a hit, 48520-48593 (bit 31).
+- New "text" entities for the Shelly IP and the CT ID.
+- Not supported: the HTTP meters P1, EcoTracker and StormOne; the panel says so.
+
+#### Changed
+
+- Venus D: the meter source sensor shows the meter's name instead of a number.
 
 ## 4.3.1
 

@@ -9,6 +9,8 @@ Custom-Firmware stammt nicht von Marstek. Du flashst sie auf eigenes Risiko.
 | 1 | [sphings79](https://github.com/sphings79/marstek-venus-d-custom-firmware) | Venus D | 902.8 | Control 902.8, Micro ab 802.2, BMS ab 702.5, MPPT Stock beliebig |
 | 1 | [sphings79](https://github.com/sphings79/marstek-venus-d-custom-firmware) | Venus D | 903 | Control 903, Micro ab 803, BMS ab 703, MPPT ab 104 |
 
+**Nicht unterstützt:** die HTTP-Zähler P1, EcoTracker und StormOne. Sie funktionieren in keiner Version der Custom-Firmware von sphings79 (900 bis 9031), weil ihre Tasks zusammen mit der Cloud entfernt wurden; 48507 lehnt sie mit Exception 3 ab.
+
 ## Eigene Firmware eintragen
 
 1. Die [Schnittstelle](custom-fw-interface.de.md) umsetzen, mindestens den Erkennungsblock.

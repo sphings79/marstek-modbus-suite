@@ -30,7 +30,8 @@ Venus-Modelle erkennen und nur das anzeigen und schreiben, was die jeweilige Fir
 | 20916–21123 | – | Reserve |
 | 48000–48099 | lesen/schreiben | gemeinsame Funktionen (belegt bis 48026) |
 | 48100–48499 | lesen/schreiben | Werkzeug-Builds (Flash auslesen), nicht für Releases |
-| 48500–48999 | lesen/schreiben | frei je Projekt |
+| 48500–48599 | lesen/schreiben | gemeinsam: Zähler und Peak Shaving (Bits 27–31) |
+| 48600–48999 | lesen/schreiben | frei je Projekt |
 
 Das Spiegelfenster der Venus-D-Firmware reicht von 20100 bis **21123** (1024 Register), obwohl Daten
 nur bis 20671 liegen. Reserve, projekteigener Bereich und Erkennungsblock liegen damit innerhalb des
@@ -152,7 +153,13 @@ Bit 0 ist das niederwertigste Bit in Register 20909.
 | 23 | RS485-Modus bleibt nach Neustart erhalten | 42000 | |
 | 24 | Cloud-frei: keine Verbindung zur Hersteller-Cloud, kein MQTT; Bluetooth bleibt | – | |
 | 25 | Zwischenstufe 95 % beim Laden | 48026 | BMS ab 703 |
-| 26–63 | frei, Vergabe über das Repository | | |
+| 26 | Eigenverbrauch-Offset im ganzen int16-Bereich | 48010 | zusammen mit Bit 9 |
+| 27 | Zielvorgabe am Zähler, Peak Shaving | 48500–48502 | |
+| 28 | Feste Shelly-IP, IP des Zählers | 48503–48506 | |
+| 29 | Zählertyp | 48507 | |
+| 30 | CT-Kennung | 48508–48513 | |
+| 31 | Zählersuche | 48520–48593 | |
+| 32–63 | frei, Vergabe über das Repository | | |
 
 Venus-D-Control 9028 setzt die Bits 0–23: 20906–20909 = `0x0000 0x0000 0x00FF 0xFFFF`.
 
@@ -161,6 +168,23 @@ Projektliste (`extra_features`). Spätere Builds müssen es selbst setzen.
 
 Datentypen, Wertebereiche und Bedeutung je Register gelten wie in
 [modbus-registers.md](modbus-registers.md) bzw. der Registerkarte der Venus-D-Firmware.
+
+### Zähler und Peak Shaving (48500–48599)
+
+| Register | Inhalt | Speicher |
+|---|---|---|
+| 48500 | Zielvorgabe: 0 = Aus (0 W), 1 = Offset (48010, Standard), 2 = Peak Shaving | EEPROM |
+| 48501, 48502 | Lade- und Entladeschwelle, int16 W am Zähler (+ Bezug, - Einspeisung) | EEPROM |
+| 48503, 48504 | feste IP des Shelly (192.168.1.20 = `0xC0A8 0x0114`), 0.0.0.0 = suchen; erst 48504, dann 48503 schreiben | EEPROM |
+| 48505, 48506 | IP des Zählers, der zuletzt geantwortet hat (nur lesen, 0 = keiner) | – |
+| 48507 | Zählertyp wie in 20006; 2, 7 und 12 werden mit Exception 3 abgelehnt | EEPROM |
+| 48508–48513 | CT-Kennung, 12 Zeichen, 2 je Register (erstes im High-Byte); übernommen beim Schreiben von 48513, sechs Nullen = löschen | EEPROM |
+| 48520 | Zählersuche: 1 starten, 0 abbrechen; lesen 0 aus, 1 läuft, 2 fertig | RAM |
+| 48521, 48522 | abgefragte Adressen (0–254), Treffer (0–8), nur lesen | – |
+| 48523 | Treffer n übernehmen | |
+| 48530 + 8·k | Treffer k (0–7): 2 Register IP, 6 Register Kennung | – |
+
+Während einer Kalibrierung sind die Register nur lesbar (Exception 6).
 
 ## 7. Verhalten (Muss)
 

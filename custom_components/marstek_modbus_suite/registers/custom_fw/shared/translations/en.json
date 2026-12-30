@@ -13,7 +13,22 @@
       "name": "Last restart cause"
     },
     "custom_fw_meter_source_type": {
-      "name": "Meter source type"
+      "name": "Meter source type",
+      "state": {
+        "none": "no meter",
+        "shelly_3em": "Shelly three-phase · UDP 1010",
+        "shelly_em1_2222": "Shelly one channel · UDP 2222",
+        "shelly_em1_2223": "Shelly one channel · UDP 2223",
+        "ct_hme4": "Marstek CT HME-4 · UDP 12345",
+        "ct_hme3": "Marstek CT HME-3 · UDP 12345",
+        "ct_smr0": "Marstek CT SMR-0 · UDP 12345",
+        "ct_smr1": "Marstek CT SMR-1 · UDP 12345",
+        "ct_smr2": "Marstek CT SMR-2 · UDP 12345",
+        "ct_tpm2": "Marstek CT TPM2-0 · UDP 12345",
+        "p1": "P1 (not supported)",
+        "ecotracker": "EcoTracker (not supported)",
+        "stormone": "StormOne (not supported)"
+      }
     },
     "custom_fw_pv_inputs": {
       "name": "PV inputs"
@@ -164,6 +179,23 @@
     },
     "custom_fw_pack_7_cycles_since_full": {
       "name": "Pack 7 cycles since full charge"
+    },
+    "custom_fw_meter_ip": {
+      "name": "Meter IP"
+    },
+    "custom_fw_meter_search_state": {
+      "name": "Meter search",
+      "state": {
+        "off": "Off",
+        "running": "Running",
+        "done": "Done"
+      }
+    },
+    "custom_fw_meter_search_progress": {
+      "name": "Meter search: addresses asked"
+    },
+    "custom_fw_meter_search_hits": {
+      "name": "Meter search: hits"
     }
   },
   "binary_sensor": {
@@ -239,6 +271,29 @@
         "ready": "Ready",
         "on": "On"
       }
+    },
+    "custom_fw_meter_type": {
+      "name": "Meter type",
+      "state": {
+        "none": "no meter",
+        "shelly_3em": "Shelly three-phase · UDP 1010",
+        "shelly_em1_2222": "Shelly one channel · UDP 2222",
+        "shelly_em1_2223": "Shelly one channel · UDP 2223",
+        "ct_hme4": "Marstek CT HME-4 · UDP 12345",
+        "ct_hme3": "Marstek CT HME-3 · UDP 12345",
+        "ct_smr0": "Marstek CT SMR-0 · UDP 12345",
+        "ct_smr1": "Marstek CT SMR-1 · UDP 12345",
+        "ct_smr2": "Marstek CT SMR-2 · UDP 12345",
+        "ct_tpm2": "Marstek CT TPM2-0 · UDP 12345"
+      }
+    },
+    "custom_fw_meter_target": {
+      "name": "Target at the meter",
+      "state": {
+        "zero": "Off (0 W)",
+        "offset": "Offset",
+        "peak_shaving": "Peak Shaving"
+      }
     }
   },
   "switch": {
@@ -300,6 +355,12 @@
     },
     "custom_fw_charge_limit_offset": {
       "name": "Charging resumes below the maximum"
+    },
+    "custom_fw_charge_threshold": {
+      "name": "Charge threshold at the meter"
+    },
+    "custom_fw_discharge_threshold": {
+      "name": "Discharge threshold at the meter"
     }
   },
   "button": {
@@ -308,6 +369,20 @@
     },
     "custom_fw_set_clock": {
       "name": "Set device clock"
+    },
+    "custom_fw_meter_search_start": {
+      "name": "Start meter search"
+    },
+    "custom_fw_meter_search_cancel": {
+      "name": "Cancel meter search"
+    }
+  },
+  "text": {
+    "custom_fw_shelly_ip": {
+      "name": "Fixed Shelly IP"
+    },
+    "custom_fw_ct_id": {
+      "name": "CT ID"
     }
   }
 }

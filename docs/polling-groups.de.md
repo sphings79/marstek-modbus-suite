@@ -12,8 +12,8 @@ eine andere Frage — eine ausgeschaltete Entität wird gar nicht gelesen.
 | Vorgabe | 10 s | 60 s | 300 s |
 | Minimum | 3 s | 10 s | 60 s |
 
-**118 Messwerte im schnellen Takt**, davon 101 standardmäßig eingeschaltet.
-88 liegen im Ultra-Low-Takt, die übrigen 243 im langsamen.
+**123 Messwerte im schnellen Takt**, davon 106 standardmäßig eingeschaltet.
+88 liegen im Ultra-Low-Takt, die übrigen 250 im langsamen.
 
 Ein leeres Feld heißt: dieses Modell kennt den Wert nicht.
 
@@ -156,6 +156,11 @@ Ein leeres Feld heißt: dieses Modell kennt den Wert nicht.
 | `custom_fw_intermediate_stage` |  | 48026 |  |  | an |
 | `custom_fw_meter_data_fresh` |  | 20005 |  |  | an |
 | `custom_fw_meter_data_valid` |  | 20004 |  |  | an |
+| `custom_fw_meter_search_cancel` |  | 48520 |  |  | an |
+| `custom_fw_meter_search_hits` |  | 48522 |  |  | an |
+| `custom_fw_meter_search_progress` |  | 48521 |  |  | an |
+| `custom_fw_meter_search_start` |  | 48520 |  |  | an |
+| `custom_fw_meter_search_state` |  | 48520 |  |  | an |
 | `custom_fw_mppt_channel` |  | 20036 |  |  | aus |
 | `custom_fw_mppt_error` |  | 20034 |  |  | an |
 | `custom_fw_mppt_mode` |  | 20009 |  |  | aus |
