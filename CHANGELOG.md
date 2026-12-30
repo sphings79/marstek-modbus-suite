@@ -34,6 +34,11 @@ Entries before 3.0.0-beta.12 are in the
 #### Changed
 
 - Venus D: the meter source sensor shows the meter's name instead of a number.
+- Venus D, control 903 and 9031: the grid-independent charge source (48022) can only be switched on
+  and off without a grid at the plug. The panel says so, and a refused switch-on is explained like a
+  refused switch-off.
+- Venus D: the LED brightness (48009) can be set from 1 (dimmest) to 7. 0 is no longer offered: it
+  is as bright as the top of the range, not dark.
 
 ## 4.3.1
 

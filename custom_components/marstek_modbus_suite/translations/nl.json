@@ -1990,7 +1990,7 @@
       "message": "Zolang de netonafhankelijke laadbron aan is, geldt alleen \"Laadvermogen netonafhankelijke laadbron\". Er is niets geschreven."
     },
     "grid_present": {
-      "message": "Trek eerst de netstekker eruit. Zolang daar spanning op staat, weigert het apparaat uit te schakelen."
+      "message": "Trek eerst de netstekker eruit. In- en uitschakelen kan alleen zonder net op de stekker. Wacht kort na het starten van het apparaat 30 seconden."
     },
     "calibration_pack_missing": {
       "message": "Een gekozen pakket is niet aanwezig, de kalibratielading is niet gestart."

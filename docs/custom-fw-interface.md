@@ -2,7 +2,7 @@
 
 [Deutsch](custom-fw-interface.de.md) · [List of custom firmware](custom-firmware.md)
 
-As of 28.12.2026. First implementation: Venus D control 9028.
+As of 30.12.2026. First implementation: Venus D control 9028.
 
 Goal: the Marstek Modbus Suite recognises custom firmware of different projects for different Venus
 models and shows and writes only what that firmware can actually do.
@@ -166,26 +166,278 @@ Venus D control 9028 sets bits 0–23: 20906–20909 = `0x0000 0x0000 0x00FF 0xF
 Venus D control 9028 is cloud free but does not report bit 24 itself yet; the Suite adds it from the
 project list (`extra_features`). Later builds have to set it themselves.
 
-Data types, value ranges and meaning of each register are as in
-[modbus-registers.md](modbus-registers.md) and the register map of the Venus D firmware.
+### Requirements per bit
 
-### Meter and peak shaving (48500–48599)
+A firmware that sets a bit has to serve the registers below like this. **Restart** says what holds after a restart: *kept* = the value is stored for good, *default* = it is gone. Anything marked “Venus D” describes the values of that model; for power ranges of other models see section 11. Section 7 applies in addition.
 
-| Register | Content | Storage |
-|---|---|---|
-| 48500 | target: 0 = off (0 W), 1 = offset (48010, default), 2 = peak shaving | EEPROM |
-| 48501, 48502 | charge and discharge threshold, int16 W at the meter (+ import, - feed-in) | EEPROM |
-| 48503, 48504 | fixed Shelly IP (192.168.1.20 = `0xC0A8 0x0114`), 0.0.0.0 = search; write 48504 first, then 48503 | EEPROM |
-| 48505, 48506 | IP of the meter that answered last (read only, 0 = none) | – |
-| 48507 | meter type as in 20006; 2, 7 and 12 are refused with exception 3 | EEPROM |
-| 48508–48513 | CT ID, 12 characters, 2 per register (first in the high byte); taken over on writing 48513, six zeros = delete | EEPROM |
-| 48520 | meter search: 1 start, 0 cancel; reads 0 off, 1 running, 2 done | RAM |
-| 48521, 48522 | addresses asked (0–254), hits (0–8), read only | – |
-| 48523 | take over hit n | |
-| 48530 + 8·k | hit k (0–7): 2 registers IP, 6 registers ID | – |
+#### Bit 0: Clock
 
-During a calibration these registers are read only (exception 6). During a meter search 48523 is
-refused with exception 6. With 48501 above 48502, 48502 applies to both directions.
+| Register | Content | Type | Restart |
+|---|---|---|---|
+| 48000–48001 | seconds since 1970-01-01 in **local time**, high word first | uint32 | – |
+
+- Set with both registers in one request (FC16).
+
+#### Bit 1: Depth of discharge
+
+| Register | Content | Type | Restart |
+|---|---|---|---|
+| 48002 | 30–95 %; writing 0 = firmware default | uint16 | kept |
+
+- Discharging ends at 100 minus this value. The Suite bases the usable energy on it and also shows it as “Minimum SoC”.
+
+#### Bit 2: Release offset of the discharge lock
+
+| Register | Content | Type | Restart |
+|---|---|---|---|
+| 48016 | 2–20 points above the discharge floor; 5 = stock | uint16 | kept |
+
+#### Bit 3: Surplus feed-in
+
+| Register | Content | Type | Restart |
+|---|---|---|---|
+| 48003 | 0 = off, 1 = as stock, 2 = house → battery → grid | uint16 | kept |
+
+- With 2, PV covers the house first, then charges the battery, the rest goes to the grid.
+
+#### Bit 4: Device class
+
+| Register | Content | Type | Restart |
+|---|---|---|---|
+| 48004 | 800, 2200 or 2500 (W) | uint16 | kept |
+
+- Side effect as in stock: switching to 800 clamps every schedule slot for good. The maximum discharge power changes with it.
+
+#### Bit 5: LED
+
+| Register | Content | Type | Restart |
+|---|---|---|---|
+| 48005 | 0 = off, 1 = on | uint16 | default |
+| 48009 | brightness 0–7: 1 = dimmest, 7 = bright, 0 = fully bright too (the Suite offers 1–7 only) | uint16 | kept |
+
+#### Bit 6: Bluetooth advertising
+
+| Register | Content | Type | Restart |
+|---|---|---|---|
+| 48006 | 0 = off, 1 = on | uint16 | kept |
+
+- Off stays off. Where Bluetooth is the only way to flash over the air, the firmware has to say so in its description.
+
+#### Bit 7: BMS force charge flags
+
+| Register | Content | Type | Restart |
+|---|---|---|---|
+| 48007 | bit 0 forced charge requested, bit 1 pack data not ready, bit 2 calibration charge | uint16 | – |
+
+#### Bit 8: Maximum PV power
+
+| Register | Content | Type | Restart |
+|---|---|---|---|
+| 48008 | limit of all PV inputs together in W; the Suite writes 100–2800 | uint16 | kept |
+
+- 2800 W is the Suite's limit: operation above it is untested (possible fire risk).
+
+#### Bit 9, 26: Self-consumption offset
+
+| Register | Content | Type | Restart |
+|---|---|---|---|
+| 48010 | offset in W | int16 | kept |
+
+- Bit 9 only: allowed is the range between the configured discharge (negative) and charge power (positive), exception 3 outside.
+- With bit 26 in addition: the whole int16 range is accepted.
+
+#### Bit 10: CT profile
+
+| Register | Content | Type | Restart |
+|---|---|---|---|
+| 48012 | 0–2 (no names) | uint16 | kept |
+
+#### Bit 11: Capacity factor
+
+| Register | Content | Type | Restart |
+|---|---|---|---|
+| 48013 | 30–100 % | uint16 | kept |
+
+#### Bit 12: Parallel operation
+
+| Register | Content | Type | Restart |
+|---|---|---|---|
+| 48015 | 0 = off, 1 = ready, 2 = on | uint16 | kept |
+
+- The Marstek app only switches off or on from “ready”; a firmware without that check accepts any of the three values.
+
+#### Bit 13: Calibration charge
+
+| Register | Content | Type | Restart |
+|---|---|---|---|
+| 48017 | write 1 = start, 0 = stop; reads the status: 0 idle, 1 running, 2 finished, 3 stopped, 4 pack timeout, 5 no current, 6 never full, 7 packs changed, 8 mode changed, 9 device error, 10 grid lost | uint16 | default |
+| 48018 | charge power 800–2500 W | uint16 | kept |
+
+- Every pack is charged to 100 %, one after the other. A restart ends the run.
+- While the status is 1 (or 11) the firmware **should** refuse other writes with exception 6; 48017–48019 stay writable then.
+
+#### Bit 14: Balancing hold of the calibration
+
+| Register | Content | Type | Restart |
+|---|---|---|---|
+| 48019 | power at the battery: 0 = off (default) or 50–200 W; 1–49 gives exception 3 | uint16 | kept |
+
+- 48017 also reports 11 = balance hold and 12 = finished, a pack ended after 60 min of hold.
+
+#### Bit 15: Pack selection
+
+| Register | Content | Type | Restart |
+|---|---|---|---|
+| 48024 | packs of the next run as a mask (bit 0 = pack 1), 0 = all | uint16 | default |
+
+- Back to 0 after the run and after a restart. Refused while a run is active.
+- A mask naming a missing pack makes the start fail with exception 3.
+
+#### Bit 16: Charge limit per pack
+
+| Register | Content | Type | Restart |
+|---|---|---|---|
+| 48020 | 50–100 %, 100 = off | uint16 | kept |
+| 48021 | 2–20 points below the limit where charging resumes | uint16 | kept |
+| 20046–20052 | days since the last full charge, packs 1–7 | uint16 | – |
+| 20053–20059 | BMS charge cycles since the last full charge, packs 1–7 | uint16 | – |
+
+- 65535 = unknown (days also while the clock is not set).
+
+#### Bit 17: Grid-independent charge source
+
+| Register | Content | Type | Restart |
+|---|---|---|---|
+| 48022 | 0 = off, 1 = on | uint16 | kept |
+| 48023 | charge power 0–2500 W | uint16 | default |
+
+- While 48022 is on, nothing goes into the grid plug; charging and the backup socket stay as they are.
+- **The firmware refuses switching it on and off with exception 6 as long as it measures a grid.** It always accepts the value already set.
+- Venus D: a change needs less than 50 V and less than 10 Hz at the plug, a link to the inverter and at least 30 s since the start.
+- With 48023 above 0 the battery charges with this power whatever the work mode asks for; 0 = discharge lock only.
+- While 48022 is on: 42020 and a calibration start give exception 6.
+
+#### Bit 18: Balancing of an empty pack
+
+| Register | Content | Type | Restart |
+|---|---|---|---|
+| 48025 | 0 = off (default), 1 = on | uint16 | kept |
+
+- A pack that rests empty brings its higher cells down. Refused during a calibration.
+
+#### Bit 19: Diagnostics block (read only)
+
+| Register | Content | Type | Restart |
+|---|---|---|---|
+| 20000 | error bits: 0 no link to BMS, 1 MPPT, 2 Micro, 3 BMS versions differ, 8 EEPROM, 9 flash, 10 external RAM, 11 network chip | uint32 | – |
+| 20002 | cause of the last restart: 0 watchdog, 1 window watchdog, 2 software, 3 power on, 4 reset pin, 5 wake-up, 6 unknown | uint32 | – |
+| 20004, 20005 | meter data valid / fresh (0/1) | uint16 | – |
+| 20006 | meter type: 0 none, 1 Shelly 3EM, 2 P1, 3 CT HME-4, 4 CT HME-3, 5 Shelly EM1 2222, 6 Shelly EM1 2223, 7 EcoTracker, 8 SMR-0, 9 SMR-1, 10 SMR-2, 11 TPM-2, 12 StormOne | uint16 | – |
+| 20007 | surplus feed-in active (0/1) | uint16 | – |
+| 20008 | PV inputs as a mask, bit 0 = PV1 | uint16 | – |
+| 20009 | MPPT mode (raw value) | uint16 | – |
+| 20010, 20011 | EPS reserve enabled / discharge lock active (0/1) | uint16 | – |
+| 20012, 20014, 20016 | CT power of phases 1–3 in W | int32 | – |
+| 20018, 20020, 20022 | grid import day, month, total, 0.001 kWh | uint32 | – |
+| 20024, 20026, 20028 | grid export day, month, total, 0.001 kWh | uint32 | – |
+| 20030, 20032 | PV yield day, month, 0.01 kWh | uint32 | – |
+| 20034–20036 | MPPT error, warning, active channel | uint16 | – |
+| 20037, 20039 | controller error codes 1 and 2 | uint32 | – |
+| 20041 | pack 1, level 2: 0 cell under-, 1 cell over-voltage, 2 charge, 3 discharge over-current, 4 charge under-, 5 charge over-, 6 discharge under-, 7 discharge over-temperature, 8 MOSFET over-temperature, 9 relay/driver/pre-charge | uint16 | – |
+| 20042 | pack 1: 9 temperature sensor, 11 cell voltage measurement, 12 MOSFET over-temperature, 14 BMS versions differ, 15 pack offline | uint16 | – |
+| 20043 | work mode in effect: 0 self-consumption, 1 manual, 3 passive, 5 AI, 10 RS485 | uint16 | – |
+| 20044 | remote mode (RS485 only): 0 standby, 1 charge, 2 discharge, 3 target SoC | uint16 | – |
+
+#### Bit 20: Balancing mask
+
+| Register | Content | Type | Restart |
+|---|---|---|---|
+| 20045 | bit 0 = pack 1 … bit 6 = pack 7 is balancing now | uint16 | – |
+
+- A write gives exception 2. Also 0 without a BMS frame for 5 s.
+
+#### Bit 21: Schedules survive a restart
+
+| Register | Content | Type | Restart |
+|---|---|---|---|
+| 43100–43129 | stock registers, meaning as in stock | – | kept |
+
+- Schedules written over Modbus are still there after a restart (stock: only those from the app).
+
+#### Bit 22: Mirror block
+
+| Register | Content | Type | Restart |
+|---|---|---|---|
+| 20100–20671 | copies of the registers read | – | – |
+
+- Layout exactly as in `registers/custom_fw/shared/d_mirror.yaml`; writes stay with the original registers.
+
+#### Bit 23: RS485 mode survives a restart
+
+| Register | Content | Type | Restart |
+|---|---|---|---|
+| 42000 | stock register, values as in stock | uint16 | kept |
+
+#### Bit 24: Cloud free
+
+- No connection to the vendor cloud, no MQTT; Bluetooth stays.
+- Consequence in the Venus D firmware: the HTTP meters P1, EcoTracker and StormOne do not work.
+
+#### Bit 25: 95 % intermediate stage
+
+| Register | Content | Type | Restart |
+|---|---|---|---|
+| 48026 | 0 = off, 1 = on | uint16 | default |
+
+- All packs charge to 95 % first, then to 100 % or the charge limit. Refused during a calibration.
+
+#### Bit 27: Target at the meter, peak shaving
+
+| Register | Content | Type | Restart |
+|---|---|---|---|
+| 48500 | 0 = off (0 W), 1 = offset (48010, default), 2 = peak shaving | uint16 | kept |
+| 48501, 48502 | charge and discharge threshold in W at the meter (+ import, - feed-in) | int16 | kept |
+
+- With 48501 above 48502, 48502 applies to both directions. Power and discharge limits stay in force.
+- Read only during a calibration (applies to 48500–48523).
+
+#### Bit 28: Shelly IP and meter IP
+
+| Register | Content | Type | Restart |
+|---|---|---|---|
+| 48503, 48504 | fixed Shelly IP (192.168.1.20 = `0xC0A8 0x0114`), 0.0.0.0 = search | 2 × uint16 | kept |
+| 48505, 48506 | IP of the meter that answered last, 0 = none | 2 × uint16 | – |
+
+- The Suite writes with FC06, 48504 first, then 48503.
+
+#### Bit 29: Meter type
+
+| Register | Content | Type | Restart |
+|---|---|---|---|
+| 48507 | values as 20006 | uint16 | kept |
+
+- A type the firmware cannot serve gives exception 3 (Venus D: 2, 7, 12).
+- SMR-2 (10) has a control of its own: offset and peak shaving have no effect.
+
+#### Bit 30: CT ID
+
+| Register | Content | Type | Restart |
+|---|---|---|---|
+| 48508–48513 | 12 characters (0–9, a–z, A–Z), 2 per register, first in the high byte | 6 × uint16 | kept |
+
+- Six FC06 in order, taken over on writing 48513. Six zeros = delete. Reads return the ID or zeros only.
+
+#### Bit 31: Meter search
+
+| Register | Content | Type | Restart |
+|---|---|---|---|
+| 48520 | write 1 = start, 0 = cancel; reads 0 off, 1 running, 2 done | uint16 | default |
+| 48521, 48522 | addresses asked 0–254, hits 0–8 | uint16 | – |
+| 48523 | take over hit n | uint16 | – |
+| 48530 + 8·k | hit k (0–7): 2 registers IP, 6 registers ID; up to 64 registers in one request | 8 × uint16 | – |
+
+- Only the configured type is searched in the own /24. The control may be without meter values meanwhile.
+- Starting without a searchable meter type gives exception 6; so does 48523 during a search.
 
 ## 7. Behaviour (must)
 

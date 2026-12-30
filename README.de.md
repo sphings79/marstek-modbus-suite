@@ -498,7 +498,7 @@ von `scripts/generate_mirror_map.py`. Nach einem Schreibvorgang, der die Leistun
 | 9003 | 20000-20009 | Fehler- und Warnbitmaske, Zählerdaten gültig und aktuell, Zähler-Quelltyp, Überschusseinspeisung aktiv, PV-Eingänge, MPPT-Betriebsmodus |
 | 9004 | 48008 | PV-Leistungsgrenze, 100-2800 W (Grenze der Suite; die Firmware nimmt bis 4000 W, oberhalb 2800 W ungetestet) |
 | 9005 | 20010-20042 | EPS-Reserve eingeschaltet, Entladesperre aktiv, CT-Leistung je Phase, Energiezähler für Netzbezug, Netzeinspeisung und PV, MPPT-Fehler, -Warnung und aktiver Kanal, Controller-Fehlercodes, Fehlerwörter von Pack 1 |
-| 9005 | 48009, 48010, 48012, 48013, 48015 | LED-Helligkeit (0 = dunkel, 7 = hell), Leistungsoffset im Eigenverbrauch, CT-Profil, Regelanteil, Parallelbetrieb |
+| 9005 | 48009, 48010, 48012, 48013, 48015 | LED-Helligkeit (1 = dunkel, 7 = hell), Leistungsoffset im Eigenverbrauch, CT-Profil, Regelanteil, Parallelbetrieb |
 | 9006 | 20043, 20044 | tatsächlicher Arbeitsmodus und Fernsteuer-Modus |
 | 9007 | 48002 | Entladetiefe bis 95 % statt 91 % |
 | 9008 | 48016 | Freigabe der Entladesperre, 2-20 Prozentpunkte über dem Floor |
@@ -507,7 +507,7 @@ von `scripts/generate_mirror_map.py`. Nach einem Schreibvorgang, der die Leistun
 | 9023 (Releases ab 903) | 48019 | Haltephase der Kalibrierungsladung zum Balancieren: Leistung am Akku, 0 (aus) oder 50-200 W, dazu zwei weitere Kalibrierungszustände; braucht BMS 7021 auf allen Packs |
 | 9024 (Releases ab 903) | 48020, 48021 | Ladegrenze je Pack, 50-100 % (100 = aus), und wie weit darunter ein Pack wieder lädt, 2-20 Punkte; braucht BMS 7024 (Release 703) auf allen Packs |
 | 9024 (Releases ab 903) | 20046-20059 | Tage und Ladezyklen seit der letzten Vollladung je Pack; nur für vorhandene Packs |
-| 9025 (Releases ab 903) | 48022 | netzunabhängige Ladequelle: eingeschaltet wird nichts über den Netzstecker eingespeist; ausschalten geht nur, wenn kein Netz vorhanden ist |
+| 9025 (Releases ab 903) | 48022 | netzunabhängige Ladequelle: eingeschaltet wird nichts über den Netzstecker eingespeist; ein- und ausschalten geht nur ohne Netz am Stecker |
 | 9026 (Releases ab 903) | 48023 | Ladeleistung der netzunabhängigen Ladequelle, 0–2500 W, unabhängig vom Modus; nach einem Neustart 0. Solange die Quelle an ist, werden die erzwungene Ladeleistung und ein Kalibrierungsstart abgelehnt |
 | 9027 (Releases ab 903) | 48024 | Packs der nächsten Kalibrierungsladung als Bitmaske (Bit 0 = Pack 1, 0 = alle), das kleinste zuerst; volle Packs werden übersprungen; nach dem Lauf oder Neustart wieder 0 |
 | 9027 mit BMS 7025 (Releases 903 mit 703) | 48025 | Balancing bei leerem, ruhendem Pack, 0 aus (Vorgabe) / 1 ein; im EEPROM, geschrieben nur beim Umschalten; während einer Kalibrierung abgelehnt |

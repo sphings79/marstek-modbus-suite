@@ -2497,7 +2497,7 @@ class MarstekCoordinator(DataUpdateCoordinator):
                     raise ServiceValidationError(
                         translation_domain=DOMAIN, translation_key="meter_search_refused"
                     )
-                if key == "custom_fw_external_charge" and not value_to_send:
+                if key == "custom_fw_external_charge":
                     raise ServiceValidationError(
                         translation_domain=DOMAIN, translation_key="grid_present"
                     )

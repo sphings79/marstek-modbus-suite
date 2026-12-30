@@ -1990,7 +1990,7 @@
       "message": "Solange die netzunabhängige Ladequelle an ist, gilt nur „Ladeleistung Netzunabhängige Ladequelle“. Es wurde nichts geschrieben."
     },
     "grid_present": {
-      "message": "Erst den Netzstecker ziehen. Solange dort Spannung anliegt, lehnt das Gerät das Ausschalten ab."
+      "message": "Erst den Netzstecker ziehen. Ein- und Ausschalten geht nur ohne Netz am Stecker. Kurz nach dem Start des Geräts bitte 30 Sekunden warten."
     },
     "calibration_pack_missing": {
       "message": "Ein gewähltes Pack ist nicht vorhanden, die Kalibrierungsladung wurde nicht gestartet."

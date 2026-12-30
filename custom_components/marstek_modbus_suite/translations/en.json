@@ -1990,7 +1990,7 @@
       "message": "While the grid-independent charge source is on, only \"Grid-independent charge source power\" applies. Nothing was written."
     },
     "grid_present": {
-      "message": "Unplug the grid plug first. While there is voltage on it, the device refuses to switch this off."
+      "message": "Unplug the grid plug first. Switching on and off only works without a grid at the plug. Shortly after the device has started, please wait 30 seconds."
     },
     "calibration_pack_missing": {
       "message": "A selected pack is not there, the calibration charge was not started."

@@ -695,12 +695,14 @@ CUSTOM_FW_NUMBER_DEFINITIONS:
     enabled_by_default: true
     scan_interval: low
 
-  # 0 is the brightest setting, 7 the dimmest.
+  # 1 is the dimmest setting, 7 is bright, and 0 is fully bright too: the value
+  # goes unchanged to a TM1650 LED driver, where 0 means level 8 of 8. The suite
+  # therefore offers 1-7 only.
   custom_fw_led_brightness:
     feature: 5
     register: 48009
     data_type: uint16
-    min: 0
+    min: 1
     max: 7
     step: 1
     category: config
@@ -965,7 +967,7 @@ CUSTOM_FW_SWITCH_DEFINITIONS:
 
   # 48022, from firmware 9025: while on, nothing is fed into the grid plug.
   # Charging and the backup socket stay as they are. Kept in the EEPROM. The
-  # firmware refuses "off" (exception 6) as long as it measures a grid.
+  # firmware refuses a change (exception 6) as long as it measures a grid.
   custom_fw_external_charge:
     feature: 17
     register: 48022

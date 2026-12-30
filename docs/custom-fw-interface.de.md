@@ -2,7 +2,7 @@
 
 [English](custom-fw-interface.md) · [Liste der Custom-Firmware](custom-firmware.de.md)
 
-Stand 28.12.2026. Erste Umsetzung: Venus-D-Control 9028.
+Stand 30.12.2026. Erste Umsetzung: Venus-D-Control 9028.
 
 Ziel: Die Marstek Modbus Suite soll Custom-Firmware verschiedener Projekte für verschiedene
 Venus-Modelle erkennen und nur das anzeigen und schreiben, was die jeweilige Firmware wirklich kann.
@@ -166,26 +166,278 @@ Venus-D-Control 9028 setzt die Bits 0–23: 20906–20909 = `0x0000 0x0000 0x00F
 Venus-D-Control 9028 ist cloudfrei, meldet Bit 24 aber noch nicht selbst; die Suite ergänzt es aus der
 Projektliste (`extra_features`). Spätere Builds müssen es selbst setzen.
 
-Datentypen, Wertebereiche und Bedeutung je Register gelten wie in
-[modbus-registers.md](modbus-registers.md) bzw. der Registerkarte der Venus-D-Firmware.
+### Anforderungen je Bit
 
-### Zähler und Peak Shaving (48500–48599)
+Wer ein Bit setzt, muss die Register darunter so bedienen. **Neustart** sagt, was nach einem Neustart gilt: *bleibt* = der Wert wird dauerhaft gespeichert, *Standard* = er ist weg. Alles mit „Venus D“ beschreibt die Werte dieses Modells; Leistungsbereiche anderer Modelle siehe Abschnitt 11. Abschnitt 7 gilt zusätzlich.
 
-| Register | Inhalt | Speicher |
-|---|---|---|
-| 48500 | Zielvorgabe: 0 = Aus (0 W), 1 = Offset (48010, Standard), 2 = Peak Shaving | EEPROM |
-| 48501, 48502 | Lade- und Entladeschwelle, int16 W am Zähler (+ Bezug, - Einspeisung) | EEPROM |
-| 48503, 48504 | feste IP des Shelly (192.168.1.20 = `0xC0A8 0x0114`), 0.0.0.0 = suchen; erst 48504, dann 48503 schreiben | EEPROM |
-| 48505, 48506 | IP des Zählers, der zuletzt geantwortet hat (nur lesen, 0 = keiner) | – |
-| 48507 | Zählertyp wie in 20006; 2, 7 und 12 werden mit Exception 3 abgelehnt | EEPROM |
-| 48508–48513 | CT-Kennung, 12 Zeichen, 2 je Register (erstes im High-Byte); übernommen beim Schreiben von 48513, sechs Nullen = löschen | EEPROM |
-| 48520 | Zählersuche: 1 starten, 0 abbrechen; lesen 0 aus, 1 läuft, 2 fertig | RAM |
-| 48521, 48522 | abgefragte Adressen (0–254), Treffer (0–8), nur lesen | – |
-| 48523 | Treffer n übernehmen | |
-| 48530 + 8·k | Treffer k (0–7): 2 Register IP, 6 Register Kennung | – |
+#### Bit 0: Uhr
 
-Während einer Kalibrierung sind die Register nur lesbar (Exception 6). Während einer Zählersuche
-wird 48523 mit Exception 6 abgelehnt. Liegt 48501 über 48502, gilt für beide Richtungen 48502.
+| Register | Inhalt | Typ | Neustart |
+|---|---|---|---|
+| 48000–48001 | Sekunden seit 1970-01-01 in **Ortszeit**, höchstes Wort zuerst | uint32 | – |
+
+- Stellen mit beiden Registern in einer Anfrage (FC16).
+
+#### Bit 1: Entladetiefe
+
+| Register | Inhalt | Typ | Neustart |
+|---|---|---|---|
+| 48002 | 30–95 %; 0 schreiben = Standard der Firmware | uint16 | bleibt |
+
+- Die Entladung endet bei 100 minus diesem Wert. Die Suite rechnet damit die nutzbare Energie und zeigt ihn auch als „Minimaler SoC“.
+
+#### Bit 2: Freigabe-Abstand der Entladesperre
+
+| Register | Inhalt | Typ | Neustart |
+|---|---|---|---|
+| 48016 | 2–20 Prozentpunkte über der Entladegrenze; 5 = Stock | uint16 | bleibt |
+
+#### Bit 3: Überschusseinspeisung
+
+| Register | Inhalt | Typ | Neustart |
+|---|---|---|---|
+| 48003 | 0 = aus, 1 = wie Stock, 2 = Haus → Akku → Netz | uint16 | bleibt |
+
+- Bei 2 versorgt PV zuerst das Haus, lädt dann den Akku, der Rest geht ins Netz.
+
+#### Bit 4: Leistungsklasse
+
+| Register | Inhalt | Typ | Neustart |
+|---|---|---|---|
+| 48004 | 800, 2200 oder 2500 (W) | uint16 | bleibt |
+
+- Nebenwirkung wie bei Stock: Ein Wechsel auf 800 begrenzt alle Zeitplan-Slots dauerhaft. Die maximale Entladeleistung ändert sich mit.
+
+#### Bit 5: LED
+
+| Register | Inhalt | Typ | Neustart |
+|---|---|---|---|
+| 48005 | 0 = aus, 1 = an | uint16 | Standard |
+| 48009 | Helligkeit 0–7: 1 = am dunkelsten, 7 = hell, 0 = ebenfalls ganz hell (die Suite bietet nur 1–7 an) | uint16 | bleibt |
+
+#### Bit 6: Bluetooth-Sichtbarkeit
+
+| Register | Inhalt | Typ | Neustart |
+|---|---|---|---|
+| 48006 | 0 = aus, 1 = an | uint16 | bleibt |
+
+- Aus bleibt aus. Ist Bluetooth der einzige Weg zum drahtlosen Flashen, muss die Firmware das in ihrer Beschreibung sagen.
+
+#### Bit 7: BMS-Zwangsladeflag
+
+| Register | Inhalt | Typ | Neustart |
+|---|---|---|---|
+| 48007 | Bit 0 Zwangsladung angefordert, Bit 1 Packdaten noch nicht bereit, Bit 2 Kalibrierungsladung | uint16 | – |
+
+#### Bit 8: Maximale PV-Leistung
+
+| Register | Inhalt | Typ | Neustart |
+|---|---|---|---|
+| 48008 | Grenze für alle PV-Eingänge zusammen in W; die Suite schreibt 100–2800 | uint16 | bleibt |
+
+- Die Grenze 2800 W ist die der Suite: Betrieb darüber ist ungetestet (Brandgefahr möglich).
+
+#### Bit 9, 26: Eigenverbrauch-Offset
+
+| Register | Inhalt | Typ | Neustart |
+|---|---|---|---|
+| 48010 | Offset in W | int16 | bleibt |
+
+- Nur Bit 9: erlaubt ist der Bereich zwischen eingestellter Entlade- (negativ) und Ladeleistung (positiv), außerhalb Exception 3.
+- Mit Bit 26 zusätzlich: der ganze int16-Bereich wird angenommen.
+
+#### Bit 10: CT-Profil
+
+| Register | Inhalt | Typ | Neustart |
+|---|---|---|---|
+| 48012 | 0–2 (ohne Namen) | uint16 | bleibt |
+
+#### Bit 11: Kapazitätsfaktor
+
+| Register | Inhalt | Typ | Neustart |
+|---|---|---|---|
+| 48013 | 30–100 % | uint16 | bleibt |
+
+#### Bit 12: Parallelbetrieb
+
+| Register | Inhalt | Typ | Neustart |
+|---|---|---|---|
+| 48015 | 0 = aus, 1 = bereit, 2 = an | uint16 | bleibt |
+
+- Die Marstek-App schaltet nur aus „bereit“ heraus um; wer diese Prüfung nicht hat, nimmt jeden der drei Werte an.
+
+#### Bit 13: Kalibrierungsladung
+
+| Register | Inhalt | Typ | Neustart |
+|---|---|---|---|
+| 48017 | schreiben 1 = starten, 0 = stoppen; lesen Status: 0 inaktiv, 1 läuft, 2 fertig, 3 gestoppt, 4 Zeitüberschreitung Pack, 5 kein Strom, 6 nie voll, 7 Packs geändert, 8 Modus geändert, 9 Gerätefehler, 10 Netz weg | uint16 | Standard |
+| 48018 | Ladeleistung 800–2500 W | uint16 | bleibt |
+
+- Jedes Pack wird nacheinander auf 100 % geladen. Ein Neustart beendet den Lauf.
+- Während Status 1 (oder 11) **soll** die Firmware andere Schreibzugriffe mit Exception 6 ablehnen; 48017–48019 bleiben dabei schreibbar.
+
+#### Bit 14: Haltephase der Kalibrierung
+
+| Register | Inhalt | Typ | Neustart |
+|---|---|---|---|
+| 48019 | Leistung am Akku: 0 = aus (Standard) oder 50–200 W; 1–49 ergibt Exception 3 | uint16 | bleibt |
+
+- 48017 meldet zusätzlich 11 = Haltephase und 12 = fertig, ein Pack nach 60 min Haltephase beendet.
+
+#### Bit 15: Packauswahl
+
+| Register | Inhalt | Typ | Neustart |
+|---|---|---|---|
+| 48024 | Packs des nächsten Laufs als Maske (Bit 0 = Pack 1), 0 = alle | uint16 | Standard |
+
+- Nach dem Lauf und nach Neustart wieder 0. Während eines Laufs abgelehnt.
+- Nennt die Maske ein fehlendes Pack, wird der Start mit Exception 3 abgelehnt.
+
+#### Bit 16: Ladegrenze je Pack
+
+| Register | Inhalt | Typ | Neustart |
+|---|---|---|---|
+| 48020 | 50–100 %, 100 = aus | uint16 | bleibt |
+| 48021 | 2–20 Punkte unter der Grenze, ab denen wieder geladen wird | uint16 | bleibt |
+| 20046–20052 | Tage seit der letzten Vollladung, Pack 1–7 | uint16 | – |
+| 20053–20059 | BMS-Ladezyklen seit der letzten Vollladung, Pack 1–7 | uint16 | – |
+
+- 65535 = unbekannt (Tage auch, solange die Uhr nicht gestellt ist).
+
+#### Bit 17: Netzunabhängige Ladequelle
+
+| Register | Inhalt | Typ | Neustart |
+|---|---|---|---|
+| 48022 | 0 = aus, 1 = an | uint16 | bleibt |
+| 48023 | Ladeleistung 0–2500 W | uint16 | Standard |
+
+- Solange 48022 an ist, geht nichts in den Netzstecker; Laden und Ersatzstrom-Steckdose bleiben wie sie sind.
+- **Ein- und Ausschalten lehnt die Firmware mit Exception 6 ab, solange sie ein Netz misst.** Den bereits eingestellten Wert nimmt sie immer an.
+- Venus D: geändert wird nur unter 50 V und unter 10 Hz am Stecker, mit Verbindung zum Wechselrichter und frühestens 30 s nach dem Start.
+- Ist 48023 größer 0, wird mit dieser Leistung geladen, egal was der Arbeitsmodus verlangt; 0 = nur Entladesperre.
+- Solange 48022 an ist: 42020 und ein Kalibrierungsstart ergeben Exception 6.
+
+#### Bit 18: Balancing bei leerem Pack
+
+| Register | Inhalt | Typ | Neustart |
+|---|---|---|---|
+| 48025 | 0 = aus (Standard), 1 = an | uint16 | bleibt |
+
+- Ein leer ruhendes Pack zieht seine höheren Zellen herunter. Während einer Kalibrierung abgelehnt.
+
+#### Bit 19: Diagnoseblock (nur lesen)
+
+| Register | Inhalt | Typ | Neustart |
+|---|---|---|---|
+| 20000 | Fehlerbits: 0 BMS, 1 MPPT, 2 Micro ohne Verbindung, 3 BMS-Versionen verschieden, 8 EEPROM, 9 Flash, 10 externes RAM, 11 Netzwerkchip | uint32 | – |
+| 20002 | Ursache des letzten Neustarts: 0 Watchdog, 1 Window-Watchdog, 2 Software, 3 Einschalten, 4 Reset-Pin, 5 Aufwachen, 6 unbekannt | uint32 | – |
+| 20004, 20005 | Zählerdaten gültig / aktuell (0/1) | uint16 | – |
+| 20006 | Zählertyp: 0 keiner, 1 Shelly 3EM, 2 P1, 3 CT HME-4, 4 CT HME-3, 5 Shelly EM1 2222, 6 Shelly EM1 2223, 7 EcoTracker, 8 SMR-0, 9 SMR-1, 10 SMR-2, 11 TPM-2, 12 StormOne | uint16 | – |
+| 20007 | Überschusseinspeisung aktiv (0/1) | uint16 | – |
+| 20008 | PV-Eingänge als Maske, Bit 0 = PV1 | uint16 | – |
+| 20009 | MPPT-Betriebsmodus (Rohwert) | uint16 | – |
+| 20010, 20011 | EPS-Reserve eingeschaltet / Entladesperre aktiv (0/1) | uint16 | – |
+| 20012, 20014, 20016 | CT-Leistung Phase 1–3 in W | int32 | – |
+| 20018, 20020, 20022 | Netzbezug Tag, Monat, gesamt, 0,001 kWh | uint32 | – |
+| 20024, 20026, 20028 | Einspeisung Tag, Monat, gesamt, 0,001 kWh | uint32 | – |
+| 20030, 20032 | PV-Ertrag Tag, Monat, 0,01 kWh | uint32 | – |
+| 20034–20036 | MPPT-Fehler, -Warnung, aktiver Kanal | uint16 | – |
+| 20037, 20039 | Controller-Fehlercodes 1 und 2 | uint32 | – |
+| 20041 | Pack 1, Stufe 2: 0 Zell-Unter-, 1 Zell-Überspannung, 2 Lade-, 3 Entladeüberstrom, 4 Lade-Unter-, 5 Lade-Über-, 6 Entlade-Unter-, 7 Entlade-Übertemperatur, 8 MOSFET-Übertemperatur, 9 Relais/Treiber/Vorladung | uint16 | – |
+| 20042 | Pack 1: 9 Temperatursensor, 11 Zellspannungsmessung, 12 MOSFET-Übertemperatur, 14 BMS-Versionen verschieden, 15 Pack offline | uint16 | – |
+| 20043 | ausgeführter Arbeitsmodus: 0 Eigenverbrauch, 1 manuell, 3 passiv, 5 AI, 10 RS485 | uint16 | – |
+| 20044 | Fernsteuer-Modus (nur bei RS485): 0 Standby, 1 Laden, 2 Entladen, 3 Ziel-SoC | uint16 | – |
+
+#### Bit 20: Balancing-Maske
+
+| Register | Inhalt | Typ | Neustart |
+|---|---|---|---|
+| 20045 | Bit 0 = Pack 1 … Bit 6 = Pack 7 balanciert gerade | uint16 | – |
+
+- Schreiben ergibt Exception 2. 0 auch dann, wenn seit 5 s kein BMS-Frame kam.
+
+#### Bit 21: Zeitpläne bleiben erhalten
+
+| Register | Inhalt | Typ | Neustart |
+|---|---|---|---|
+| 43100–43129 | Stock-Register, Bedeutung wie Stock | – | bleibt |
+
+- Per Modbus geschriebene Zeitpläne sind nach einem Neustart noch da (Stock: nur die aus der App).
+
+#### Bit 22: Spiegelblock
+
+| Register | Inhalt | Typ | Neustart |
+|---|---|---|---|
+| 20100–20671 | Kopien der gelesenen Register | – | – |
+
+- Aufbau exakt wie in `registers/custom_fw/shared/d_mirror.yaml`; das Schreiben bleibt bei den Originalregistern.
+
+#### Bit 23: RS485-Modus bleibt erhalten
+
+| Register | Inhalt | Typ | Neustart |
+|---|---|---|---|
+| 42000 | Stock-Register, Werte wie Stock | uint16 | bleibt |
+
+#### Bit 24: Cloud-frei
+
+- Keine Verbindung zur Hersteller-Cloud, kein MQTT; Bluetooth bleibt.
+- Folge in der Venus-D-Firmware: Die HTTP-Zähler P1, EcoTracker und StormOne gehen nicht.
+
+#### Bit 25: Zwischenstufe 95 %
+
+| Register | Inhalt | Typ | Neustart |
+|---|---|---|---|
+| 48026 | 0 = aus, 1 = an | uint16 | Standard |
+
+- Erst laden alle Packs bis 95 %, dann bis 100 % oder zur Ladegrenze. Während einer Kalibrierung abgelehnt.
+
+#### Bit 27: Zielvorgabe am Zähler, Peak Shaving
+
+| Register | Inhalt | Typ | Neustart |
+|---|---|---|---|
+| 48500 | 0 = aus (0 W), 1 = Offset (48010, Standard), 2 = Peak Shaving | uint16 | bleibt |
+| 48501, 48502 | Lade- und Entladeschwelle in W am Zähler (+ Bezug, - Einspeisung) | int16 | bleibt |
+
+- Liegt 48501 über 48502, gilt für beide Richtungen 48502. Leistungs- und Entladegrenzen bleiben wirksam.
+- Während einer Kalibrierung nur lesbar (gilt für 48500–48523).
+
+#### Bit 28: Shelly-IP und IP des Zählers
+
+| Register | Inhalt | Typ | Neustart |
+|---|---|---|---|
+| 48503, 48504 | feste IP des Shelly (192.168.1.20 = `0xC0A8 0x0114`), 0.0.0.0 = suchen | 2 × uint16 | bleibt |
+| 48505, 48506 | IP des Zählers, der zuletzt geantwortet hat, 0 = keiner | 2 × uint16 | – |
+
+- Die Suite schreibt per FC06 erst 48504, dann 48503.
+
+#### Bit 29: Zählertyp
+
+| Register | Inhalt | Typ | Neustart |
+|---|---|---|---|
+| 48507 | Werte wie 20006 | uint16 | bleibt |
+
+- Ein Typ, den die Firmware nicht bedienen kann, ergibt Exception 3 (Venus D: 2, 7, 12).
+- SMR-2 (10) hat eine eigene Regelung: Offset und Peak Shaving wirken nicht.
+
+#### Bit 30: CT-Kennung
+
+| Register | Inhalt | Typ | Neustart |
+|---|---|---|---|
+| 48508–48513 | 12 Zeichen (0–9, a–z, A–Z), 2 je Register, erstes im High-Byte | 6 × uint16 | bleibt |
+
+- Sechs FC06 der Reihe nach, übernommen beim Schreiben von 48513. Sechs Nullen = löschen. Gelesen kommen nur Kennung oder Nullen.
+
+#### Bit 31: Zählersuche
+
+| Register | Inhalt | Typ | Neustart |
+|---|---|---|---|
+| 48520 | schreiben 1 = starten, 0 = abbrechen; lesen 0 aus, 1 läuft, 2 fertig | uint16 | Standard |
+| 48521, 48522 | abgefragte Adressen 0–254, Treffer 0–8 | uint16 | – |
+| 48523 | Treffer n übernehmen | uint16 | – |
+| 48530 + 8·k | Treffer k (0–7): 2 Register IP, 6 Register Kennung; bis 64 Register in einer Anfrage | 8 × uint16 | – |
+
+- Gesucht wird nur der eingestellte Typ im eigenen /24. Währenddessen darf der Regler ohne Zählerwerte sein.
+- Start ohne suchbaren Zählertyp ergibt Exception 6; 48523 während der Suche ebenso.
 
 ## 7. Verhalten (Muss)
 

@@ -489,7 +489,7 @@ original registers are being read.
 | 9003 | 20000-20009 | error and warning bit mask, meter data valid and fresh, meter source type, surplus feed-in active, PV inputs, MPPT operation mode |
 | 9004 | 48008 | PV power limit, 100-2800 W (limit of the suite; the firmware takes up to 4000 W, untested above 2800 W) |
 | 9005 | 20010-20042 | EPS reserve enabled, discharge lock active, CT power per phase, grid import, grid export and PV energy counters, MPPT error, warning and active channel, controller error codes, pack 1 error words |
-| 9005 | 48009, 48010, 48012, 48013, 48015 | LED brightness (0 = dimmest, 7 = brightest), self-consumption power offset, CT profile, control ratio, parallel operation |
+| 9005 | 48009, 48010, 48012, 48013, 48015 | LED brightness (1 = dimmest, 7 = bright), self-consumption power offset, CT profile, control ratio, parallel operation |
 | 9006 | 20043, 20044 | actual work mode and remote command mode |
 | 9007 | 48002 | depth of discharge up to 95 % instead of 91 % |
 | 9008 | 48016 | discharge lock release, 2-20 percentage points above the floor |
@@ -498,7 +498,7 @@ original registers are being read.
 | 9023 (releases from 903) | 48019 | balancing hold of the calibration charge: power at the battery, 0 (off) or 50-200 W, and two more calibration states; needs BMS 7021 on all packs |
 | 9024 (releases from 903) | 48020, 48021 | charge limit per pack, 50-100 % (100 = off), and how far below it a pack charges again, 2-20 points; needs BMS 7024 (release 703) on all packs |
 | 9024 (releases from 903) | 20046-20059 | days and charge cycles since each pack was last full; only for the installed packs |
-| 9025 (releases from 903) | 48022 | grid-independent charge source: nothing is fed into the grid plug while on; can only be switched off while no grid is present |
+| 9025 (releases from 903) | 48022 | grid-independent charge source: nothing is fed into the grid plug while on; can only be switched on and off without a grid at the plug |
 | 9026 (releases from 903) | 48023 | charge power of the grid-independent charge source, 0–2500 W, whatever the work mode; 0 after a restart. While the source is on, the forced charge power and a calibration start are refused |
 | 9027 (releases from 903) | 48024 | packs of the next calibration charge as a bit mask (bit 0 = pack 1, 0 = all), lowest first; full packs are skipped; 0 again after the run or a restart |
 | 9027 with BMS 7025 (releases 903 with 703) | 48025 | balancing of empty, resting packs, 0 off (default) / 1 on; kept in the EEPROM, written only when switched; refused during a calibration |
