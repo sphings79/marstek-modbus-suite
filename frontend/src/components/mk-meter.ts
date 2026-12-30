@@ -306,7 +306,7 @@ export class MkMeter extends MkView {
       ${this.hits.map(
         (hit) => html`<div class="field">
           <span class="label">${shelly || !hit.ct_id ? hit.ip : `${hit.ct_id} · ${hit.ip}`}</span>
-          <button ?disabled=${!this.controls.isAdmin} @click=${() => this.run(this.controls.takeMeterHit(hit.number))}>
+          <button ?disabled=${running || !this.controls.isAdmin} @click=${() => this.run(this.controls.takeMeterHit(hit.number))}>
             ${this.t("customfw.search_take")}
           </button>
         </div>`,

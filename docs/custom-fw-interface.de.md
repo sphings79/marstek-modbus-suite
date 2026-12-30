@@ -184,7 +184,8 @@ Datentypen, Wertebereiche und Bedeutung je Register gelten wie in
 | 48523 | Treffer n übernehmen | |
 | 48530 + 8·k | Treffer k (0–7): 2 Register IP, 6 Register Kennung | – |
 
-Während einer Kalibrierung sind die Register nur lesbar (Exception 6).
+Während einer Kalibrierung sind die Register nur lesbar (Exception 6). Während einer Zählersuche
+wird 48523 mit Exception 6 abgelehnt. Liegt 48501 über 48502, gilt für beide Richtungen 48502.
 
 ## 7. Verhalten (Muss)
 

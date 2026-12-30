@@ -184,7 +184,8 @@ Data types, value ranges and meaning of each register are as in
 | 48523 | take over hit n | |
 | 48530 + 8·k | hit k (0–7): 2 registers IP, 6 registers ID | – |
 
-During a calibration these registers are read only (exception 6).
+During a calibration these registers are read only (exception 6). During a meter search 48523 is
+refused with exception 6. With 48501 above 48502, 48502 applies to both directions.
 
 ## 7. Behaviour (must)
 
